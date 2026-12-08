@@ -1,6 +1,6 @@
 # 08 — Entorno local B (next)
 
-**Estado:** scaffold Bedrock y compose creados; pendiente de build/up e instalación (T-006/T-007).
+**Estado:** B instalado y operativo; WP-CLI como `www-data`, Polylang EN/ES y páginas base preparadas para el Home piloto (contenido pendiente).
 **Objetivo:** WordPress moderno, Bedrock, Elementor Pro y tema hijo, sin contenido, listo para la migración 1:1.
 
 ---
@@ -124,15 +124,14 @@ Luego rebuild para usar el lock versionado.
 ## Instalación de WordPress
 
 ```bash
-docker compose exec php-fpm wp core install \
+docker compose exec -u www-data php-fpm wp core install \
   --path=/var/www/html/web/wp \
   --url=http://napt-next.localhost:8090 \
   --title="Nutrition & Personal Training" \
   --admin_user=admin \
   --admin_email=dev@example.com \
   --admin_password='CAMBIAR_ESTA_CLAVE' \
-  --skip-email \
-  --allow-root
+  --skip-email
 ```
 
 ---
@@ -141,26 +140,31 @@ docker compose exec php-fpm wp core install \
 
 ```bash
 # Tema
-docker compose exec php-fpm wp theme activate hello-elementor-napt --allow-root
+docker compose exec -u www-data php-fpm wp theme activate hello-elementor-napt
 
 # Elementor + LayerSlider
-docker compose exec php-fpm wp plugin activate elementor elementor-pro --allow-root
-docker compose exec php-fpm wp plugin activate LayerSlider/layerslider.php --allow-root
+docker compose exec -u www-data php-fpm wp plugin activate elementor elementor-pro
+docker compose exec -u www-data php-fpm wp plugin activate LayerSlider/layerslider.php
 
 # Idiomas (NO activar polylang free)
-docker compose exec php-fpm wp plugin activate polylang-pro polylang-wc --allow-root
+docker compose exec -u www-data php-fpm wp plugin activate polylang-pro polylang-wc
 
 # Tienda
-docker compose exec php-fpm wp plugin activate woocommerce woocommerce-paypal-payments --allow-root
-docker compose exec php-fpm wp plugin activate woocommerce-pdf-invoices-packing-slips woocommerce-pdf-ips-pro --allow-root
+docker compose exec -u www-data php-fpm wp plugin activate woocommerce woocommerce-paypal-payments
+docker compose exec -u www-data php-fpm wp plugin activate woocommerce-pdf-invoices-packing-slips woocommerce-pdf-ips-pro
 
 # SEO / SMTP / seguridad / caché / backups
-docker compose exec php-fpm wp plugin activate seo-by-rank-math seo-by-rank-math-pro --allow-root
-docker compose exec php-fpm wp plugin activate wp-mail-smtp-pro wordfence wp-rocket updraftplus --allow-root
+docker compose exec -u www-data php-fpm wp plugin activate seo-by-rank-math seo-by-rank-math-pro
+docker compose exec -u www-data php-fpm wp plugin activate wp-mail-smtp-pro wordfence wp-rocket updraftplus
 
 # Consentimiento y connector de Polylang
-docker compose exec php-fpm wp plugin activate complianz-gdpr connect-polylang-elementor --allow-root
+docker compose exec -u www-data php-fpm wp plugin activate complianz-gdpr connect-polylang-elementor
 ```
+
+> **WP-CLI como `www-data`.** Todos los comandos corren con
+> `docker compose exec -u www-data php-fpm wp ...` (`make wp` ya lo hace así) y
+> **sin `--allow-root`**. Así solo `www-data` escribe en `uploads`, `cache`,
+> `wflogs` y `updraft`, que son los únicos directorios mutables.
 
 > **Polylang Pro incluye el core de Polylang**. No instalar ni activar el plugin free.
 >
@@ -211,6 +215,55 @@ docker compose exec php-fpm wp plugin activate complianz-gdpr connect-polylang-e
 
 ---
 
+## Idiomas y páginas base (2026-12-08)
+
+- **EN** por defecto (oculto en URL); **ES** en `/es/`. Ambos activos.
+- La asignación y el enlace se hicieron **por ID**, con
+  `pll_set_post_language()` y `pll_save_post_translations()`; sin operaciones
+  masivas ni escritura directa en tablas de Polylang.
+- Inventario local resultante:
+
+| ID | Título | Slug | Idioma | Estado | Pareja |
+|---:|---|---|---|---|---|
+| 2 | Sample Page | `sample-page` | en | draft | — |
+| 3 | Privacy Policy | `privacy-policy` | en | draft | — |
+| 10 | Refund and Returns Policy | `refund_returns` | en | draft | — |
+| 6 | Shop | `shop` | en | publish | 16 |
+| 16 | Tienda | `tienda` | es | publish | 6 |
+| 7 | Cart | `cart` | en | publish | 13 |
+| 13 | Carrito de compras | `carrito-de-compras` | es | publish | 7 |
+| 8 | Checkout | `checkout` | en | publish | 14 |
+| 14 | Finalizar compra | `caja` | es | publish | 8 |
+| 9 | My account | `my-account` | en | publish | 15 |
+| 15 | Mi cuenta | `mi-cuenta` | es | publish | 9 |
+| 18 | Home | `home` | en | publish | 19 |
+| 19 | Inicio | `inicio` | es | publish | 18 |
+
+- Opciones WooCommerce apuntan a las páginas EN:
+  `woocommerce_shop_page_id=6`, `woocommerce_cart_page_id=7`,
+  `woocommerce_checkout_page_id=8`, `woocommerce_myaccount_page_id=9`.
+  Polylang for WooCommerce resuelve las ES.
+- `sample-page` queda en borrador: `/sample-page/` responde 404.
+- Home EN/ES están **vacías** (sin secciones). El contenido del piloto queda
+  pendiente por instrucción del arquitecto.
+- Verificación HTTP: `/home/`, `/es/inicio/`, `/shop/`, `/es/tienda/`, `/cart/`,
+  `/es/carrito-de-compras/`, `/my-account/`, `/es/mi-cuenta/` responden 200.
+  `/checkout/` y `/es/caja/` responden 302 al carrito localizado porque el carrito
+  está vacío (comportamiento normal de WooCommerce); no hay 404.
+- Preview de Elementor: con sesión de admin,
+  `/wp/wp-admin/post.php?post=18&action=elementor` (y `post=19`) carga el editor
+  y el iframe `?elementor-preview=<id>` responde **200**. Abrir el editor marca
+  la página con `_elementor_edit_mode=builder`.
+
+```bash
+# Repetir inventario
+make wp ARGS="pll language list --fields=name,slug,locale,default"
+make wp ARGS="post list --post_type=page --post_status=any --fields=ID,post_title,post_name,post_status"
+make wp ARGS="eval 'echo pll_get_post_language(18) . \" \" . json_encode(pll_get_post_translations(18));'"
+```
+
+---
+
 ## Tema hijo
 
 `web/app/themes/hello-elementor-napt` se versiona.
@@ -232,12 +285,12 @@ Pendiente de portar desde el legacy:
 
 - [ ] Home `200`.
 - [ ] `/wp/wp-admin/` login.
-- [ ] Elementor Pro abre y guarda una página.
+- [x] Elementor Pro abre; preview EN/ES responde 200.
 - [ ] LayerSlider activo.
-- [ ] Polylang EN/ES.
+- [x] Polylang EN/ES con páginas base enlazadas.
 - [ ] Formulario Elementor Pro envía a Mailpit (`http://localhost:8025`).
 - [ ] WooCommerce shop/cart/checkout.
-- [ ] `wp plugin list` sin errores.
+- [x] `wp plugin list` sin errores (`make wp`, como `www-data`).
 - [ ] `composer.lock` extraído y versionado.
 
 ---
@@ -259,6 +312,7 @@ Pendiente de portar desde el legacy:
 
 ## Pendientes
 
+- Construir el contenido del Home piloto (EN/ES) — **no iniciado por alcance**.
 - Portar header/footer/SCSS/plantillas del legacy.
 - Configurar Resend (cuando se defina).
 - Configurar license key de Wordfence si existe.

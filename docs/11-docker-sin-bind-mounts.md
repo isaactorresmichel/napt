@@ -160,9 +160,9 @@ Consecuencias en dev (esperadas, no bugs):
   en staging/producción (ver [`13-actualizaciones-mensuales.md`](13-actualizaciones-mensuales.md)).
 - WP Rocket no puede escribir la raíz de `web/`; sus artefactos viven en
   `web/app` y se regeneran con `make rocket-init` tras recrear el contenedor.
-- Los comandos WP-CLI que escriben deben ejecutarse como `www-data`
-  (`docker compose exec --user www-data ...`); `make wp` corre como `root` y
-  puede dejar archivos de `root` en directorios mutables.
+- Los comandos WP-CLI corren como `www-data`
+  (`docker compose exec -u www-data ...`; `make wp` ya lo hace así) y sin
+  `--allow-root`, para no dejar archivos de `root` en directorios mutables.
 
 ---
 

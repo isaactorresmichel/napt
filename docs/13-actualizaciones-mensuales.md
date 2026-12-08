@@ -34,8 +34,11 @@ Usamos **GPL Plugins Club** con actualizaciones **manuales mensuales**. No hay a
 
 - [ ] Reemplazar ZIPs en `plugins/` / `napt-next/web/app/plugins`.
 - [ ] `make build && make up`.
+- [ ] Regenerar WP Rocket con `make rocket-init`.
 - [ ] Ejecutar migraciones de BD si aplica.
 - [ ] Smoke test.
+- [ ] Preview de Elementor 200 en Home EN/ES.
+- [ ] Verificar idiomas y parejas Polylang EN/ES.
 - [ ] Comparación visual 1:1.
 - [ ] Revisar logs y errores PHP/JS.
 - [ ] Probar formularios, pagos (sandbox) y checkout.
@@ -130,6 +133,38 @@ verifique. No se tocan “para probar” en producción.
   (salvo urgencia de seguridad documentada).
 - Toda actualización de core entra por Composer + rebuild de imagen, no por el
   admin (el código es read-only).
+
+### WP-CLI — siempre como `www-data`
+
+- En B, WP-CLI se ejecuta como `www-data`:
+  `docker compose exec -u www-data php-fpm wp --path=/var/www/html/web/wp ...`
+  (`make wp ARGS="..."` ya lo hace así).
+- **No** se usa `--allow-root`. El código es read-only y solo `www-data` debe
+  escribir en `uploads`, `cache`, `wflogs` y `updraft`.
+- Revisar tras actualizar que no queden archivos de `root` en directorios
+  mutables: `find web/app/{uploads,cache,wflogs,updraft} -user root`.
+- Los backups usan `mariadb-dump` / `mariadb` en MariaDB 11.4 (ya no existen
+  `mysqldump` / `mysql`); `scripts/db-export.sh` y `scripts/db-import.sh` hacen
+  el fallback automático.
+
+### Polylang — asignación y traducciones
+
+- EN por defecto; ES en `/es/`.
+- Asignar idioma **por ID** con `pll_set_post_language()` y enlazar parejas con
+  `pll_save_post_translations()`. No usar operaciones masivas ni editar tablas
+  internas de Polylang.
+- Tras una actualización, verificar con
+  `pll language list` y `pll_get_post_translations()` que las páginas EN/ES
+  (Home, WooCommerce) siguen enlazadas y con el idioma correcto.
+
+### Elementor — preview operativo
+
+- Abrir el editor con sesión de admin:
+  `/wp/wp-admin/post.php?post=<id>&action=elementor`.
+- El iframe `?elementor-preview=<id>` debe responder **200** (no 404).
+- Abrir el editor marca `_elementor_edit_mode=builder`.
+- Las capturas del editor son artefactos locales (`.playwright-tmp/`); no se
+  versionan.
 
 ---
 
