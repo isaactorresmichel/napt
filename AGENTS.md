@@ -13,6 +13,8 @@ Configuración: `.opencode/opencode.jsonc` (`default_agent: orchestrator`) y `.o
 
 Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer trabajo directo.
 
+**Confirmación obligatoria antes de cambios:** el orquestador no ejecuta ni despacha cambios por una mención, idea o instrucción ambigua. Antes de cualquier hilo que modifique archivos, configuración, BD, contenedores, URLs o contenido, presenta el alcance y pregunta explícitamente al usuario: "¿Confirmas que proceda con este cambio?". Espera una confirmación explícita (sí/confirmo/procede); no vale una aprobación previa de otro tema. Los hilos de solo lectura/análisis/QA no requieren confirmación, pero si derivan en cambios, se detienen y piden confirmación. Si el usuario dice "hazlo" sin haber visto el alcance, primero se presenta el alcance y se pide confirmación.
+
 **Consultas:** si `developer` o `qa-reviewer` tienen una duda de arquitectura, alcance, permisos, datos o seguridad, la reportan al orquestador; el orquestador la envía al `architect` y devuelve la decisión. No se decide por cuenta propia.
 
 ---

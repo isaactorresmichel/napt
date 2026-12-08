@@ -76,6 +76,14 @@ Cada hilo debe incluir:
 6. Salida esperada.
 7. Restricciones del proyecto.
 
+### Confirmación antes de despachar cambios
+
+- El orquestador **no ejecuta ni despacha cambios** por una mención, idea o instrucción ambigua.
+- Antes de cualquier hilo que modifique archivos, configuración, BD, contenedores, URLs o contenido, presenta el **alcance** y pregunta explícitamente: **"¿Confirmas que proceda con este cambio?"**.
+- Debe esperar una **confirmación explícita** (sí / confirmo / procede). No vale una aprobación previa de otro tema.
+- Los hilos de **solo lectura, análisis o QA** no requieren confirmación; si derivan en cambios, se detienen y piden confirmación.
+- Si el usuario dice "hazlo" sin haber visto el alcance, primero se presenta el alcance y se pide confirmación.
+
 ### Secuencia recomendada
 
 ```text
@@ -124,6 +132,7 @@ Usuario
 9. A es inmutable; B es la fuente de verdad.
 10. Sin bind mounts; rebuild de imágenes para cambios de código.
 11. 1:1 visual; desviaciones documentadas.
+12. **Confirmación obligatoria:** el orquestador no despacha cambios sin presentar alcance y recibir confirmación explícita del usuario. Los hilos de solo lectura/análisis/QA no la requieren, pero se detienen si derivan en cambios.
 
 ---
 
