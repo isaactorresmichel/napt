@@ -86,7 +86,7 @@ Dominio local: `napt-next.localhost`.
 - El código se copia a las imágenes en build.
 - `web/wp` y `vendor` se generan con Composer en el stage `builder`.
 - `web/app/plugins` y `web/app/themes/hello-elementor` vienen de los ZIPs y se incluyen en la imagen.
-- `web/app/uploads` es un volumen nombrado.
+- `web/app/uploads` es un volumen nombrado montado en **php-fpm y nginx**.
 - Cambios de código requieren rebuild: `make build && make up`.
 
 Detalle en [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md).
@@ -140,8 +140,9 @@ docker compose exec php-fpm wp core install \
 # Tema
 docker compose exec php-fpm wp theme activate hello-elementor-napt --allow-root
 
-# Elementor
+# Elementor + LayerSlider
 docker compose exec php-fpm wp plugin activate elementor elementor-pro --allow-root
+docker compose exec php-fpm wp plugin activate LayerSlider/layerslider.php --allow-root
 
 # Idiomas (NO activar polylang free)
 docker compose exec php-fpm wp plugin activate polylang-pro polylang-wc --allow-root

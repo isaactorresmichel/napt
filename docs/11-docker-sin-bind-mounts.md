@@ -40,6 +40,7 @@ uploads       ──────▶  volumen napt_next_uploads
 - `php-fpm` y `nginx` copian el resultado del builder.
 - Los plugins/temas descargados se incluyen en `web/` antes del build.
 - `.env` no se copia a la imagen; se inyecta con `env_file` en runtime.
+- El volumen de uploads se monta en **php-fpm y nginx** para que ambos vean los medios.
 
 ---
 

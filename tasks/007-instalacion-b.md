@@ -21,7 +21,7 @@ Con el scaffolding de B listo, instalar WordPress, el tema, Elementor Pro y los 
    - `hello-elementor-napt` (hijo de Hello Elementor).
 4. Activar plugins:
    - Elementor + Elementor Pro
-   - LayerSlider
+   - LayerSlider (folder `LayerSlider`)
    - Polylang Pro + Polylang for WooCommerce (NO Polylang free)
    - Connect Polylang for Elementor
    - WooCommerce + WooCommerce PayPal Payments
