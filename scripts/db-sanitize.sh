@@ -61,7 +61,13 @@ if [[ "$CONFIRM" != "yes" ]]; then
   exit 1
 fi
 
-WP_CMD=(docker compose -f "$COMPOSE_FILE" exec -T php-fpm wp --path="$WP_PATH" --allow-root)
+if [[ "$ENV" == "next" ]]; then
+  # B: WP-CLI como www-data (código read-only; solo www-data escribe en mutables).
+  WP_CMD=(docker compose -f "$COMPOSE_FILE" exec -T -u www-data php-fpm wp --path="$WP_PATH")
+else
+  # A: se conserva el comportamiento del entorno legacy.
+  WP_CMD=(docker compose -f "$COMPOSE_FILE" exec -T php-fpm wp --path="$WP_PATH" --allow-root)
+fi
 
 echo "→ Reemplazando dominio..."
 "${WP_CMD[@]}" search-replace \

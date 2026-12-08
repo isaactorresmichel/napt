@@ -6,7 +6,7 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 |---|---|---|
 | `db-import.sh` | `./scripts/db-import.sh legacy <dump.sql>` · `./scripts/db-import.sh next <dump.sql>` | Pide confirmación; verifica tablas; usa `mariadb` si no hay `mysql` |
 | `db-export.sh` | `./scripts/db-export.sh legacy` · `./scripts/db-export.sh next` | Genera dump con fecha y SHA-256; usa `mariadb-dump` si no hay `mysqldump` |
-| `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos |
+| `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
 | `smoke-test.sh` | `./scripts/smoke-test.sh http://napt-legacy.localhost:8080` | Valida HTML, `<title>`, avisos, redirects EN/ES y admin |
 | `visual-baseline.mjs` | `node scripts/visual-baseline.mjs <url> docs/visual-baseline` | Screenshots 4 breakpoints + `manifest.json`; controla estado de checkout/cuenta |
 
