@@ -88,6 +88,20 @@ Fecha: 2026-12-08. Entorno B: `http://napt-next.localhost:8090` (sin cambios de 
 - Carrusel ES: slide activo “Entrenamiento personal” en los 5 anchos; orden
   DOM no duplicado “Entrenamiento personal” → “Coaching de running”.
 
+### Correcciones de QA (2026-12-08)
+
+- Orden final: hero → bloques → **carrusel → galería → CTA Services**, igual
+  que `template-frontpage.php:54-92`.
+- Tipografía global unificada a **Open Sans + PT Sans**; kit Elementor sin
+  Roboto/Roboto Slab y CSS sin “Myriad Pro”.
+- Carrusel: autoplay **6000 ms**, `loop=true`, 2 bullets, inicio
+  “Entrenamiento personal”.
+- Switcher Polylang visible en header con banderas `ca`/`mx`; destinos
+  `/` y `/es/inicio/`; sin overflow en 1440/1024/768/390/360.
+- Locale: `html lang` `en-CA` / `es-MX`; hreflang correcto.
+- Canonical local por entorno; meta description, OG/Twitter y JSON-LD sin
+  descripción automática de Home.
+
 ### Pendiente
 
 - Revisión visual manual lado a lado contra baseline y feedback de la clienta.
