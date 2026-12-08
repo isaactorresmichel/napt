@@ -1,0 +1,143 @@
+# 14 — Orquestación de agentes
+
+## Objetivo
+
+Separar responsabilidades:
+
+- **Orquestador**: recibe la petición, decide a quién despacharla y reporta. **No analiza, no evalúa, no implementa.**
+- **Arquitecto**: analiza, diseña, especifica y revisa. **No implementa.**
+- **Developer**: implementa, ejecuta comandos, corre pruebas y documenta evidencia. **No decide arquitectura.**
+
+El orquestador solo puede solicitar **hilos de ejecución y análisis** a los otros dos perfiles.
+
+---
+
+## Perfiles
+
+| Perfil | Archivo | Modo | Modelo | Rol |
+|---|---|---|---|---|
+| `orchestrator` | `.opencode/agents/orchestrator.md` | primary | `opencode-go/deepseek-v4.1-flash#high` | Despacha y reporta |
+| `architect` | `.opencode/agents/architect.md` | subagent | `opencode-go/gpt-6-luna#high` | Analiza, diseña, revisa |
+| `developer` | `.opencode/agents/developer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Implementa y ejecuta |
+
+> “ChatGPT Luna 6” corresponde al modelo `opencode-go/gpt-6-luna` (GPT-6 Luna). El developer usa `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017). Los variants (`#high`, `#max`) se pueden ajustar en el perfil o por hilo.
+
+Configuración del proyecto:
+
+- `.opencode/opencode.jsonc` define `default_agent: "orchestrator"`.
+- Sesiones nuevas usan el orquestador por defecto.
+- En una sesión existente, selecciona el agente `orchestrator` para activar la orquestación.
+
+---
+
+## Permisos
+
+### Orquestador
+
+- Deniega todo.
+- Permite solo `subagent` para `architect` y `developer`.
+- No edita, no ejecuta shell, no lee archivos, no analiza.
+
+### Arquitecto
+
+- Permite lectura, búsqueda y web.
+- Deniega edición, shell y subagentes.
+- Produce informes, planes, especificaciones y revisiones.
+
+### Developer
+
+- Permite edición, shell, lectura y búsqueda.
+- Deniega subagentes.
+- Deniega editar `napt-legacy/**`, `plugins/**`, `.env`, `*.sql`, `*.zip`.
+- Implementa en B y ejecuta pruebas.
+
+---
+
+## Protocolo de despacho
+
+Cada hilo debe incluir:
+
+1. Objetivo.
+2. Tipo: análisis, diseño, implementación, revisión o verificación.
+3. Contexto y rutas.
+4. Alcance (qué sí / qué no).
+5. Criterios de aceptación.
+6. Salida esperada.
+7. Restricciones del proyecto.
+
+### Secuencia recomendada
+
+```text
+Usuario
+  → Orquestador
+    → Architect (analiza/diseña)
+    → Developer (implementa/verifica)
+    → Architect (revisa)
+    → Orquestador (reporta)
+```
+
+### Cuándo usar cada perfil
+
+| Petición | Perfil |
+|---|---|
+| “Analiza el estado de A” | `architect` |
+| “Define el plan de migración de la Home” | `architect` |
+| “Implementa T-004” | `developer` |
+| “Levanta A e importa el dump” | `developer` |
+| “Corre el smoke test” | `developer` |
+| “Revisa si cumple 1:1” | `architect` |
+| “Documenta la decisión” | `architect` (redacta) + `developer` (archivo) |
+
+---
+
+## Reglas
+
+1. El orquestador **no evalúa** la calidad; pide revisión al arquitecto.
+2. El orquestador **no implementa**; pide ejecución al developer.
+3. El arquitecto **no edita**; entrega especificación.
+4. El developer **no cambia alcance ni arquitectura**; si el plan falla, reporta.
+5. Un hilo = un objetivo verificable.
+6. No lanzar dos hilos de developer que modifiquen los mismos archivos.
+7. No autorizar push, deploy, DNS ni producción.
+8. No compartir secretos, dumps, PII ni license keys.
+9. A es inmutable; B es la fuente de verdad.
+10. Sin bind mounts; rebuild de imágenes para cambios de código.
+11. 1:1 visual; desviaciones documentadas.
+
+---
+
+## Cómo continuar un hilo
+
+El `subagent` devuelve un `sessionID`. Para continuar la misma conversación con ese perfil, el orquestador pasa ese `sessionID` al volver a invocar `subagent`.
+
+---
+
+## Estado actual (2026-12-08)
+
+- Build de A completado correctamente (`php-fpm` y `nginx`).
+- Siguiente hilo: `developer` para levantar A, importar el dump, verificar tablas y ejecutar smoke test.
+- Después: `developer` para baseline visual; `architect` para revisar paridad.
+
+---
+
+## Ejemplo de encargo al developer
+
+```text
+Objetivo: levantar A e importar el dump.
+Contexto: napt-legacy/.docker/docker-compose.local.yml; dump en db/dumps/wordpress.napt-2026-12-08.sql.
+Alcance: up -d, esperar healthcheck, importar, verificar 93 tablas, smoke test.
+No: editar código, cambiar compose, tocar A más allá de ejecutar contenedores.
+Criterios: MariaDB healthy, 93 tablas, home EN/ES 200, admin 200, sin errores fatales.
+Salida: comandos, resultados, logs y bloqueos.
+```
+
+## Ejemplo de encargo al arquitecto
+
+```text
+Objetivo: revisar la paridad 1:1 de la Home EN/ES.
+Contexto: capturas en docs/visual-baseline, docs/12-paridad-visual-1a1.md.
+Alcance: comparar layout, tipografía, colores, imágenes y responsive.
+No: editar archivos ni ejecutar cambios.
+Criterios: informe con hallazgos por severidad y recomendación.
+Salida: diferencias, causa y si se puede corregir.
+```

@@ -126,6 +126,7 @@ Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignor
 | [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md) | Arquitectura Docker |
 | [`docs/12-paridad-visual-1a1.md`](docs/12-paridad-visual-1a1.md) | Baseline y pruebas 1:1 |
 | [`docs/13-actualizaciones-mensuales.md`](docs/13-actualizaciones-mensuales.md) | Mantenimiento mensual |
+| [`docs/14-orquestacion.md`](docs/14-orquestacion.md) | Perfiles y protocolo de orquestación |
 | [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | 93 tablas y filas |
 | [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md) | Plugins y decisiones |
 | [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md) | Versiones y hashes |

@@ -2,6 +2,19 @@
 
 Este archivo define cómo deben trabajar los agentes de IA y los desarrolladores dentro de `napt-workspace`.
 
+## Orquestación
+
+El agente primario es **`orchestrator`**. No analiza, no evalúa, no implementa ni ejecuta comandos: solo despacha hilos a:
+
+- **`architect`** (`opencode-go/gpt-6-luna#high`): análisis, diseño, especificación y revisión. No edita.
+- **`developer`** (`opencode-go/deepseek-v4.1-flash#high`): implementación, comandos, pruebas y evidencia. No decide arquitectura.
+
+Configuración: `.opencode/opencode.jsonc` (`default_agent: orchestrator`) y `.opencode/agents/*.md`. Protocolo en `docs/14-orquestacion.md`.
+
+Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer trabajo directo.
+
+---
+
 ## Contexto
 
 - **Sitio:** nutritionandpersonaltraining.com
