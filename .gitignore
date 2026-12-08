@@ -24,6 +24,9 @@ wp-salts.php
 # Artefactos privados
 /private/
 
+# Capturas visuales de B (artefactos locales, no se versionan)
+docs/visual-baseline-b/
+
 # Repos anidados (cada uno tiene su propio .git)
 /napt-legacy/
 /napt-next/
