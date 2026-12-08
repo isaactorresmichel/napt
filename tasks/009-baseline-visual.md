@@ -110,6 +110,11 @@ Validación mínima esperada del manifiesto de A:
   `summary = { captured: 92, notCaptured: 0, failures: 0, notCapturedByForceSsl: 0 }`.
 - **Capturas por breakpoint:** 23 PNG en cada uno de 1440/1024/768/390
   (23 × 4 = 92).
+- **Nota de orden del carrusel ES:** A ordena los slides de la home ES con
+  `orderby=rand`, así que las capturas `home-es`/`home-en` de esta ejecución son
+  **una muestra aleatoria** del orden. Sirven de referencia de layout y estilos,
+  no de orden ni de slide activo; B fija el orden Entrenamiento personal →
+  Coaching de running (excepción documentada).
 
 ### Entorno de captura
 
@@ -167,10 +172,13 @@ Se considera válida una comparación A vs B cuando:
    producto 137 en el carrito (o equivalente en B), siguiendo redirects y
    registrando URL final y status. En A, la ruta final debe ser la canónica
    (`/checkout/`, `/es/caja/`, `/my-account/`, `/es/mi-cuenta/`).
-3. **Estados dinámicos deterministas:** slider ES con autoplay detenido y slide
-   inicial fijado (`slideToLoop(0, 0, false)`; “Entrenamiento personal” primero),
-   relacionados de WooCommerce comparados solo por presentación (A los muestra
-   aleatorios) y formularios con placeholders EN `name/email/message`, ES
+3. **Estados dinámicos deterministas:** slider ES con autoplay detenido y estado
+   estable antes de capturar; orden estable de B “Entrenamiento personal” →
+   “Coaching de running” en los 4 breakpoints (A usa `orderby=rand`, no se
+   reproduce; excepción documentada), verificando por título con
+   `slideToLoop(index, 0, false)` y esperando `realIndex`/`animating`; relacionados
+   de WooCommerce comparados solo por presentación (A los muestra aleatorios) y
+   formularios con placeholders EN `name/email/message`, ES
    `Nombre/E-mail/Mensaje` y sin labels visibles.
 4. **Diff automático + revisión manual:** diff pixel a pixel (pixelmatch) y
    revisión lado a lado; sin diferencias visibles en layout, anchos, espaciados,
@@ -222,6 +230,11 @@ Se considera válida una comparación A vs B cuando:
 - 2026-12-08: baseline re-ejecutado a `$TMPDIR/napt-baseline-a.wOT54s` →
   `Resumen: 92 capturadas, 0 no capturadas (0 por force SSL), 0 fallos`;
   `jq -e` de aceptación → `true`; `92` PNG.
+- 2026-12-08: QA del carrusel ES en A y producción, 4 viewports → 24 capturas en
+  `/tmp/napt-qa-carousel/<viewport>/` + `results.json`: A cambia el orden entre
+  viewports (efecto de `orderby=rand`), producción muestra siempre Entrenamiento
+  personal → Coaching de running; sin diferencias de presentación entre slides con
+  el mismo título.
 - Capturas canónicas: `docs/visual-baseline/` con 23 PNG por viewport (92 total);
   manifiesto versionado.
 
@@ -239,11 +252,20 @@ Se considera válida una comparación A vs B cuando:
   `home`/`siteurl` no se tocaron y el snapshot de A sigue en `2f28bb2`.
   El script ya no acepta no-capturas: cualquier redirect fuera de la ruta
   canónica es fallo (`exit 1`).
-- **Slider ES (Swiper) y relacionados aleatorios:** no bloquean la captura, pero
-  la comparación 1:1 exige determinismo en el slider (autoplay detenido,
-  `slideToLoop(0, 0, false)`, “Entrenamiento personal” primero) y comparar los
-  relacionados solo por presentación. Ver
-  [`docs/qa/qa-a-vs-produccion-2026-12-08.md`](../docs/qa/qa-a-vs-produccion-2026-12-08.md).
+- **Slider ES (Swiper) con orden aleatorio en A:** A ordena los slides con
+  `orderby=rand` (`template-frontpage.php` → `ServicesFrontSlider.php`), así que
+  el orden cambia en cada carga y no es responsive. **Excepción aprobada:** B usa
+  orden estable “Entrenamiento personal” → “Coaching de running” en todos los
+  viewports y **no** reproduce la aleatoriedad; la comparación se hace por título
+  e índice (`slideToLoop(index, 0, false)`, esperando `realIndex` y
+  `animating = false`). Consecuencia: **las capturas de home de este baseline son
+  una muestra del orden aleatorio de A** y no valen como oráculo de orden (sí
+  como referencia de layout/estilos). Ver
+  [`docs/qa/qa-a-vs-produccion-2026-12-08.md`](../docs/qa/qa-a-vs-produccion-2026-12-08.md)
+  y [`docs/12`](../docs/12-paridad-visual-1a1.md).
+- **Productos relacionados aleatorios:** no bloquean la captura; la comparación
+  se hace solo por **presentación** (columnas, tamaños, tipografía, botones,
+  espaciados), no por conjunto ni orden.
 - **Base de permalinks de producto:** las URLs publicadas añaden `/product/`
   (`/es/product/` en ES). `/es/una-persona/` sin base da `404`, así que el
   baseline usa `/product/…` y `/es/product/una-persona/`. La tabla de

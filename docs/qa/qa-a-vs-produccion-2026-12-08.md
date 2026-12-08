@@ -9,7 +9,10 @@ comparación debe tolerar.
 diferencias detectadas son de **estado dinámico** (slider, relacionados) o de
 **entorno** (HTTP local, plugins/versiones), no de diseño. **Decisión del
 arquitecto: A es la fuente de verdad**; donde A y producción difieran, se
-implementa lo que muestra A.
+implementa lo que muestra A, con **una sola excepción documentada**: el orden de
+slides del carrusel ES, que en A es aleatorio (`orderby=rand`) y en B se fija como
+orden estable “Entrenamiento personal” → “Coaching de running” (ver
+[Slider (home ES)](#slider-home-es)).
 
 ---
 
@@ -22,6 +25,7 @@ implementa lo que muestra A.
 | 3 | Verificación de **rutas de producto** (permalinks, idioma, 404/200) | Todas las rutas publicadas de producto |
 | 4 | Revisión de **estado dinámico**: slider, productos relacionados, formularios | Home ES, producto EN/ES, contacto EN/ES |
 | 5 | Comparación de **entorno** (HTTP/HTTPS, versiones, plugins) y límites | A local vs producción |
+| 6 | **QA determinista del carrusel ES**: orden del DOM, slide activo y presentación de cada slide por título | Home ES × 4 viewports × A y producción |
 
 A se consultó en `http://napt-legacy.localhost:8080` con la BD local importada y
 el override **solo local** de `woocommerce_force_ssl_checkout=no`
@@ -82,13 +86,86 @@ estructura de secciones y mismos enlaces que producción.
   de la carga: dos capturas seguidas pueden mostrar slides distintos.
 - **Diferencia / variabilidad:** es una diferencia de **estado**, no de diseño.
   El autoplay y el loop hacen que el frame capturado no sea determinista.
-- **Referencia válida = A.** El **primer slide debe ser “Entrenamiento
-  personal”** (decisión del arquitecto). Al construir y comparar B:
-  1. Detener el autoplay.
-  2. Fijar el slide inicial sin transición: `slideToLoop(0, 0, false)`.
-  3. Capturar con el slider ya estable.
-- Cualquier diferencia de **orden de slides** se corrige contra A; la variación
-  de autoplay entre capturas **no** cuenta como desviación.
+
+### Causa del orden variable: `orderby=rand` en A
+
+El orden de los slides **no** es una diferencia responsive ni un efecto del
+viewport: viene del código de A.
+
+- `napt-legacy/public/content/themes/napt/template-frontpage.php:54-63` pide los
+  slides con
+  `\Crayon\Entity\ServicesFrontSlider::getPostItems(-1, 'DESC', true)`; el tercer
+  argumento (`$random = true`) es el que activa la aleatoriedad.
+- `napt-legacy/src/crayon/Entity/ServicesFrontSlider.php:23-36` convierte ese flag
+  en `$args['orderby'] = 'rand'`, así que **cada carga** de la home ES devuelve
+  los dos slides (“Entrenamiento personal” y “Coaching de running”) en un orden
+  distinto.
+
+Por tanto, el orden observado en A cambia **entre cargas y entre viewports**
+simplemente porque cada viewport es una carga nueva. No hay lógica responsive que
+reordene slides.
+
+### Resultados deterministas del QA del carrusel
+
+Cada viewport se cargó una vez en A y una vez en producción, se registró el orden
+del DOM **antes** de tocar nada y se capturó cada slide por título:
+
+| Viewport | Orden A | Orden producción | Activo A | Activo producción |
+|---|---|---|---|---|
+| 1440 | Entrenamiento → Coaching | Entrenamiento → Coaching | Entrenamiento | Entrenamiento |
+| 1024 | Coaching → Entrenamiento | Entrenamiento → Coaching | Coaching | Entrenamiento |
+| 768 | Coaching → Entrenamiento | Entrenamiento → Coaching | Coaching | Entrenamiento |
+| 390 | Entrenamiento → Coaching | Entrenamiento → Coaching | Entrenamiento | Entrenamiento |
+
+- **No hubo diferencias de presentación** entre slides con el mismo título (A vs
+  producción): mismo texto, misma tipografía, mismos tamaños y mismos recortes.
+  La única diferencia es el orden, y su causa es `orderby=rand`.
+- Evidencia: **24 capturas** en `/tmp/napt-qa-carousel/<viewport>/` (4 viewports ×
+  {A home, producción home, A Entrenamiento, A Coaching, producción
+  Entrenamiento, producción Coaching}), más `results.json` con el orden DOM, el
+  estado de Swiper y la presentación medida de cada slide.
+- La **pausa de autoplay** que aparece en esa evidencia fue **solo del test**
+  (para estabilizar el frame); no es un cambio de A ni de producción.
+
+### Excepción elegida para B
+
+- **B usa un orden estable: “Entrenamiento personal” → “Coaching de running” en
+  todos los viewports** (1440, 1024, 768 y 390), con “Entrenamiento personal”
+  como slide inicial/activo.
+- **No se reproduce la aleatoriedad de A.** Copiar `orderby=rand` haría que B
+  fuera no determinista y que la comparación 1:1 no fuera verificable; además el
+  orden aleatorio no es un rasgo de diseño, es un efecto colateral del código
+  legacy.
+- Es una **excepción documentada**: en este único punto B no replica el
+  comportamiento de A, por decisión del arquitecto. Cualquier otra diferencia de
+  orden de slides se corrige contra A.
+
+### Procedimiento QA del carrusel (para B y para futuras comparaciones)
+
+1. **Registrar el orden del DOM antes de manipular**: leer los `.swiper-slide`
+   **no duplicados** (excluir `.swiper-slide-duplicate`) y anotar título y
+   `data-swiper-slide-index` de cada uno, más `realIndex`, `activeIndex` y
+   `animating` iniciales.
+2. **Detener el autoplay** (`swiper.autoplay.stop()`) para que el frame no cambie
+   durante la medición/captura.
+3. **Seleccionar cada slide por título** (no por posición): localizar el slide no
+   duplicado cuyo encabezado coincide con el título buscado y tomar su
+   `data-swiper-slide-index`.
+4. **Ir al slide con `slideToLoop(index, 0, false)`** (índice real, sin
+   transición).
+5. **Esperar a que el slider esté estable**: `realIndex === index` y
+   `animating === false`, y comprobar que el título visible del slide activo
+   coincide con el buscado.
+6. Capturar y registrar la presentación medida (texto, tipografía, cajas,
+   imágenes) para comparar A vs B.
+
+### El baseline de A no es oráculo de orden
+
+El baseline de A (`docs/visual-baseline/`, 92/92) sigue siendo válido como
+referencia de layout, estilos y responsive. Pero sus **capturas de la home**
+(`home-en`, `home-es`) son **una muestra del orden aleatorio** vigente en el
+momento de la captura: no deben usarse como oráculo del orden de slides. Para
+orden y slide activo, la referencia es la excepción de B descrita arriba.
 
 ---
 
@@ -162,8 +239,10 @@ ausente en A (ni al revés). Por tanto:
   carrito / contexto anónimo).
 - **No** se revisó el admin, el correo ni integraciones (PayPal, SMTP).
 - **No** se comparó el responsive de producción en los 4 breakpoints; el
-  baseline responsive de referencia es el de A
-  (`docs/visual-baseline/`, 92/92).
+  baseline responsive de referencia es el de A (`docs/visual-baseline/`,
+  92/92). La única excepción es el **orden y slide activo del carrusel ES**, que sí
+  se registró en los 4 viewports (ver tabla determinista arriba); no se
+  compararon estilos responsive de producción fuera de eso.
 - Las capturas de A contienen datos de contacto visibles: no se versionan.
 - Producción puede cambiar después de esta fecha; A queda congelada en `2f28bb2`
   y es la referencia estable.
@@ -172,9 +251,13 @@ ausente en A (ni al revés). Por tanto:
 
 ## Decisiones derivadas (arquitecto)
 
-1. **A es la fuente de verdad** para contenido y diseño.
-2. **Slider ES:** “Entrenamiento personal” primero; captura determinista con
-   autoplay detenido y `slideToLoop(0, 0, false)`.
+1. **A es la fuente de verdad** para contenido y diseño, con la excepción del
+   orden de slides del carrusel ES (ver abajo).
+2. **Slider ES:** A lo ordena con `orderby=rand` (`orderby` aleatorio en cada
+   carga; ver causa arriba). **B usa orden estable “Entrenamiento personal” →
+   “Coaching de running” en todos los viewports** y no reproduce la aleatoriedad;
+   la verificación es determinista (autoplay detenido, slides por título,
+   `slideToLoop(index, 0, false)` y espera de `realIndex`/`animating`).
 3. **Relacionados:** no se exige mismo conjunto ni orden; solo presentación.
 4. **Formularios:** placeholders EN `name`/`email`/`message`, ES
    `Nombre`/`E-mail`/`Mensaje`; labels accesibles ocultos, sin labels visibles.

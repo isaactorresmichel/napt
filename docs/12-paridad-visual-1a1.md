@@ -51,6 +51,10 @@ La home ES canónica es **`/es/inicio/`**. `/es/` responde `301` a
 `/es/inicio/` (mismo host), por lo que la captura baseline usa siempre
 `/es/inicio/` y nunca la URL del alias.
 
+El carrusel de la home ES tiene una **excepción de orden**: A lo sirve aleatorio
+(`orderby=rand`) y B lo fija en “Entrenamiento personal” → “Coaching de running”
+para todos los viewports. Ver [Slider ES](#verificación-del-carrusel-es).
+
 ### Shop ES (excepción documentada)
 
 `/es/tienda/` **no existe en A**: la página ES del Shop (ID 480) está en
@@ -92,12 +96,16 @@ final, status, capturada sí/no, causa y razón, más un `summary` con `captured
 Son elementos dinámicos: la comparación 1:1 exige **determinismo**, no una
 captura idéntica de un frame aleatorio.
 
-- **Slider ES (home):** usa **Swiper** con autoplay y loop. A es la fuente de
-  verdad y el **primer slide debe ser “Entrenamiento personal”**. Para comparar,
-  B debe detener el autoplay y fijar el slide inicial con
-  `slideToLoop(0, 0, false)` (sin transición) antes de la captura. Cualquier
-  diferencia de orden de slides se corrige; la variabilidad de autoplay no es
-  una desviación.
+- **Slider ES (home):** usa **Swiper** con autoplay y loop. El orden de los
+  slides en A **es aleatorio en cada carga** (`orderby=rand`:
+  `template-frontpage.php` llama `ServicesFrontSlider::getPostItems(..., true)` y
+  `ServicesFrontSlider.php` lo traduce a `$args['orderby'] = 'rand'`). No es un
+  comportamiento responsive. **B usa un orden estable: “Entrenamiento personal” →
+  “Coaching de running” en todos los viewports** (1440, 1024, 768, 390), con
+  “Entrenamiento personal” como slide inicial/activo, y **no reproduce la
+  variación aleatoria de A** (excepción documentada, aprobada por el arquitecto).
+  Para verificar, ver
+  [Verificación del carrusel ES](#verificación-del-carrusel-es).
 - **Productos relacionados (WooCommerce):** A los muestra **aleatorios** en
   cada carga (mismo conjunto general, orden y selección variables). No se exige
   el mismo conjunto ni el mismo orden en B: solo la misma **presentación**
@@ -108,6 +116,28 @@ captura idéntica de un frame aleatorio.
   B (Elementor Pro Form) se mantienen los placeholders indicados y se añaden
   labels accesibles **visualmente ocultos** (asociación `for`/`id` o
   `aria-label`), para no alterar el diseño.
+
+#### Verificación del carrusel ES
+
+El carrusel se verifica **por título e índice**, nunca por la captura de un frame
+arbitrario:
+
+1. **Registrar el orden del DOM antes de manipular**: títulos y
+   `data-swiper-slide-index` de los `.swiper-slide` **no duplicados** (excluir
+   `.swiper-slide-duplicate`), más `realIndex`, `activeIndex` y `animating`.
+2. **Detener el autoplay** (`swiper.autoplay.stop()`).
+3. **Seleccionar cada slide por título**, no por posición.
+4. **Ir al slide con `slideToLoop(index, 0, false)`**, usando el índice real del
+   slide encontrado.
+5. **Esperar `realIndex === index` y `animating === false`**, y confirmar que el
+   título visible del slide activo es el buscado.
+6. **Comparar la presentación** (texto, tipografía, tamaños, imágenes) de cada
+   slide por título; el orden esperado en B es Entrenamiento personal → Coaching
+   de running en los 4 breakpoints.
+
+El baseline de A sirve como referencia de layout/estilos, pero **sus capturas de
+home son una muestra del orden aleatorio de A**: no se usan como oráculo de orden
+ni de slide activo.
 
 ---
 
@@ -195,7 +225,7 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 | Responsive distinto | Probar 4 breakpoints y ajustar |
 | `/es/tienda/` no existe en A | Baseline solo de `/shop/`; en B se crea `/es/tienda/` y se compara contra `/shop/` |
 | Force SSL en A bloquea checkout/cuenta | Override **solo local** de `woocommerce_force_ssl_checkout` a `no` en la BD importada (el snapshot de A no cambia); baseline 92/92 |
-| Slider con autoplay aleatorio | Detener autoplay y fijar el slide inicial (`slideToLoop(0, 0, false)`) antes de capturar; “Entrenamiento personal” primero en ES |
+| Slider con autoplay aleatorio | Autoplay detenido y estado estable antes de capturar; en B, orden fijo “Entrenamiento personal” → “Coaching de running” (A usa `orderby=rand`; excepción documentada) |
 | Relacionados aleatorios en WooCommerce | No exigir mismo conjunto/orden; comparar solo presentación |
 
 ---
@@ -208,6 +238,9 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
       `manifest.json`; home ES en `/es/inicio/`; `shop-es` excluida y
       documentada.
 - [ ] Capturas de B en los 4 breakpoints.
+- [ ] Carrusel ES verificado por título/índice en los 4 breakpoints: orden estable
+      “Entrenamiento personal” → “Coaching de running”, sin reproducir la
+      aleatoriedad de A.
 - [ ] Diff automático generado.
 - [ ] Revisión manual documentada.
 - [ ] Desviaciones aprobadas.
