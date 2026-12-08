@@ -25,7 +25,11 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 case "$ENV" in
   legacy)
     PROJECT_DIR="$ROOT_DIR/napt-legacy"
-    COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose-services.yml"
+    if [[ -f "$PROJECT_DIR/.docker/docker-compose.local.yml" ]]; then
+      COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose.local.yml"
+    else
+      COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose-services.yml"
+    fi
     SERVICE="mariadb"
     DB_NAME="${DB_NAME:-wordpress_napt}"
     DB_ROOT_PASS="${DB_ROOT_PASS:-root}"

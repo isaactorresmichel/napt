@@ -54,6 +54,14 @@ Si el legacy tiene breakpoints propios (Bootstrap 3: 1200/992/768/480), revisar 
 - Revisión manual lado a lado.
 - Capturas guardadas por página, idioma y breakpoint.
 
+Script inicial:
+
+```bash
+npm install
+npx playwright install chromium
+node scripts/visual-baseline.mjs http://napt-legacy.localhost:8080 docs/visual-baseline
+```
+
 ---
 
 ## Proceso

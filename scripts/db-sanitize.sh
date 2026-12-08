@@ -30,17 +30,21 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 case "$ENV" in
   legacy)
     PROJECT_DIR="$ROOT_DIR/napt-legacy"
-    COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose-services.yml"
+    if [[ -f "$PROJECT_DIR/.docker/docker-compose.local.yml" ]]; then
+      COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose.local.yml"
+    else
+      COMPOSE_FILE="$PROJECT_DIR/.docker/docker-compose-services.yml"
+    fi
     DB_NAME="${DB_NAME:-wordpress_napt}"
     DB_ROOT_PASS="${DB_ROOT_PASS:-root}"
-    WP_PATH="/application/public/app"
+    WP_PATH="/var/www/html/public/app"
     ;;
   next)
     PROJECT_DIR="$ROOT_DIR/napt-next"
     COMPOSE_FILE="$PROJECT_DIR/docker-compose.yml"
     DB_NAME="${DB_NAME:-napt_next}"
     DB_ROOT_PASS="${DB_ROOT_PASS:-root}"
-    WP_PATH="/application/web/wp"
+    WP_PATH="/var/www/html/web/wp"
     ;;
   *)
     echo "Entorno no válido: $ENV (usa legacy o next)" >&2
