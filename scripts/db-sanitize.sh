@@ -69,6 +69,12 @@ else
   WP_CMD=(docker compose -f "$COMPOSE_FILE" exec -T php-fpm wp --path="$WP_PATH" --allow-root)
 fi
 
+# MariaDB 11.4 ya no incluye `mysql`; usa `mariadb` cuando exista.
+CLIENT_BIN="mysql"
+if ! docker compose -f "$COMPOSE_FILE" exec -T mariadb sh -c 'command -v mysql >/dev/null 2>&1'; then
+  CLIENT_BIN="mariadb"
+fi
+
 echo "→ Reemplazando dominio..."
 "${WP_CMD[@]}" search-replace \
   'https://nutritionandpersonaltraining.com' "$NEW_URL" \
@@ -84,7 +90,7 @@ echo "→ Actualizando home y siteurl..."
 
 echo "→ Limpiando sesiones y transients..."
 docker compose -f "$COMPOSE_FILE" exec -T mariadb \
-  mysql -u root -p"$DB_ROOT_PASS" "$DB_NAME" <<'SQL'
+  "$CLIENT_BIN" -u root -p"$DB_ROOT_PASS" "$DB_NAME" <<'SQL'
 DELETE FROM wp_woocommerce_sessions;
 DELETE FROM wp_options WHERE option_name LIKE '_transient_%' OR option_name LIKE '_transient_timeout_%';
 DELETE FROM wp_options WHERE option_name LIKE '_site_transient_%' OR option_name LIKE '_site_transient_timeout_%';
@@ -92,7 +98,7 @@ SQL
 
 echo "→ Eliminando envíos de Ninja Forms..."
 docker compose -f "$COMPOSE_FILE" exec -T mariadb \
-  mysql -u root -p"$DB_ROOT_PASS" "$DB_NAME" <<'SQL'
+  "$CLIENT_BIN" -u root -p"$DB_ROOT_PASS" "$DB_NAME" <<'SQL'
 DELETE FROM wp_posts WHERE post_type = 'nf_sub';
 DELETE FROM wp_postmeta WHERE post_id NOT IN (SELECT ID FROM wp_posts);
 SQL
