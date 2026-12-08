@@ -145,9 +145,22 @@ Solo hay 2 artículos de blog; el sitio es principalmente corporativo/tienda.
 Los sliders usan imágenes de 2017 alojadas en `/content/uploads/2017/02/` y `/2017/04/`. Para el 1:1 se importan a LayerSlider 9.0.2; si el formato no es compatible, se reconstruyen con las mismas imágenes, textos y animaciones.
 
 **Hallazgo QA (2026-12-08):** el slider de la **home ES** no se renderiza con
-LayerSlider sino con **Swiper** (autoplay + loop). A es la fuente de verdad y el
-**primer slide debe ser “Entrenamiento personal”**. Ver
-[`qa/qa-a-vs-produccion-2026-12-08.md`](qa/qa-a-vs-produccion-2026-12-08.md).
+LayerSlider sino con **Swiper** (autoplay + loop). A sigue siendo la fuente de
+verdad de contenido, estilos y responsive, pero su **orden de slides no es
+fijo**: `orderby=rand` hace que cada carga devuelva “Entrenamiento personal” y
+“Coaching de running” en orden distinto, así que la captura de A es solo una
+muestra de ese orden.
+
+Por eso B adopta una **excepción de orden estable aprobada**: “Entrenamiento
+personal” → “Coaching de running” en todos los viewports, con “Entrenamiento
+personal” como slide inicial/activo. No se reproduce la aleatoriedad.
+
+Referencias:
+- Regla y procedimiento de verificación:
+  [`12-paridad-visual-1a1.md` → “Verificación del carrusel ES”](12-paridad-visual-1a1.md#verificación-del-carrusel-es).
+- Evidencia del QA A vs producción (causa `orderby=rand`, resultados por
+  viewport y excepción aprobada):
+  [`qa/qa-a-vs-produccion-2026-12-08.md`](qa/qa-a-vs-produccion-2026-12-08.md).
 
 ---
 

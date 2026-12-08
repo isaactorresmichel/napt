@@ -17,7 +17,22 @@ Antes de migrar todo el sitio, reconstruir la Home EN/ES como piloto para valida
 4. Construir la Home EN con contenedores y widgets nativos.
 5. Duplicar/adaptar para ES y enlazar con Polylang.
 6. Configurar header/footer en el tema hijo.
-7. Reemplazar el slider por Image Carousel o hero estático.
+7. Reconstruir el carrusel de la home **ES** con **los dos slides** de A
+   (“Entrenamiento personal” y “Coaching de running”); un hero estático de un
+   solo slide **no cumple** el 1:1.
+   - **Mecanismo de orden:** `menu_order ASC` sobre el CPT/elemento que alimente
+     el carrusel, de modo que “Entrenamiento personal” quede antes que
+     “Coaching de running”.
+   - **Desempate:** si el orden primario puede empatar, añadir un criterio
+     secundario **estable** (p. ej. `ID ASC` o `title ASC`) para que el
+     resultado sea determinista.
+   - Si el CPT no expone `menu_order`, **habilitar el control** (support
+     `page-attributes`) o usar un **mapeo explícito de IDs** en el template.
+     **No** usar fecha (`date`) ni orden aleatorio (`rand`).
+   - El orden ES **no se extrapola a EN** sin evidencia: la home EN se replica
+     contra su propia referencia de A.
+   - Verificación por título/índice en 1440, 1024, 768 y 390 según
+     [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md#verificación-del-carrusel-es).
 8. Revisar responsive, performance y accesibilidad.
 9. Presentar a la clienta y registrar ajustes.
 
@@ -27,6 +42,8 @@ Antes de migrar todo el sitio, reconstruir la Home EN/ES como piloto para valida
 - [ ] Copy aprobado.
 - [ ] Imágenes optimizadas con alt.
 - [ ] Header/footer funcionando.
+- [ ] Carrusel ES con los dos slides y orden estable “Entrenamiento personal” →
+      “Coaching de running” verificado en los 4 breakpoints.
 - [ ] Switcher EN/ES.
 - [ ] Sin errores de PHP/JS.
 - [ ] Feedback de la clienta documentado.
