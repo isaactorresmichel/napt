@@ -56,9 +56,15 @@ fi
 mkdir -p "$OUT_DIR"
 OUT="$OUT_DIR/${ENV}-${STAMP}.sql"
 
-echo "→ Exportando $DB_NAME..."
+# MariaDB 11.4 ya no incluye `mysqldump`; usa `mariadb-dump` cuando exista.
+DUMP_BIN="mysqldump"
+if ! docker compose -f "$COMPOSE_FILE" exec -T "$SERVICE" sh -c 'command -v mysqldump >/dev/null 2>&1'; then
+  DUMP_BIN="mariadb-dump"
+fi
+
+echo "→ Exportando $DB_NAME con $DUMP_BIN..."
 docker compose -f "$COMPOSE_FILE" exec -T "$SERVICE" \
-  mysqldump -u root -p"$DB_ROOT_PASS" \
+  "$DUMP_BIN" -u root -p"$DB_ROOT_PASS" \
   --single-transaction --quick --default-character-set=utf8mb4 \
   "$DB_NAME" > "$OUT"
 

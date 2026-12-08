@@ -73,13 +73,19 @@ fi
 echo "→ Verificando MariaDB..."
 docker compose -f "$COMPOSE_FILE" ps "$SERVICE"
 
+# MariaDB 11.4 ya no incluye `mysql`; usa `mariadb` cuando exista.
+CLIENT_BIN="mysql"
+if ! docker compose -f "$COMPOSE_FILE" exec -T "$SERVICE" sh -c 'command -v mysql >/dev/null 2>&1'; then
+  CLIENT_BIN="mariadb"
+fi
+
 echo "→ Importando..."
 docker compose -f "$COMPOSE_FILE" exec -T "$SERVICE" \
-  mysql -u root -p"$DB_ROOT_PASS" "$DB_NAME" < "$DUMP"
+  "$CLIENT_BIN" -u root -p"$DB_ROOT_PASS" "$DB_NAME" < "$DUMP"
 
 echo "→ Verificando tablas..."
 docker compose -f "$COMPOSE_FILE" exec -T "$SERVICE" \
-  mysql -u root -p"$DB_ROOT_PASS" -N -e \
+  "$CLIENT_BIN" -u root -p"$DB_ROOT_PASS" -N -e \
   "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB_NAME';"
 
 echo "✓ Importación terminada."
