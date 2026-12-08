@@ -27,6 +27,12 @@ wp-salts.php
 # Capturas visuales de B (artefactos locales, no se versionan)
 docs/visual-baseline-b/
 
+# Capturas A: contienen datos de contacto visibles; versionar solo el manifiesto.
+/docs/visual-baseline/1440/
+/docs/visual-baseline/1024/
+/docs/visual-baseline/768/
+/docs/visual-baseline/390/
+
 # Repos anidados (cada uno tiene su propio .git)
 /napt-legacy/
 /napt-next/

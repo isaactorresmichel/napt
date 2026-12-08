@@ -121,10 +121,15 @@ Solo hay 2 artículos de blog; el sitio es principalmente corporativo/tienda.
 - **Ninja Forms 3.4.13** con 2 formularios y **91 envíos**.
 - Los envíos son datos de contacto (PII). No se migran a B; se archivan en el dump.
 - En B se recrean con **Elementor Pro Form**.
-- Campos legacy:
+- Campos legacy (verificados en A el 2026-12-08):
   - EN: **Name / Email / Message / Submit**; placeholders `name`, `email`, `message`.
-  - ES: labels en inglés (**Name / Email / Message**), placeholders `Nombre`, `E-mail`, `Mensaje`, botón **Enviar**.
-- **Decisión:** corregir los labels ES a **Nombre / Correo / Mensaje** y mantener el mismo estilo visual (labels arriba, inputs con borde inferior, botón rojo).
+  - ES: placeholders `Nombre`, `E-mail`, `Mensaje`, botón **Enviar**.
+- **Sin labels visibles:** en A los formularios muestran solo placeholders; no hay
+  etiquetas a la vista sobre los campos. El 1:1 exige mantener esa apariencia.
+- **Decisión:** conservar los placeholders indicados (`name`, `email`, `message`
+  en EN; `Nombre`, `E-mail`, `Mensaje` en ES) y añadir en B **labels accesibles
+  visualmente ocultos** (asociación `for`/`id` o `aria-label`) para no alterar el
+  diseño ni perder accesibilidad. No se muestran labels a la vista.
 - Los 91 envíos históricos no se importan.
 
 ---
@@ -138,6 +143,11 @@ Solo hay 2 artículos de blog; el sitio es principalmente corporativo/tienda.
 | Nextend Smart Slider 3 | 1 slider / 4 slides | No migrar (plugin ausente) |
 
 Los sliders usan imágenes de 2017 alojadas en `/content/uploads/2017/02/` y `/2017/04/`. Para el 1:1 se importan a LayerSlider 9.0.2; si el formato no es compatible, se reconstruyen con las mismas imágenes, textos y animaciones.
+
+**Hallazgo QA (2026-12-08):** el slider de la **home ES** no se renderiza con
+LayerSlider sino con **Swiper** (autoplay + loop). A es la fuente de verdad y el
+**primer slide debe ser “Entrenamiento personal”**. Ver
+[`qa/qa-a-vs-produccion-2026-12-08.md`](qa/qa-a-vs-produccion-2026-12-08.md).
 
 ---
 

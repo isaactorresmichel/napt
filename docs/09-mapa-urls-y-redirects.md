@@ -65,6 +65,15 @@
 > responde `404`; la URL real es `/es/product/una-persona/` y es la que usa el
 > baseline de A (ver [`tasks/009`](../tasks/009-baseline-visual.md)).
 
+> **Override local de force SSL (solo BD local de A):** las rutas canónicas de
+> este mapa **no cambian**. El snapshot de A trae
+> `woocommerce_force_ssl_checkout=yes`, que redirige `/checkout/`,
+> `/es/caja/`, `/my-account/` y `/es/mi-cuenta/` a `https://…:8080` (no servible
+> en local). Para capturar el baseline se pone a `no` **solo en la BD local
+> importada**; `woocommerce_unforce_ssl_checkout` queda en `no` y no se tocan
+> `home` ni `siteurl`. Ver
+> [`07-entorno-a-legacy.md`](07-entorno-a-legacy.md#override-local-de-force-ssl-solo-bd-local).
+
 ---
 
 ## URLs no editoriales

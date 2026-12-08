@@ -208,6 +208,65 @@ Debe mostrar `clear_env = no`, `display_errors = 0`, `log_errors = 1` y
 
 ---
 
+## Override local de force SSL (solo BD local)
+
+A local **no sirve HTTPS**; el snapshot de A mantiene
+`woocommerce_force_ssl_checkout=yes` en su opción de BD. Eso manda
+`/checkout/`, `/es/caja/`, `/my-account/` y `/es/mi-cuenta/` a `https://…:8080`,
+que el entorno local no atiende, así que esas rutas quedarían sin capturar.
+
+**El override es solo de la BD local importada**, no del código ni del snapshot
+de A (que sigue intacto en `2f28bb2`). Nunca se copia a otra base.
+
+```bash
+cd napt-legacy
+docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
+  mysql -u root -proot wordpress_napt \
+  -e "UPDATE wp_options SET option_value='no' \
+      WHERE option_name='woocommerce_force_ssl_checkout' AND option_value='yes'; \
+      SELECT ROW_COUNT() AS changed;"
+```
+
+Debe devolver `changed = 1`. `woocommerce_unforce_ssl_checkout` se deja en `no`;
+no se tocan `home` ni `siteurl`.
+
+Verificación:
+
+```bash
+docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
+  mysql -u root -proot wordpress_napt \
+  -e "SELECT option_name, option_value FROM wp_options \
+      WHERE option_name IN ('woocommerce_force_ssl_checkout','woocommerce_unforce_ssl_checkout');"
+```
+
+Esperado:
+
+```text
+woocommerce_force_ssl_checkout  no
+woocommerce_unforce_ssl_checkout  no
+```
+
+Comprobación funcional (checkout requiere producto en carrito, si no redirige a
+`/cart/`):
+
+```bash
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  -c cj.txt -b cj.txt 'http://napt-legacy.localhost:8080/?add-to-cart=137'
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  -c cj.txt -b cj.txt http://napt-legacy.localhost:8080/checkout/
+curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  http://napt-legacy.localhost:8080/my-account/
+```
+
+Esperado: `200` en checkout EN y cuenta EN; mismos resultados en `/es/caja/` y
+`/es/mi-cuenta/`.
+
+Si se reimporta el dump, el flag vuelve a `yes`: repetir el override y el
+baseline. Cualquier página que siga redirigiendo a HTTPS, al carrito o a login
+es **fallo de aceptación** del baseline (el script termina con `exit 1`).
+
+---
+
 ## Smoke test
 
 ```bash
@@ -239,7 +298,8 @@ Verificar manualmente:
 
 ## Baseline visual 1:1
 
-Con A corriendo, capturar screenshots de:
+Con A corriendo **y el override local de force SSL aplicado**, capturar
+screenshots de:
 
 - Home EN/ES, About, Services, Videos, Contact, Terms, Blog.
 - Shop (solo EN), producto, carrito, checkout y mi cuenta.
@@ -252,17 +312,31 @@ Con A corriendo, capturar screenshots de:
   objetivo de B, no una URL publicada de A. Se documenta la excepción y se
   compara solo `/shop/`.
 - **Checkout y cuenta:** se capturan con estado controlado. Cuenta en contexto
-  anónimo (destino final tras redirects); checkout con el producto 137 en el
-  carrito y solo si la URL final es `/checkout/` con `200`. Si redirige al
-  carrito u otra ruta, se registra el redirect y no se guarda como checkout.
-  En A `woocommerce_force_ssl_checkout=yes` manda `/checkout/` y `/my-account/`
-  a `https://…:8080`, que el entorno local no sirve: el script lo registra como
-  no capturado con la razón.
+  anónimo; checkout con el producto 137 en el carrito. El script exige que la
+  URL final sea la ruta canónica de cada página (`/checkout/` y `/my-account/`
+  en EN; `/es/caja/` y `/es/mi-cuenta/` en ES) con status `200`. Con
+  `woocommerce_force_ssl_checkout=yes` esas rutas redirigen a
+  `https://…:8080`, que el entorno local no sirve; por eso el baseline se
+  ejecuta con el override local descrito arriba.
+
+Baseline aceptado (2026-12-08, A en `2f28bb2` + override local):
+**92 entradas = 92 capturadas, 0 no capturadas, 0 fallos, 0 force SSL**
+(23 páginas × 4 breakpoints).
+
+```bash
+OUT="$(mktemp -d "$TMPDIR/napt-baseline-a.XXXXXX")"
+node scripts/visual-baseline.mjs http://napt-legacy.localhost:8080 "$OUT"
+jq -e '(.entries|length)==92 and .summary.captured==92
+       and .summary.notCaptured==0 and .summary.failures==0
+       and .summary.notCapturedByForceSsl==0
+       and all(.entries[]; .captured==true and .status==200)' "$OUT/manifest.json"
+```
 
 Cada ejecución escribe `manifest.json` (página, breakpoint, URL solicitada, URL
-final, status, capturada y razón). Guardar las capturas en
-`docs/visual-baseline/` (o fuera de git si pesa demasiado) y usar como
-referencia para B. Ver [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
+final, status, capturada, causa y razón). Las capturas se guardan en
+`docs/visual-baseline/{1440,1024,768,390}/`; **no se versionan** (contienen
+datos de contacto visibles) y solo se versiona el manifiesto. Ver
+[`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
 
 ---
 
@@ -279,6 +353,7 @@ referencia para B. Ver [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
 | Página en blanco | PHP 7.2 + plugin viejo | Revisar logs; es esperado en partes del legacy |
 | `/es/` o admin devuelven `200` con avisos en el body | `Deprecated` de LayerSlider sale antes de las cabeceras | `php_admin_flag[display_errors]=off` en el pool; rebuild de `php-fpm` |
 | No se ven los avisos en ningún sitio | `display_errors` off sin `log_errors` | El pool ya fija `log_errors=on` y `error_log=/proc/self/fd/2` |
+| Checkout/cuenta redirigen a `https://…:8080` | `woocommerce_force_ssl_checkout=yes` en la BD local | Override local a `no` (ver “Override local de force SSL”) y repetir baseline |
 
 ---
 

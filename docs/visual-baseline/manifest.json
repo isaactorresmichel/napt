@@ -1,0 +1,946 @@
+{
+  "generatedAt": "2026-12-08T19:45:50.358Z",
+  "base": "http://napt-legacy.localhost:8080",
+  "productIdForCheckout": 137,
+  "breakpoints": [
+    "1440",
+    "1024",
+    "768",
+    "390"
+  ],
+  "excluded": [
+    {
+      "page": "shop-es",
+      "url": "/es/tienda/",
+      "reason": "La página ES del Shop (ID 480) está en borrador y sin slug; `/es/tienda/` responde 404 en A. Es un objetivo de B, no una URL publicada de A."
+    }
+  ],
+  "summary": {
+    "captured": 92,
+    "notCaptured": 0,
+    "failures": 0,
+    "notCapturedByForceSsl": 0
+  },
+  "entries": [
+    {
+      "page": "home-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/",
+      "finalUrl": "http://napt-legacy.localhost:8080/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /"
+    },
+    {
+      "page": "home-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/inicio/"
+    },
+    {
+      "page": "about-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "finalUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /about-us/"
+    },
+    {
+      "page": "about-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/nosotros/"
+    },
+    {
+      "page": "services-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/services/",
+      "finalUrl": "http://napt-legacy.localhost:8080/services/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /services/"
+    },
+    {
+      "page": "services-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/servicios/"
+    },
+    {
+      "page": "videos-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/videos/",
+      "finalUrl": "http://napt-legacy.localhost:8080/videos/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /videos/"
+    },
+    {
+      "page": "videos-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/videos-es/"
+    },
+    {
+      "page": "contact-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/contact/",
+      "finalUrl": "http://napt-legacy.localhost:8080/contact/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /contact/"
+    },
+    {
+      "page": "contact-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/contacto/"
+    },
+    {
+      "page": "terms-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /terms-and-conditions/"
+    },
+    {
+      "page": "terms-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/terminos-y-condiciones/"
+    },
+    {
+      "page": "blog-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/blog/",
+      "finalUrl": "http://napt-legacy.localhost:8080/blog/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /blog/"
+    },
+    {
+      "page": "blog-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/blog-es/"
+    },
+    {
+      "page": "shop-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/shop/",
+      "finalUrl": "http://napt-legacy.localhost:8080/shop/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /shop/"
+    },
+    {
+      "page": "product-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /product/personal-training-one-on-one-10-sessions/"
+    },
+    {
+      "page": "product-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/product/una-persona/"
+    },
+    {
+      "page": "cart-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/cart/",
+      "finalUrl": "http://napt-legacy.localhost:8080/cart/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /cart/"
+    },
+    {
+      "page": "cart-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/carrito-de-compras/"
+    },
+    {
+      "page": "checkout-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "finalUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /checkout/"
+    },
+    {
+      "page": "checkout-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /es/caja/"
+    },
+    {
+      "page": "account-en",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "finalUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /my-account/"
+    },
+    {
+      "page": "account-es",
+      "breakpoint": "1440",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /es/mi-cuenta/"
+    },
+    {
+      "page": "home-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/",
+      "finalUrl": "http://napt-legacy.localhost:8080/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /"
+    },
+    {
+      "page": "home-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/inicio/"
+    },
+    {
+      "page": "about-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "finalUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /about-us/"
+    },
+    {
+      "page": "about-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/nosotros/"
+    },
+    {
+      "page": "services-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/services/",
+      "finalUrl": "http://napt-legacy.localhost:8080/services/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /services/"
+    },
+    {
+      "page": "services-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/servicios/"
+    },
+    {
+      "page": "videos-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/videos/",
+      "finalUrl": "http://napt-legacy.localhost:8080/videos/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /videos/"
+    },
+    {
+      "page": "videos-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/videos-es/"
+    },
+    {
+      "page": "contact-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/contact/",
+      "finalUrl": "http://napt-legacy.localhost:8080/contact/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /contact/"
+    },
+    {
+      "page": "contact-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/contacto/"
+    },
+    {
+      "page": "terms-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /terms-and-conditions/"
+    },
+    {
+      "page": "terms-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/terminos-y-condiciones/"
+    },
+    {
+      "page": "blog-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/blog/",
+      "finalUrl": "http://napt-legacy.localhost:8080/blog/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /blog/"
+    },
+    {
+      "page": "blog-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/blog-es/"
+    },
+    {
+      "page": "shop-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/shop/",
+      "finalUrl": "http://napt-legacy.localhost:8080/shop/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /shop/"
+    },
+    {
+      "page": "product-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /product/personal-training-one-on-one-10-sessions/"
+    },
+    {
+      "page": "product-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/product/una-persona/"
+    },
+    {
+      "page": "cart-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/cart/",
+      "finalUrl": "http://napt-legacy.localhost:8080/cart/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /cart/"
+    },
+    {
+      "page": "cart-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/carrito-de-compras/"
+    },
+    {
+      "page": "checkout-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "finalUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /checkout/"
+    },
+    {
+      "page": "checkout-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /es/caja/"
+    },
+    {
+      "page": "account-en",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "finalUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /my-account/"
+    },
+    {
+      "page": "account-es",
+      "breakpoint": "1024",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /es/mi-cuenta/"
+    },
+    {
+      "page": "home-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/",
+      "finalUrl": "http://napt-legacy.localhost:8080/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /"
+    },
+    {
+      "page": "home-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/inicio/"
+    },
+    {
+      "page": "about-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "finalUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /about-us/"
+    },
+    {
+      "page": "about-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/nosotros/"
+    },
+    {
+      "page": "services-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/services/",
+      "finalUrl": "http://napt-legacy.localhost:8080/services/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /services/"
+    },
+    {
+      "page": "services-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/servicios/"
+    },
+    {
+      "page": "videos-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/videos/",
+      "finalUrl": "http://napt-legacy.localhost:8080/videos/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /videos/"
+    },
+    {
+      "page": "videos-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/videos-es/"
+    },
+    {
+      "page": "contact-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/contact/",
+      "finalUrl": "http://napt-legacy.localhost:8080/contact/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /contact/"
+    },
+    {
+      "page": "contact-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/contacto/"
+    },
+    {
+      "page": "terms-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /terms-and-conditions/"
+    },
+    {
+      "page": "terms-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/terminos-y-condiciones/"
+    },
+    {
+      "page": "blog-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/blog/",
+      "finalUrl": "http://napt-legacy.localhost:8080/blog/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /blog/"
+    },
+    {
+      "page": "blog-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/blog-es/"
+    },
+    {
+      "page": "shop-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/shop/",
+      "finalUrl": "http://napt-legacy.localhost:8080/shop/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /shop/"
+    },
+    {
+      "page": "product-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /product/personal-training-one-on-one-10-sessions/"
+    },
+    {
+      "page": "product-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/product/una-persona/"
+    },
+    {
+      "page": "cart-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/cart/",
+      "finalUrl": "http://napt-legacy.localhost:8080/cart/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /cart/"
+    },
+    {
+      "page": "cart-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/carrito-de-compras/"
+    },
+    {
+      "page": "checkout-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "finalUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /checkout/"
+    },
+    {
+      "page": "checkout-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /es/caja/"
+    },
+    {
+      "page": "account-en",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "finalUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /my-account/"
+    },
+    {
+      "page": "account-es",
+      "breakpoint": "768",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /es/mi-cuenta/"
+    },
+    {
+      "page": "home-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/",
+      "finalUrl": "http://napt-legacy.localhost:8080/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /"
+    },
+    {
+      "page": "home-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/inicio/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/inicio/"
+    },
+    {
+      "page": "about-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "finalUrl": "http://napt-legacy.localhost:8080/about-us/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /about-us/"
+    },
+    {
+      "page": "about-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/nosotros/"
+    },
+    {
+      "page": "services-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/services/",
+      "finalUrl": "http://napt-legacy.localhost:8080/services/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /services/"
+    },
+    {
+      "page": "services-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/servicios/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/servicios/"
+    },
+    {
+      "page": "videos-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/videos/",
+      "finalUrl": "http://napt-legacy.localhost:8080/videos/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /videos/"
+    },
+    {
+      "page": "videos-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/videos-es/"
+    },
+    {
+      "page": "contact-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/contact/",
+      "finalUrl": "http://napt-legacy.localhost:8080/contact/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /contact/"
+    },
+    {
+      "page": "contact-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/contacto/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/contacto/"
+    },
+    {
+      "page": "terms-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /terms-and-conditions/"
+    },
+    {
+      "page": "terms-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/terminos-y-condiciones/"
+    },
+    {
+      "page": "blog-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/blog/",
+      "finalUrl": "http://napt-legacy.localhost:8080/blog/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /blog/"
+    },
+    {
+      "page": "blog-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/blog-es/"
+    },
+    {
+      "page": "shop-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/shop/",
+      "finalUrl": "http://napt-legacy.localhost:8080/shop/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /shop/"
+    },
+    {
+      "page": "product-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "finalUrl": "http://napt-legacy.localhost:8080/product/personal-training-one-on-one-10-sessions/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /product/personal-training-one-on-one-10-sessions/"
+    },
+    {
+      "page": "product-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/product/una-persona/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/product/una-persona/"
+    },
+    {
+      "page": "cart-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/cart/",
+      "finalUrl": "http://napt-legacy.localhost:8080/cart/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /cart/"
+    },
+    {
+      "page": "cart-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/carrito-de-compras/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado por defecto; destino final /es/carrito-de-compras/"
+    },
+    {
+      "page": "checkout-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "finalUrl": "http://napt-legacy.localhost:8080/checkout/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /checkout/"
+    },
+    {
+      "page": "checkout-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/caja/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "carrito con producto 137; destino final /es/caja/"
+    },
+    {
+      "page": "account-en",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "finalUrl": "http://napt-legacy.localhost:8080/my-account/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /my-account/"
+    },
+    {
+      "page": "account-es",
+      "breakpoint": "390",
+      "requestedUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "finalUrl": "http://napt-legacy.localhost:8080/es/mi-cuenta/",
+      "status": 200,
+      "captured": true,
+      "cause": null,
+      "reason": "estado anónimo; destino final /es/mi-cuenta/"
+    }
+  ]
+}

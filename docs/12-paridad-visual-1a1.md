@@ -64,26 +64,50 @@ estructura. La excepción está aprobada y el script no solicita `shop-es`.
 WooCommerce cambia el resultado según la sesión, así que estas páginas se
 capturan con estado explícito y contexto aislado por página:
 
-- **Cuenta (`account`)**: contexto **anónimo**; se siguen los redirects y se
-  captura el destino final si responde `200`, registrando la URL final.
+- **Cuenta (`account`)**: contexto **anónimo**; se sigue el redirect y se exige
+  que la URL final sea la ruta canónica (`/my-account/` EN, `/es/mi-cuenta/` ES)
+  con status `200`.
 - **Checkout (`checkout`)**: se añade un producto comprable al carrito (ID 137)
-  antes de navegar. Solo se guarda la captura si la URL final contiene
-  `/checkout/` y el status es `200`. Si redirige al carrito u otra ruta, se
-  registra el redirect y la entrada queda como **no capturada** (nunca se
-  guarda como checkout).
-- **Force SSL:** en A `woocommerce_force_ssl_checkout = yes`, así que
-  `/checkout/` y `/my-account/` responden `302` a `https://…:8080`; A local solo
-  sirve HTTP, por lo que ese destino no es navegable. El script no navega a
-  HTTPS: registra `captured: false` con la razón (ver T-009).
+  antes de navegar. Se exige que la URL final sea la ruta canónica
+  (`/checkout/` EN, `/es/caja/` ES) con status `200`. Si redirige al carrito, a
+  login u otra ruta, la entrada queda **no capturada** y es **fallo de
+  aceptación** (`exit 1`).
+- **Force SSL (solo local):** el snapshot de A trae
+  `woocommerce_force_ssl_checkout = yes`, que manda esas rutas a
+  `https://…:8080`; A local solo sirve HTTP. El baseline se ejecuta con un
+  **override de la BD local** a `no` (ver
+  [`07-entorno-a-legacy.md`](07-entorno-a-legacy.md)); el código y el snapshot
+  de A no cambian. Si aparece un redirect HTTPS, la entrada cuenta como
+  `force-ssl`, sin capturar y como fallo (el script sale con `exit 1`).
 - **Baseline aceptado:** **92 entradas** (23 páginas × 4 breakpoints) —
-  **76 capturadas** y **16 no capturadas** por force SSL (checkout y cuenta
-  EN/ES × 4 breakpoints). Esas 16 ausencias HTTPS están **aceptadas y
-  documentadas**; el baseline no es "todas las páginas capturadas". Cualquier
-  otra no captura es un fallo real (`exit 1`).
+  **92 capturadas, 0 no capturadas, 0 fallos, 0 force SSL** (2026-12-08, A en
+  `2f28bb2` + override local).
 
 Cada ejecución deja `manifest.json` con página, breakpoint, URL solicitada, URL
 final, status, capturada sí/no, causa y razón, más un `summary` con `captured`,
-`notCaptured` y `failures`.
+`notCaptured`, `failures` y `notCapturedByForceSsl`.
+
+### Slider, relacionados y formularios (comportamiento de A)
+
+Son elementos dinámicos: la comparación 1:1 exige **determinismo**, no una
+captura idéntica de un frame aleatorio.
+
+- **Slider ES (home):** usa **Swiper** con autoplay y loop. A es la fuente de
+  verdad y el **primer slide debe ser “Entrenamiento personal”**. Para comparar,
+  B debe detener el autoplay y fijar el slide inicial con
+  `slideToLoop(0, 0, false)` (sin transición) antes de la captura. Cualquier
+  diferencia de orden de slides se corrige; la variabilidad de autoplay no es
+  una desviación.
+- **Productos relacionados (WooCommerce):** A los muestra **aleatorios** en
+  cada carga (mismo conjunto general, orden y selección variables). No se exige
+  el mismo conjunto ni el mismo orden en B: solo la misma **presentación**
+  (columnas, tamaños, tipografía, botones y espaciados). Se documenta la
+  variabilidad y se compara con la referencia de A.
+- **Formularios (Ninja Forms en A):** EN con placeholders `name`, `email`,
+  `message`; ES con `Nombre`, `E-mail`, `Mensaje`; **sin labels visibles**. En
+  B (Elementor Pro Form) se mantienen los placeholders indicados y se añaden
+  labels accesibles **visualmente ocultos** (asociación `for`/`id` o
+  `aria-label`), para no alterar el diseño.
 
 ---
 
@@ -107,15 +131,18 @@ El script:
 - Usa `/es/inicio/` como home ES (no `/es/`, que es `301`).
 - Excluye `shop-es` (`/es/tienda/` es `404` en A; ver excepción).
 - Controla el estado de cuenta (anónimo) y checkout (carrito con el producto
-  137, destino final `/checkout/`). Si no se puede añadir el producto, cuenta
-  como fallo real (`exit 1`).
+  137) y valida la **ruta canónica** de cada una: `/checkout/` y
+  `/my-account/` (EN), `/es/caja/` y `/es/mi-cuenta/` (ES). Si no se puede
+  añadir el producto, es fallo real (`exit 1`).
 - Exige `200` (status final tras redirects) antes de capturar cada página.
 - Genera `manifest.json` con página, breakpoint, URL solicitada, URL final,
   status, capturada sí/no, causa y razón, más un `summary` (`captured`,
   `notCaptured`, `failures`, `notCapturedByForceSsl`).
-- Si alguna página falla, termina con **exit code 1** y lista las fallidas. Las
-  no capturadas por estado controlado (las 16 por force SSL) quedan en el
-  manifiesto con su razón y no se confunden con páginas rotas.
+- Trata **cualquier entrada no capturada** (force SSL, redirect a
+  carrito/login, error de red o status distinto de 200) como **fallo de
+  aceptación**: termina con **exit code 1** y lista las entradas. Un baseline
+  válido es `92/92`, con `notCaptured = 0`, `failures = 0` y
+  `notCapturedByForceSsl = 0`.
 
 ---
 
@@ -167,19 +194,19 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 | LayerSlider 6.1 vs 9.0 | Importar o reconstruir con los mismos assets |
 | Responsive distinto | Probar 4 breakpoints y ajustar |
 | `/es/tienda/` no existe en A | Baseline solo de `/shop/`; en B se crea `/es/tienda/` y se compara contra `/shop/` |
-| Force SSL en A bloquea checkout/cuenta | 16 ausencias HTTP→HTTPS aceptadas y documentadas; B se compara con capturas de referencia de producción cuando existan |
+| Force SSL en A bloquea checkout/cuenta | Override **solo local** de `woocommerce_force_ssl_checkout` a `no` en la BD importada (el snapshot de A no cambia); baseline 92/92 |
+| Slider con autoplay aleatorio | Detener autoplay y fijar el slide inicial (`slideToLoop(0, 0, false)`) antes de capturar; “Entrenamiento personal” primero en ES |
+| Relacionados aleatorios en WooCommerce | No exigir mismo conjunto/orden; comparar solo presentación |
 
 ---
 
 ## Criterios de aceptación
 
 - [ ] Baseline de A completo según el alcance aceptado: 92 entradas
-      (23 páginas × 4 breakpoints), **76 capturadas** y **16 no capturadas**
-      por force SSL (checkout/cuenta EN/ES), documentadas en `manifest.json`;
-      home ES en `/es/inicio/`; `shop-es` excluida y documentada.
-- [ ] Verificación del manifiesto: `summary.captured = 76`,
-      `summary.notCaptured = 16`, `summary.failures = 0` y
-      `summary.notCapturedByForceSsl = 16`.
+      (23 páginas × 4 breakpoints) con **92 capturadas**, `notCaptured = 0`,
+      `failures = 0` y `notCapturedByForceSsl = 0`, documentadas en
+      `manifest.json`; home ES en `/es/inicio/`; `shop-es` excluida y
+      documentada.
 - [ ] Capturas de B en los 4 breakpoints.
 - [ ] Diff automático generado.
 - [ ] Revisión manual documentada.

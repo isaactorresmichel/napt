@@ -17,29 +17,34 @@
  *     y sin slug, `/es/tienda/` es 404 en A y solo un objetivo de B.
  *   - Los productos usan la base de permalinks de WooCommerce: `/product/<slug>/`
  *     y `/es/product/<slug>/`. Sin esa base, `/es/una-persona/` responde 404.
- *   - `account` se captura en contexto anónimo y aislado; se registra la URL
- *     final tras seguir redirects.
- *   - `checkout` se captura solo si hay un producto comprable en el carrito y
- *     el destino final contiene `/checkout/` con status 200. Si redirige al
- *     carrito (u otra ruta), se registra el redirect pero NO se guarda la
- *     captura como checkout.
+ *   - `account` se captura en contexto anónimo y aislado; el destino final tras
+ *     seguir redirects debe ser la ruta esperada de la página
+ *     (`/my-account/` EN, `/es/mi-cuenta/` ES).
+ *   - `checkout` se captura solo si hay un producto comprable en el carrito y el
+ *     destino final es la ruta esperada de la página con status 200
+ *     (`/checkout/` EN, `/es/caja/` ES). Si redirige al carrito, a login o a
+ *     otra ruta, la entrada queda sin capturar y es fallo de aceptación.
  *   - Si NO se puede añadir el producto al carrito, el checkout no se puede
  *     preparar: eso es un fallo real (exit 1), no una no-captura silenciosa.
+ *   - Cualquier entrada no capturada —force SSL, redirect a carrito/login u
+ *     otra ruta, error de red o status distinto de 200— es fallo de aceptación
+ *     y hace que el script termine con exit code 1.
  *   - Cada entrada del manifiesto documenta: página, breakpoint, URL
  *     solicitada, URL final, status, capturada sí/no, causa y razón.
  *   - El manifiesto incluye un `summary` con `captured`, `notCaptured` y
- *     `failures`, más el desglose de las no capturas por force SSL.
+ *     `failures`, más `notCapturedByForceSsl`, que cuenta todas las entradas
+ *     con causa `force-ssl` (capturadas o no).
  *
- * Baseline aceptado de A: 23 páginas × 4 breakpoints = 92 entradas,
- * 76 capturadas y 16 no capturadas (checkout/cuenta EN/ES en los 4
- * breakpoints) por `woocommerce_force_ssl_checkout=yes`.
+ * Baseline esperado de A: 23 páginas × 4 breakpoints = 92 entradas,
+ * 92 capturadas, 0 no capturadas, 0 fallos y 0 force SSL. A local sirve HTTP
+ * con `woocommerce_force_ssl_checkout=no` en la BD local importada; ese
+ * override es solo local y no forma parte del snapshot de A.
  *
  * Exit code:
- *   - 1 si una página incluida falla de verdad (error de red, status != 200)
- *     o si no se pudo preparar el carrito del checkout.
- *   - 0 si solo hay páginas no capturadas por estado controlado (p. ej.
- *     checkout redirigido, o cuenta/checkout tras un redirect a HTTPS que A
- *     local no sirve). Esas entradas quedan en el manifiesto con su razón.
+ *   - 1 si cualquier entrada queda sin capturar (error de red, status != 200,
+ *     redirect de checkout/cuenta fuera de la ruta esperada, force SSL o
+ *     carrito no preparable).
+ *   - 0 solo si las 92 entradas se capturaron.
  */
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
@@ -74,10 +79,12 @@ const excluded = [
 
 /**
  * type:
- *   - 'content': página estándar; exige 200 y captura.
- *   - 'account': contexto anónimo; sigue redirects, exige 200 en el destino final.
- *   - 'checkout': añade un producto al carrito antes; solo captura si el
- *     destino final es `/checkout/` con 200.
+ *   - 'content': página estándar; exige 200 y captura en la URL solicitada.
+ *   - 'account': contexto anónimo; sigue redirects y exige 200 en `expectedPath`.
+ *   - 'checkout': añade un producto al carrito antes; exige 200 en `expectedPath`.
+ *
+ * `expectedPath` es la ruta canónica que debe tener la URL final de la página;
+ * solo se declara en las páginas con redirect controlado (checkout y cuenta).
  */
 const pages = [
   { name: 'home-en', url: '/', type: 'content' },
@@ -99,14 +106,13 @@ const pages = [
   { name: 'product-es', url: '/es/product/una-persona/', type: 'content' },
   { name: 'cart-en', url: '/cart/', type: 'content' },
   { name: 'cart-es', url: '/es/carrito-de-compras/', type: 'content' },
-  { name: 'checkout-en', url: '/checkout/', type: 'checkout' },
-  { name: 'checkout-es', url: '/es/caja/', type: 'checkout' },
-  { name: 'account-en', url: '/my-account/', type: 'account' },
-  { name: 'account-es', url: '/es/mi-cuenta/', type: 'account' },
+  { name: 'checkout-en', url: '/checkout/', type: 'checkout', expectedPath: '/checkout/' },
+  { name: 'checkout-es', url: '/es/caja/', type: 'checkout', expectedPath: '/es/caja/' },
+  { name: 'account-en', url: '/my-account/', type: 'account', expectedPath: '/my-account/' },
+  { name: 'account-es', url: '/es/mi-cuenta/', type: 'account', expectedPath: '/es/mi-cuenta/' },
 ];
 
 const entries = [];
-const failures = [];
 
 const localPath = (url) => {
   try {
@@ -118,6 +124,21 @@ const localPath = (url) => {
 };
 
 const isHttpsRedirect = (location) => /^https:\/\//i.test(location || '');
+
+const normalizePath = (value) => {
+  const cleaned = (value || '').split(/[?#]/)[0];
+  return cleaned.length > 1 ? cleaned.replace(/\/+$/, '') : cleaned;
+};
+
+/** ¿La URL final corresponde a la ruta canónica esperada de la página? */
+const matchesExpectedPath = (finalUrl, expectedPath) => {
+  if (!expectedPath) return true;
+  try {
+    return normalizePath(new URL(finalUrl).pathname) === normalizePath(expectedPath);
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Añade un producto al carrito del contexto (cookies compartidas con el
@@ -172,12 +193,6 @@ for (const bp of breakpoints) {
           entry.cause = 'cart-setup';
           entry.reason = message;
           entries.push(entry);
-          failures.push({
-            breakpoint: bp.name,
-            page: pageDef.name,
-            url: pageDef.url,
-            error: message,
-          });
           console.error(`  ✗ ${pageDef.name}: ${message}`);
           continue;
         }
@@ -200,9 +215,10 @@ for (const bp of breakpoints) {
         entry.reason =
           `no capturada: redirige a ${entry.finalUrl} por ` +
           '`woocommerce_force_ssl_checkout=yes` y A local solo sirve HTTP ' +
-          '(sin TLS): no hay destino 200 que capturar';
+          '(sin TLS); configura la BD local con ' +
+          '`woocommerce_force_ssl_checkout=no` y repite el baseline';
         entries.push(entry);
-        console.warn(`  ⚠ ${pageDef.name}: ${entry.reason}`);
+        console.error(`  ✗ ${pageDef.name}: ${entry.reason}`);
         continue;
       }
 
@@ -216,13 +232,22 @@ for (const bp of breakpoints) {
         throw new Error(`HTTP ${status} en ${pageDef.url} (final ${entry.finalUrl})`);
       }
 
-      if (pageDef.type === 'checkout' && !entry.finalUrl.includes('/checkout/')) {
-        entry.cause = 'checkout-redirect';
-        entry.reason = entry.finalUrl.includes('/cart/')
-          ? `redirige al carrito (${localPath(entry.finalUrl)}); no se guarda como checkout`
-          : `destino final ${localPath(entry.finalUrl)} no es /checkout/; no se guarda como checkout`;
+      if (!matchesExpectedPath(entry.finalUrl, pageDef.expectedPath)) {
+        const finalPath = localPath(entry.finalUrl);
+        entry.cause =
+          pageDef.type === 'checkout' ? 'checkout-redirect' : 'account-redirect';
+        if (/\/cart\/|\/carrito\//.test(finalPath)) {
+          entry.reason =
+            `redirige al carrito (${finalPath}); se esperaba ${pageDef.expectedPath}`;
+        } else if (/\/my-account\/|\/mi-cuenta\/|\/login\//.test(finalPath)) {
+          entry.reason =
+            `redirige a cuenta/login (${finalPath}); se esperaba ${pageDef.expectedPath}`;
+        } else {
+          entry.reason =
+            `destino final ${finalPath} no es la ruta esperada ${pageDef.expectedPath}`;
+        }
         entries.push(entry);
-        console.warn(`  ⚠ ${pageDef.name}: ${entry.reason}`);
+        console.error(`  ✗ ${pageDef.name}: ${entry.reason}`);
         continue;
       }
 
@@ -245,7 +270,6 @@ for (const bp of breakpoints) {
       entry.cause = 'error';
       entry.reason = error.message;
       entries.push(entry);
-      failures.push({ breakpoint: bp.name, page: pageDef.name, url: pageDef.url, error: error.message });
       console.error(`  ✗ ${pageDef.name}: ${error.message}`);
     } finally {
       await context.close();
@@ -256,18 +280,22 @@ for (const bp of breakpoints) {
 await browser.close();
 
 const captured = entries.filter((entry) => entry.captured);
-const skipped = entries.filter((entry) => !entry.captured && !failures.some(
-  (failure) => failure.breakpoint === entry.breakpoint && failure.page === entry.page,
-));
-const notCapturedByForceSsl = skipped.filter((entry) => entry.cause === 'force-ssl');
+const notCaptured = entries.filter((entry) => !entry.captured);
+// Toda entrada sin capturar es fallo de aceptación, sea cual sea la causa
+// (force SSL, redirect de checkout/cuenta, carrito no preparable o error).
+const failures = notCaptured.map((entry) => ({
+  page: entry.page,
+  breakpoint: entry.breakpoint,
+  url: entry.requestedUrl,
+  cause: entry.cause,
+  error: entry.reason,
+}));
+// Cuenta todas las entradas con causa force SSL, capturadas o no.
+const notCapturedByForceSsl = entries.filter((entry) => entry.cause === 'force-ssl');
 
-// `notCaptured` incluye tanto las no capturas controladas como los fallos;
-// `failures` los desglosa. `notCapturedByForceSsl` aísla las 16 ausencias
-// aceptadas (checkout y cuenta EN/ES × 4 breakpoints) por
-// `woocommerce_force_ssl_checkout=yes` en A.
 const summary = {
   captured: captured.length,
-  notCaptured: entries.length - captured.length,
+  notCaptured: notCaptured.length,
   failures: failures.length,
   notCapturedByForceSsl: notCapturedByForceSsl.length,
 };
@@ -291,19 +319,24 @@ console.log(
   `Resumen: ${summary.captured} capturadas, ${summary.notCaptured} no capturadas ` +
     `(${summary.notCapturedByForceSsl} por force SSL), ${summary.failures} fallos`,
 );
-if (skipped.length > 0) {
-  console.warn('No capturadas por estado controlado:');
-  for (const entry of skipped) {
-    console.warn(`  · ${entry.breakpoint}px ${entry.page} (${entry.requestedUrl} → ${entry.finalUrl}): ${entry.reason}`);
+if (notCaptured.length > 0) {
+  console.warn('Entradas sin capturar:');
+  for (const entry of notCaptured) {
+    console.warn(
+      `  · ${entry.breakpoint}px ${entry.page} (${entry.requestedUrl} → ${entry.finalUrl}, ` +
+        `status ${entry.status}, causa ${entry.cause}): ${entry.reason}`,
+    );
   }
 }
 
 if (failures.length > 0) {
   console.error(`\n✗ Baseline incompleto: ${failures.length} captura(s) fallidas`);
   for (const failure of failures) {
-    console.error(`  · ${failure.breakpoint}px ${failure.page} (${failure.url}): ${failure.error}`);
+    console.error(
+      `  · ${failure.breakpoint}px ${failure.page} (${failure.url}, causa ${failure.cause}): ${failure.error}`,
+    );
   }
   process.exit(1);
 }
 
-console.log('\n✓ Baseline capturado en', outDir);
+console.log(`\n✓ Baseline capturado: ${summary.captured} capturas en ${outDir}`);

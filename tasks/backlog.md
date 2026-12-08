@@ -10,7 +10,7 @@
 | T-006 | Scaffolding Bedrock + Docker de B | Alta | 🚧 in_progress | T-005 |
 | T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | ⏳ pending | T-006 |
 | T-008 | Página piloto Elementor EN/ES | Alta | ⏳ pending | T-007 |
-| T-009 | Baseline visual 1:1 de A | Alta | ⏳ pending | T-004 |
+| T-009 | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
 | T-012 | Redirects y SEO | Media | ⏳ pending | T-010 |

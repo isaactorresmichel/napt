@@ -28,32 +28,40 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 - Excluye `shop-es`: `/es/tienda/` es `404` en A (la página ES del Shop está en
   borrador y sin slug). Queda registrada en `manifest.json` como excluida.
 - **Estado controlado** con contexto aislado por página:
-  - `account`: anónimo; sigue redirects y captura el destino final si da `200`.
-  - `checkout`: añade el producto `137` al carrito y solo captura si la URL
-    final contiene `/checkout/` con `200`. Si redirige al carrito u otra ruta,
-    registra el redirect y no guarda la captura como checkout.
+  - `account`: anónimo; exige que la URL final sea su **ruta canónica**
+    (`/my-account/` EN, `/es/mi-cuenta/` ES) con `200`.
+  - `checkout`: añade el producto `137` al carrito y exige que la URL final sea
+    su **ruta canónica** (`/checkout/` EN, `/es/caja/` ES) con `200`.
   - Si **no** se puede añadir el producto `137` al carrito, es un **fallo real**
     (`exit 1`), no una no-captura silenciosa.
 - Verifica el status final (`200`) antes de capturar.
 - Escribe `manifest.json` en el directorio de salida con: página, breakpoint,
   URL solicitada, URL final, status, `captured` (sí/no), `cause` y `reason`.
-- Añade un `summary` para validar el baseline de A de un vistazo:
-  `captured: 76`, `notCaptured: 16`, `failures: 0`,
-  `notCapturedByForceSsl: 16` (92 entradas = 23 páginas × 4 breakpoints).
-- **Ausencias aceptadas por force SSL:** en A `woocommerce_force_ssl_checkout=yes`
-  hace que `/checkout/` y `/my-account/` (EN/ES) redirijan a `https://…:8080`,
-  que A local no sirve (sin TLS). Son **16 no capturas documentadas y
-  aprobadas**, no fallos; quedan con `cause: "force-ssl"` y su razón.
-- Acumula fallos reales y termina con exit code 1, listando página y breakpoint.
-  Las no capturadas por estado (incluido el `302` a HTTPS que A local no sirve)
-  se listan como avisos y quedan en el manifiesto.
+- **Toda entrada no capturada es fallo de aceptación** (force SSL, redirect a
+  carrito/login, error de red o status distinto de 200). El script termina con
+  `exit 1` y lista página, breakpoint, causa y razón.
+- `summary` esperado para A con el override local de force SSL:
+  `captured: 92`, `notCaptured: 0`, `failures: 0`, `notCapturedByForceSsl: 0`
+  (92 entradas = 23 páginas × 4 breakpoints).
+- `notCapturedByForceSsl` cuenta **todas** las entradas con `cause: "force-ssl"`,
+  estén capturadas o no.
+- **Force SSL en A:** el snapshot trae `woocommerce_force_ssl_checkout=yes`, que
+  redirige checkout/cuenta a `https://…:8080` (no servible en local). Antes de
+  capturar, aplica el override **solo en la BD local** descrito en
+  [`docs/07-entorno-a-legacy.md`](../docs/07-entorno-a-legacy.md#override-local-de-force-ssl-solo-bd-local).
 
 Validación del manifiesto:
 
 ```bash
-jq '.summary' docs/visual-baseline/manifest.json
-# captured 76 · notCaptured 16 · failures 0 · notCapturedByForceSsl 16
+jq -e '(.entries|length)==92 and .summary.captured==92
+       and .summary.notCaptured==0 and .summary.failures==0
+       and .summary.notCapturedByForceSsl==0
+       and all(.entries[]; .captured==true and .status==200)' \
+  docs/visual-baseline/manifest.json
 ```
+
+Las capturas (`1440/`, `1024/`, `768/`, `390/`) no se versionan; solo el
+manifiesto.
 
 Requiere `npm install` y `npx playwright install chromium`.
 
