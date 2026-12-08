@@ -79,12 +79,16 @@ No requiere rebuild; se guarda en la BD.
 
 ### Dependencias Composer
 
-Se resuelven en build. Para actualizar:
+Se resuelven en build. **`composer.lock` está versionado** en B: `composer install`
+en el stage `builder` falla si el lock no corresponde a `composer.json`, así que
+un build roto detecta el desajuste. Para actualizar:
 
 1. Cambiar `composer.json`.
-2. `make build`.
-3. Extraer `composer.lock` si cambió.
+2. Regenerar el lock con Composer y **versionarlo** en el mismo commit.
+3. `make build` (valida el lock) y `make up`.
 4. Probar.
+
+No se actualiza `composer.lock` sin tarea y sin rebuild de validación.
 
 ---
 
@@ -97,6 +101,53 @@ Se resuelven en build. Para actualizar:
 | `napt_next_uploads` | Medios de B | `down -v` |
 
 Los uploads de A viven en la imagen (referencia de solo lectura). Si A necesita escribir, se pierde al reconstruir; es aceptable.
+
+---
+
+## Permisos runtime (B)
+
+El código **no es escribible por PHP**. En el build de `php-fpm`:
+
+- `/var/www/html` y todo su contenido pertenece a `root:root` con `a+rX` y sin
+  escritura para grupo/otros.
+- El core (`web/wp`), `vendor`, `web/app/plugins`, `web/app/themes` y
+  `web/app/mu-plugins` quedan **solo lectura** para `www-data`.
+- Solo es escribible el estado mutable:
+  - `web/app/uploads` (medios y CSS de Elementor).
+  - `web/app/cache` (WP Rocket).
+  - `web/app/wflogs` (Wordfence).
+  - `web/app/debug.log`.
+  - `web/app` como **directorio**: lo mínimo para que WP Rocket cree
+    `advanced-cache.php`, `wp-rocket-config/` y UpdraftPlus cree `updraft/`.
+    Sus subdirectorios de código siguen siendo de `root`.
+- El directorio raíz `/var/www/html` ya no es `1777`.
+
+Verificación (dentro del contenedor, como `www-data`):
+
+```bash
+docker compose exec --user www-data php-fpm sh -c '
+  echo x > /var/www/html/web/app/plugins/probe.php || echo "plugins read-only OK"
+  echo x > /var/www/html/web/app/uploads/probe.txt && echo "uploads writable OK"
+'
+```
+
+### Dev vs producción
+
+| Entorno | Código | Cambios de código |
+|---|---|---|
+| Dev/local | read-only en runtime | editar en host + `make build && make up` |
+| Staging | read-only | imagen taggeada + redeploy |
+| Producción | **read-only** | imagen taggeada + redeploy |
+
+Consecuencias en dev (esperadas, no bugs):
+
+- No se actualizan plugins/temas desde el admin: se reemplazan en el host y se
+  reconstruye la imagen.
+- WordPress no puede escribir `.user.ini` ni `wordfence-waf.php` en la raíz:
+  Wordfence queda en modo básico (ver [`13-actualizaciones-mensuales.md`](13-actualizaciones-mensuales.md)).
+- WP Rocket no puede escribir la raíz de `web/`, pero sí `web/app`; el dropin
+  `advanced-cache.php`, el config y el directorio de caché se regeneran con
+  `make rocket-init` tras recrear el contenedor.
 
 ---
 
@@ -146,5 +197,7 @@ docker compose -f .docker/docker-compose.local.yml config
 - [ ] Solo volúmenes nombrados para BD/uploads.
 - [ ] `.env` fuera de la imagen.
 - [ ] Build reproducible (con `composer.lock` en B).
+- [ ] Código read-only para PHP; solo uploads/cache/wflogs (y el mínimo de WP
+      Rocket) escribibles.
 - [ ] `docker compose config` válido.
 - [ ] Documentación de rebuild clara.

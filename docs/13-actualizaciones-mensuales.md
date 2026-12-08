@@ -64,8 +64,8 @@ Usamos **GPL Plugins Club** con actualizaciones **manuales mensuales**. No hay a
 | Elementor Pro | Alto | Probar editor, plantillas y formularios |
 | WooCommerce | Alto | Probar checkout y pagos |
 | Polylang Pro / WC | Alto | Revisar traducciones y productos |
-| Wordfence | Medio | License key; no bloquear tráfico legítimo |
-| WP Rocket | Medio | Revisar caché y exclusiones de Woo |
+| Wordfence | Medio | Free (sin license key); WAF optimizado diferido a staging |
+| WP Rocket | Medio | Revisar caché y exclusiones de Woo; minify apagado |
 | Rank Math Pro | Medio | Revisar sitemap y redirects |
 | WP Mail SMTP Pro | Medio | Probar Resend/SMTP |
 | UpdraftPlus | Bajo | Verificar backups |
@@ -82,6 +82,50 @@ Mantener una tabla con:
 |---|---|---|---|---|---|---|
 
 Actualizar `docs/anexos/plugins-descargados.md` con versiones/hashes.
+
+---
+
+## Configuración de plugins congelada (local y pre-staging)
+
+Estas decisiones se mantienen hasta que exista una tarea que las cambie y
+verifique. No se tocan “para probar” en producción.
+
+### WP Rocket — minify apagado
+
+- `minify_css`, `minify_js`, `minify_concatenate_css`, `minify_concatenate_js` y
+  `minify_google_fonts` **permanecen en `0`**.
+- Motivo: el minify de WP Rocket escribe los archivos procesados en
+  `web/app/cache/min`, que NGINX debe servir. Mientras NGINX y PHP-FPM no
+  compartan esa caché de forma explícita y verificada, el minify produce 404 de
+  assets combinados o CSS/JS obsoleto.
+- Reactivar solo después de: (1) montar/servir la misma ruta de caché en ambos
+  contenedores, (2) probar que los assets combinados responden 200, (3) comparar
+  visualmente. Mientras tanto, la optimización de assets va por NGINX (gzip,
+  cache headers en `docker/nginx/default.conf`).
+
+### Wordfence — WAF optimizado diferido a staging
+
+- Wordfence opera en **modo free**: **no** hay license key de Premium, así que no
+  se asumen reglas, escaneos ni soporte premium.
+- El **WAF optimizado / extended protection** se difiere a staging: requiere
+  escribir `.user.ini` y `wordfence-waf.php` en la raíz web, que en B es
+  **read-only** para PHP (ver [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md#permisos-runtime-b)).
+- En local el WAF se mantiene desactivado (`wafStatus=disabled`); en staging se
+  evaluará con el hosting real. No se documenta como activo.
+- **Limitación conocida en local (2026-12-08):** con Wordfence activo, cada
+  petición PHP no cacheada tarda ~16 s (medido en `wp-login.php` y páginas no
+  cacheadas). Desactivar Wordfence la deja en <0,2 s; desactivar solo el WAF no
+  la corrige. No es un problema de permisos ni de WP Rocket: la home cacheada
+  responde en milisegundos. El origen exacto queda pendiente de diagnóstico; a
+  tener en cuenta al trabajar con el editor de Elementor.
+
+### WordPress — pin 7.1.5
+
+- `composer.json` fija `roots/wordpress:7.1.5` y `composer.lock` lo replica.
+- **No** se actualiza a 7.2 sin tarea, rebuild, smoke test y comparación visual
+  (salvo urgencia de seguridad documentada).
+- Toda actualización de core entra por Composer + rebuild de imagen, no por el
+  admin (el código es read-only).
 
 ---
 
