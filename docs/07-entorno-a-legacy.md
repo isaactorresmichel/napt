@@ -64,7 +64,7 @@ napt-legacy/
 
 Los archivos originales del legacy (`.docker/docker-compose-services.yml`, `Dockerfile`, etc.) se conservan intactos.
 
-Estos archivos viven en la rama **`local/docker`** de A (commit `4409e78`). El snapshot congelado sigue en `legacy/frozen` y en el tag `legacy-snapshot-2026-12-08`.
+Estos archivos viven en la rama **`local/docker`** de A. El snapshot congelado sigue en `legacy/frozen` y en el tag `legacy-snapshot-2026-12-08`.
 
 El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
 
@@ -137,6 +137,8 @@ DISABLE_WP_CRON: "true"
 ```
 
 `config/application.php` calcula `WP_HOME`/`WP_SITEURL` con `SERVER_NAME` y `SERVER_PORT`. NGINX fuerza `SERVER_PORT 8080` para que las URLs incluyan el puerto correcto.
+
+> Si cambias el puerto publicado (por ejemplo de `8080` a `8082`), actualiza también `fastcgi_param SERVER_PORT` en `.docker/local/nginx.conf` y el `ports` del compose.
 
 ---
 
