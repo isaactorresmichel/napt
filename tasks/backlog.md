@@ -11,7 +11,7 @@
 | T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | ⏳ pending | T-006 |
 | T-008 | Página piloto Elementor EN/ES | Alta | ⏳ pending | T-007 |
 | T-009 | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
-| T-010 | Migración ola 2: corporativas | Media | ⏳ pending | T-008, T-009 |
+| T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
 | T-012 | Redirects y SEO | Media | ⏳ pending | T-010 |
 | T-013 | Staging y despliegue | Baja | ⏳ pending | T-012 |
@@ -19,6 +19,26 @@
 | T-015 | Descargar y verificar plugins premium/free | Alta | ✅ done | T-005 |
 | T-016 | Actualizar documentación con decisiones finales | Alta | ✅ done | T-005 |
 | T-017 | Extraer `composer.lock` de B y versionarlo | Media | ⏳ pending | T-006 |
+
+## Notas de alcance
+
+- **Services EN/ES — diferido a la Ola 3 (T-011).** En B son los placeholders
+  26 (`/services/`) y 27 (`/es/servicios/`); en A son las páginas 30 y 475.
+  Motivo: en A `/services/` **no es una landing**: es la **página de tienda de
+  WooCommerce** (`woocommerce_shop_page_id = 30`) servida con el **archivo de
+  categorías de producto** (4 filas alternadas imagen/texto, badge PayPal y
+  sidebar con menú, categorías y carrito). `/es/servicios/` (475) está **vacía**
+  y solo renderiza el H1. Sin categorías ni productos en B (Ola 3) no hay 1:1
+  posible ni enlaces válidos; por decisión del arquitecto (2026-12-08) no se
+  construye con contenido estático. Los placeholders 26/27 se mantienen sin
+  editar para no dejar enlaces de menú rotos.
+  **Criterios para retomarlo:**
+  1. Categorías de producto EN/ES creadas en B con descripción e imágenes.
+  2. Plantilla de archivo Woo del tema hijo en paridad 1:1 (filas alternadas +
+     sidebar) con datos reales.
+  3. Resuelto el mapeo `/services/` vs `/shop/` (ver
+     [`docs/09`](../docs/09-mapa-urls-y-redirects.md)).
+  4. QA 1:1 en 1440/1024/768/390/360 y verificación de enlaces.
 
 ## Siguiente
 

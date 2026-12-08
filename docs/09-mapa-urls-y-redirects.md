@@ -65,6 +65,17 @@
 > responde `404`; la URL real es `/es/product/una-persona/` y es la que usa el
 > baseline de A (ver [`tasks/009`](../tasks/009-baseline-visual.md)).
 
+> **Discrepancia `/services/` vs `/shop/` (pendiente, Ola 3):** en A la opción
+> `woocommerce_shop_page_id` apunta a la **página 30 “Services”**
+> (`/services/`), que se renderiza como **archivo de categorías de producto** de
+> WooCommerce (4 filas alternadas, badge PayPal y sidebar), no como landing con
+> contenido propio. La página 126 “Shop” (`/shop/`) existe y responde `200`,
+> pero con la plantilla de página y **sin contenido** (solo el H1). Este mapa
+> lista ambas páginas por separado; **el mapeo final `/services/` ↔ `/shop/` no
+> se decide aquí**: queda pendiente para la Ola 3, cuando se definan la página
+> de tienda y las URLs canónicas en B. No crear redirects entre ambas hasta esa
+> decisión (ver [`tasks/backlog.md`](../tasks/backlog.md)).
+
 > **Override local de force SSL (solo BD local de A):** las rutas canónicas de
 > este mapa **no cambian**. El snapshot de A trae
 > `woocommerce_force_ssl_checkout=yes`, que redirige `/checkout/`,

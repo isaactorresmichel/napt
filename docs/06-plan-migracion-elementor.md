@@ -80,7 +80,6 @@ Extraer del legacy y fijar en el tema hijo + Elementor:
 | EN | ES |
 |---|---|
 | `/about-us/` | `/es/nosotros/` |
-| `/services/` | `/es/servicios/` |
 | `/contact/` | `/es/contacto/` |
 | `/videos/` | `/es/videos-es/` |
 | `/terms-and-conditions/` | `/es/terminos-y-condiciones/` |
@@ -90,6 +89,14 @@ Extraer del legacy y fijar en el tema hijo + Elementor:
 
 - 33 productos EN/ES con precios actuales.
 - Shop, producto, carrito, checkout, mi cuenta.
+- **Services EN/ES** (`/services/`, `/es/servicios/`): en A **no es una landing
+  de Elementor**. `/services/` es la **página de tienda** de WooCommerce
+  (`woocommerce_shop_page_id = 30`) y se renderiza con el **archivo de
+  categorías de producto** (filas alternadas imagen/texto, badge PayPal y
+  sidebar con menú, categorías y carrito); `/es/servicios/` (475) está vacía y
+  solo muestra el H1. Se construye con la **plantilla de archivo Woo del tema
+  hijo** cuando existan categorías/productos, no con contenido estático.
+  Decisión de arquitectura (2026-12-08): diferida a esta ola.
 - Plantillas Woo del tema hijo para 1:1.
 - PayPal sandbox y luego live.
 - Sin pedidos históricos.
@@ -178,8 +185,8 @@ Ver [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
 |---|---:|---:|
 | 0 — Base | — | 2–3 días |
 | 1 — Piloto Home | 2 | 3–5 días |
-| 2 — Corporativas | 12 | 6–9 días |
-| 3 — Tienda | 33 productos + 8 páginas | 6–10 días |
+| 2 — Corporativas | 10 | 5–8 días |
+| 3 — Tienda | 33 productos + 10 páginas | 8–12 días |
 | 4 — SEO/QA/redirects | — | 3–4 días |
 
 La paridad 1:1 aumenta el esfuerzo frente a un rediseño. No incluye tiempos de aprobación ni creación de contenido nuevo.
