@@ -103,21 +103,25 @@ verifique. No se tocan “para probar” en producción.
   visualmente. Mientras tanto, la optimización de assets va por NGINX (gzip,
   cache headers en `docker/nginx/default.conf`).
 
-### Wordfence — WAF optimizado diferido a staging
+### Wordfence — free, desactivado en local
 
 - Wordfence opera en **modo free**: **no** hay license key de Premium, así que no
   se asumen reglas, escaneos ni soporte premium.
-- El **WAF optimizado / extended protection** se difiere a staging: requiere
-  escribir `.user.ini` y `wordfence-waf.php` en la raíz web, que en B es
-  **read-only** para PHP (ver [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md#permisos-runtime-b)).
-- En local el WAF se mantiene desactivado (`wafStatus=disabled`); en staging se
-  evaluará con el hosting real. No se documenta como activo.
-- **Limitación conocida en local (2026-12-08):** con Wordfence activo, cada
-  petición PHP no cacheada tarda ~16 s (medido en `wp-login.php` y páginas no
-  cacheadas). Desactivar Wordfence la deja en <0,2 s; desactivar solo el WAF no
-  la corrige. No es un problema de permisos ni de WP Rocket: la home cacheada
-  responde en milisegundos. El origen exacto queda pendiente de diagnóstico; a
-  tener en cuenta al trabajar con el editor de Elementor.
+- **Decisión (2026-12-08): Wordfence se desactiva en B local**
+  (`plugin deactivate wordfence`) para que el admin y el editor de Elementor sean
+  utilizables. En **staging y producción debe permanecer activo** y medirse antes
+  de exponer.
+- El **WAF** se mantiene `disabled` en local; no se configura WAF local. El WAF
+  optimizado / extended protection se validará en staging: requiere escribir
+  `.user.ini` y `wordfence-waf.php` en la raíz web, que en B es **read-only**
+  (ver [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md#permisos-runtime-b)).
+- **Limitación observada (2026-12-08):** con Wordfence activo en local, cada
+  petición PHP no cacheada tardaba ~16 s (medido en `wp-login.php` y páginas no
+  cacheadas). Desactivar solo el WAF no lo corregía; desactivar el plugin sí
+  (<0,2 s). El origen exacto queda pendiente. No es un problema de permisos ni
+  de WP Rocket.
+- Wordfence crea archivos en `web/app/wflogs`; ejecutar WP-CLI como `www-data`
+  para no dejar esos archivos con dueño `root`.
 
 ### WordPress — pin 7.1.5
 

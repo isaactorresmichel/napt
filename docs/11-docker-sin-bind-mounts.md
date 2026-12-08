@@ -110,16 +110,18 @@ El código **no es escribible por PHP**. En el build de `php-fpm`:
 
 - `/var/www/html` y todo su contenido pertenece a `root:root` con `a+rX` y sin
   escritura para grupo/otros.
-- El core (`web/wp`), `vendor`, `web/app/plugins`, `web/app/themes` y
-  `web/app/mu-plugins` quedan **solo lectura** para `www-data`.
-- Solo es escribible el estado mutable:
-  - `web/app/uploads` (medios y CSS de Elementor).
-  - `web/app/cache` (WP Rocket).
+- **`web/app` es `root:root` 755**: PHP no puede crear archivos en la raíz del
+  content dir. El core (`web/wp`), `vendor`, `plugins`, `themes` y `mu-plugins`
+  quedan **solo lectura** para `www-data`.
+- Solo se pre-provisionan (en build) los artefactos mutables concretos, con
+  dueño `www-data`:
+  - `web/app/uploads` (medios y CSS de Elementor; es volumen).
+  - `web/app/cache` y `web/app/cache/wp-rocket` (WP Rocket).
   - `web/app/wflogs` (Wordfence).
+  - `web/app/wp-rocket-config` (config de WP Rocket).
+  - `web/app/updraft` (UpdraftPlus).
+  - `web/app/advanced-cache.php` (drop-in de WP Rocket).
   - `web/app/debug.log`.
-  - `web/app` como **directorio**: lo mínimo para que WP Rocket cree
-    `advanced-cache.php`, `wp-rocket-config/` y UpdraftPlus cree `updraft/`.
-    Sus subdirectorios de código siguen siendo de `root`.
 - El directorio raíz `/var/www/html` ya no es `1777`.
 
 Verificación (dentro del contenedor, como `www-data`):
@@ -127,9 +129,19 @@ Verificación (dentro del contenedor, como `www-data`):
 ```bash
 docker compose exec --user www-data php-fpm sh -c '
   echo x > /var/www/html/web/app/plugins/probe.php || echo "plugins read-only OK"
+  echo x > /var/www/html/web/app/probe.php || echo "web/app read-only OK"
   echo x > /var/www/html/web/app/uploads/probe.txt && echo "uploads writable OK"
 '
 ```
+
+### NGINX y uploads
+
+- `web/app/uploads` se monta **read-only en NGINX**; solo `php-fpm` escribe.
+- NGINX bloquea `/app/wflogs`, `/app/cache`, `/app/wp-rocket-config`,
+  `/app/updraft`, `wp-config.php`, `.local-admin`, `.env` y extensiones
+  sensibles (`.log`, `.sql`, `.bak`, `.old`, `.zip`, `.ini`, `.conf`, etc.).
+- La regla de denegación va **antes** de `location ~ \.php$` para que no se
+  ejecuten PHP de configuración/caché/logs.
 
 ### Dev vs producción
 
@@ -143,11 +155,14 @@ Consecuencias en dev (esperadas, no bugs):
 
 - No se actualizan plugins/temas desde el admin: se reemplazan en el host y se
   reconstruye la imagen.
-- WordPress no puede escribir `.user.ini` ni `wordfence-waf.php` en la raíz:
-  Wordfence queda en modo básico (ver [`13-actualizaciones-mensuales.md`](13-actualizaciones-mensuales.md)).
-- WP Rocket no puede escribir la raíz de `web/`, pero sí `web/app`; el dropin
-  `advanced-cache.php`, el config y el directorio de caché se regeneran con
-  `make rocket-init` tras recrear el contenedor.
+- WordPress no puede escribir `.user.ini` ni `wordfence-waf.php` en la raíz.
+  Por decisión del arquitecto, Wordfence se **desactiva en local** y se valida
+  en staging/producción (ver [`13-actualizaciones-mensuales.md`](13-actualizaciones-mensuales.md)).
+- WP Rocket no puede escribir la raíz de `web/`; sus artefactos viven en
+  `web/app` y se regeneran con `make rocket-init` tras recrear el contenedor.
+- Los comandos WP-CLI que escriben deben ejecutarse como `www-data`
+  (`docker compose exec --user www-data ...`); `make wp` corre como `root` y
+  puede dejar archivos de `root` en directorios mutables.
 
 ---
 
