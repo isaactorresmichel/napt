@@ -75,6 +75,27 @@ Cada hilo debe incluir:
 5. Criterios de aceptación.
 6. Salida esperada.
 7. Restricciones del proyecto.
+8. **Reporte de progreso por etapas**: el hilo debe iniciar con un plan de etapas (peso/`%` estimado y estado) y cerrar cada etapa con el formato de progreso definido abajo.
+
+### Reporte de progreso por etapas
+
+- **Al iniciar:** plan con etapas, peso/`%` estimado y estado inicial.
+- **Al cerrar cada etapa o la tarea:**
+
+```text
+Etapa cerrada: ...
+Estado: completado | bloqueado | parcial
+% de la tarea asignada: ...
+Tareas completadas: ...
+Tareas pendientes: ...
+Bloqueos: ...
+Siguiente paso: ...
+```
+
+- **No se reporta `%` global del proyecto:** el orquestador consolida los reportes de los hilos.
+- **No inventar porcentajes:** se usa lo que reportó el hilo.
+- Si un paso lleva **más de 3 minutos sin avance** o está bloqueado, el `developer` lo reporta de inmediato.
+- Al cerrar una etapa, el orquestador **actualiza el reporte al usuario** con el estado consolidado.
 
 ### Confirmación antes de despachar cambios
 
@@ -133,6 +154,7 @@ Usuario
 10. Sin bind mounts; rebuild de imágenes para cambios de código.
 11. 1:1 visual; desviaciones documentadas.
 12. **Confirmación obligatoria:** el orquestador no despacha cambios sin presentar alcance y recibir confirmación explícita del usuario. Los hilos de solo lectura/análisis/QA no la requieren, pero se detienen si derivan en cambios.
+13. **Reporte por etapas:** todo hilo de `developer` inicia con plan de etapas (peso/`%` y estado) y cierra cada etapa con el formato de progreso. El `%` es de la tarea asignada, nunca global; el orquestador consolida y actualiza al usuario sin inventar cifras. Un paso con más de 3 minutos sin avance o bloqueado se reporta de inmediato.
 
 ---
 

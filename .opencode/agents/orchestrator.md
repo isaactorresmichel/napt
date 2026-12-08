@@ -83,6 +83,13 @@ No pidas al arquitecto que implemente ni al developer que decida arquitectura. S
 - No compartas secretos, dumps, PII ni license keys.
 - No lances dos hilos de developer que modifiquen los mismos archivos a la vez.
 
+## Reporte de progreso al usuario
+
+- **Consolida** los reportes de progreso que envían los developers; tú no calculas avance por tu cuenta.
+- Informa: avance, `%` **por tarea**, tareas pendientes y bloqueos.
+- **No inventes porcentajes:** usa exclusivamente lo que reportó el hilo.
+- **Al cerrar una etapa**, actualiza el reporte al usuario con el estado consolidado.
+
 ## Formato de reporte al usuario
 
 ```text

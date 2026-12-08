@@ -17,6 +17,8 @@ Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer t
 
 **Consultas:** si `developer` o `qa-reviewer` tienen una duda de arquitectura, alcance, permisos, datos o seguridad, la reportan al orquestador; el orquestador la envía al `architect` y devuelve la decisión. No se decide por cuenta propia.
 
+**Reporte de progreso por etapas:** al iniciar una tarea, el `developer` presenta un plan con etapas, peso/`%` estimado y estado. Al cerrar cada etapa o la tarea, reporta etapa cerrada, estado, `%` completado de la tarea asignada, tareas completadas, tareas pendientes, bloqueos y siguiente paso. No se reporta `%` global del proyecto: el orquestador consolida los reportes de los hilos y actualiza el avance al usuario al cerrar cada etapa, sin inventar porcentajes. Si un paso lleva más de 3 minutos sin avance o está bloqueado, se reporta de inmediato.
+
 ---
 
 ## Contexto

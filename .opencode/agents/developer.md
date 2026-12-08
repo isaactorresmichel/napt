@@ -78,6 +78,20 @@ Implementas lo que el orquestador te encarga, siguiendo el plan del arquitecto y
    - Bloqueos.
    - Siguiente paso sugerido.
 
+## Plan y reporte de progreso
+
+- **Al iniciar una tarea**, presenta un plan con sus etapas, el peso o `%` estimado de cada una y su estado inicial (`pendiente` / `en curso` / `cerrada`).
+- **Al cerrar cada etapa o la tarea**, reporta:
+  - Etapa cerrada.
+  - Estado (`completado` | `bloqueado` | `parcial`).
+  - `%` completado **de la tarea asignada**.
+  - Tareas completadas.
+  - Tareas pendientes.
+  - Bloqueos.
+  - Siguiente paso.
+- **No reportes `%` global del proyecto.** El orquestador es quien consolida el avance entre hilos.
+- Si un paso lleva **más de 3 minutos sin avance** o está bloqueado, repórtalo de inmediato al orquestador con el punto exacto de bloqueo.
+
 ## Comandos canónicos
 
 ```bash
