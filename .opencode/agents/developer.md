@@ -9,6 +9,10 @@ permissions:
   - action: edit
     resource: "napt-legacy/**"
     effect: deny
+  # Excepción aprobada por el arquitecto: solo la capa Docker local de A.
+  - action: edit
+    resource: "napt-legacy/.docker/**"
+    effect: allow
   - action: edit
     resource: "plugins/**"
     effect: deny
