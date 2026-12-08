@@ -19,6 +19,7 @@ El orquestador solo puede solicitar **hilos de ejecución y análisis** a los ot
 | `orchestrator` | `.opencode/agents/orchestrator.md` | primary | `opencode-go/deepseek-v4.1-flash#high` | Despacha y reporta |
 | `architect` | `.opencode/agents/architect.md` | subagent | `opencode-go/gpt-6-luna#high` | Analiza, diseña, revisa |
 | `developer` | `.opencode/agents/developer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Implementa y ejecuta |
+| `qa-reviewer` | `.opencode/agents/qa-reviewer.md` | subagent | `opencode-go/gpt-6-luna#high` | Compara A vs producción y reporta hallazgos |
 
 > “ChatGPT Luna 6” corresponde al modelo `opencode-go/gpt-6-luna` (GPT-6 Luna). El developer usa `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017). Los variants (`#high`, `#max`) se pueden ajustar en el perfil o por hilo.
 
@@ -49,7 +50,17 @@ Configuración del proyecto:
 - Permite edición, shell, lectura y búsqueda.
 - Deniega subagentes.
 - Deniega editar `napt-legacy/**`, `plugins/**`, `.env`, `*.sql`, `*.zip`.
+- Excepción aprobada: puede editar `napt-legacy/.docker/**` (capa Docker local).
 - Implementa en B y ejecuta pruebas.
+
+### QA reviewer
+
+- Permite lectura, búsqueda, shell y web.
+- Deniega edición y subagentes.
+- Compara A (`http://napt-legacy.localhost:8080`) contra producción (`https://nutritionandpersonaltraining.com`).
+- Solo GET a páginas públicas; no formularios, carrito, checkout, login ni admin.
+- Normaliza dominio, versiones, nonces y tokens.
+- Reporta hallazgos al orquestador para que el arquitecto decida.
 
 ---
 
@@ -72,7 +83,8 @@ Usuario
   → Orquestador
     → Architect (analiza/diseña)
     → Developer (implementa/verifica)
-    → Architect (revisa)
+    → QA reviewer (compara A vs producción)
+    → Architect (revisa hallazgos)
     → Orquestador (reporta)
 ```
 
@@ -86,6 +98,8 @@ Usuario
 | “Levanta A e importa el dump” | `developer` |
 | “Corre el smoke test” | `developer` |
 | “Revisa si cumple 1:1” | `architect` |
+| “Compara A vs producción” | `qa-reviewer` |
+| “Busca diferencias de HTML/assets/SEO” | `qa-reviewer` |
 | “Documenta la decisión” | `architect` (redacta) + `developer` (archivo) |
 
 ---
@@ -129,6 +143,18 @@ Alcance: up -d, esperar healthcheck, importar, verificar 93 tablas, smoke test.
 No: editar código, cambiar compose, tocar A más allá de ejecutar contenedores.
 Criterios: MariaDB healthy, 93 tablas, home EN/ES 200, admin 200, sin errores fatales.
 Salida: comandos, resultados, logs y bloqueos.
+```
+
+## Ejemplo de encargo al QA reviewer
+
+```text
+Objetivo: comparar HTML público de A vs producción.
+Contexto: A en http://napt-legacy.localhost:8080; producción en https://nutritionandpersonaltraining.com.
+Alcance: home EN/ES, about, services, videos, contact, terms, blog, shop, producto.
+Normalizar: dominio, ?ver=, nonces, sesiones, whitespace.
+No: formularios, carrito, checkout, login, admin, edición de archivos.
+Criterios: diferencias estructurales/contenido/assets/SEO/idioma, separando entorno.
+Salida: resumen, tabla de hallazgos y páginas comparadas.
 ```
 
 ## Ejemplo de encargo al arquitecto
