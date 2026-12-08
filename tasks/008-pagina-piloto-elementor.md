@@ -1,6 +1,6 @@
 # T-008 — Página piloto Elementor EN/ES
 
-- **Estado:** ⏸ pending
+- **Estado:** 🟡 listo para QA local (piloto Home EN/ES)
 - **Prioridad:** alta
 - **Depende de:** T-007 (instalación de B)
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md)
@@ -50,4 +50,45 @@ Antes de migrar todo el sitio, reconstruir la Home EN/ES como piloto para valida
 
 ## Evidencia
 
-(pendiente)
+Fecha: 2026-12-08. Entorno B: `http://napt-next.localhost:8090` (sin cambios de red).
+
+### Implementación
+
+- **Tema hijo:** header/footer globales portados de Sage (`#main-header`,
+  `#main-footer`), menús EN/ES con Polylang y SCSS/CSS acotado
+  (`assets/css/main.css`). El header/footer no usan Theme Builder.
+- **Portada:** `show_on_front=page`, `page_on_front=18`; ES por traducción
+  `pll_get_post_translations(18) = {en:18, es:19}`. Sin cambiar slugs.
+- **Menús:** `Main Menu EN` (38) y `Main Menu ES` (40), ítems de páginas WP
+  (Home/Inicio + placeholders). `Social Networks` (42) para footer.
+- **Placeholders locales:** About us 24/Nosotros 25, Services 26/Servicios 27,
+  Blog 28/Blog ES 29, Videos 30/Videos ES 31, Contact 32/Contacto 33. Páginas
+  publicadas solo en B local, idioma y traducción enlazados; contenido se
+  reemplazará in situ.
+- **Elementor:** Home 18/19 con plantilla `elementor_header_footer`, 8
+  contenedores (hero, 4 bloques, galería, CTA y carrusel) y widgets nativos
+  (shortcode de LayerSlider, editor de texto, imagen, botón y Slides). Sin HTML
+  widget.
+- **LayerSlider:** el import 6.1→9 es compatible; los fondos faltaban porque
+  `backgroundId` apuntaba a adjuntos de A. Se remapearon a los adjuntos 20–23 de
+  B y los 4 slides renderizan con textos, tiempos, parallax y responsive.
+- **Carrusel:** widget Slides por idioma; ES fija
+  “Entrenamiento personal” → “Coaching de running”; EN usa el mismo orden
+  estable (A era aleatorio).
+- **Formulario:** no se añadió a Home.
+
+### Verificación
+
+- `/` 200, `/es/inicio/` 200, `/es/` 301 → `/es/inicio/`, `/home/` 301 → `/`.
+- Placeholders EN/ES 200; menús con `current-menu-item`; switcher
+  EN/ES y `hreflang` correctos.
+- Preview Elementor `?elementor-preview=18` y `=19` 200.
+- Playwright 1440/1024/768/390/360: `overflow = 0`, 0 errores de consola,
+  0 `pageerror`, 0 requests fallidos; 6/6 imágenes de galería cargadas.
+- Carrusel ES: slide activo “Entrenamiento personal” en los 5 anchos; orden
+  DOM no duplicado “Entrenamiento personal” → “Coaching de running”.
+
+### Pendiente
+
+- Revisión visual manual lado a lado contra baseline y feedback de la clienta.
+- Contenido real de las páginas placeholder (fuera del alcance del piloto).
