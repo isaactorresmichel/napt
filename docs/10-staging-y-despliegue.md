@@ -15,6 +15,25 @@
 
 ---
 
+## Modelo de despliegue
+
+Sin bind mounts: se despliegan **imágenes** construidas desde el repo, no el código del host.
+
+```text
+Git (napt-next)
+  → CI: composer install + build de imágenes
+  → Registro de imágenes (tag por commit)
+  → Staging (docker compose con imágenes)
+  → Smoke + comparación visual
+  → Producción (mismas imágenes, env de producción)
+```
+
+- BD y uploads en volúmenes o almacenamiento persistente.
+- `.env`/secretos inyectados en runtime, nunca en la imagen.
+- Rollback por tag de imagen + restauración de BD.
+
+---
+
 ## Opciones de hosting
 
 1. **VPS con Docker Compose** (mismo stack que B).
@@ -90,6 +109,15 @@ Push a main
 - Restaurar dump previo.
 - Restaurar imágenes.
 - Documentar causa y acciones.
+
+---
+
+## Actualizaciones mensuales
+
+- Política y proceso en [`13-actualizaciones-mensuales.md`](13-actualizaciones-mensuales.md).
+- Staging primero, backup, smoke test y comparación visual.
+- Producción después de aprobación.
+- Rollback disponible.
 
 ---
 

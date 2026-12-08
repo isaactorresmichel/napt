@@ -1,8 +1,10 @@
 # NAPT Workspace — Migración de nutritionandpersonaltraining.com
 
-Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna con **Bedrock + Elementor Free**.
+Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna con **Bedrock + Elementor Pro + tema hijo**.
 
-> **Estado actual:** Fase 0 completada. El legacy está congelado en `napt-legacy/` y la documentación de auditoría está generada. El entorno B aún no se crea: depende de las decisiones de plugins.
+> **Estado:** Fase 1 completada. Legacy congelado en A, stack y plugins decididos, documentación actualizada y compose de Docker creado. **Aún no se levanta ningún entorno.**
+>
+> **Restricción de desarrollo:** sin bind mounts del código. El código se hornea en imágenes Docker; solo la BD y los uploads usan volúmenes nombrados. Ver [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md).
 
 ---
 
@@ -10,60 +12,99 @@ Workspace de migración del sitio **Nutrition & Personal Training** desde un Wor
 
 ```text
 napt-workspace/
-├── README.md                 # Este archivo
-├── AGENTS.md                 # Reglas para agentes de IA y desarrolladores
-├── docs/                     # Auditoría, arquitectura, migración y runbooks
-├── tasks/                    # Backlog y tareas con criterios de aceptación
-├── scripts/                  # Utilidades de BD y smoke tests
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── docs/
+├── tasks/
+├── scripts/
+├── plugins/                  # ZIPs premium y free (IGNORADO por git)
+│   ├── *.zip                 # 10 premium de GPL Club
+│   └── free/*.zip            # 10 free de WordPress.org
 ├── napt-legacy/              # A: respaldo heredado congelado (repo git propio)
-└── napt-next/                # B: nuevo sitio (pendiente, repo git propio)
+└── napt-next/                # B: sitio nuevo Bedrock
 ```
 
 | Directorio | Rol | Estado |
 |---|---|---|
-| `napt-legacy` (**A**) | Respaldo completo del sitio actual: código 2019, dump 2026, uploads, Docker legacy. Solo lectura. | ✅ Congelado |
-| `napt-next` (**B**) | Nuevo WordPress Bedrock con Elementor Free, PHP actual, contenido limpio. | ⏳ Pendiente |
+| `napt-legacy` (**A**) | Respaldo heredado: código 2019, dump 2026, uploads, Docker local. Solo lectura. | ✅ Congelado |
+| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🚧 Scaffolding creado |
+
+---
+
+## Decisiones cerradas
+
+| Tema | Decisión |
+|---|---|
+| Base | Bedrock + WordPress última estable |
+| PHP / BD | PHP 8.4 + MariaDB 11.4 LTS |
+| Page builder | **Elementor Pro 4.4.2** |
+| Tema | **Hello Elementor + tema hijo `hello-elementor-napt`** |
+| Header/footer/global | **Tema hijo**, no Theme Builder |
+| Sliders | **LayerSlider 9.0.2** (se conserva) |
+| Formularios | **Elementor Pro Form**, labels ES corregidos |
+| E-commerce | WooCommerce + WooCommerce PayPal Payments |
+| Productos | **33 productos**, mismos precios, USD, GST 5%, Canadá (AB) |
+| Pedidos | **Archivados** en A; no se migran |
+| Clientes | **Archivados**; B solo crea cuentas de staff |
+| Idiomas | **Polylang Pro 3.9.2 + Polylang for WooCommerce 2.3** |
+| SEO | Rank Math SEO Pro |
+| SMTP | WP Mail SMTP Pro; **Resend** probable |
+| Seguridad | Wordfence (premium si hay license key) |
+| Consentimiento | **Complianz free** |
+| Caché | WP Rocket |
+| Backups | UpdraftPlus |
+| Facturas | PDF Invoices & Packing Slips Professional (si aplica) |
+| Diseño | **1:1 visual**; desviaciones documentadas |
+| Actualizaciones | **Mensuales**, vía GPL Club, en staging primero |
+| Docker | **Sin bind mounts**; código en imágenes, volúmenes solo para datos |
 
 ---
 
 ## Datos clave del legacy
 
-- **WordPress:** 5.2.1 (EOL 2019)
-- **PHP de producción:** 7.2.34 (EOL 2020)
-- **Base de datos:** MariaDB 10.4.18 · 93 tablas · dump del **2026-12-08**
-- **Contenido:** 21 páginas EN/ES, 2 posts, 9 videos, 33 productos, 72 pedidos (~$5,136 USD históricos)
-- **Multimedia:** 29 adjuntos, 299 archivos, solo medios de 2017
-- **Idiomas:** Polylang EN (default) / ES
-- **Page builder:** **no hay WPBakery** en la BD; el contenido es HTML de Gutenberg + LayerSlider/MasterSlider. La migración a Elementor será reconstrucción asistida.
+- **WordPress 5.2.1** (EOL 2019), **PHP 7.2.34** (EOL 2020), MariaDB 10.4.18.
+- **93 tablas**, dump del **2026-12-08**.
+- **21 páginas** EN/ES, **2 posts**, **9 videos**, **33 productos**, **72 pedidos** históricos (~$5,136 USD).
+- **29 adjuntos**, todos presentes; uploads solo de 2017.
+- **Polylang** EN/ES con slugs traducidos.
+- **Sin WPBakery**: el contenido es HTML de Gutenberg + LayerSlider/MasterSlider. La migración a Elementor es reconstrucción asistida.
+- **Seguridad crítica:** backdoor `/dev/password_reset.php` y `phpinfo()` expuestos en producción.
 
-El detalle completo está en [`docs/01-inventario-legacy.md`](docs/01-inventario-legacy.md) y [`docs/03-base-de-datos.md`](docs/03-base-de-datos.md).
-
----
-
-## Advertencia de seguridad
-
-El dump y el código legacy contienen:
-
-- Credenciales **live de PayPal** en `wp_options`.
-- Hashes de contraseñas de usuarios.
-- Datos personales de clientes (emails, direcciones, pedidos).
-- Un script heredado `public/dev/password_reset.php` que en producción permite **resetear contraseñas sin autenticación**.
-
-Nada de esto debe copiarse a git, a B, a staging o a producción sin sanitizar y rotar. Ver [`docs/04-seguridad-hallazgos.md`](docs/04-seguridad-hallazgos.md).
+Detalle en [`docs/00-resumen-ejecutivo.md`](docs/00-resumen-ejecutivo.md) y [`docs/04-seguridad-hallazgos.md`](docs/04-seguridad-hallazgos.md).
 
 ---
 
-## Entornos locales propuestos
+## Entornos locales
 
-| Entorno | Directorio | Web | phpMyAdmin | MariaDB | Host local |
-|---|---|---|---|---|---|
-| A legacy | `napt-legacy/` | `8080` | `8081` | `3307` | `napt-legacy.localhost` |
-| B next | `napt-next/` | `8090` | `8091` | `3308` | `napt-next.localhost` |
+| Entorno | Web | Adminer | MariaDB | Host local |
+|---|---:|---:|---:|---|
+| A legacy | `8080` | `8081` | `3307` | `napt-legacy.localhost` |
+| B next | `8090` | `8091` | `3308` | `napt-next.localhost` |
 
-Los pasos completos están en:
+Sin montajes del código:
+
+- A: código legacy copiado a las imágenes `php-fpm` y `nginx`.
+- B: código Bedrock copiado a las imágenes; `vendor` y `web/wp` se generan en build.
+- Volúmenes nombrados solo para `mariadb` y (en B) `uploads`.
+- Cambios de código requieren rebuild: `docker compose build && docker compose up -d`.
+
+Runbooks:
 
 - [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md)
 - [`docs/08-entorno-b-next.md`](docs/08-entorno-b-next.md)
+- [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md)
+
+---
+
+## Plugins
+
+Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignorado por git). Manifiesto con versiones y hashes:
+
+- [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md)
+- [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md)
+
+> `plugins/` **no se versiona**. No commitear ZIPs ni license keys.
 
 ---
 
@@ -71,39 +112,45 @@ Los pasos completos están en:
 
 | Documento | Contenido |
 |---|---|
-| [`docs/00-resumen-ejecutivo.md`](docs/00-resumen-ejecutivo.md) | Hallazgos y decisiones clave |
-| [`docs/01-inventario-legacy.md`](docs/01-inventario-legacy.md) | Qué contiene el respaldo y qué se movió |
+| [`docs/00-resumen-ejecutivo.md`](docs/00-resumen-ejecutivo.md) | Hallazgos y decisiones |
+| [`docs/01-inventario-legacy.md`](docs/01-inventario-legacy.md) | Qué contiene A y qué se movió |
 | [`docs/02-arquitectura-legacy.md`](docs/02-arquitectura-legacy.md) | Arquitectura Bedrock-like y Docker legacy |
-| [`docs/03-base-de-datos.md`](docs/03-base-de-datos.md) | Modelo de datos, conteos y tablas huérfanas |
-| [`docs/04-seguridad-hallazgos.md`](docs/04-seguridad-hallazgos.md) | Auditoría de seguridad y acciones |
-| [`docs/05-contenido-y-multimedia.md`](docs/05-contenido-y-multimedia.md) | Inventario editorial y medios |
-| [`docs/06-plan-migracion-elementor.md`](docs/06-plan-migracion-elementor.md) | Estrategia de migración a Elementor |
-| [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md) | Runbook del entorno A |
-| [`docs/08-entorno-b-next.md`](docs/08-entorno-b-next.md) | Runbook del entorno B |
+| [`docs/03-base-de-datos.md`](docs/03-base-de-datos.md) | Modelo de datos y conteos |
+| [`docs/04-seguridad-hallazgos.md`](docs/04-seguridad-hallazgos.md) | Auditoría y acciones |
+| [`docs/05-contenido-y-multimedia.md`](docs/05-contenido-y-multimedia.md) | Inventario editorial |
+| [`docs/06-plan-migracion-elementor.md`](docs/06-plan-migracion-elementor.md) | Migración a Elementor Pro |
+| [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md) | Runbook A |
+| [`docs/08-entorno-b-next.md`](docs/08-entorno-b-next.md) | Runbook B |
 | [`docs/09-mapa-urls-y-redirects.md`](docs/09-mapa-urls-y-redirects.md) | URLs EN/ES y redirects |
-| [`docs/10-staging-y-despliegue.md`](docs/10-staging-y-despliegue.md) | Bosquejo de staging y deploy |
-| [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | Todas las tablas y filas |
-| [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md) | Plugins, versiones y decisión propuesta |
-| [`docs/anexos/secretos-y-rotacion.md`](docs/anexos/secretos-y-rotacion.md) | Dónde viven los secretos y qué rotar |
+| [`docs/10-staging-y-despliegue.md`](docs/10-staging-y-despliegue.md) | Staging y deploy |
+| [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md) | Arquitectura Docker |
+| [`docs/12-paridad-visual-1a1.md`](docs/12-paridad-visual-1a1.md) | Baseline y pruebas 1:1 |
+| [`docs/13-actualizaciones-mensuales.md`](docs/13-actualizaciones-mensuales.md) | Mantenimiento mensual |
+| [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | 93 tablas y filas |
+| [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md) | Plugins y decisiones |
+| [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md) | Versiones y hashes |
+| [`docs/anexos/secretos-y-rotacion.md`](docs/anexos/secretos-y-rotacion.md) | Secretos y rotación |
 
-Los ADR están en [`docs/adr/`](docs/adr/).
+ADR en [`docs/adr/`](docs/adr/).
 
 ---
 
 ## Tareas
 
-El backlog vive en [`tasks/backlog.md`](tasks/backlog.md). Tareas iniciales:
+Ver [`tasks/backlog.md`](tasks/backlog.md).
 
 | ID | Tarea | Estado |
 |---|---|---|
-| T-001 | Crear workspace y mover legacy a A | ✅ Hecha |
-| T-002 | Congelar A, ordenar dump y documentar | ✅ Hecha |
-| T-003 | Scaffolding: README, AGENTS, docs, tasks | ✅ Hecha |
-| T-004 | Entorno local A + importación del dump | ⏳ Pendiente |
-| T-005 | Decisiones de plugins para B | ⏸ Bloqueada por el cliente |
-| T-006 | Scaffolding Bedrock + Docker de B | ⏸ Bloqueada por T-005 |
-| T-007 | Instalación de WordPress + Elementor en B | ⏸ Bloqueada por T-006 |
-| T-008 | Página piloto Elementor EN/ES | ⏸ Pendiente |
+| T-001 | Crear workspace y mover legacy a A | ✅ |
+| T-002 | Congelar A, ordenar dump y documentar | ✅ |
+| T-003 | Scaffolding: README, AGENTS, docs, tasks | ✅ |
+| T-004 | Entorno local A + importación del dump | 🚧 |
+| T-005 | Decisiones de plugins para B | ✅ |
+| T-006 | Scaffolding Bedrock + Docker de B | 🚧 |
+| T-007 | Instalación de WordPress + Elementor en B | ⏳ |
+| T-008 | Página piloto Elementor EN/ES | ⏳ |
+| T-009 | Baseline visual 1:1 | ⏳ |
+| T-010 | Migración por olas | ⏳ |
 
 ---
 
@@ -111,8 +158,10 @@ El backlog vive en [`tasks/backlog.md`](tasks/backlog.md). Tareas iniciales:
 
 1. **A no se edita.** Es la referencia histórica.
 2. **B es la fuente de verdad** del sitio nuevo.
-3. **Nunca** commitear dumps, `.env`, salts, credenciales ni PII.
+3. **Nunca** commitear `plugins/`, dumps, `.env`, salts, license keys ni PII.
 4. **Nunca** desplegar `public/dev/password_reset.php` ni `info.php`.
-5. Antes de cualquier staging: sanitizar BD y rotar PayPal/salts.
+5. **Sin bind mounts** del código; rebuild de imágenes para cambios.
+6. **1:1 visual**: baseline y comparación en 1440/1024/768/390; desviaciones documentadas.
+7. Actualizaciones mensuales en staging, con backup y rollback.
 
-Ver [`AGENTS.md`](AGENTS.md) para el detalle.
+Ver [`AGENTS.md`](AGENTS.md).

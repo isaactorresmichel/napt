@@ -9,6 +9,8 @@
 - URLs que se decidan cambiar por claridad o por la nueva estructura de B.
 - Productos descontinuados.
 
+> **Productos:** se migran los 33 con sus slugs EN/ES. **Pedidos:** no se migran; el historial queda archivado en A.
+
 ---
 
 ## Mapa de páginas y productos

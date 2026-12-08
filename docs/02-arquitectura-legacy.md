@@ -122,6 +122,20 @@ Cliente
 
 ---
 
+## Entorno local actual (sin bind mounts)
+
+El compose original del legacy usa bind mounts. Para el entorno local A se creó un compose nuevo:
+
+- `.docker/docker-compose.local.yml`
+- `.docker/local/php.Dockerfile` (PHP 7.2 amd64)
+- `.docker/local/nginx.Dockerfile`
+- `.docker/local/nginx.conf`
+- `.dockerignore`
+
+El código se copia a las imágenes; la BD usa un volumen nombrado; el dump se importa por `stdin`. Los archivos originales no se modifican. Ver [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md).
+
+---
+
 ## Riesgos arquitectónicos
 
 - El proyecto depende de `public/app` (ignorado por git) y `vendor/` (ignorado por git): un clon limpio no funciona sin `composer install`.

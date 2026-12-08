@@ -5,62 +5,92 @@ Este archivo define cómo deben trabajar los agentes de IA y los desarrolladores
 ## Contexto
 
 - **Sitio:** nutritionandpersonaltraining.com
-- **Objetivo:** migrar un WordPress heredado (2019) a una instancia moderna con Bedrock + Elementor Free, manteniendo contenido EN/ES y, si se confirma, WooCommerce.
+- **Objetivo:** migrar un WordPress heredado (2019) a **Bedrock + Elementor Pro + tema hijo**, con diseño **1:1** y contenido EN/ES.
 - **Workspace:** `napt-workspace/`
   - `napt-legacy/` (**A**): respaldo heredado congelado. **Solo lectura.**
   - `napt-next/` (**B**): nuevo sitio. **Fuente de verdad.**
-  - `docs/`: documentación de auditoría, arquitectura, migración y runbooks.
-  - `tasks/`: backlog con criterios de aceptación.
-  - `scripts/`: utilidades de BD y smoke tests.
+  - `plugins/`: ZIPs premium/free. **Ignorado por git.**
+  - `docs/`, `tasks/`, `scripts/`: documentación, backlog y utilidades.
+
+## Stack aprobado
+
+- Bedrock + WordPress última estable.
+- PHP 8.4 + MariaDB 11.4 LTS.
+- Elementor **Pro** (no Free).
+- Hello Elementor + tema hijo `hello-elementor-napt`.
+- **LayerSlider 9.0.2** (se conserva).
+- **Elementor Pro Form** para formularios.
+- WooCommerce + WooCommerce PayPal Payments.
+- Polylang **Pro** + Polylang for WooCommerce (no instalar Polylang free).
+- Rank Math SEO Pro.
+- WP Mail SMTP Pro (Resend probable).
+- Wordfence (premium si hay license key).
+- Complianz free.
+- WP Rocket.
+- UpdraftPlus.
+- PDF Invoices & Packing Slips Professional (si aplica).
 
 ## Reglas no negociables
 
-1. **A es inmutable.** No actualizar plugins, no editar contenido, no cambiar configuración, no importar datos nuevos. Solo se consulta para referencia y exportación.
+1. **A es inmutable.** No actualizar plugins, no editar contenido, no cambiar configuración, no importar datos nuevos. Solo se consulta para referencia/exportación.
 2. **B es donde se construye.** Todo cambio de código, tema, plugins y contenido va en B.
-3. **Nunca commitear:**
-   - Dumps `.sql` o `.sql.gz`.
-   - Archivos `.env`, `wp-salts.php`, credenciales, tokens o API keys.
-   - Datos personales de clientes (emails, direcciones, pedidos).
-   - Copias de `public/dev/password_reset.php`, `info.php` o cualquier `phpinfo()`.
-4. **Nunca ejecutar** `git push`, deploy, migración de producción ni cambios en DNS sin autorización explícita.
-5. **Nunca** copiar el dump legacy a B, staging o producción sin sanitizar y rotar credenciales.
-6. **No reactivar** en B: WPBakery, LayerSlider, MasterSlider, Ninja Forms, WP ERP, Sucuri legacy, los dos plugins duplicados de limit-login.
-7. **Secretos:** se leen desde `.env` o gestor de contraseñas. En docs se escribe `***REDACTADO***` y se indica dónde está el valor real.
+3. **Sin bind mounts del código.** El código se hornea en imágenes Docker. Solo BD/uploads usan volúmenes nombrados. Cambios de código = rebuild.
+4. **1:1 visual.** No rediseñar. Reutilizar SCSS, markup, imágenes, colores y tipografías del tema legacy. Cualquier desviación se documenta en `docs/12-paridad-visual-1a1.md`.
+5. **Header/footer/global en tema hijo**, no en Elementor Theme Builder. Elementor Pro se usa para contenido de páginas y formularios.
+6. **No instalar Polylang free** junto a Polylang Pro (Pro incluye el core).
+7. **No instalar Fluent Forms**; usamos Elementor Pro Form.
+8. **Nunca commitear:**
+   - `plugins/`, ZIPs, license keys.
+   - Dumps `.sql`, `.env`, `wp-salts.php`, credenciales o tokens.
+   - PII de clientes.
+   - Copias de `public/dev/password_reset.php` o `info.php`.
+9. **Nunca ejecutar** `git push`, deploy, migración de producción ni cambios DNS sin autorización.
+10. **No copiar el dump legacy** a B/staging/producción sin sanitizar y rotar credenciales.
+11. **Actualizaciones mensuales**, primero en staging, con backup y rollback.
+12. **Wordfence Premium** requiere license key; sin key funciona como free. No asumir features premium.
 
 ## Flujo de trabajo
 
-1. Leer `README.md`, `docs/` y la tarea correspondiente en `tasks/` antes de tocar código.
-2. Verificar el estado de git y no mezclar cambios de A y B.
-3. Implementar en B (o en scripts/docs) con cambios pequeños y verificables.
-4. Ejecutar el smoke test correspondiente.
-5. Actualizar la tarea y, si aplica, el ADR o la documentación.
-6. Dejar evidencia en el mensaje de commit: qué se cambió, cómo se probó y qué queda pendiente.
+1. Leer `README.md`, `docs/` y la tarea en `tasks/`.
+2. Verificar git y no mezclar cambios de A y B.
+3. Implementar en B (o scripts/docs) con cambios pequeños y verificables.
+4. Rebuild de imágenes si cambió código.
+5. Ejecutar smoke test y, si aplica, comparación visual 1:1.
+6. Actualizar tarea, docs y changelog de versiones.
+7. Commit con evidencia: qué se cambió, cómo se probó y qué queda pendiente.
 
 ## Convenciones
 
 - **Commits:** `tipo(scope): descripción` — `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
 - **Ramas:** `main` estable, `develop` integración, `feat/*`, `fix/*`.
-- **Idioma:** documentación y comunicación en español; código, slugs y nombres técnicos en inglés.
+- **Idioma:** docs y comunicación en español; código/slugs en inglés.
 - **PHP:** PSR-12 + WordPress Coding Standards para código WP.
-- **Composer:** versiones fijadas en `composer.lock`; no actualizar dependencias sin tarea y prueba.
-- **Docker:** imágenes con versión fija (no `latest`), healthchecks y volúmenes nombrados para BD.
+- **Composer:** versiones fijadas en `composer.lock`; no actualizar sin tarea y prueba.
+- **Docker:** imágenes con versión fija (no `latest`), healthchecks y volúmenes nombrados.
+- **Plugins:** versiones fijadas en `docs/anexos/plugins-descargados.md`; actualización mensual.
 
-## Comandos canónicos (se completan al crear cada entorno)
+## Comandos canónicos
 
-### A — legacy
+### A — legacy (cuando el compose esté validado)
 
 ```bash
 cd napt-legacy
-docker compose -f .docker/docker-compose-services.yml up -d
-docker compose -f .docker/docker-compose-services.yml down
+docker compose -f .docker/docker-compose.local.yml build
+docker compose -f .docker/docker-compose.local.yml up -d
 ```
 
-### B — next (pendiente)
+### B — next
 
 ```bash
 cd napt-next
+docker compose build
 docker compose up -d
-docker compose exec wp-cli wp plugin list
+```
+
+### Rebuild tras cambio de código
+
+```bash
+docker compose build && docker compose up -d
 ```
 
 ### Scripts del workspace
@@ -73,26 +103,25 @@ docker compose exec wp-cli wp plugin list
 
 ## Definición de “done”
 
-Una tarea está terminada cuando:
-
-- El cambio está implementado y versionado.
-- El smoke test o la verificación indicada pasa.
-- La documentación/tarea se actualizó.
-- No se introdujeron secretos, dumps ni PII.
-- Se documentaron riesgos o pendientes conocidos.
+- Cambio implementado y versionado.
+- Imágenes rebuild y smoke test pasan.
+- Si es página/diseño: comparación visual 1:1 en 1440/1024/768/390; desviaciones documentadas.
+- Documentación/tarea actualizada.
+- Sin secretos, ZIPs, dumps ni PII en git.
+- Riesgos/pendientes documentados.
 
 ## Seguridad
 
-- Producción legacy tiene un backdoor (`/dev/password_reset.php`) y `phpinfo()` expuestos. A solo debe correr en localhost.
+- Producción legacy tiene backdoor (`/dev/password_reset.php`) y `phpinfo()` expuestos. A solo localhost.
 - Antes de staging/producción:
-  1. Rotar credenciales de PayPal.
+  1. Rotar PayPal.
   2. Regenerar salts.
-  3. Sanitizar la BD.
+  3. Sanitizar BD.
   4. Eliminar scripts heredados.
-  5. Configurar HTTPS, backups y monitoreo.
+  5. HTTPS, backups y monitoreo.
 - Ver `docs/04-seguridad-hallazgos.md` y `docs/anexos/secretos-y-rotacion.md`.
 
-## Contacto / responsables
+## Contacto
 
 - **Cliente:** Carla Rodríguez Dimitrescu — nutritionandpersonaltraining.com
 - **Desarrollo original:** Isaac Torres Michel — crayon.com.mx

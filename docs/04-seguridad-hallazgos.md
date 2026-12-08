@@ -147,6 +147,29 @@ El archivo `.info` en la raíz del repo contiene una línea `carla:$apr1$...` (h
 
 ---
 
+## 10. Dependencias GPL Club y supply chain
+
+Los 10 plugins premium vienen de GPL Plugins Club. Implicaciones:
+
+- **Sin license key oficial** ni soporte del desarrollador.
+- **Sin actualizaciones automáticas** del vendor; actualización manual mensual.
+- Algunas features pueden requerir licencia: plantillas de Elementor Pro, Threat Feed de Wordfence, updates de WP Rocket.
+- **Wordfence Premium** necesita una license key para las funciones premium; sin key funciona como free.
+- **Polylang Pro** y **WP Mail SMTP Pro** vienen preactivados; no requieren key.
+- **UpdraftPlus** incluye addons premium, pero algunas funciones pueden pedir product key.
+- **PDF Invoices Professional** requiere el plugin free base.
+
+Mitigaciones:
+
+1. Verificar hashes de los ZIPs (`docs/anexos/plugins-descargados.md`).
+2. Guardar los ZIPs fuera de git (`plugins/` está ignorado).
+3. Actualizar mensualmente en staging, nunca directo en producción.
+4. Backup antes de cada actualización y rollback probado.
+5. Para plugins críticos, evaluar licencias oficiales si el negocio lo requiere.
+6. No instalar “activators”, “nulled” ni bypass de licencias.
+
+---
+
 ## Checklist inmediato para producción legacy
 
 - [ ] Bloquear `/dev/` y `/info.php`.

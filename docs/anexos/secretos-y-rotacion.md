@@ -14,6 +14,8 @@
 | Hashes de contraseñas | `wp_users` | No |
 | Hash htpasswd `carla` | `napt-legacy/.info` | **Sí** (versionado) |
 | Credenciales SMTP | Posiblemente en `wp_options` (Easy WP SMTP) | No |
+| License keys de plugins GPL Club | Cuenta del club / `plugins/` / `.env` | No (`plugins/` ignorado) |
+| Credenciales de Resend | `.env` / gestor de contraseñas | No |
 
 ## Qué rotar y cuándo
 

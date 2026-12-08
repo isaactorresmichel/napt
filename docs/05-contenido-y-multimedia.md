@@ -11,6 +11,24 @@
 
 ---
 
+## Decisiones de migración de contenido
+
+| Contenido | Decisión |
+|---|---|
+| Páginas EN/ES | Migrar todas, con diseño **1:1** |
+| Posts | Conservar los 2 posts |
+| Videos (CPT) | Conservar el CPT y sus plantillas |
+| Productos | **Migrar los 33**, mismos precios y textos; actualizaciones posteriores |
+| Pedidos | **Archivar**; no migrar |
+| Clientes | **Archivar**; no migrar |
+| Formularios | Recrear con **Elementor Pro Form**; labels ES corregidos |
+| Sliders | **Conservar LayerSlider 9.0.2**; importar los 2 sliders |
+| Comentarios | No migrar |
+| Medios | Copiar solo los usados, optimizados |
+| Slugs | Mantener los actuales para no romper SEO |
+
+---
+
 ## Páginas EN/ES
 
 | ID EN | Tipo | Título EN | URL EN | ID ES | URL ES |
@@ -87,19 +105,24 @@ Solo hay 2 artículos de blog; el sitio es principalmente corporativo/tienda.
 
 - **Ninja Forms 3.4.13** con 2 formularios y **91 envíos**.
 - Los envíos son datos de contacto (PII). No se migran a B; se archivan en el dump.
-- En B se reemplazan por Fluent Forms (o similar) y se decide si se importan los envíos históricos (normalmente no).
+- En B se recrean con **Elementor Pro Form**.
+- Campos legacy:
+  - EN: **Name / Email / Message / Submit**; placeholders `name`, `email`, `message`.
+  - ES: labels en inglés (**Name / Email / Message**), placeholders `Nombre`, `E-mail`, `Mensaje`, botón **Enviar**.
+- **Decisión:** corregir los labels ES a **Nombre / Correo / Mensaje** y mantener el mismo estilo visual (labels arriba, inputs con borde inferior, botón rojo).
+- Los 91 envíos históricos no se importan.
 
 ---
 
 ## Sliders
 
-| Plugin | Sliders | Uso |
+| Plugin | Sliders | Decisión |
 |---|---:|---|
-| LayerSlider 6.1.0 | 2 (EN y ES) | Home: “Coaching with Carla” / “Entrenando con Carla” |
-| MasterSlider | 1 | Posible uso histórico; plugin ausente |
-| Nextend Smart Slider 3 | 1 slider / 4 slides | Plugin ausente; tablas huérfanas |
+| LayerSlider 6.1.0 | 2 (EN y ES) | **Conservar**; migrar a LayerSlider 9.0.2 |
+| MasterSlider | 1 | No migrar (plugin ausente) |
+| Nextend Smart Slider 3 | 1 slider / 4 slides | No migrar (plugin ausente) |
 
-Los sliders usan imágenes de 2017 alojadas en `/content/uploads/2017/02/` y `/2017/04/`.
+Los sliders usan imágenes de 2017 alojadas en `/content/uploads/2017/02/` y `/2017/04/`. Para el 1:1 se importan a LayerSlider 9.0.2; si el formato no es compatible, se reconstruyen con las mismas imágenes, textos y animaciones.
 
 ---
 

@@ -1,56 +1,51 @@
-# ADR-004 — WooCommerce (decisión pendiente)
+# ADR-004 — WooCommerce y datos de la tienda
 
-- **Estado:** pendiente
+- **Estado:** aceptado
 - **Fecha:** 2026-12-08
 
 ## Contexto
 
-El sitio legacy tiene **WooCommerce 3.6.4** con:
+El legacy tiene WooCommerce 3.6.4 con 33 productos, 72 pedidos históricos y PayPal. El cliente confirmó que la tienda continúa.
 
-- 33 productos (EN/ES).
-- 72 pedidos históricos (~$5,136 USD).
-- PayPal Express Checkout (PPEC) y PayPal estándar.
-- Moneda USD, país Canadá, impuestos activos.
-- Facturas PDF con `woocommerce-pdf-invoices-packing-slips`.
+## Decisión
 
-El cliente aún no confirmó si la tienda continúa en el sitio nuevo.
+- Mantener **WooCommerce** actualizado.
+- Migrar **los 33 productos** (EN/ES) con precios, moneda y stock actuales.
+- **Archivar los pedidos** en A; no se migran a B.
+- **Archivar las cuentas de clientes**; B solo crea cuentas de staff.
+- Mantener la configuración:
+  - Moneda **USD**.
+  - País base **Canadá (AB)**.
+  - Precios **sin impuesto incluido**.
+  - **GST 5%**.
+  - Guest checkout y registro en checkout.
+- Usar **WooCommerce PayPal Payments** (oficial) en lugar del PPEC obsoleto.
+- Facturas con **PDF Invoices & Packing Slips Professional** si se necesitan.
+- Actualizaciones de contenido posteriores al lanzamiento.
 
-## Opciones
+## Alternativas
 
-### Opción A — Mantener la tienda
+1. Archivar la tienda y dejar solo servicios informativos.
+2. Híbrido: solo productos activos.
+3. Mantener PPEC (descartado por obsoleto).
 
-- Instalar WooCommerce última estable.
-- Migrar productos (33) y categorías.
-- Reemplazar PPEC (obsoleto) por **WooCommerce PayPal Payments**.
-- Configurar USD, Canadá, impuestos y envío (servicios, probablemente sin envío).
-- No migrar pedidos históricos a B; se archivan en A.
-- Evaluar Polylang for WooCommerce (pago) o duplicar productos por idioma.
+## Consecuencias
 
-**Pros:** conserva el negocio y el historial de productos.
-**Contras:** más complejidad, plugins, pruebas de pago y mantenimiento.
+**Positivas:**
 
-### Opción B — Archivar la tienda
+- Conserva el negocio y el catálogo.
+- Historial de pedidos archivado y consultable en A.
+- Configuración fiscal y de moneda consistente.
 
-- No instalar WooCommerce en B.
-- Convertir la página de servicios en catálogo informativo con CTA de contacto.
-- Redirigir `/shop/`, productos y `/cart/` a `/services/` o `/contact/`.
-- Conservar los pedidos históricos solo en A.
+**Negativas:**
 
-**Pros:** sitio más simple, rápido y barato de mantener.
-**Contras:** se pierde la compra en línea; habría que gestionar pagos por otro medio.
+- Más complejidad y pruebas (checkout, pagos, impuestos).
+- Sin historial de pedidos en B.
+- Los clientes deberán registrarse de nuevo si compran.
 
-### Opción C — Híbrido
+## Reglas
 
-- Mantener unos pocos productos activos (los 18 con precio) y archivar el resto.
-- Usar WooCommerce solo para pagos puntuales.
-- Redirigir productos descontinuados.
-
-## Recomendación
-
-Si la clienta sigue vendiendo sesiones/programas, **Opción A** con WooCommerce actualizado y PayPal Payments. Si el volumen es bajo y la mayoría de servicios son por cotización, **Opción C** reduce complejidad.
-
-## Pendiente
-
-- Confirmar con la clienta si la tienda continúa.
-- Confirmar método de pago preferido (PayPal, tarjeta, transferencia).
-- Confirmar si se necesitan facturas PDF.
+- No migrar pedidos ni clientes.
+- No migrar el PPEC.
+- Probar PayPal en sandbox antes de producción.
+- Mantener precios actuales; cambios de contenido después.

@@ -1,39 +1,64 @@
-# 01 — Inventario del legacy (directorio A)
+# 01 — Inventario del legacy y del workspace
 
 ## Origen y destino
 
 | Campo | Valor |
 |---|---|
 | Origen | `~/Desktop/nutritionandpersonaltraining.com-dockerized` |
-| Destino | `~/Desktop/napt-workspace/napt-legacy` |
+| Destino A | `~/Desktop/napt-workspace/napt-legacy` |
 | Fecha de movimiento | 2026-12-08 |
 | Método | `mv` (preserva `.git`, `vendor`, uploads y permisos) |
-| Rama git | `legacy/frozen` |
+| Rama git A | `legacy/frozen` |
 | Commit de snapshot | `5719812` — “Snapshot legacy NAPT 2026-12-08: plugins y cambios de produccion” |
 | Tag | `legacy-snapshot-2026-12-08` |
 
 ---
 
-## Qué contiene
+## Estructura del workspace
+
+```text
+napt-workspace/
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── docs/
+├── tasks/
+├── scripts/
+├── plugins/                  # ZIPs (IGNORADO por git)
+│   ├── elementor-pro.zip
+│   ├── layerslider.zip
+│   ├── ...                   # 10 premium
+│   └── free/
+│       ├── elementor.zip
+│       ├── woocommerce.zip
+│       └── ...               # 10 free
+├── napt-legacy/              # A (repo git propio, congelado)
+└── napt-next/                # B (Bedrock, scaffolding)
+```
+
+La carpeta `plugins/` está en `.gitignore`: contiene ZIPs premium/free y no debe versionarse. El manifiesto con versiones y hashes está en [`anexos/plugins-descargados.md`](anexos/plugins-descargados.md).
+
+---
+
+## Qué contiene A
 
 ```text
 napt-legacy/
-├── .docker/                  # nginx, php-fpm, compose de servicios y composer
+├── .docker/                  # nginx, php-fpm, compose legacy
 ├── .git/                     # historial y remoto GitLab
-├── .vscode/                  # configuración de editor
-├── composer.json/lock        # dependencias PHP (Bedrock-like con johnpbloch/wordpress)
+├── .vscode/
+├── composer.json/lock
 ├── config/                   # application.php, .env, salts, nginx de producción
-├── db/                       # NUEVO: dumps ordenados y scripts de init
+├── db/
 │   ├── dumps/
 │   │   └── wordpress.napt-2026-12-08.sql
 │   ├── init/.gitkeep
 │   └── README.md
 ├── migrations/               # 4 dumps históricos de 2019
-├── package.json              # scripts de Docker
 ├── public/
-│   ├── app/                  # WordPress core 5.2.1 (ignorado por git)
+│   ├── app/                  # WordPress core 5.2.1
 │   ├── content/
-│   │   ├── languages/        # traducciones
+│   │   ├── languages/
 │   │   ├── plugins/          # 26 plugins
 │   │   ├── themes/           # napt + twenty*
 │   │   └── uploads/          # 299 archivos
@@ -41,10 +66,9 @@ napt-legacy/
 │   ├── index.php
 │   ├── info.php              # phpinfo()
 │   └── wp-config.php
-├── src/                      # código PHP propio (Crayon / Isaac)
-├── vendor/                   # dependencias Composer (ignorado por git)
-├── README.md                 # README original del proyecto
-└── wordpress.napt.sql        # (movido a db/dumps/)
+├── src/                      # código PHP propio
+├── vendor/                   # dependencias Composer
+└── README.md
 ```
 
 ---
@@ -60,7 +84,7 @@ napt-legacy/
 | `vendor` | 15 MB |
 | Dump principal | 3.0 MB |
 | Repo git (pack) | ~64 MB |
-| Total del directorio | ~335 MB |
+| Total A | ~335 MB |
 
 ---
 
@@ -70,7 +94,7 @@ El respaldo tenía cambios de producción sin commitear y dos plugins sin tracke
 
 - Cambios incluidos: `config/nutritionandpersonaltraining.com.conf` (Certbot), `GeoLite2-Country.mmdb`, `log.htm`.
 - Plugins incluidos: `limit-login-attempts-reloaded` 2.25.3 y `wps-limit-login` 1.5.6.
-- Excluidos del commit: el dump (por PII/credenciales) y `.DS_Store`.
+- Excluidos del commit: el dump (PII/credenciales) y `.DS_Store`.
 - El dump queda ignorado por `.gitignore` (`db/dumps/*.sql`).
 
 El remoto sigue siendo `https://izaaksom@gitlab.com/crayonmx/nutritionandpersonaltraining-dockerized.git`. **No se hizo push**; el snapshot es local.
@@ -91,30 +115,59 @@ El remoto sigue siendo `https://izaaksom@gitlab.com/crayonmx/nutritionandpersona
 
 ---
 
+## Plugins descargados
+
+### Premium (GPL Club, 10)
+
+Elementor Pro 4.4.2, LayerSlider 9.0.2, Polylang Pro 3.9.2, Polylang for WooCommerce 2.3, Rank Math SEO PRO 3.0.126, UpdraftPlus 2.26.16.26, PDF Invoices & Packing Slips Professional 2.29.0, Wordfence 9.2.0, WP Mail SMTP Pro 4.10.4, WP Rocket 3.24.3.
+
+### Free (WP.org, 10)
+
+Elementor 4.4.3, Rank Math 1.0.284, PDF Invoices 6.0.1, WooCommerce 11.3.1, WooCommerce PayPal Payments 4.2.3, Hello Elementor 3.5.2, Connect Polylang for Elementor 2.6.0, Complianz 7.5.9, Converter for Media 6.7.5, Query Monitor 4.1.2.
+
+Todos los ZIPs pasaron verificación de integridad. Ver hashes en [`anexos/plugins-descargados.md`](anexos/plugins-descargados.md).
+
+**No instalar Polylang free**: Polylang Pro incluye el core y desactiva el free.
+
+---
+
 ## Qué falta en el respaldo
 
 | Falta | Impacto | Mitigación |
 |---|---|---|
-| `.docker/mariadb` (datos del volumen) | No se puede arrancar la BD sin importar el dump | Importar `db/dumps/...` (el dump sí está completo) |
-| `.docker/logs` | Solo logs de NGINX/PHP | Se recrean al levantar |
-| `.env` de producción real | El `config/.env` local tiene credenciales de desarrollo | Documentar y sustituir en local |
+| `.docker/mariadb` (datos del volumen) | No se puede arrancar la BD sin importar el dump | Importar `db/dumps/...` |
+| `.docker/logs` | Solo logs | Se recrean |
+| `.env` de producción real | El local tiene credenciales de desarrollo | Sustituir en local |
 | `wp-salts.php` de producción | El local tiene salts de desarrollo | Regenerar en B/producción |
-| Medios posteriores a 2017 | No hay uploads 2019–2026 | Verificado: la BD solo referencia 29 adjuntos, todos de 2017 |
+| Medios posteriores a 2017 | No hay uploads 2019–2026 | La BD solo referencia 29 adjuntos, todos de 2017 |
 
 ---
 
 ## Verificaciones de fidelidad
 
 - `public/app/wp-includes/version.php` → `$wp_version = '5.2.1'`.
-- El CSS del tema local y el servido en producción tienen el **mismo SHA-256**: `1948db62…57df` (2,260,247 bytes).
-- `main.js` local y de producción coinciden en tamaño (1,598,504 bytes).
-- Los assets de WooCommerce en vivo reportan `3.6.4`, igual que el plugin local.
-- El dump contiene pedidos hasta 2026-11-14 y logs de WooCommerce de 2026-12-06, consistente con un respaldo reciente.
+- CSS del tema local y producción: mismo SHA-256 `1948db62…57df` (2,260,247 bytes).
+- `main.js` local y producción: 1,598,504 bytes.
+- Assets de WooCommerce en vivo: 3.6.4, igual que el plugin local.
+- El dump contiene pedidos hasta 2026-11-14 y logs de WooCommerce de 2026-12-06.
 
 ---
 
-## Limitaciones de la inspección
+## Docker sin bind mounts
 
-- No se importó el dump (Docker no estaba corriendo y no hay cliente MySQL local). La restauración se validará en T-004.
-- No se compararon byte a byte los PHP de producción (no son públicamente accesibles); la coincidencia se validó con assets públicos y versiones.
-- La BD viva no se consultó directamente; se asume que el dump es de producción por las fechas y los datos.
+A se ejecutará con imágenes construidas desde el código legacy, no con un montaje del host:
+
+- `php-fpm` (amd64/Rosetta por PHP 7.2) con el código en `/var/www/html`.
+- `nginx` con `public/` en `/var/www/html/public`.
+- MariaDB con volumen nombrado.
+- Importación del dump desde el host vía `stdin` (sin bind mount).
+
+Ver [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md).
+
+---
+
+## Limitaciones
+
+- No se importó el dump todavía (Docker no estaba corriendo y no hay cliente MySQL local).
+- No se compararon byte a byte los PHP de producción; se validó con assets públicos y versiones.
+- La BD viva no se consultó directamente; se asume que el dump es de producción por fechas y datos.

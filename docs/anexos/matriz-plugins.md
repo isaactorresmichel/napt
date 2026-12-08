@@ -1,6 +1,41 @@
-# Matriz de plugins del legacy
+# Matriz de plugins
 
-## Activos (19 en `active_plugins`)
+## Stack nuevo aprobado (B)
+
+| Necesidad | Plugin | Versión | Fuente |
+|---|---|---:|---|
+| Page builder | Elementor Pro | 4.4.2 | GPL Club |
+| Base Elementor | Elementor | 4.4.3 | WP.org |
+| Tema | Hello Elementor | 3.5.2 | WP.org |
+| Tema hijo | `hello-elementor-napt` | 0.1.0 | repo |
+| Sliders | LayerSlider | 9.0.2 | GPL Club |
+| Formularios | Elementor Pro Form | (incluido) | — |
+| E-commerce | WooCommerce | 11.3.1 | WP.org |
+| Pagos | WooCommerce PayPal Payments | 4.2.3 | WP.org |
+| Facturas | PDF Invoices & Packing Slips | 6.0.1 | WP.org |
+| Facturas Pro | PDF Invoices & Packing Slips Professional | 2.29.0 | GPL Club |
+| Idiomas | Polylang Pro | 3.9.2 | GPL Club |
+| Idiomas WC | Polylang for WooCommerce | 2.3 | GPL Club |
+| Elementor + Polylang | Connect Polylang for Elementor | 2.6.0 | WP.org |
+| SEO | Rank Math SEO | 1.0.284 | WP.org |
+| SEO Pro | Rank Math SEO PRO | 3.0.126 | GPL Club |
+| SMTP | WP Mail SMTP Pro | 4.10.4 | GPL Club |
+| Seguridad | Wordfence | 9.2.0 | GPL Club |
+| Consentimiento | Complianz | 7.5.9 | WP.org |
+| Caché | WP Rocket | 3.24.3 | GPL Club |
+| Backups | UpdraftPlus | 2.26.16.26 | GPL Club |
+| Imágenes | Converter for Media | 6.7.5 | WP.org |
+| Dev | Query Monitor | 4.1.2 | WP.org |
+
+**No instalar:** Polylang free (Pro incluye core), Fluent Forms, WPBakery, MasterSlider, Nextend, Ninja Forms, WP ERP, Sucuri legacy, los dos limit-login duplicados.
+
+Manifiesto con hashes: [`plugins-descargados.md`](plugins-descargados.md).
+
+---
+
+## Matriz del legacy
+
+### Activos (19 en `active_plugins`)
 
 | Plugin | Versión | Rol en el legacy | Decisión propuesta |
 |---|---:|---|---|
@@ -15,7 +50,7 @@
 | LayerSlider | 6.1.0 | Sliders del home | **Reemplazar** por Elementor |
 | Loco Translate | 2.3.0 | Traducciones | Evaluar; puede usarse en B |
 | Maintenance | 3.6.1 | Modo mantenimiento | Descartar; usar plugin moderno si se necesita |
-| Ninja Forms | 3.4.13 | Formulario de contacto | **Reemplazar** por Fluent Forms |
+| Ninja Forms | 3.4.13 | Formulario de contacto | **Reemplazar** por Elementor Pro Form |
 | Sucuri Scanner | 1.8.21 | Seguridad/auditoría | **Reemplazar** por Wordfence o Sucuri actual |
 | User Role Editor | 4.51.1 | Roles | Evaluar; solo si se necesita |
 | WooCommerce PPEC | 1.6.14 | PayPal Express (obsoleto) | **Reemplazar** por WooCommerce PayPal Payments |
@@ -50,26 +85,13 @@
 - No hay WPBakery ni Elementor en el legacy.
 - Las versiones listadas son las que están en el respaldo; la producción podría diferir en plugins no verificables públicamente.
 
-## Propuesta para B (mínimo)
+## Stack final de B
 
-**Siempre:**
-
-- Elementor Free
-- Hello Elementor + tema hijo
-- Polylang + Connect Polylang for Elementor
-- Fluent Forms
-- WP Mail SMTP (o Easy WP SMTP actualizado)
-- Rank Math o Yoast (fase SEO)
-- Un solo plugin de seguridad (fase staging/producción)
-
-**Si la tienda continúa:**
-
-- WooCommerce
-- WooCommerce PayPal Payments
-- WooCommerce PDF Invoices (si aplica)
+Ver la tabla al inicio de este documento y el manifiesto [`plugins-descargados.md`](plugins-descargados.md).
 
 **Herramientas de desarrollo (no producción):**
 
 - Query Monitor
-- WP-CLI
-- Mailpit (servicio, no plugin)
+- WP-CLI (incluido en la imagen)
+- Mailpit (servicio)
+- Adminer (servicio)

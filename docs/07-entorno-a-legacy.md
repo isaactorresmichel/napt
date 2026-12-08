@@ -1,16 +1,16 @@
 # 07 — Entorno local A (legacy)
 
-**Estado:** pendiente de ejecución (T-004).
-**Objetivo:** levantar el respaldo heredado en local para consultarlo, exportar contenido y comparar contra B. **No se actualiza ni se modifica.**
+**Estado:** compose creado, pendiente de build/up e importación (T-004).
+**Objetivo:** levantar el respaldo heredado en local para consultarlo, exportar contenido y capturar baseline visual. **No se actualiza ni se modifica.**
 
 ---
 
 ## Requisitos
 
-- Docker Desktop **corriendo** (versión instalada: 28.1.1).
+- Docker Desktop **corriendo** (28.1.1 instalado).
 - Apple Silicon (M4) con **Rosetta** habilitado para imágenes amd64.
 - Puertos libres: 8080, 8081, 3307.
-- ~10 GB de espacio libre (hay 81 GB).
+- ~15 GB de espacio libre.
 - `napt-legacy/db/dumps/wordpress.napt-2026-12-08.sql` presente.
 
 ---
@@ -20,12 +20,12 @@
 | Servicio | Host | Contenedor |
 |---|---:|---:|
 | NGINX | 8080 | 80 |
-| phpMyAdmin | 8081 | 80 |
+| Adminer | 8081 | 8080 |
 | MariaDB | 3307 | 3306 |
 
 Dominio local: `napt-legacy.localhost`.
 
-Si el navegador o `curl` no resuelven `*.localhost`, añadir a `/etc/hosts`:
+Si no resuelve, añadir a `/etc/hosts`:
 
 ```text
 127.0.0.1 napt-legacy.localhost
@@ -33,114 +33,108 @@ Si el navegador o `curl` no resuelven `*.localhost`, añadir a `/etc/hosts`:
 
 ---
 
-## Cambios previstos en A
+## Arquitectura sin bind mounts
 
-> A está congelado; estos cambios son solo para poder ejecutarlo localmente y se harán en una rama `local/docker` o en archivos no versionados, sin alterar el snapshot.
-
-### 1. `config/.env` local
-
-```dotenv
-USE_MYSQL=true
-
-DB_NAME="wordpress_napt"
-DB_USER="wp_napt"
-DB_PASSWORD="napt_local_dev"
-DB_HOST="mariadb:3306"
-
-DB_CHARSET="utf8mb4"
-DB_COLLATE="utf8mb4_unicode_ci"
-
-DB_PREFIX=wp_
-WP_ENV=development
-DISABLE_WP_CRON=true
+```text
+Host                         Docker
+────────────────────────────────────────────────────────
+napt-legacy/  ──build──▶  php-fpm (amd64)  /var/www/html
+                       └─  nginx (arm64)   /var/www/html/public
+mariadb:10.11  ──────▶  volumen nombrado napt_legacy_db
+db/dumps/*.sql ──stdin─▶  importación manual
 ```
 
-> El `.env` real no se versiona (ya está en `.gitignore`).
+- **No** se monta el código desde el host.
+- El código se copia a las imágenes en build.
+- La BD usa un volumen nombrado.
+- El dump se importa desde el host vía `stdin`, sin bind mount.
 
-### 2. `.docker/docker-compose-services.yml`
+### Archivos creados
 
-- Fijar `mariadb:10.6` (o `10.11` LTS) con `platform: linux/amd64` si no hay arm64.
-- Añadir:
-  ```yaml
-  environment:
-    MYSQL_ROOT_PASSWORD: root
-    MYSQL_DATABASE: wordpress_napt
-    MYSQL_USER: wp_napt
-    MYSQL_PASSWORD: napt_local_dev
-  ```
-- Volumen nombrado para la BD:
-  ```yaml
-  volumes:
-    - napt_legacy_db:/var/lib/mysql
-  ```
-- Healthcheck:
-  ```yaml
-  healthcheck:
-    test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
-    interval: 5s
-    timeout: 5s
-    retries: 20
-  ```
-- Puertos: `8080:80`, `8081:80`, `3307:3306`.
-- `php-fpm` con `platform: linux/amd64`.
-- Contenedores renombrados a `napt-legacy-*`.
-
-### 3. `.docker/php-fpm/Dockerfile`
-
-- Repos Debian stretch a `archive.debian.org` (la imagen base es EOL).
-- Añadir `gd` (con freetype/jpeg) y `exif`.
-- Desactivar Xdebug por defecto (o dejar un perfil opcional).
-- Mantener `mysqli`, `zip`, `intl`, `xsl`, `bz2`, `imap`, `yaml`.
-
-Ejemplo de extensión gd:
-
-```dockerfile
-RUN apt-get update && apt-get install -y libfreetype6-dev libjpeg62-turbo-dev libpng-dev \
- && docker-php-ext-configure gd --with-freetype-dir=/usr/include/ --with-jpeg-dir=/usr/include/ \
- && docker-php-ext-install gd exif
+```text
+napt-legacy/
+├── .docker/
+│   ├── docker-compose.local.yml
+│   └── local/
+│       ├── php.Dockerfile
+│       ├── nginx.Dockerfile
+│       └── nginx.conf
+└── .dockerignore
 ```
 
-### 4. NGINX local
+Los archivos originales del legacy (`.docker/docker-compose-services.yml`, `Dockerfile`, etc.) se conservan intactos.
 
-- `server_name napt-legacy.localhost;`
-- `root /application/public;`
-- `fastcgi_pass php-fpm:9000;`
-- Bloquear `/dev/` e `/info.php` (aunque sea local).
+El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
 
 ---
 
-## Pasos de arranque
+## Build y arranque
 
 ```bash
 cd ~/Desktop/napt-workspace/napt-legacy
 
-# 1. Levantar servicios
-docker compose -f .docker/docker-compose-services.yml up -d --build
+# 1. Build de imágenes (PHP 7.2 amd64 + NGINX)
+docker compose -f .docker/docker-compose.local.yml build
 
-# 2. Esperar a que MariaDB esté healthy
-docker compose -f .docker/docker-compose-services.yml ps
+# 2. Levantar
+docker compose -f .docker/docker-compose.local.yml up -d
 
-# 3. Importar el dump
-docker compose -f .docker/docker-compose-services.yml exec -T mariadb \
-  mysql -u root -proot wordpress_napt \
-  < db/dumps/wordpress.napt-2026-12-08.sql
-
-# 4. Verificar tablas
-docker compose -f .docker/docker-compose-services.yml exec -T mariadb \
-  mysql -u root -proot -e "SELECT COUNT(*) AS tablas FROM information_schema.tables WHERE table_schema='wordpress_napt';"
-
-# 5. Abrir
-open http://napt-legacy.localhost:8080/
+# 3. Ver estado
+docker compose -f .docker/docker-compose.local.yml ps
 ```
 
-### Notas sobre la importación
+El primer build de PHP 7.2 puede tardar por Rosetta y por el patch de repos Debian EOL.
 
-- El dump **no** incluye `CREATE DATABASE`; la base debe existir (el compose la crea con `MYSQL_DATABASE`).
-- Si se usa `wordpress.napt` con punto, hay que citar el nombre con backticks en los comandos.
-- Si el volumen ya existe y se quiere reimportar desde cero:
-  ```bash
-  docker compose -f .docker/docker-compose-services.yml down -v
-  ```
+---
+
+## Importación del dump
+
+El dump no está dentro de la imagen (`.dockerignore` excluye `db/`). Se importa desde el host:
+
+```bash
+docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
+  mysql -u root -proot wordpress_napt \
+  < db/dumps/wordpress.napt-2026-12-08.sql
+```
+
+Verificar:
+
+```bash
+docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
+  mysql -u root -proot -N -e \
+  "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='wordpress_napt';"
+```
+
+Debe devolver **93**.
+
+Si hay que reimportar desde cero:
+
+```bash
+docker compose -f .docker/docker-compose.local.yml down -v
+docker compose -f .docker/docker-compose.local.yml up -d
+# repetir importación
+```
+
+---
+
+## Variables de entorno
+
+El compose pasa las variables al contenedor PHP:
+
+```yaml
+USE_MYSQL: "true"
+DB_NAME: wordpress_napt
+DB_USER: wp_napt
+DB_PASSWORD: napt_local_dev
+DB_HOST: mariadb:3306
+DB_CHARSET: utf8mb4
+DB_COLLATE: utf8mb4_unicode_ci
+DB_PREFIX: wp_
+WP_ENV: development
+DISABLE_WP_CRON: "true"
+```
+
+`config/application.php` calcula `WP_HOME`/`WP_SITEURL` con `SERVER_NAME` y `SERVER_PORT`. NGINX fuerza `SERVER_PORT 8080` para que las URLs incluyan el puerto correcto.
 
 ---
 
@@ -152,51 +146,60 @@ open http://napt-legacy.localhost:8080/
 
 Verificar manualmente:
 
-- [ ] Home `200` y se ve el tema `napt`.
-- [ ] `/es/` `200` y contenido en español.
+- [ ] Home EN `200` y tema `napt`.
+- [ ] `/es/` `200`.
 - [ ] `/app/wp-login.php` carga.
-- [ ] Login con un usuario de prueba.
+- [ ] Login con usuario de prueba.
 - [ ] `/shop/` y un producto `200`.
-- [ ] Imágenes de 2017 cargan (29 adjuntos).
+- [ ] Las 29 imágenes de 2017 cargan.
 - [ ] Menús EN/ES.
 - [ ] Formulario de contacto (sin enviar correo real).
-- [ ] Logs sin errores fatales:
-  ```bash
-  docker compose -f .docker/docker-compose-services.yml logs --tail=100 php-fpm
-  ```
+- [ ] Logs sin errores fatales.
 
 ---
 
-## Problemas esperados y soluciones
+## Baseline visual 1:1
+
+Con A corriendo, capturar screenshots de:
+
+- Home EN/ES, About, Services, Videos, Contact, Terms, Blog.
+- Shop, producto, carrito, checkout, mi cuenta.
+- Breakpoints 1440, 1024, 768, 390.
+
+Guardar en `docs/visual-baseline/` (o fuera de git si pesa demasiado) y usar como referencia para B. Ver [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
+
+---
+
+## Problemas esperados
 
 | Problema | Causa | Solución |
 |---|---|---|
-| `exec format error` o lentitud extrema | Imagen amd64 en M4 | Habilitar Rosetta en Docker Desktop; `platform: linux/amd64` |
-| `apt-get update` falla | Debian stretch EOL | Cambiar `sources.list` a `archive.debian.org` |
-| `Call to undefined function imagecreate()` | Falta gd | Añadir gd al Dockerfile |
-| `Error establishing a database connection` | `DB_HOST=localhost` | Usar `mariadb:3306` |
-| `Access denied for user 'wp.napt'` | Usuario no creado | Crear usuario/base o usar root |
-| URLs a `dev.nutritionanpersonaltraining.com` | `siteurl`/`home` en BD | Las constantes los sobrescriben; si WP-CLI falla, actualizar opciones al host local |
-| Página en blanco | PHP 7.2 + plugins antiguos | Revisar logs; no actualizar, es esperado en partes del legacy |
-| `The server requested authentication method unknown` | Cliente MariaDB viejo | Usar la versión de MariaDB acordada; evitar MySQL 8 |
+| `exec format error` o lentitud | PHP 7.2 amd64 en M4 | Habilitar Rosetta; `platform: linux/amd64` |
+| `apt-get update` falla | Debian EOL | El Dockerfile ya apunta a `archive.debian.org`; revisar si el base usa otra ruta |
+| `imagecreate()` undefined | Falta gd | Ya incluido en `php.Dockerfile` |
+| `Error establishing DB connection` | Host/puerto | `DB_HOST=mariadb:3306`; revisar healthcheck |
+| URLs sin `:8080` | `SERVER_PORT` | Ya forzado en `nginx.conf` |
+| `Access denied` | Usuario/DB | Revisar `MYSQL_*` y variables del compose |
+| Página en blanco | PHP 7.2 + plugin viejo | Revisar logs; es esperado en partes del legacy |
 
 ---
 
-## Seguridad del entorno A
+## Seguridad
 
-- Solo escuchar en `127.0.0.1` (Docker Desktop ya lo hace por defecto, pero verificar).
-- Bloquear `/dev/` e `/info.php` en NGINX local.
-- No exponer A a Internet ni a la red local.
+- A solo en localhost; no exponer a Internet.
+- `/dev/` e `/info.php` bloqueados en NGINX local (404).
 - No reutilizar credenciales del dump.
+- No commitear `db/dumps`.
 
 ---
 
 ## Criterios de aceptación
 
-- [ ] MariaDB healthy y 93 tablas importadas.
+- [ ] Build de PHP 7.2 y NGINX sin errores.
+- [ ] MariaDB healthy.
+- [ ] 93 tablas importadas.
 - [ ] Home EN/ES responde 200.
 - [ ] Admin accesible.
 - [ ] 29 adjuntos cargan.
-- [ ] Smoke test sin errores críticos.
-- [ ] Snapshot post-importación generado con `scripts/db-export.sh legacy`.
-- [ ] Documentado cualquier ajuste realizado.
+- [ ] Baseline visual capturado.
+- [ ] Snapshot post-importación con `scripts/db-export.sh legacy`.

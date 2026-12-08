@@ -1,66 +1,81 @@
-# 06 — Plan de migración a Elementor
+# 06 — Plan de migración a Elementor Pro
 
 ## Principio
 
-La migración es **reconstrucción asistida**, no conversión automática:
+La migración es **reconstrucción asistida con paridad visual 1:1**, no conversión automática:
 
 - No hay shortcodes de WPBakery en la BD.
 - El contenido está en HTML de Gutenberg/HTML clásico.
-- Los sliders son LayerSlider/MasterSlider, que no se migran.
-- Elementor Free no puede importar HTML y convertirlo en widgets; se reconstruye con widgets nativos.
+- Los sliders son LayerSlider/MasterSlider; **LayerSlider se conserva** para el 1:1.
+- Elementor Pro se usa para el contenido de las páginas y los formularios.
+- El header/footer, blog, videos y WooCommerce se portan al **tema hijo**, no a Theme Builder.
 
-La estrategia es extraer el copy y los medios del legacy, reconstruir cada página en Elementor con un sistema de diseño común, y validar contra el sitio viejo.
+La fuente de verdad visual es el tema legacy:
 
----
-
-## Limitaciones de Elementor Free y mitigaciones
-
-| Necesidad | Elementor Free | Mitigación |
-|---|---|---|
-| Header/footer | ❌ Theme Builder es Pro | Tema hijo de Hello Elementor con header/footer PHP/CSS, o plugin gratuito “Elementor Header & Footer Builder” |
-| Formularios | ❌ Form widget es Pro | Fluent Forms Free (recomendado) o Contact Form 7 / WPForms Lite |
-| WooCommerce | ❌ Builder es Pro | Plantillas por defecto de WooCommerce + CSS del tema hijo |
-| Popups | ❌ | No se usan; si se necesitan, plugin gratuito específico |
-| CSS por widget | ❌ | CSS global en el tema hijo |
-| Contenido dinámico | ❌ | El sitio es estático; se escribe en cada página |
-| Slides | ❌ | Image Carousel de Elementor Free o carrusel propio |
-| Traducir plantillas | ❌ (requiere Pro) | No se usa Theme Builder; se traducen páginas con Polylang + connector |
-
-**Decisión:** aceptar Elementor Free con estas mitigaciones. Ver ADR-002.
+```text
+public/content/themes/napt/src/scss/
+├── common/_variables.scss
+├── common/_global.scss
+├── layouts/_header.scss
+├── layouts/_footer.scss
+├── layouts/_frontpage.scss
+├── layouts/_pages.scss
+├── layouts/_woocommerce.scss
+├── components/_forms.scss
+└── components/_buttons.scss
+```
 
 ---
 
-## Sistema de diseño (B)
+## Arquitectura de B
 
-Antes de migrar páginas, definir en Elementor Site Settings:
+| Capa | Herramienta |
+|---|---|
+| Header/footer | Tema hijo `hello-elementor-napt` (PHP + SCSS portado) |
+| Blog, videos, WooCommerce | Plantillas del tema hijo, portadas del legacy |
+| Contenido de páginas | Elementor Pro (contenedores + widgets + CSS) |
+| Formularios | Elementor Pro Form + CSS |
+| Sliders | LayerSlider 9.0.2 |
+| Idiomas | Polylang Pro + Polylang for WooCommerce + Connect Polylang for Elementor |
+| Estilos globales | SCSS del tema hijo + kit de Elementor alineado al legacy |
 
-- **Colores globales:** primario (rojo `#de3e3e` del legacy), texto, fondo, grises, enlaces.
-- **Tipografías:** una sans para texto y una display para títulos (las del legacy son Helvetica/Arial; se puede mantener o mejorar).
-- **Escala tipográfica:** H1–H6, párrafo, botones.
-- **Espaciados:** contenedores de 1200 px, padding consistente.
-- **Botones:** primario/secundario, tamaños y estados.
-- **Header/footer:** construidos en el tema hijo (o Header & Footer Builder).
-- **Componentes reutilizables:** hero, tarjetas de servicio, CTA, testimonial, lista de precios.
+**No se usa Elementor Theme Builder** para header/footer/plantillas globales. Razones en [ADR-005](adr/005-tema-hijo-vs-theme-builder.md).
 
 ---
 
-## Inventario y olas de migración
+## Sistema de diseño
+
+Extraer del legacy y fijar en el tema hijo + Elementor:
+
+- **Colores:** rojo `#de3e3e`, gris `#56585b`, gris claro `#aaafb3`, blanco, negro.
+- **Tipografías:** las del legacy (Helvetica/Arial) o la misma familia disponible.
+- **Anchos:** contenedor de 1200 px, gutters de Bootstrap 3.
+- **Botones:** tamaños, padding y hover del legacy.
+- **Formularios:** inputs con solo borde inferior, labels arriba, botón rojo.
+- **Breakpoints:** 1440, 1200, 992, 768, 480 (los del legacy).
+- **Imágenes:** mismas fotos de 2017, optimizadas a WebP/AVIF sin cambiar el encuadre.
+
+---
+
+## Inventario y olas
 
 ### Ola 0 — Base
 
-1. Crear B limpio (T-006) e instalar WordPress + Elementor (T-007).
-2. Instalar Elementor Free, Hello Elementor, tema hijo, Polylang + connector, Fluent Forms.
-3. Configurar kit de diseño y header/footer.
-4. Crear páginas esqueleto EN/ES.
+1. B limpio (T-006) e instalación (T-007).
+2. Tema hijo con header/footer y SCSS base.
+3. Polylang EN/ES, menús, Elementor Pro, LayerSlider, WooCommerce.
+4. Página esqueleto y kit de diseño.
+5. Baseline visual de A (T-009).
 
 ### Ola 1 — Piloto
 
 - **Home EN** (`/`) y **Home ES** (`/es/`).
-- Reconstruir hero, servicios, sliders (como carrusel), CTA y footer.
-- Validar con la clienta: diseño, copy, tono, imágenes.
-- Medir performance y ajustar el sistema de diseño.
+- Hero con LayerSlider.
+- Secciones de servicios, CTA y footer.
+- Comparación 1:1 y aprobación de la clienta.
+- Ajustar el sistema de diseño antes de escalar.
 
-### Ola 2 — Páginas corporativas
+### Ola 2 — Corporativas
 
 | EN | ES |
 |---|---|
@@ -73,75 +88,72 @@ Antes de migrar páginas, definir en Elementor Site Settings:
 
 ### Ola 3 — Tienda
 
-- Productos EN/ES (33).
-- Shop, cart, checkout, my account.
-- Configurar WooCommerce y PayPal (sandbox primero).
-- Si la tienda no continúa, archivar productos y redirigir `/shop/` a servicios.
+- 33 productos EN/ES con precios actuales.
+- Shop, producto, carrito, checkout, mi cuenta.
+- Plantillas Woo del tema hijo para 1:1.
+- PayPal sandbox y luego live.
+- Sin pedidos históricos.
 
 ### Ola 4 — Cierre
 
 - Redirects 301.
-- SEO: títulos, metas, sitemap, robots, Search Console.
-- QA final y performance.
-
----
-
-## Extracción de contenido
-
-Para no reescribir:
-
-1. Exportar de la BD los `post_content` de las 21 páginas y 2 posts.
-2. Convertir HTML a Markdown o HTML limpio (sin shortcodes ni estilos inline).
-3. Inventariar imágenes usadas por página (postmeta, sliders, contenido).
-4. Preparar un documento por página con: título, copy, imágenes, CTAs, metadatos SEO.
-5. Reconstruir en Elementor usando ese documento como fuente.
-
-Se puede usar WP-CLI en A para exportar:
-
-```bash
-wp post list --post_type=page --fields=ID,post_title,post_name --format=table
-wp post get 15 --field=post_content > home-en.html
-```
-
----
-
-## Medios
-
-- Copiar solo las imágenes usadas (29 adjuntos + imágenes de sliders).
-- Optimizar a WebP/AVIF y tamaños responsive.
-- Mantener `alt`, `title` y `caption` cuando existan.
-- Renombrar archivos con nombres descriptivos (los actuales tienen nombres como `IMG_0049-compressed.jpg`).
-- No copiar `uploads/sucuri`, `wc-logs`, `wpo_wcpdf`, GeoIP ni cachés.
+- SEO (Rank Math), sitemap, robots, Search Console.
+- QA visual y funcional.
+- Performance (WP Rocket).
 
 ---
 
 ## Formularios
 
-- Recrear el formulario de contacto con Fluent Forms.
-- Campos: nombre, email, teléfono (opcional), mensaje, consentimiento.
-- Configurar SMTP (WP Mail SMTP o Easy WP SMTP) y Mailpit en local.
-- No importar los 91 envíos históricos a B; se conservan en A como archivo.
-- Definir antispam (honeypot/recaptcha) sin depender de Elementor Pro.
+- Recrear los 2 formularios con **Elementor Pro Form**.
+- Campos: Nombre, Correo, Mensaje, Enviar.
+- Labels ES corregidos; EN se mantiene.
+- Estilo 1:1: labels arriba, inputs con borde inferior, botón rojo.
+- Sin importar los 91 envíos históricos.
+- Antispam: honeypot/reCAPTCHA de Elementor Pro.
+- Prueba con Mailpit en local y Resend/SMTP en staging.
+
+---
+
+## Sliders
+
+1. En A, exportar los 2 sliders de LayerSlider.
+2. En B, instalar **LayerSlider 9.0.2** e importar.
+3. Verificar imágenes, textos, tiempos, parallax y responsive.
+4. Si el formato 6.1 → 9.0 no es compatible, reconstruir con los mismos assets.
+5. Insertar en Elementor con shortcode/widget.
+
+---
+
+## Medios
+
+- Copiar solo los medios usados (29 adjuntos + imágenes de sliders).
+- Optimizar a WebP/AVIF; mantener `alt`, `title`, `caption`.
+- Renombrar archivos con nombres descriptivos.
+- No copiar `uploads/sucuri`, `wc-logs`, `wpo_wcpdf`, GeoIP ni cachés.
 
 ---
 
 ## Multilenguaje
 
-- Polylang Free con EN por defecto oculto y ES en `/es/`.
-- Connect Polylang for Elementor (gratuito) para traducir páginas de Elementor.
+- Polylang Pro con EN default oculto y ES en `/es/`.
+- Connect Polylang for Elementor para páginas de Elementor.
 - Menús y widgets por idioma.
-- Slugs traducidos: mantener los del legacy para minimizar redirects (ver [`09-mapa-urls-y-redirects.md`](09-mapa-urls-y-redirects.md)).
-- El switcher de idioma se implementa con el widget del connector o un shortcode en el header.
+- Slugs actuales traducidos (ver [`09-mapa-urls-y-redirects.md`](09-mapa-urls-y-redirects.md)).
+- Productos traducidos con Polylang for WooCommerce.
 
 ---
 
-## SEO y redirects
+## Paridad visual 1:1
 
-- Mantener slugs actuales cuando sea posible.
-- Redirigir `/app/*` y `/content/*` si cambia la estructura de B (en Bedrock el core no se expone).
-- Redirigir productos descontinuados a `/services/` o `/shop/`.
-- Generar `sitemap.xml`, `robots.txt` y verificar en Search Console.
-- Conservar títulos y descripciones; mejorar los que sean genéricos.
+- Baseline de A en 1440/1024/768/390 para todas las páginas.
+- Captura de B en los mismos breakpoints.
+- Comparación con Playwright + pixelmatch y revisión manual.
+- Tolerancia: sin diferencias visibles en layout, tipografía, colores e imágenes.
+- Diferencias inevitables (render de fuentes, subpíxeles) se documentan.
+- Cualquier cambio de diseño requiere aprobación; no se rediseña.
+
+Ver [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md).
 
 ---
 
@@ -149,24 +161,39 @@ wp post get 15 --field=post_content > home-en.html
 
 - [ ] Copy completo y aprobado.
 - [ ] Imágenes con alt y sin enlaces roscos.
-- [ ] Responsive (móvil, tablet, desktop).
-- [ ] Enlaces internos y externos.
-- [ ] Formularios envían y llegan a Mailpit/SMTP.
+- [ ] Responsive en 4 breakpoints.
+- [ ] Enlaces internos/externos.
+- [ ] Formulario envía y llega a Mailpit/Resend.
 - [ ] Idioma EN/ES y switcher.
 - [ ] Metadatos SEO.
-- [ ] Performance (LCP, CLS, peso de página).
-- [ ] Accesibilidad básica (contraste, foco, navegación con teclado).
+- [ ] Performance (LCP, CLS, peso).
+- [ ] Accesibilidad básica.
+- [ ] Comparación visual 1:1.
 
 ---
 
 ## Estimación de esfuerzo (referencia)
 
-| Ola | Páginas | Esfuerzo aproximado |
+| Ola | Páginas | Esfuerzo |
 |---|---:|---:|
-| 0 — Base | — | 1–2 días |
-| 1 — Piloto Home | 2 | 2–3 días |
-| 2 — Corporativas | 12 | 4–6 días |
-| 3 — Tienda | 33 productos + 8 páginas | 4–7 días |
-| 4 — SEO/QA/redirects | — | 2–3 días |
+| 0 — Base | — | 2–3 días |
+| 1 — Piloto Home | 2 | 3–5 días |
+| 2 — Corporativas | 12 | 6–9 días |
+| 3 — Tienda | 33 productos + 8 páginas | 6–10 días |
+| 4 — SEO/QA/redirects | — | 3–4 días |
 
-Son estimaciones de desarrollo; no incluyen tiempos de aprobación del cliente ni creación de contenido nuevo.
+La paridad 1:1 aumenta el esfuerzo frente a un rediseño. No incluye tiempos de aprobación ni creación de contenido nuevo.
+
+---
+
+## Riesgos
+
+| Riesgo | Mitigación |
+|---|---|
+| El SCSS legacy incluye Bootstrap 3 y choca con Elementor | Scopear/limpiar; cargar solo lo necesario |
+| Elementor cambia markup/CSS | Comparación visual y CSS en tema hijo |
+| WooCommerce actualiza plantillas | Portar solo lo mínimo; hooks/CSS; revisar en updates |
+| LayerSlider 6.1 → 9.0 incompatible | Reconstruir sliders con los mismos assets |
+| Polylang + Elementor | Connector gratuito; probar páginas y productos |
+| GPL Club sin updates oficiales | Actualización mensual en staging, backup y rollback |
+| 1:1 imposible en algún detalle | Documentar y aprobar desviación |

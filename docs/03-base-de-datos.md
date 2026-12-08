@@ -19,6 +19,37 @@ El listado completo de tablas y filas está en [`anexos/esquema-bd.md`](anexos/e
 
 ---
 
+## Decisiones de migración de datos
+
+| Dato | Decisión |
+|---|---|
+| Productos | **Migrar los 33** (EN/ES) con precios, moneda y stock actuales |
+| Pedidos | **Archivar** en A; no se migran a B |
+| Clientes | **Archivar**; B solo crea cuentas de staff |
+| Comentarios | No migrar (son notas de WooCommerce/desarrollo) |
+| Envíos Ninja Forms | No migrar (PII) |
+| WP ERP / CRM | No migrar |
+| Tablas huérfanas | No migrar |
+| EWWW / cachés / sesiones | No migrar |
+
+### Configuración de WooCommerce a conservar
+
+| Opción | Valor legacy |
+|---|---|
+| Moneda | USD |
+| País base | Canadá (AB) |
+| Precios incluyen impuesto | No |
+| Impuesto | GST 5% |
+| Cálculo de impuesto | Base |
+| Guest checkout | Sí |
+| Registro en checkout | Sí |
+| Registro en Mi cuenta | No |
+| Envío | Todos los países (servicios, sin envío físico) |
+
+Los precios y el contenido se mantienen; las actualizaciones de contenido se harán después.
+
+---
+
 ## Volumen por área
 
 | Área | Datos |
@@ -58,7 +89,7 @@ El listado completo de tablas y filas está en [`anexos/esquema-bd.md`](anexos/e
 | 20 | `wendy dawnporter` | Customer | El login contiene un espacio |
 | 21 | `karennielsen` | Customer | |
 
-> Los hashes de contraseña están en formato phpass (`$P$`) y bcrypt (`$2y$`). **No se migran** a B; las cuentas se recrean o se resetean.
+> Los hashes de contraseña están en formato phpass (`$P$`) y bcrypt (`$2y$`). **No se migran** a B: los clientes se archivan y solo se recrean cuentas de staff.
 
 ---
 
@@ -106,7 +137,8 @@ El listado completo de tablas y filas está en [`anexos/esquema-bd.md`](anexos/e
 - **Países de facturación:** CA 19, MX 12, US 5, sin dato 35, vacío 1.
 - **Moneda:** USD.
 - **País de tienda:** Canadá (AB).
-- **Impuestos:** `woocommerce_calc_taxes = yes`.
+- **Impuestos:** GST 5%, precios sin impuesto incluido.
+- **Migración:** los pedidos **no se migran**; quedan archivados en A y en el dump.
 
 ---
 

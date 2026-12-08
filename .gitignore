@@ -15,6 +15,15 @@ wp-salts.php
 *.sql.gz
 *.dump
 
+# Plugins y temas descargados (premium/free)
+# No se versionan: se reconstruyen desde el manifiesto de docs/anexos/plugins-descargados.md
+/plugins/
+*.zip
+*.rar
+
+# Artefactos privados
+/private/
+
 # Repos anidados (cada uno tiene su propio .git)
 /napt-legacy/
 /napt-next/

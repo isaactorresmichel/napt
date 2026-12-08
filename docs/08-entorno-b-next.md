@@ -1,62 +1,66 @@
 # 08 — Entorno local B (next)
 
-**Estado:** pendiente y **bloqueado por la decisión de plugins**.
-**Objetivo:** crear un WordPress moderno tipo Bedrock con Elementor Free, vacío de contenido, listo para la migración.
+**Estado:** scaffold Bedrock y compose creados; pendiente de build/up e instalación (T-006/T-007).
+**Objetivo:** WordPress moderno, Bedrock, Elementor Pro y tema hijo, sin contenido, listo para la migración 1:1.
 
 ---
 
-## Stack propuesto
+## Stack
 
-| Componente | Versión / decisión | Notas |
-|---|---|---|
-| CMS | WordPress última estable, fijada en `composer.lock` | Bedrock |
-| PHP | `8.4-fpm` (arm64 nativo) | Evaluar 8.5 después |
-| Servidor | NGINX alpine | |
-| Base de datos | MariaDB 11.4 LTS | Volumen nombrado |
-| Composer | 2.8 | `composer.lock` versionado |
-| WP-CLI | Servicio dedicado | |
-| Mail | Mailpit | Captura de correos |
-| DB UI | Adminer | Alternativa ligera a phpMyAdmin |
-| Node | 22 LTS | Solo si el tema hijo usa SCSS/JS |
-| Tema | Hello Elementor + tema hijo `hello-elementor-napt` | |
-| Page builder | Elementor Free | |
-| Multilenguaje | Polylang Free + Connect Polylang for Elementor | |
-| Formularios | Fluent Forms Free (recomendado) | Pendiente de confirmar |
-| E-commerce | WooCommerce (si se confirma) | Pendiente |
-| SEO | Rank Math o Yoast | Fase posterior |
-| Seguridad | Wordfence o Sucuri | Fase staging/producción |
-
-> Las versiones exactas se fijan al crear el proyecto; no usar `latest` en producción.
+| Componente | Versión / decisión |
+|---|---|
+| CMS | WordPress 7.1.5 (Bedrock) |
+| PHP | 8.4-fpm (arm64 nativo) |
+| Servidor | NGINX 1.27 alpine |
+| Base de datos | MariaDB 11.4 LTS |
+| Composer | 2.x (build) |
+| WP-CLI | Incluido en la imagen PHP |
+| Tema | Hello Elementor 3.5.2 + `hello-elementor-napt` |
+| Page builder | Elementor 4.4.3 + Elementor Pro 4.4.2 |
+| Sliders | LayerSlider 9.0.2 |
+| Forms | Elementor Pro Form |
+| E-commerce | WooCommerce 11.3.1 + WooCommerce PayPal Payments 4.2.3 |
+| Facturas | PDF Invoices & Packing Slips 6.0.1 + Professional 2.29.0 |
+| Idiomas | Polylang Pro 3.9.2 + Polylang for WooCommerce 2.3 + Connect Polylang 2.6.0 |
+| SEO | Rank Math 1.0.284 + PRO 3.0.126 |
+| SMTP | WP Mail SMTP Pro 4.10.4 (Resend) |
+| Seguridad | Wordfence 9.2.0 |
+| Consentimiento | Complianz 7.5.9 |
+| Caché | WP Rocket 3.24.3 |
+| Backups | UpdraftPlus 2.26.16.26 |
+| Imágenes | Converter for Media 6.7.5 |
+| Dev | Query Monitor 4.1.2 |
 
 ---
 
-## Estructura propuesta
+## Estructura
 
 ```text
 napt-next/
 ├── composer.json
-├── composer.lock
 ├── config/
 │   ├── application.php
 │   └── environments/
 │       ├── development.php
 │       ├── staging.php
 │       └── production.php
+├── docker/
+│   ├── app/Dockerfile          # stages: builder, php, nginx
+│   └── nginx/default.conf
 ├── web/
 │   ├── index.php
-│   ├── wp/                      # core vía Composer (gitignored)
+│   ├── wp-config.php
+│   ├── wp/                     # generado por Composer (gitignored)
 │   └── app/
+│       ├── plugins/            # 20 plugins de los ZIPs (gitignored)
 │       ├── themes/
-│       │   └── hello-elementor-napt/
-│       ├── plugins/             # vía Composer (gitignored)
+│       │   ├── hello-elementor/        # gitignored
+│       │   └── hello-elementor-napt/   # tema hijo versionado
 │       ├── mu-plugins/
-│       └── uploads/             # bind mount en desarrollo
-├── docker/
-│   ├── nginx/default.conf
-│   ├── php/Dockerfile
-│   └── mariadb/init/01-database.sql
+│       └── uploads/            # volumen nombrado
 ├── docker-compose.yml
-├── .env.example
+├── .env / .env.example
+├── .dockerignore
 ├── Makefile
 └── README.md
 ```
@@ -70,154 +74,189 @@ napt-next/
 | NGINX | 8090 | 80 |
 | Adminer | 8091 | 8080 |
 | MariaDB | 3308 | 3306 |
-| Mailpit (SMTP) | 1025 | 1025 |
-| Mailpit (UI) | 8025 | 8025 |
+| Mailpit SMTP | 1025 | 1025 |
+| Mailpit UI | 8025 | 8025 |
 
 Dominio local: `napt-next.localhost`.
 
 ---
 
-## Plugins iniciales (propuesta, pendiente de decisión)
+## Sin bind mounts
 
-### Núcleo
+- El código se copia a las imágenes en build.
+- `web/wp` y `vendor` se generan con Composer en el stage `builder`.
+- `web/app/plugins` y `web/app/themes/hello-elementor` vienen de los ZIPs y se incluyen en la imagen.
+- `web/app/uploads` es un volumen nombrado.
+- Cambios de código requieren rebuild: `make build && make up`.
 
-- `wpackagist-plugin/elementor`
-- `wpackagist-plugin/hello-elementor`
-- `wpackagist-plugin/polylang`
-- `wpackagist-plugin/connect-polylang-elementor`
-- `wpackagist-plugin/fluentform` (o `contact-form-7` / `wpforms-lite`)
+Detalle en [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md).
 
-### Si la tienda continúa
-
-- `wpackagist-plugin/woocommerce`
-- `wpackagist-plugin/woocommerce-paypal-payments` (reemplazo de PPEC)
-- `wpackagist-plugin/woocommerce-pdf-invoices-packing-slips` (si se necesitan facturas)
-
-### Operación (fase staging/producción)
-
-- SMTP: `wp-mail-smtp` o `easy-wp-smtp`.
-- SEO: `seo-by-rank-math` o `wordpress-seo`.
-- Seguridad: `wordfence` o `sucuri-scanner` (solo uno).
-- Backups: `updraftplus`.
-- Cache: según hosting (no instalar en local por ahora).
-
-### Descartados explícitamente
-
-- WPBakery / js_composer.
-- LayerSlider, MasterSlider, Nextend Smart Slider.
-- Ninja Forms.
-- WP ERP / CRM.
-- Los dos plugins duplicados de limit-login (`limit-login-attempts-reloaded` y `wps-limit-login`).
-- Sucuri legacy (se evalúa uno moderno).
+El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
 
 ---
 
-## Pasos de creación
-
-### 1. Scaffolding Bedrock
+## Build y arranque
 
 ```bash
-cd ~/Desktop/napt-workspace
-composer create-project roots/bedrock napt-next
+cd ~/Desktop/napt-workspace/napt-next
+
+cp .env.example .env
+# Ajustar DB_* y salts en .env
+
+make build
+make up
+make ps
 ```
 
-> Requiere Composer local o usar el contenedor `composer`.
-
-### 2. Docker
-
-- `docker/php/Dockerfile` con PHP 8.4 y extensiones: `mysqli`, `pdo_mysql`, `gd`, `intl`, `zip`, `exif`, `opcache`, `bcmath`.
-- `docker/nginx/default.conf` con root `/application/web` y `try_files`.
-- `docker-compose.yml` con:
-  - `mariadb:11.4` (healthcheck)
-  - `php-fpm` (build)
-  - `nginx` (8090)
-  - `wp-cli`
-  - `adminer` (8091)
-  - `mailpit` (1025/8025)
-- Volumen nombrado para la BD y bind mount para `web/app/uploads`.
-
-### 3. `.env`
-
-```dotenv
-WP_ENV=development
-WP_HOME=http://napt-next.localhost:8090
-WP_SITEURL=${WP_HOME}/wp
-
-DB_NAME=napt_next
-DB_USER=napt_next
-DB_PASSWORD=napt_next_dev
-DB_HOST=mariadb
-
-AUTH_KEY=...
-SECURE_AUTH_KEY=...
-# ... salts generados
-```
-
-### 4. Instalación
+La primera build resuelve dependencias de Composer. Bedrock no trae `composer.lock`; después del primer build:
 
 ```bash
-docker compose up -d --build
-docker compose exec wp-cli wp core install \
+docker compose exec php-fpm cat /var/www/html/composer.lock > composer.lock
+```
+
+Luego rebuild para usar el lock versionado.
+
+---
+
+## Instalación de WordPress
+
+```bash
+docker compose exec php-fpm wp core install \
+  --path=/var/www/html/web/wp \
   --url=http://napt-next.localhost:8090 \
   --title="Nutrition & Personal Training" \
   --admin_user=admin \
   --admin_email=dev@example.com \
-  --admin_password='***' \
-  --skip-email=true
+  --admin_password='CAMBIAR_ESTA_CLAVE' \
+  --skip-email \
+  --allow-root
 ```
-
-### 5. Plugins y tema
-
-```bash
-docker compose exec wp-cli wp plugin install elementor hello-elementor polylang connect-polylang-elementor fluentform --activate
-docker compose exec wp-cli wp theme activate hello-elementor
-```
-
-El tema hijo se versiona en `web/app/themes/hello-elementor-napt`.
-
-### 6. Configuración
-
-- **Permalinks:** `/%postname%/`.
-- **Zona horaria:** America/Edmonton (o la de la clienta).
-- **Idioma:** EN (Canadá) por defecto.
-- **Elementor:** desactivar colores/fuentes por defecto, crear kit global, habilitar contenedores.
-- **Polylang:** EN default oculto, ES en `/es/`; menús vacíos.
-- **Fluent Forms:** formulario de contacto de prueba.
-- **WooCommerce (si aplica):** USD, Canadá, pagos sandbox, sin productos.
-- **Páginas esqueleto:** Home/Inicio, About/Nosotros, Services/Servicios, Contact/Contacto, Blog, Terms/Términos.
 
 ---
 
-## Smoke test de B
+## Activación de tema y plugins
 
-- [ ] `http://napt-next.localhost:8090/` → 200.
-- [ ] `/wp/wp-admin/` → login.
-- [ ] Editor de Elementor abre y guarda una página de prueba.
-- [ ] `/es/` funciona y el switcher cambia de idioma.
-- [ ] Formulario de Fluent Forms envía a Mailpit (`http://localhost:8025`).
-- [ ] `wp plugin list` y `wp theme list` sin errores.
-- [ ] `composer install` reproducible.
-- [ ] Logs sin errores fatales.
+```bash
+# Tema
+docker compose exec php-fpm wp theme activate hello-elementor-napt --allow-root
+
+# Elementor
+docker compose exec php-fpm wp plugin activate elementor elementor-pro --allow-root
+
+# Idiomas (NO activar polylang free)
+docker compose exec php-fpm wp plugin activate polylang-pro polylang-wc --allow-root
+
+# Tienda
+docker compose exec php-fpm wp plugin activate woocommerce woocommerce-paypal-payments --allow-root
+docker compose exec php-fpm wp plugin activate woocommerce-pdf-invoices-packing-slips woocommerce-pdf-ips-pro --allow-root
+
+# SEO / SMTP / seguridad / caché / backups
+docker compose exec php-fpm wp plugin activate seo-by-rank-math seo-by-rank-math-pro --allow-root
+docker compose exec php-fpm wp plugin activate wp-mail-smtp-pro wordfence wp-rocket updraftplus --allow-root
+
+# Consentimiento y connector de Polylang
+docker compose exec php-fpm wp plugin activate complianz-gdpr connect-polylang-elementor --allow-root
+```
+
+> **Polylang Pro incluye el core de Polylang**. No instalar ni activar el plugin free.
+>
+> **Wordfence**: si no hay license key, funciona como free; no asumir Threat Feed premium.
+
+---
+
+## Configuración inicial
+
+### WordPress
+
+- Permalinks: `/%postname%/`.
+- Zona horaria: America/Edmonton.
+- Idioma: English (Canada).
+- `WP_DEBUG`: true en development (Bedrock ya lo define).
+
+### Polylang
+
+- EN por defecto, oculto en URL.
+- ES en `/es/`.
+- Menús: Primary, Footer, Social.
+- Traducir páginas, posts, productos y categorías.
+- Connect Polylang for Elementor activo.
+
+### Elementor
+
+- Desactivar colores/fuentes por defecto.
+- Crear kit global con los colores del legacy (`#de3e3e`, `#56585b`, `#aaafb3`).
+- Habilitar contenedores flex/grid.
+- No usar Theme Builder para header/footer; eso vive en el tema hijo.
+- Formularios: Elementor Pro Form.
+
+### WooCommerce
+
+- Moneda USD.
+- País Canadá (AB).
+- Precios sin impuesto incluido.
+- GST 5%.
+- Guest checkout y registro en checkout.
+- PayPal Payments en sandbox.
+- Sin pedidos históricos.
+
+### Complianz
+
+- Configurar banner y categorías.
+- Bloquear scripts de analítica/marketing si se añaden.
+- Estilo acorde a la identidad.
+
+---
+
+## Tema hijo
+
+`web/app/themes/hello-elementor-napt` se versiona.
+
+Pendiente de portar desde el legacy:
+
+- `header.php` / `footer.php`.
+- SCSS de `napt-legacy/public/content/themes/napt/src/scss`.
+- Plantillas de blog, videos y WooCommerce.
+- Assets (imágenes, fuentes, JS).
+
+---
+
+## Smoke test
+
+```bash
+./scripts/smoke-test.sh http://napt-next.localhost:8090
+```
+
+- [ ] Home `200`.
+- [ ] `/wp/wp-admin/` login.
+- [ ] Elementor Pro abre y guarda una página.
+- [ ] LayerSlider activo.
+- [ ] Polylang EN/ES.
+- [ ] Formulario Elementor Pro envía a Mailpit (`http://localhost:8025`).
+- [ ] WooCommerce shop/cart/checkout.
+- [ ] `wp plugin list` sin errores.
+- [ ] `composer.lock` extraído y versionado.
 
 ---
 
 ## Criterios de aceptación
 
-- [ ] `docker compose up` levanta todo con healthchecks.
-- [ ] WordPress instalado y admin accesible.
-- [ ] Elementor Free operativo.
-- [ ] Polylang EN/ES operativo.
+- [ ] Build de imágenes sin errores.
+- [ ] MariaDB healthy.
+- [ ] WordPress instalado.
+- [ ] Tema hijo activo.
+- [ ] Elementor Pro, LayerSlider y Polylang operativos.
 - [ ] Formulario de prueba envía correo.
-- [ ] Tema hijo versionado y activo.
-- [ ] `.env.example` documentado y `.env` ignorado.
-- [ ] README del proyecto B con comandos de arranque/reset.
+- [ ] WooCommerce configurado.
+- [ ] `.env` fuera de git.
+- [ ] `composer.lock` versionado.
+- [ ] README del proyecto actualizado.
 
 ---
 
-## Pendientes para arrancar B
+## Pendientes
 
-1. Confirmar si **WooCommerce** continúa.
-2. Confirmar **Fluent Forms** vs otra alternativa free.
-3. Confirmar **Polylang** vs TranslatePress/WPML.
-4. Confirmar **tema hijo** vs plugin Header & Footer Builder.
-5. Confirmar versiones de PHP/WordPress a fijar (se tomarán las estables al momento de crear el proyecto).
+- Portar header/footer/SCSS/plantillas del legacy.
+- Configurar Resend (cuando se defina).
+- Configurar license key de Wordfence si existe.
+- Configurar PayPal sandbox.
+- Baseline visual de B y comparación 1:1.
