@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+wp-salts.php
+
+# Dumps y respaldos (PII / credenciales)
+*.sql
+*.sql.gz
+*.dump
+
+# Repos anidados (cada uno tiene su propio .git)
+/napt-legacy/
+/napt-next/
+
+# Temporales
+.tmp/
+tmp/
+node_modules/
+vendor/

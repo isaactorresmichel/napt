@@ -1,0 +1,127 @@
+# 09 — Mapa de URLs y redirects
+
+## Regla general
+
+**Conservar los slugs actuales** siempre que sea posible. Así se minimizan redirects y se preserva el SEO. Los cambios se limitan a:
+
+- URLs internas del core (`/app/*`).
+- Assets (`/content/*`).
+- URLs que se decidan cambiar por claridad o por la nueva estructura de B.
+- Productos descontinuados.
+
+---
+
+## Mapa de páginas y productos
+
+| ID EN | Tipo | Título EN | URL EN | ID ES | URL ES |
+|---:|---|---|---|---:|---|
+| 15 | page | Home | `/` | 453 | `/es/` |
+| 18 | page | Blog | `/blog/` | 470 | `/es/blog-es/` |
+| 28 | page | About us | `/about-us/` | 460 | `/es/nosotros/` |
+| 30 | page | Services | `/services/` | 475 | `/es/servicios/` |
+| 34 | page | Videos | `/videos/` | 468 | `/es/videos-es/` |
+| 36 | page | Contact | `/contact/` | 466 | `/es/contacto/` |
+| 126 | page | Shop | `/shop/` | 480 | `/es/tienda/` (propuesto) |
+| 127 | page | Cart | `/cart/` | 477 | `/es/carrito-de-compras/` |
+| 128 | page | Checkout | `/checkout/` | 478 | `/es/caja/` |
+| 129 | page | My account | `/my-account/` | 479 | `/es/mi-cuenta/` |
+| 132 | page | Terms and conditions | `/terms-and-conditions/` | 473 | `/es/terminos-y-condiciones/` |
+| 131 | product | One on One — 10 sessions | `/personal-training-one-on-one-10-sessions/` | 486 | `/es/una-persona/` |
+| 134 | product | Group (max 2) — 10 sessions | `/personal-training-group-2-people-10-sessions/` | 487 | `/es/grupo-max-2-personas-10-sesiones/` |
+| 135 | product | Group (max 2) — single session | `/personal-training-group-2-people-single-session/` | 488 | `/es/grupo-max-2-personas-sesion-unica/` |
+| 137 | product | One on One — 1 session | `/personal-training-one-on-one-1-session/` | 489 | `/es/una-persona-1-sesion/` |
+| 138 | product | In person — 1 race | `/running-inperson-1-race/` | 491 | `/es/en-persona-1-carrera/` |
+| 139 | product | Online training — 6 weeks | `/personal-training-online-training-6-weeks/` | 490 | `/es/en-linea-6-semanas/` |
+| 140 | product | Online — 1 race | `/online-1-race/` | 492 | `/es/enlinea-1-carrera/` |
+| 142 | product | Basic nutrition coaching | `/basic-nutrition-coaching/` | 497 | `/es/consulta-basica-de-nutricion/` |
+| 143 | product | Sports nutrition coaching | `/sports-nutrition-coaching/` | 498 | `/es/nutricion-deportiva/` |
+| 177 | product | Online 8-week program | `/online-training-8-weeks/` | 495 | `/es/programa-enlinea-8-semanas/` |
+| 248 | product | Monthly fee — more than 1 race | `/monthly-fee-for-more-than-1-race-program-all-online/` | 496 | `/es/programa-mensual-running/` |
+| 249 | product | Monthly packages (3/6 months) | `/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/` | 499 | `/es/paquetes-mensuales-disponibles-en-3-y-6-meses/` |
+| 250 | product | Simple consultation | `/simple-training-or-nutrition-consultation/` | 506 | `/es/consulta-simple-de-nutricion-sin-plan-alimenticio/` |
+| 251 | product | Nutrition + training bundles | `/nutrition-personal-training-bundles/` | 503 | `/es/paquetes-de-nutricion-y-entrenamiento-personal/` |
+| 254 | product | Corporate training | `/corporate-training/` | 502 | `/es/educacion-a-grupos-corporativo/` |
+| 255 | product | Race nutrition support | `/race-nutrition-support/` | 501 | `/es/apoyo-nutricional-durante-la-competencia/` |
+
+---
+
+## URLs no editoriales
+
+| Legacy | Destino propuesto | Acción |
+|---|---|---|
+| `/app/*` (core, wp-admin, wp-includes) | `/wp/*` (Bedrock) | Redirigir solo lo público; el admin cambia de ruta |
+| `/app/wp-login.php` | `/wp/wp-login.php` | Avisar a la clienta del nuevo login |
+| `/app/xmlrpc.php` | Deshabilitado | 403/404 |
+| `/content/*` (plugins, themes, uploads) | `/app/*` (Bedrock) o `/media/*` | Redirigir assets y uploads antiguos |
+| `/wp-login.php` (404 actual) | `/wp/wp-login.php` | 301 opcional |
+| `/feed/` | `/feed/` | Mantener |
+| `/sitemap.xml` | Generado por SEO plugin | Mantener |
+| `/robots.txt` | Generar | Mantener |
+| `?p=ID`, `?page_id=ID` | Slug canónico | 301 si se detecta |
+| Adjuntos `/?attachment_id=ID` | URL del archivo | 301 si se detecta |
+
+---
+
+## Estrategia de redirects
+
+### 1. Cambios de dominio
+
+Si el sitio nuevo conserva `https://nutritionandpersonaltraining.com`, no hay redirect de dominio. Si se lanza en un dominio temporal, definir `WP_HOME`/`WP_SITEURL` y redirigir el dominio final al lanzar.
+
+### 2. `www`
+
+Unificar en `https://nutritionandpersonaltraining.com` (sin `www`) con 301, y emitir certificado para ambos nombres.
+
+### 3. Slugs
+
+Mantener los slugs de la tabla. Para los que cambien, crear una tabla `from → to` y aplicarla en NGINX o en el plugin de redirecciones (Rank Math Redirections / Redirection).
+
+### 4. Productos descontinuados
+
+Redirigir a `/shop/` o `/services/` según el caso, con 301.
+
+### 5. Idioma
+
+Polylang con `hide_default`:
+
+- EN: `/slug/`
+- ES: `/es/slug/`
+
+Si se cambia el prefijo de ES, actualizar todos los enlaces internos y redirects.
+
+---
+
+## Ejemplo de NGINX
+
+```nginx
+# Core legacy
+location ~ ^/app/(wp-admin|wp-login\.php) {
+    return 301 /wp/$1;
+}
+
+# Assets legacy
+location ~ ^/content/ {
+    return 301 /app/$request_uri;
+}
+
+# Scripts peligrosos
+location ~ ^/(dev|info\.php) {
+    return 404;
+}
+
+location = /xmlrpc.php {
+    return 404;
+}
+```
+
+> Ajustar a la estructura final de B. En Bedrock, el core y los assets viven bajo `/wp/` y `/app/`.
+
+---
+
+## Verificación
+
+- [ ] Crawl del sitio legacy para listar todas las URLs 200.
+- [ ] Crawl del sitio nuevo para detectar 404.
+- [ ] Probar cada redirect con `curl -I`.
+- [ ] Search Console: enviar sitemap nuevo y revisar cobertura.
+- [ ] Analítica: comparar tráfico y rebotes después del lanzamiento.
