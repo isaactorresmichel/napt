@@ -64,6 +64,8 @@ napt-legacy/
 
 Los archivos originales del legacy (`.docker/docker-compose-services.yml`, `Dockerfile`, etc.) se conservan intactos.
 
+Estos archivos viven en la rama **`local/docker`** de A (commit `4409e78`). El snapshot congelado sigue en `legacy/frozen` y en el tag `legacy-snapshot-2026-12-08`.
+
 El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
 
 ---
@@ -188,6 +190,7 @@ Guardar en `docs/visual-baseline/` (o fuera de git si pesa demasiado) y usar com
 
 - A solo en localhost; no exponer a Internet.
 - `/dev/` e `/info.php` bloqueados en NGINX local (404).
+- `.dockerignore` excluye `config/.env`, `config/password.php`, `public/dev`, `public/info.php` y logs operativos: no van dentro de la imagen.
 - No reutilizar credenciales del dump.
 - No commitear `db/dumps`.
 

@@ -26,6 +26,7 @@ db/dumps/*.sql ──stdin─▶  importación manual
 - PHP 7.2 se ejecuta como `linux/amd64` (Rosetta) porque no hay imagen arm64.
 - NGINX es arm64 y sirve los estáticos copiados a su imagen.
 - El dump se importa con `mysql < dump.sql` desde el host; no se monta.
+- `.dockerignore` excluye `config/.env`, `config/password.php`, `public/dev`, `public/info.php` y logs operativos.
 
 ### B — next
 

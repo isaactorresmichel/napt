@@ -99,6 +99,8 @@ El respaldo tenía cambios de producción sin commitear y dos plugins sin tracke
 
 El remoto sigue siendo `https://izaaksom@gitlab.com/crayonmx/nutritionandpersonaltraining-dockerized.git`. **No se hizo push**; el snapshot es local.
 
+Los archivos del entorno local sin bind mounts viven en la rama **`local/docker`** (commit `4409e78`): `.docker/docker-compose.local.yml`, `.docker/local/*` y `.dockerignore`. El snapshot original sigue en el tag `legacy-snapshot-2026-12-08` y en `legacy/frozen`.
+
 ---
 
 ## Dump principal

@@ -103,6 +103,9 @@ cd ~/Desktop/napt-workspace/napt-next
 cp .env.example .env
 # Ajustar DB_* y salts en .env
 
+# Extraer los ZIPs de ../plugins en web/app/plugins y themes
+./scripts/prepare-plugins.sh
+
 make build
 make up
 make ps
