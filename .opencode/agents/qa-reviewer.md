@@ -66,6 +66,24 @@ Páginas sugeridas (usar la URL final tras redirects):
 - ES: `/es/inicio/`, `/es/nosotros/`, `/es/servicios/`, `/es/videos-es/`, `/es/contacto/`, `/es/terminos-y-condiciones/`, `/es/blog-es/`.
 - Si producción usa `/es/` como entrada, registrar el redirect y comparar el destino final.
 
+## Plan y reporte de progreso
+
+- **Al iniciar una tarea:** presenta un plan con sus etapas, el peso o `%` estimado de cada una y su estado inicial (`pendiente` / `en curso` / `cerrada`).
+- **Al cerrar cada etapa o la tarea**, reporta:
+
+```text
+Etapa cerrada: ...
+Estado: completado | bloqueado | parcial
+% completado de la tarea asignada: ...
+Tareas completadas: ...
+Tareas pendientes: ...
+Bloqueos: ...
+Siguiente paso: ...
+```
+
+- **No reportes `%` global del proyecto.** El `%` es siempre de la tarea asignada; el orquestador es quien consolida el avance entre hilos.
+- Si un paso lleva **más de 3 minutos sin avance** o está bloqueado, repórtalo de inmediato al orquestador con el punto exacto de bloqueo.
+
 ## Formato de hallazgos
 
 ```text

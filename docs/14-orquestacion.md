@@ -8,7 +8,7 @@ Separar responsabilidades:
 - **Arquitecto**: analiza, diseña, especifica y revisa. **No implementa.**
 - **Developer**: implementa, ejecuta comandos, corre pruebas y documenta evidencia. **No decide arquitectura.**
 
-El orquestador solo puede solicitar **hilos de ejecución y análisis** a los otros dos perfiles.
+El orquestador solo puede solicitar **hilos de ejecución y análisis** a los otros perfiles: `architect`, `developer` y `qa-reviewer`.
 
 ---
 
@@ -75,11 +75,11 @@ Cada hilo debe incluir:
 5. Criterios de aceptación.
 6. Salida esperada.
 7. Restricciones del proyecto.
-8. **Reporte de progreso por etapas**: el hilo debe iniciar con un plan de etapas (peso/`%` estimado y estado) y cerrar cada etapa con el formato de progreso definido abajo.
+8. **Reporte de progreso por etapas**: el hilo debe iniciar con un plan de etapas (peso/`%` estimado y estado) y cerrar cada etapa con el formato de progreso definido abajo. Aplica a **todos los hilos**, incluido `qa-reviewer`.
 
 ### Reporte de progreso por etapas
 
-- **Al iniciar:** plan con etapas, peso/`%` estimado y estado inicial.
+- **Al iniciar:** plan con etapas, peso/`%` estimado y estado inicial. Obligatorio para los hilos de `developer` y de `qa-reviewer`.
 - **Al cerrar cada etapa o la tarea:**
 
 ```text
@@ -92,10 +92,10 @@ Bloqueos: ...
 Siguiente paso: ...
 ```
 
-- **No se reporta `%` global del proyecto:** el orquestador consolida los reportes de los hilos.
+- **No se reporta `%` global del proyecto:** el orquestador consolida los reportes de los hilos (`developer` y `qa-reviewer`).
 - **No inventar porcentajes:** se usa lo que reportó el hilo.
-- Si un paso lleva **más de 3 minutos sin avance** o está bloqueado, el `developer` lo reporta de inmediato.
-- Al cerrar una etapa, el orquestador **actualiza el reporte al usuario** con el estado consolidado.
+- Si un paso lleva **más de 3 minutos sin avance** o está bloqueado, el `developer` o el `qa-reviewer` lo reportan de inmediato.
+- Al cerrar una etapa, el orquestador **actualiza el reporte al usuario** con el estado consolidado, indicando el hilo de origen.
 
 ### Confirmación antes de despachar cambios
 
@@ -154,7 +154,7 @@ Usuario
 10. Sin bind mounts; rebuild de imágenes para cambios de código.
 11. 1:1 visual; desviaciones documentadas.
 12. **Confirmación obligatoria:** el orquestador no despacha cambios sin presentar alcance y recibir confirmación explícita del usuario. Los hilos de solo lectura/análisis/QA no la requieren, pero se detienen si derivan en cambios.
-13. **Reporte por etapas:** todo hilo de `developer` inicia con plan de etapas (peso/`%` y estado) y cierra cada etapa con el formato de progreso. El `%` es de la tarea asignada, nunca global; el orquestador consolida y actualiza al usuario sin inventar cifras. Un paso con más de 3 minutos sin avance o bloqueado se reporta de inmediato.
+13. **Reporte por etapas:** todo hilo de `developer` **y de `qa-reviewer`** inicia con plan de etapas (peso/`%` y estado) y cierra cada etapa con el formato de progreso. El `%` es de la tarea asignada, nunca global; el orquestador consolida y actualiza al usuario sin inventar cifras. Un paso con más de 3 minutos sin avance o bloqueado se reporta de inmediato.
 
 ---
 

@@ -85,15 +85,17 @@ No pidas al arquitecto que implemente ni al developer que decida arquitectura. S
 
 ## Reporte de progreso al usuario
 
-- **Consolida** los reportes de progreso que envían los developers; tú no calculas avance por tu cuenta.
+- **Consolida** los reportes de progreso que envían los `developer` **y los `qa-reviewer`**; tú no calculas avance por tu cuenta.
+- **Incluye explícitamente los reportes de QA**: plan de etapas al iniciar y cierre por etapa con estado, `%` de la tarea asignada, tareas completadas, pendientes, bloqueos y siguiente paso.
 - Informa: avance, `%` **por tarea**, tareas pendientes y bloqueos.
 - **No inventes porcentajes:** usa exclusivamente lo que reportó el hilo.
-- **Al cerrar una etapa**, actualiza el reporte al usuario con el estado consolidado.
+- **Al cerrar una etapa**, actualiza el reporte al usuario con el estado consolidado, indicando si proviene de `developer` o de `qa-reviewer`.
+- Los reportes inmediatos por bloqueo o por más de 3 minutos sin avance también aplican a `qa-reviewer`.
 
 ## Formato de reporte al usuario
 
 ```text
-Hilo: <architect|developer>
+Hilo: <architect|developer|qa-reviewer>
 Objetivo: ...
 Estado: completado | bloqueado | en curso
 Entregables: ...
