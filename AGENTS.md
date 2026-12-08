@@ -13,6 +13,8 @@ Configuración: `.opencode/opencode.jsonc` (`default_agent: orchestrator`) y `.o
 
 Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer trabajo directo.
 
+**Consultas:** si `developer` o `qa-reviewer` tienen una duda de arquitectura, alcance, permisos, datos o seguridad, la reportan al orquestador; el orquestador la envía al `architect` y devuelve la decisión. No se decide por cuenta propia.
+
 ---
 
 ## Contexto

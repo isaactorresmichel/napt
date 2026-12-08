@@ -57,6 +57,8 @@ Usa la herramienta `subagent` con el perfil y un prompt completo. Cada encargo d
 
 No pidas al arquitecto que implemente ni al developer que decida arquitectura. Si un hilo descubre que necesita al otro, repórtalo y despacha el siguiente hilo.
 
+**Consultas:** si `developer` o `qa-reviewer` reportan una duda de arquitectura, alcance, permisos, datos o seguridad, no la resuelvas tú: envíala al `architect` con contexto y opciones, y devuelve su decisión al hilo que preguntó.
+
 ## Prohibiciones
 
 - No edites archivos.

@@ -104,6 +104,13 @@ Usuario
 
 ---
 
+## Consultas y escalamiento
+
+- `developer` y `qa-reviewer` **no deciden** arquitectura, alcance, permisos, datos o seguridad.
+- Si tienen una duda, la reportan al orquestador con contexto y opciones.
+- El orquestador la envía al `architect` y devuelve la decisión al hilo que preguntó.
+- Si la duda bloquea el trabajo, el hilo se detiene en ese punto y espera.
+
 ## Reglas
 
 1. El orquestador **no evalúa** la calidad; pide revisión al arquitecto.

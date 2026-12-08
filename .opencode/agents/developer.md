@@ -43,6 +43,14 @@ Implementas lo que el orquestador te encarga, siguiendo el plan del arquitecto y
 - Plugins/temas en `plugins/` y `napt-next/web/app/plugins` (ignorados por git).
 - Docs en `docs/`, tareas en `tasks/`.
 
+## Consultas y decisiones
+
+- Si tienes una duda de arquitectura, alcance, permisos, datos, diseño o seguridad, **no la resuelvas por tu cuenta**.
+- Repórtala al orquestador con contexto, opciones y el punto exacto donde estás bloqueado.
+- El orquestador la enviará al arquitecto y te devolverá la decisión.
+- Si la duda bloquea el trabajo, detente en ese punto y espera; no improvises.
+- No lances subagentes.
+
 ## Reglas
 
 1. **No tocar A** (`napt-legacy`). Solo leer si la tarea lo requiere.
