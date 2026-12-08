@@ -238,6 +238,9 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
       `manifest.json`; home ES en `/es/inicio/`; `shop-es` excluida y
       documentada.
 - [ ] Capturas de B en los 4 breakpoints.
+- [ ] Sin scroll horizontal a 390 px en las homes EN/ES (`scrollWidth` =
+      `innerWidth`); el fix de `box-sizing` del tema hijo está en
+      `web/app/themes/hello-elementor-napt/assets/css/main.css`.
 - [ ] Carrusel ES verificado por título/índice en los 4 breakpoints: orden estable
       “Entrenamiento personal” → “Coaching de running”, sin reproducir la
       aleatoriedad de A.
