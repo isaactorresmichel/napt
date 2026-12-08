@@ -31,6 +31,13 @@
 
 ## Páginas EN/ES
 
+> **Slugs vs. rutas completas:** en las filas `page`, la columna muestra la
+> **ruta completa** (`/about-us/`, `/es/nosotros/`). En las filas `product`,
+> muestra **solo el slug**: WooCommerce lo publica bajo `/product/<slug>/` y
+> `/es/product/<slug>/`. Los slugs no cambian; la base `/product/` se aplica al
+> construir B. Ejemplo: `una-persona` → `/es/product/una-persona/`
+> (`/es/una-persona/` da `404`).
+
 | ID EN | Tipo | Título EN | URL EN | ID ES | URL ES |
 |---:|---|---|---|---:|---|
 | 15 | page | Home | `/` | 453 | `/es/` |
@@ -39,7 +46,7 @@
 | 30 | page | Services | `/services/` | 475 | `/es/servicios/` |
 | 34 | page | Videos | `/videos/` | 468 | `/es/videos-es/` |
 | 36 | page | Contact | `/contact/` | 466 | `/es/contacto/` |
-| 126 | page | Shop | `/shop/` | 480 | `/es/` (slug vacío) |
+| 126 | page | Shop | `/shop/` | 480 | — (borrador, sin slug) |
 | 127 | page | Cart | `/cart/` | 477 | `/es/carrito-de-compras/` |
 | 128 | page | Checkout | `/checkout/` | 478 | `/es/caja/` |
 | 129 | page | My account | `/my-account/` | 479 | `/es/mi-cuenta/` |
@@ -61,7 +68,10 @@
 | 254 | product | Corporate training | `/corporate-training/` | 502 | `/es/educacion-a-grupos-corporativo/` |
 | 255 | product | Race nutrition support | `/race-nutrition-support/` | 501 | `/es/apoyo-nutricional-durante-la-competencia/` |
 
-> La página ES de Shop (ID 480) existe pero su `post_name` está vacío; la URL se define en Polylang/WooCommerce. Se debe revisar en B.
+> La página ES de Shop (ID 480) existe pero está en **borrador** (`draft`) y con
+> `post_name` vacío: no tiene URL publicada. `/es/tienda/` es **404** en A; ese
+> slug es el **objetivo de B**, no una URL heredada. Se define al publicar la
+> página en Polylang/WooCommerce.
 
 ---
 

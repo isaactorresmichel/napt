@@ -10,20 +10,29 @@
 - Productos descontinuados.
 
 > **Productos:** se migran los 33 con sus slugs EN/ES. **Pedidos:** no se migran; el historial queda archivado en A.
+>
+> **Home ES:** la URL final es **`/es/inicio/`**. `/es/` responde `301` a
+> `/es/inicio/` en A (mismo host) y debe conservarse ese redirect en B.
 
 ---
 
 ## Mapa de páginas y productos
 
+> **Slugs vs. rutas completas:** en las filas `page` la columna muestra la **ruta
+> completa**; en las filas `product` muestra **solo el slug**. WooCommerce
+> publica los productos bajo `/product/<slug>/` (`/es/product/<slug>/` en ES).
+> No se cambian slugs: la base `/product/` se añade al construir B y es la que
+> usa el baseline.
+
 | ID EN | Tipo | Título EN | URL EN | ID ES | URL ES |
 |---:|---|---|---|---:|---|
-| 15 | page | Home | `/` | 453 | `/es/` |
+| 15 | page | Home | `/` | 453 | `/es/inicio/` |
 | 18 | page | Blog | `/blog/` | 470 | `/es/blog-es/` |
 | 28 | page | About us | `/about-us/` | 460 | `/es/nosotros/` |
 | 30 | page | Services | `/services/` | 475 | `/es/servicios/` |
 | 34 | page | Videos | `/videos/` | 468 | `/es/videos-es/` |
 | 36 | page | Contact | `/contact/` | 466 | `/es/contacto/` |
-| 126 | page | Shop | `/shop/` | 480 | `/es/tienda/` (propuesto) |
+| 126 | page | Shop | `/shop/` | 480 | `/es/tienda/` (objetivo de B; no publicada en A) |
 | 127 | page | Cart | `/cart/` | 477 | `/es/carrito-de-compras/` |
 | 128 | page | Checkout | `/checkout/` | 478 | `/es/caja/` |
 | 129 | page | My account | `/my-account/` | 479 | `/es/mi-cuenta/` |
@@ -44,6 +53,17 @@
 | 251 | product | Nutrition + training bundles | `/nutrition-personal-training-bundles/` | 503 | `/es/paquetes-de-nutricion-y-entrenamiento-personal/` |
 | 254 | product | Corporate training | `/corporate-training/` | 502 | `/es/educacion-a-grupos-corporativo/` |
 | 255 | product | Race nutrition support | `/race-nutrition-support/` | 501 | `/es/apoyo-nutricional-durante-la-competencia/` |
+
+> **Shop ES (ID 480):** la página existe en A pero está en **borrador**
+> (`draft`) y sin slug (`post_name` vacío). `/es/tienda/` responde **404** y
+> `/?page_id=480` también. Por tanto `/es/tienda/` es el **destino propuesto en
+> B**, no una URL publicada de A: no hay contenido ni redirect que conservar.
+> El baseline de A no la captura (ver
+> [`tasks/009`](../tasks/009-baseline-visual.md)).
+
+> **Base de productos:** verificada en A. Sin esa base, `/es/una-persona/`
+> responde `404`; la URL real es `/es/product/una-persona/` y es la que usa el
+> baseline de A (ver [`tasks/009`](../tasks/009-baseline-visual.md)).
 
 ---
 
@@ -88,6 +108,7 @@ Polylang con `hide_default`:
 
 - EN: `/slug/`
 - ES: `/es/slug/`
+- Home ES: `/es/inicio/` (canónica); `/es/` → `301` a `/es/inicio/`.
 
 Si se cambia el prefijo de ES, actualizar todos los enlaces internos y redirects.
 

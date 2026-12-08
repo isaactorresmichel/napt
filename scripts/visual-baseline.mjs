@@ -1,5 +1,5 @@
 /**
- * Captura baseline visual del sitio legacy.
+ * Captura baseline visual del sitio legacy (A) y genera `manifest.json`.
  *
  * Uso:
  *   node scripts/visual-baseline.mjs http://napt-legacy.localhost:8080 docs/visual-baseline
@@ -7,6 +7,39 @@
  * Requiere:
  *   npm install
  *   npx playwright install chromium
+ *
+ * Reglas:
+ *   - Cada página debe responder 200 antes de capturar (los 3xx se siguen,
+ *     así que se valida el status final). Si alguna falla, el script termina
+ *     con exit code 1 y lista las páginas fallidas.
+ *   - La home ES canónica es /es/inicio/; /es/ es un alias 301.
+ *   - `shop-es` NO se captura: la página ES del Shop (ID 480) está en borrador
+ *     y sin slug, `/es/tienda/` es 404 en A y solo un objetivo de B.
+ *   - Los productos usan la base de permalinks de WooCommerce: `/product/<slug>/`
+ *     y `/es/product/<slug>/`. Sin esa base, `/es/una-persona/` responde 404.
+ *   - `account` se captura en contexto anónimo y aislado; se registra la URL
+ *     final tras seguir redirects.
+ *   - `checkout` se captura solo si hay un producto comprable en el carrito y
+ *     el destino final contiene `/checkout/` con status 200. Si redirige al
+ *     carrito (u otra ruta), se registra el redirect pero NO se guarda la
+ *     captura como checkout.
+ *   - Si NO se puede añadir el producto al carrito, el checkout no se puede
+ *     preparar: eso es un fallo real (exit 1), no una no-captura silenciosa.
+ *   - Cada entrada del manifiesto documenta: página, breakpoint, URL
+ *     solicitada, URL final, status, capturada sí/no, causa y razón.
+ *   - El manifiesto incluye un `summary` con `captured`, `notCaptured` y
+ *     `failures`, más el desglose de las no capturas por force SSL.
+ *
+ * Baseline aceptado de A: 23 páginas × 4 breakpoints = 92 entradas,
+ * 76 capturadas y 16 no capturadas (checkout/cuenta EN/ES en los 4
+ * breakpoints) por `woocommerce_force_ssl_checkout=yes`.
+ *
+ * Exit code:
+ *   - 1 si una página incluida falla de verdad (error de red, status != 200)
+ *     o si no se pudo preparar el carrito del checkout.
+ *   - 0 si solo hay páginas no capturadas por estado controlado (p. ej.
+ *     checkout redirigido, o cuenta/checkout tras un redirect a HTTPS que A
+ *     local no sirve). Esas entradas quedan en el manifiesto con su razón.
  */
 import { chromium } from 'playwright';
 import fs from 'node:fs/promises';
@@ -22,60 +55,255 @@ const breakpoints = [
   { name: '390', width: 390, height: 844 },
 ];
 
-const pages = [
-  ['home-en', '/'],
-  ['home-es', '/es/'],
-  ['about-en', '/about-us/'],
-  ['about-es', '/es/nosotros/'],
-  ['services-en', '/services/'],
-  ['services-es', '/es/servicios/'],
-  ['videos-en', '/videos/'],
-  ['videos-es', '/es/videos-es/'],
-  ['contact-en', '/contact/'],
-  ['contact-es', '/es/contacto/'],
-  ['terms-en', '/terms-and-conditions/'],
-  ['terms-es', '/es/terminos-y-condiciones/'],
-  ['blog-en', '/blog/'],
-  ['blog-es', '/es/blog-es/'],
-  ['shop-en', '/shop/'],
-  ['shop-es', '/es/tienda/'],
-  ['product-en', '/personal-training-one-on-one-10-sessions/'],
-  ['product-es', '/es/una-persona/'],
-  ['cart-en', '/cart/'],
-  ['cart-es', '/es/carrito-de-compras/'],
-  ['checkout-en', '/checkout/'],
-  ['checkout-es', '/es/caja/'],
-  ['account-en', '/my-account/'],
-  ['account-es', '/es/mi-cuenta/'],
+// Producto "One on One — 1 session" (ID 137), comprable y con stock.
+const CART_PRODUCT_ID = 137;
+
+/**
+ * Páginas excluidas del baseline. No se solicitan ni se capturan; se
+ * documentan en el manifiesto para que la ausencia sea explícita.
+ */
+const excluded = [
+  {
+    page: 'shop-es',
+    url: '/es/tienda/',
+    reason:
+      'La página ES del Shop (ID 480) está en borrador y sin slug; ' +
+      '`/es/tienda/` responde 404 en A. Es un objetivo de B, no una URL publicada de A.',
+  },
 ];
+
+/**
+ * type:
+ *   - 'content': página estándar; exige 200 y captura.
+ *   - 'account': contexto anónimo; sigue redirects, exige 200 en el destino final.
+ *   - 'checkout': añade un producto al carrito antes; solo captura si el
+ *     destino final es `/checkout/` con 200.
+ */
+const pages = [
+  { name: 'home-en', url: '/', type: 'content' },
+  { name: 'home-es', url: '/es/inicio/', type: 'content' },
+  { name: 'about-en', url: '/about-us/', type: 'content' },
+  { name: 'about-es', url: '/es/nosotros/', type: 'content' },
+  { name: 'services-en', url: '/services/', type: 'content' },
+  { name: 'services-es', url: '/es/servicios/', type: 'content' },
+  { name: 'videos-en', url: '/videos/', type: 'content' },
+  { name: 'videos-es', url: '/es/videos-es/', type: 'content' },
+  { name: 'contact-en', url: '/contact/', type: 'content' },
+  { name: 'contact-es', url: '/es/contacto/', type: 'content' },
+  { name: 'terms-en', url: '/terms-and-conditions/', type: 'content' },
+  { name: 'terms-es', url: '/es/terminos-y-condiciones/', type: 'content' },
+  { name: 'blog-en', url: '/blog/', type: 'content' },
+  { name: 'blog-es', url: '/es/blog-es/', type: 'content' },
+  { name: 'shop-en', url: '/shop/', type: 'content' },
+  { name: 'product-en', url: '/product/personal-training-one-on-one-10-sessions/', type: 'content' },
+  { name: 'product-es', url: '/es/product/una-persona/', type: 'content' },
+  { name: 'cart-en', url: '/cart/', type: 'content' },
+  { name: 'cart-es', url: '/es/carrito-de-compras/', type: 'content' },
+  { name: 'checkout-en', url: '/checkout/', type: 'checkout' },
+  { name: 'checkout-es', url: '/es/caja/', type: 'checkout' },
+  { name: 'account-en', url: '/my-account/', type: 'account' },
+  { name: 'account-es', url: '/es/mi-cuenta/', type: 'account' },
+];
+
+const entries = [];
+const failures = [];
+
+const localPath = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.pathname + parsed.search;
+  } catch {
+    return url;
+  }
+};
+
+const isHttpsRedirect = (location) => /^https:\/\//i.test(location || '');
+
+/**
+ * Añade un producto al carrito del contexto (cookies compartidas con el
+ * navegador), simulando un carrito con un producto comprable.
+ */
+async function addProductToCart(context, productId) {
+  try {
+    const response = await context.request.get(`${base}/?add-to-cart=${productId}`, {
+      maxRedirects: 5,
+      timeout: 30000,
+      failOnStatusCode: false,
+    });
+    return { ok: response.ok(), status: response.status(), url: response.url() };
+  } catch (error) {
+    return { ok: false, status: 0, url: '', error: error.message };
+  }
+}
 
 const browser = await chromium.launch();
 
 for (const bp of breakpoints) {
   console.log(`\n→ ${bp.width}px`);
-  const context = await browser.newContext({
-    viewport: { width: bp.width, height: bp.height },
-    deviceScaleFactor: 1,
-  });
-  const page = await context.newPage();
 
-  for (const [name, url] of pages) {
-    const file = path.join(outDir, bp.name, `${name}.png`);
-    await fs.mkdir(path.dirname(file), { recursive: true });
+  for (const pageDef of pages) {
+    const entry = {
+      page: pageDef.name,
+      breakpoint: bp.name,
+      requestedUrl: `${base}${pageDef.url}`,
+      finalUrl: null,
+      status: null,
+      captured: false,
+      cause: null,
+      reason: '',
+    };
+
+    // Contexto nuevo por página: carrito y sesión anónimos y aislados.
+    const context = await browser.newContext({
+      viewport: { width: bp.width, height: bp.height },
+      deviceScaleFactor: 1,
+    });
 
     try {
-      await page.goto(base + url, { waitUntil: 'load', timeout: 60000 });
+      if (pageDef.type === 'checkout') {
+        const added = await addProductToCart(context, CART_PRODUCT_ID);
+        if (!added.ok) {
+          // Sin producto en el carrito no hay checkout que capturar: es un
+          // fallo real del baseline, no una no-captura por estado controlado.
+          const message =
+            `no se pudo añadir el producto ${CART_PRODUCT_ID} al carrito ` +
+            `(status ${added.status}${added.error ? `, ${added.error}` : ''}); ` +
+            'el checkout no se puede preparar';
+          entry.cause = 'cart-setup';
+          entry.reason = message;
+          entries.push(entry);
+          failures.push({
+            breakpoint: bp.name,
+            page: pageDef.name,
+            url: pageDef.url,
+            error: message,
+          });
+          console.error(`  ✗ ${pageDef.name}: ${message}`);
+          continue;
+        }
+      }
+
+      // Sonda sin seguir redirects: permite detectar destinos no servibles
+      // (p. ej. HTTPS en A local) sin lanzar una navegación fallida.
+      const probe = await context.request.get(entry.requestedUrl, {
+        maxRedirects: 0,
+        timeout: 30000,
+        failOnStatusCode: false,
+      });
+      const probeStatus = probe.status();
+      const location = probe.headers()['location'] || '';
+
+      if (base.startsWith('http://') && isHttpsRedirect(location)) {
+        entry.status = probeStatus;
+        entry.finalUrl = new URL(location, `${base}/`).toString();
+        entry.cause = 'force-ssl';
+        entry.reason =
+          `no capturada: redirige a ${entry.finalUrl} por ` +
+          '`woocommerce_force_ssl_checkout=yes` y A local solo sirve HTTP ' +
+          '(sin TLS): no hay destino 200 que capturar';
+        entries.push(entry);
+        console.warn(`  ⚠ ${pageDef.name}: ${entry.reason}`);
+        continue;
+      }
+
+      const page = await context.newPage();
+      const response = await page.goto(entry.requestedUrl, { waitUntil: 'load', timeout: 60000 });
+      const status = response ? response.status() : 0;
+      entry.status = status;
+      entry.finalUrl = page.url();
+
+      if (status !== 200) {
+        throw new Error(`HTTP ${status} en ${pageDef.url} (final ${entry.finalUrl})`);
+      }
+
+      if (pageDef.type === 'checkout' && !entry.finalUrl.includes('/checkout/')) {
+        entry.cause = 'checkout-redirect';
+        entry.reason = entry.finalUrl.includes('/cart/')
+          ? `redirige al carrito (${localPath(entry.finalUrl)}); no se guarda como checkout`
+          : `destino final ${localPath(entry.finalUrl)} no es /checkout/; no se guarda como checkout`;
+        entries.push(entry);
+        console.warn(`  ⚠ ${pageDef.name}: ${entry.reason}`);
+        continue;
+      }
+
       // Espera animaciones/sliders y recursos diferidos.
       await page.waitForTimeout(2000);
+      const file = path.join(outDir, bp.name, `${pageDef.name}.png`);
+      await fs.mkdir(path.dirname(file), { recursive: true });
       await page.screenshot({ path: file, fullPage: true });
-      console.log(`  ✓ ${name}`);
+
+      entry.captured = true;
+      entry.reason =
+        pageDef.type === 'account'
+          ? `estado anónimo; destino final ${localPath(entry.finalUrl)}`
+          : pageDef.type === 'checkout'
+            ? `carrito con producto ${CART_PRODUCT_ID}; destino final ${localPath(entry.finalUrl)}`
+            : `estado por defecto; destino final ${localPath(entry.finalUrl)}`;
+      entries.push(entry);
+      console.log(`  ✓ ${pageDef.name}`);
     } catch (error) {
-      console.error(`  ✗ ${name}: ${error.message}`);
+      entry.cause = 'error';
+      entry.reason = error.message;
+      entries.push(entry);
+      failures.push({ breakpoint: bp.name, page: pageDef.name, url: pageDef.url, error: error.message });
+      console.error(`  ✗ ${pageDef.name}: ${error.message}`);
+    } finally {
+      await context.close();
     }
   }
-
-  await context.close();
 }
 
 await browser.close();
+
+const captured = entries.filter((entry) => entry.captured);
+const skipped = entries.filter((entry) => !entry.captured && !failures.some(
+  (failure) => failure.breakpoint === entry.breakpoint && failure.page === entry.page,
+));
+const notCapturedByForceSsl = skipped.filter((entry) => entry.cause === 'force-ssl');
+
+// `notCaptured` incluye tanto las no capturas controladas como los fallos;
+// `failures` los desglosa. `notCapturedByForceSsl` aísla las 16 ausencias
+// aceptadas (checkout y cuenta EN/ES × 4 breakpoints) por
+// `woocommerce_force_ssl_checkout=yes` en A.
+const summary = {
+  captured: captured.length,
+  notCaptured: entries.length - captured.length,
+  failures: failures.length,
+  notCapturedByForceSsl: notCapturedByForceSsl.length,
+};
+
+const manifest = {
+  generatedAt: new Date().toISOString(),
+  base,
+  productIdForCheckout: CART_PRODUCT_ID,
+  breakpoints: breakpoints.map((bp) => bp.name),
+  excluded,
+  summary,
+  entries,
+};
+
+await fs.mkdir(outDir, { recursive: true });
+const manifestPath = path.join(outDir, 'manifest.json');
+await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+
+console.log(`\nManifest: ${manifestPath}`);
+console.log(
+  `Resumen: ${summary.captured} capturadas, ${summary.notCaptured} no capturadas ` +
+    `(${summary.notCapturedByForceSsl} por force SSL), ${summary.failures} fallos`,
+);
+if (skipped.length > 0) {
+  console.warn('No capturadas por estado controlado:');
+  for (const entry of skipped) {
+    console.warn(`  · ${entry.breakpoint}px ${entry.page} (${entry.requestedUrl} → ${entry.finalUrl}): ${entry.reason}`);
+  }
+}
+
+if (failures.length > 0) {
+  console.error(`\n✗ Baseline incompleto: ${failures.length} captura(s) fallidas`);
+  for (const failure of failures) {
+    console.error(`  · ${failure.breakpoint}px ${failure.page} (${failure.url}): ${failure.error}`);
+  }
+  process.exit(1);
+}
+
 console.log('\n✓ Baseline capturado en', outDir);
