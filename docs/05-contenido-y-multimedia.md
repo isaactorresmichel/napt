@@ -40,7 +40,7 @@
 
 | ID EN | Tipo | Título EN | URL EN | ID ES | URL ES |
 |---:|---|---|---|---:|---|
-| 15 | page | Home | `/` | 453 | `/es/` |
+| 15 | page | Home | `/` | 453 | `/es/inicio/` |
 | 18 | page | Blog | `/blog/` | 470 | `/es/blog-es/` |
 | 28 | page | About us | `/about-us/` | 460 | `/es/nosotros/` |
 | 30 | page | Services | `/services/` | 475 | `/es/servicios/` |
@@ -68,6 +68,11 @@
 | 254 | product | Corporate training | `/corporate-training/` | 502 | `/es/educacion-a-grupos-corporativo/` |
 | 255 | product | Race nutrition support | `/race-nutrition-support/` | 501 | `/es/apoyo-nutricional-durante-la-competencia/` |
 
+> **Home ES:** la URL canónica es **`/es/inicio/`** (ID 453). `/es/` responde
+> `301` a `/es/inicio/` en A (mismo host) y debe conservarse ese alias como
+> redirect en B. El baseline visual y las comparaciones usan siempre
+> `/es/inicio/`, nunca la URL del alias. Ver `docs/09-mapa-urls-y-redirects.md`.
+>
 > La página ES de Shop (ID 480) existe pero está en **borrador** (`draft`) y con
 > `post_name` vacío: no tiene URL publicada. `/es/tienda/` es **404** en A; ese
 > slug es el **objetivo de B**, no una URL heredada. Se define al publicar la
