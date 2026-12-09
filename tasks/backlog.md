@@ -44,6 +44,16 @@
     QA R4 con veredicto **bloqueado**; artefactos en `/tmp/napt-qa-home-r4/`
     (fuera de Git).
 
+- **Videos EN/ES — cerrado (2026-12-09).** Páginas 30/31 con
+  `template-videos.php`, CPT `videos` (`public=false`, sin rewrite) con 9
+  entradas y orden por fecha descendente. Listado: 6 en página 1 con patrón
+  `1,2,3,1,3,2` y 3 en página 2 con `1,2,3`, en EN y ES. Los iframes llenan el
+  100% de la tarjeta en 1440/1024/768/390/360 (el `[embed]` de `wpautop` se
+  corrige con CSS acotado). Los singles `/videos/<slug>/` y
+  `/es/videos-es/<slug>/` son **404 intencional** por paridad con A (ver
+  [`docs/09`](../docs/09-mapa-urls-y-redirects.md)). Sin regresión en Home,
+  About ni Contact. Queda pendiente el QA visual final de Videos.
+
 - **Services EN/ES — diferido a la Ola 3 (T-011).** En B son los placeholders
   26 (`/services/`) y 27 (`/es/servicios/`); en A son las páginas 30 y 475.
   Motivo: en A `/services/` **no es una landing**: es la **página de tienda de

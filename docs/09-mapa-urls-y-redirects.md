@@ -76,6 +76,15 @@
 > de tienda y las URLs canónicas en B. No crear redirects entre ambas hasta esa
 > decisión (ver [`tasks/backlog.md`](../tasks/backlog.md)).
 
+> **Singles de vídeo (B) — 404 intencional.** El CPT `videos` no tiene single
+> público en A, así que `/videos/<slug>/` y `/es/videos-es/<slug>/` responden
+> **404 sin redirección** en B, por paridad. Se implementa con un filtro
+> `redirect_canonical` acotado a rutas de un solo segmento bajo las bases de
+> vídeo (`web/app/mu-plugins/napt-content-types.php`); no se desactiva el
+> canonical global ni se cambian `public`, `publicly_queryable` ni `rewrite`.
+> No afecta a `/videos/`, `/es/videos-es/` ni a `/online-training/` (post del
+> Blog EN, `200`).
+
 > **Override local de force SSL (solo BD local de A):** las rutas canónicas de
 > este mapa **no cambian**. El snapshot de A trae
 > `woocommerce_force_ssl_checkout=yes`, que redirige `/checkout/`,
