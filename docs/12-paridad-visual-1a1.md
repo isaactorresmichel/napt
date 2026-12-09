@@ -290,7 +290,7 @@ ES](#verificación-del-carrusel-es) ya documentada.
 | AJ-07 | `/favicon.ico` 404 en A y B | No bloqueante; añadir favicon de marca en B; no replicar el defecto de A. |
 | AJ-08 | Enlace social `x.com` 404 (FB/YouTube 200) | Requiere decisión de la clienta (URL vigente o retirar); no inventar destino. |
 | AJ-09 | Schema SEO | Verificación separada; no bloquea la revisión visual. |
-| AJ-10 | Accesibilidad del switcher | Verificación en curso (nombre accesible, foco, teclado); condicionada al cierre de la fase. |
+| AJ-10 | Accesibilidad del switcher | **Corregido y verificado; pendiente de QA R4.** Defecto: enlaces sin nombre accesible (bandera `alt=""`). Corrección: label “English”/“Español” visualmente oculto (1×1 px, `clip`), sin `aria-label` extra. Evidencia: nombres accesibles exactos, Tab/Enter, foco visible y cajas/captura de header sin cambios en 1440/1024/768/390/360, EN/ES. |
 
 ### Criterio de cierre de la fase final
 

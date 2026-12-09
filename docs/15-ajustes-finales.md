@@ -75,7 +75,7 @@ Notas de las filas:
 | AJ-07 | `/favicon.ico` devuelve **404 en A y en B** | No bloqueante. Añadir favicon de marca en B en la fase final; **no replicar el defecto de A**. |
 | AJ-08 | Enlace social `x.com` termina en **404** (FB y YouTube responden 200) | No bloquea lo visual. Requiere **decisión de la clienta**: URL vigente o retirar el enlace; **no inventar destino**. |
 | AJ-09 | Schema SEO | Verificación separada; **no bloquea** la revisión visual. |
-| AJ-10 | Accesibilidad del switcher | **Verificación en curso** (nombre accesible, foco, teclado); el arquitecto la condicionó al cierre de la fase. |
+| AJ-10 | Accesibilidad del switcher | **Corregido y verificado; pendiente de QA R4.** Defecto: enlaces sin nombre accesible (bandera `alt=""` y sin texto expuesto). Corrección: label de Polylang “English”/“Español” visualmente oculto (1×1 px, `clip`, `overflow:hidden`, `white-space:nowrap`); sin `aria-label` extra. Evidencia: nombres accesibles exactos, Tab/Enter y foco visible en 1440/1024/768/390/360, EN/ES; cajas del switcher y captura de header idénticas. |
 
 ---
 
