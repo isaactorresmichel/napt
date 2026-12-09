@@ -18,6 +18,27 @@ cerrada la revisión visual de esta fase.
   queda listo para publicación** por esta decisión: los pendientes de este
   documento siguen abiertos y deben resolverse o aprobarse antes de publicar.
 
+### Cierre de la fase de revisión (2026-12-08)
+
+- **Fase de revisión del Home: cerrada.** Dictamen del arquitecto registrado el
+  2026-12-08; **no se reabre QA R4** ni hace falta otra pasada visual.
+- **AJ-10 (accesibilidad del switcher): aprobado** en B
+  `1c7e81e0c7a3ef985c8d4eae46f864664cc3583d` y workspace
+  `0fdc5a994b9707fb9d68a672c86ce44754938214`.
+  - Evidencia QA: `/tmp/napt-qa-switcher-r2/` (`report.md`, `aj10-r2.json`,
+    `network-check.json`, `geometry-vs-r4.csv`, `header-and-switcher.csv`).
+  - Resultado: nombre accesible exacto **“English”/“Español”**; **Tab**, foco y
+    **Enter** correctos; label visualmente oculto; geometría del header sin
+    cambios; geometría de secciones vs R4 con **0 px** en las 10 combinaciones
+    idioma × viewport.
+- **AJ-07 (favicon 404): diferido**, no bloqueante. El **gate de consola** queda
+  redefinido: cero `pageerror`, cero errores JS y cero fallos de recursos de
+  página, **excepto** el `favicon.ico` 404 conocido y diferido. **Ningún otro
+  404 queda excluido.**
+- **Siguen diferidos:** AJ-01…AJ-06, AJ-08 y AJ-09.
+- **El Home NO queda listo para producción:** los residuales visuales y la
+  aprobación final del hero siguen en la fase de ajustes.
+
 ### Evidencia de origen
 
 - Informe **QA R4** de la Home (A vs B), veredicto **bloqueado**.
@@ -72,10 +93,13 @@ Notas de las filas:
 
 | ID | Punto | Estado |
 |---|---|---|
-| AJ-07 | `/favicon.ico` devuelve **404 en A y en B** | No bloqueante. Añadir favicon de marca en B en la fase final; **no replicar el defecto de A**. |
-| AJ-08 | Enlace social `x.com` termina en **404** (FB y YouTube responden 200) | No bloquea lo visual. Requiere **decisión de la clienta**: URL vigente o retirar el enlace; **no inventar destino**. |
-| AJ-09 | Schema SEO | Verificación separada; **no bloquea** la revisión visual. |
-| AJ-10 | Accesibilidad del switcher | **Corregido y verificado; pendiente de QA R4.** Defecto: enlaces sin nombre accesible (bandera `alt=""` y sin texto expuesto). Corrección: label de Polylang “English”/“Español” visualmente oculto (1×1 px, `clip`, `overflow:hidden`, `white-space:nowrap`); sin `aria-label` extra. Evidencia: nombres accesibles exactos, Tab/Enter y foco visible en 1440/1024/768/390/360, EN/ES; cajas del switcher y captura de header idénticas. |
+| AJ-07 | `/favicon.ico` devuelve **404 en A y en B** | **Diferido, no bloqueante.** Alcance exacto: servir un favicon de marca en B en la fase final; **no replicar el defecto de A**. Única excepción del **gate de consola** (cero `pageerror`, cero errores JS y cero fallos de recursos, salvo este 404 conocido); ningún otro 404 queda excluido. Ver [gate de consola](12-paridad-visual-1a1.md#gate-de-consola). |
+| AJ-08 | Enlace social `x.com` termina en **404** (FB y YouTube responden 200) | No bloquea lo visual. Requiere **decisión de la clienta**: URL vigente o retirar el enlace; **no inventar destino**. Diferido a la fase final. |
+| AJ-09 | Schema SEO | Verificación separada; **no bloquea** la revisión visual. Diferido. |
+| AJ-10 | Accesibilidad del switcher | **Verificado y aprobado** (2026-12-08). B `1c7e81e0c7a3ef985c8d4eae46f864664cc3583d`; workspace `0fdc5a994b9707fb9d68a672c86ce44754938214`. Evidencia: `/tmp/napt-qa-switcher-r2/` (`report.md`, `aj10-r2.json`, `network-check.json`, `geometry-vs-r4.csv`, `header-and-switcher.csv`). Nombres accesibles exactos “English”/“Español”; Tab, foco y Enter correctos; label visualmente oculto; header sin cambios; geometría vs R4 con **0 px** en las 10 combinaciones idioma × viewport. |
+
+> **AJ-10 queda cerrado.** Se conserva en esta tabla como registro del cierre;
+> no es un pendiente de la fase final.
 
 ---
 
@@ -111,7 +135,10 @@ Notas de las filas:
 
 ## Estado de la fase
 
-- **Revisión del Home de esta fase: cerrada** por decisión del usuario
-  (2026-12-08).
-- **Home: NO listo para publicación.** Residuales AJ-01 a AJ-10 diferidos a la
-  fase final de ajustes.
+- **Revisión del Home de esta fase: cerrada** por decisión del usuario y
+  dictamen del arquitecto (2026-12-08). No se reabre QA R4.
+- **AJ-10: verificado y aprobado** (switcher accesible, B `1c7e81e`).
+- **Diferidos a la fase de ajustes:** AJ-01…AJ-06 (visual) y AJ-07, AJ-08,
+  AJ-09 (funcional/verificación).
+- **Home: NO listo para publicación ni aprobado.** Los residuales visuales y la
+  aprobación final del hero (AJ-06) siguen abiertos.

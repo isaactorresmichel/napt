@@ -261,6 +261,19 @@ Detalle completo, evidencia y responsables en
 **“Diferido” no significa “corregido”:** el Home **no queda listo para
 publicación**; los pendientes siguen abiertos hasta resolverse o aprobarse.
 
+**Cierre de la fase de revisión:** cerrada por dictamen del arquitecto el
+2026-12-08 (no se reabre QA R4). AJ-10 queda **verificado y aprobado**; AJ-01…AJ-06,
+AJ-07, AJ-08 y AJ-09 permanecen **diferidos** a la fase final de ajustes.
+
+### Gate de consola
+
+- **Cero `pageerror`.**
+- **Cero errores JS** en consola.
+- **Cero fallos de recursos de página.**
+- **Única excepción conocida y diferida:** el `404` de `/favicon.ico` (AJ-07),
+  presente también en A.
+- **Ningún otro `404` queda excluido** por esta excepción.
+
 ### Excepción aprobada: carrusel `#personal-training`
 
 - **Aprobado por el usuario** y **excluido** de revisiones, pixelmatch y
@@ -287,10 +300,10 @@ ES](#verificación-del-carrusel-es) ya documentada.
 
 | ID | Punto | Estado |
 |---|---|---|
-| AJ-07 | `/favicon.ico` 404 en A y B | No bloqueante; añadir favicon de marca en B; no replicar el defecto de A. |
-| AJ-08 | Enlace social `x.com` 404 (FB/YouTube 200) | Requiere decisión de la clienta (URL vigente o retirar); no inventar destino. |
-| AJ-09 | Schema SEO | Verificación separada; no bloquea la revisión visual. |
-| AJ-10 | Accesibilidad del switcher | **Corregido y verificado; pendiente de QA R4.** Defecto: enlaces sin nombre accesible (bandera `alt=""`). Corrección: label “English”/“Español” visualmente oculto (1×1 px, `clip`), sin `aria-label` extra. Evidencia: nombres accesibles exactos, Tab/Enter, foco visible y cajas/captura de header sin cambios en 1440/1024/768/390/360, EN/ES. |
+| AJ-07 | `/favicon.ico` 404 en A y B | **Diferido, no bloqueante.** Servir favicon de marca en B; no replicar el defecto de A. Única excepción del gate de consola (ver arriba); ningún otro 404 queda excluido. |
+| AJ-08 | Enlace social `x.com` 404 (FB/YouTube 200) | Requiere decisión de la clienta (URL vigente o retirar); no inventar destino. Diferido. |
+| AJ-09 | Schema SEO | Verificación separada; no bloquea la revisión visual. Diferido. |
+| AJ-10 | Accesibilidad del switcher | **Verificado y aprobado** (2026-12-08). B `1c7e81e0c7a3ef985c8d4eae46f864664cc3583d`; workspace `0fdc5a994b9707fb9d68a672c86ce44754938214`. Evidencia `/tmp/napt-qa-switcher-r2/` (`report.md`, `aj10-r2.json`, `network-check.json`, `geometry-vs-r4.csv`, `header-and-switcher.csv`). Nombres accesibles exactos “English”/“Español”; Tab, foco y Enter correctos; label visualmente oculto; header sin cambios; geometría vs R4 con **0 px** en las 10 combinaciones idioma × viewport. |
 
 ### Criterio de cierre de la fase final
 

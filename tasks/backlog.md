@@ -9,7 +9,7 @@
 | T-005 | Decisiones de plugins para B | Alta | ✅ done | cliente |
 | T-006 | Scaffolding Bedrock + Docker de B | Alta | 🚧 in_progress | T-005 |
 | T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | ⏳ pending | T-006 |
-| T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (fase Home cerrada; residuales diferidos) | T-007 |
+| T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (revisión Home cerrada; AJ-10 aprobado; residuales diferidos) | T-007 |
 | T-009 | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
@@ -22,21 +22,27 @@
 
 ## Notas de alcance
 
-- **T-008 — Home: revisión de la fase cerrada (2026-12-08).** El usuario cerró la
-  revisión del Home de esta fase; los residuales pasan a una **fase final de
-  ajustes** (ver [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md)).
+- **T-008 — Home: fase de revisión cerrada (2026-12-08).** El usuario y el
+  dictamen del arquitecto cerraron la revisión del Home de esta fase; QA R4 **no
+  se reabre** y no hace falta otra pasada visual. Los residuales pasan a una
+  **fase final de ajustes** (ver
+  [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md)).
   - **Carrusel `#personal-training` (Swiper): aprobado** y excluido de
     revisiones, pixelmatch y correcciones (no tocar `line-height` 31.5 px,
     offset ni estilo).
+  - **AJ-10 (switcher accesible): aprobado/verificado** en B `1c7e81e` y
+    workspace `0fdc5a9`; evidencia `/tmp/napt-qa-switcher-r2/` (fuera de Git).
+    Nombres accesibles “English”/“Español”, Tab/foco/Enter correctos, geometría
+    vs R4 con 0 px en 10 combinaciones idioma × viewport.
   - **Hero: pendiente de aprobación del usuario** (AJ-06, tipografía).
-  - **Residuales diferidos AJ-01 a AJ-10:** galería, tipografía no-hero, CTA,
-    wrapping, deriva ES móvil, favicon, enlace social, schema y accesibilidad del
-    switcher.
+  - **Residuales diferidos:** AJ-01 a AJ-06 (visual) y AJ-07 (favicon 404,
+    excepción única del gate de consola), AJ-08 (enlace x.com) y AJ-09 (schema
+    SEO).
   - **El Home NO está publicado ni aprobado:** “diferido” no significa
     “corregido”; solo lo bloqueante retiene el gate.
-  - Versiones verificadas: B `c2a6469`; workspace `2aee839`. Informe QA R4 con
-    veredicto **bloqueado**; artefactos en `/tmp/napt-qa-home-r4/` (fuera de
-    Git).
+  - Versiones de la evidencia visual: B `c2a6469`; workspace `2aee839`. Informe
+    QA R4 con veredicto **bloqueado**; artefactos en `/tmp/napt-qa-home-r4/`
+    (fuera de Git).
 
 - **Services EN/ES — diferido a la Ola 3 (T-011).** En B son los placeholders
   26 (`/services/`) y 27 (`/es/servicios/`); en A son las páginas 30 y 475.
