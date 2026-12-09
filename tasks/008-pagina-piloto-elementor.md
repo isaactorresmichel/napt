@@ -102,6 +102,20 @@ Fecha: 2026-12-08. Entorno B: `http://napt-next.localhost:8090` (sin cambios de 
 - Canonical local por entorno; meta description, OG/Twitter y JSON-LD sin
   descripción automática de Home.
 
+### R3 — criterio del arquitecto (2026-12-08)
+
+- **Carrusel:** heading 32 px/900/1.1/2 px/20 px en todos los anchos; párrafo
+  15 px/600/21.43 px; contenido al 100% y padding 0; heading/párrafo 60% desktop
+  y 90% ≤480; sección 350 px y 500 px ≤480.
+- **Geometría:** galería 300 px a 768 exactos, 350 px en 390/360, 400 px a 1440.
+  Bloques corregidos con la cascada de `_frontpage.scss` (padding 25 px y
+  `min-height:180px` en móvil; footer con clearfix y columnas a 768).
+- **Título SEO:** mismo `document.title` exacto de A en EN/ES.
+- **Medición final (Δ B-A):** 768 EN 0 px total; 768 ES −2 px; 390/360 bloques
+  y footer dentro de ±13 px; carrusel, galería y CTA exactos. Sin overflow,
+  0 errores de consola/red en 1440/1024/768/390/360.
+- No se editaron `docs/12`, `docs/06` ni el informe QA.
+
 ### Pendiente
 
 - Revisión visual manual lado a lado contra baseline y feedback de la clienta.
