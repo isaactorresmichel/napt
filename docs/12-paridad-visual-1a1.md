@@ -248,3 +248,57 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 - [ ] Revisión manual documentada.
 - [ ] Desviaciones aprobadas.
 - [ ] Sin diferencias visibles no justificadas.
+
+---
+
+## Ajustes finales del Home (2026-12-08)
+
+La revisión del Home de esta fase **se cerró por decisión del usuario**
+(2026-12-08) y sus residuales se trasladan a una **fase final de ajustes**.
+Detalle completo, evidencia y responsables en
+[`15-ajustes-finales.md`](15-ajustes-finales.md).
+
+**“Diferido” no significa “corregido”:** el Home **no queda listo para
+publicación**; los pendientes siguen abiertos hasta resolverse o aprobarse.
+
+### Excepción aprobada: carrusel `#personal-training`
+
+- **Aprobado por el usuario** y **excluido** de revisiones, pixelmatch y
+  correcciones.
+- **No modificar** su `line-height` de **31.5 px**, su offset ni su estilo.
+- Solo se usa su borde inferior como origen de medida para galería, CTA y
+  footer; su autoplay se detiene durante la medición.
+
+Esta excepción es independiente de la [excepción de orden del carrusel
+ES](#verificación-del-carrusel-es) ya documentada.
+
+### Residuales diferidos (AJ-01 a AJ-06)
+
+| ID | Región | Hallazgo / Δ | Clasificación | Estado |
+|---|---|---|---|---|
+| AJ-01 | Galería | 768: A primera parte 33.33 %/300 px; B 100 %/350 px. Crop del tercer tile difiere en 390/360. | Ajuste final, no bloqueante | ⏳ diferido |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | Pila no-hero distinta; B visualmente más pesado. Mantener `line-height: 2.1` en párrafos de bloques (coincide con A). | Ajuste final | ⏳ diferido |
+| AJ-03 | CTA | `line-height` A 18.57 px (`1.428571429` con 13 px) vs B 15.6 px. Selector `.napt-services-cta .elementor-button`. | Ajuste final | ⏳ diferido |
+| AJ-04 | Wrapping | EN 1024/768/390; ES 1440/768/360. | Ajuste final, salvo que recorte u oculte texto | ⏳ diferido |
+| AJ-05 | Blocks 2–4 ES | 390/360 desde el borde inferior del hero: Δ −3.5, −5.5 y −5.5 px. | Ajuste final, no bloqueante | ⏳ diferido |
+| AJ-06 | Hero | “Now Accepting clients!”: A 58.5 vs B 54 px (1440); A 19.0125 vs B 17.55 px (390). | **Requiere aprobación del usuario** antes del sign-off final | ⏳ pendiente |
+
+### Pendientes funcionales y de verificación (AJ-07 a AJ-10)
+
+| ID | Punto | Estado |
+|---|---|---|
+| AJ-07 | `/favicon.ico` 404 en A y B | No bloqueante; añadir favicon de marca en B; no replicar el defecto de A. |
+| AJ-08 | Enlace social `x.com` 404 (FB/YouTube 200) | Requiere decisión de la clienta (URL vigente o retirar); no inventar destino. |
+| AJ-09 | Schema SEO | Verificación separada; no bloquea la revisión visual. |
+| AJ-10 | Accesibilidad del switcher | Verificación en curso (nombre accesible, foco, teclado); condicionada al cierre de la fase. |
+
+### Criterio de cierre de la fase final
+
+- Medición por **sección y viewport**: EN/ES en 1440/1024/768/390/360.
+- **Carrusel excluido**; **hero incluido** con tolerancia solo tipográfica y
+  aprobación del usuario.
+- **Sin umbral global de pixelmatch:** diffs por región y revisión manual.
+- Capturas y diffs **fuera de Git**; conservarlos en almacenamiento accesible y
+  controlado.
+- Geometría **±2 CSS px** fuera del carrusel, wrapping completo y legible,
+  assets correctos, sin overflow ni errores.
