@@ -116,6 +116,22 @@ Fecha: 2026-12-08. Entorno B: `http://napt-next.localhost:8090` (sin cambios de 
   0 errores de consola/red en 1440/1024/768/390/360.
 - No se editaron `docs/12`, `docs/06` ni el informe QA.
 
+### R4 — geometría fuera del carrusel (2026-12-08)
+
+- **Hero:** sin cambios. Mide 100vh exacto, copy/CTA/assets coinciden; la
+  variación de glifos queda a aprobación del usuario.
+- **Carrusel:** excluido; no se tocaron selectores, tipografía, orden,
+  autoplay ni posición.
+- **Antes/después (390 EN):** block-1 460→472, block-2 929→941,
+  block-3 489→501, footer 732→744; ES queda en 555/929/479/766
+  (A 556/931/481/765). **360 EN:** 523→535, 929→941, 489→501, 754→766;
+  ES 555/929/479/787. **1024:** EN block-1 397→409, ES 460→429.
+  **768:** EN exacto; ES −2 px. **1440:** todo exacto salvo footer −1 px.
+- **Cascada de galería:** 300 px a 768, 350 px en 390/360, 400 px a 1440.
+- Ajustes acotados al Home: cola EN de 12 px (equivalente al `<p>` vacío de A)
+  y ancho ES 54% en 769–1199; footer con `padding-bottom:72px` en ≤767.
+- Verificación: overflow 0, 0 errores de consola/red, links y previews 200.
+
 ### Pendiente
 
 - Revisión visual manual lado a lado contra baseline y feedback de la clienta.
