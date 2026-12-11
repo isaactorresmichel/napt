@@ -97,6 +97,10 @@ El compose fue validado con `docker compose config` (sin errores de sintaxis). E
 
 ## Build y arranque
 
+**Atajo:** desde el workspace, `./scripts/env-b-up.sh` hace build + up, espera
+hasta 120 s y reporta la URL con su código HTTP; `--down` conserva BD y uploads.
+Skill de OpenCode: `napt-env-b`.
+
 ```bash
 cd ~/Desktop/napt-workspace/napt-next
 

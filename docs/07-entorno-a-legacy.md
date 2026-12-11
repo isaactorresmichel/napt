@@ -87,6 +87,10 @@ docker compose -f .docker/docker-compose.local.yml ps
 
 El primer build de PHP 7.2 puede tardar por Rosetta y por el patch de repos Debian EOL.
 
+**Atajo:** `./scripts/env-a-up.sh` hace build + up, espera hasta 120 s y reporta
+la URL con su código HTTP; `--down` detiene el stack sin borrar la BD. Skill de
+OpenCode: `napt-env-a`. El script no modifica A.
+
 ### Rebuild solo de PHP
 
 Si solo cambia el Dockerfile de PHP (por ejemplo el pool), no hace falta rebuild de NGINX:

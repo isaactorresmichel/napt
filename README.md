@@ -89,6 +89,17 @@ Sin montajes del código:
 - Volúmenes nombrados solo para `mariadb` y (en B) `uploads`.
 - Cambios de código requieren rebuild: `docker compose build && docker compose up -d`.
 
+Arranque con los scripts del workspace (no tocan el código de A):
+
+```bash
+./scripts/env-a-up.sh   # A: build + up + verificación HTTP
+./scripts/env-b-up.sh   # B: build + up + verificación HTTP
+```
+
+Flags (`--no-build`, `--rebuild`, `--down`, `--url`, `--help`) y variables en
+[`scripts/README.md`](scripts/README.md). Skills de OpenCode: `napt-env-a` y
+`napt-env-b`.
+
 Runbooks:
 
 - [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md)

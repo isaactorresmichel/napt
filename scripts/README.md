@@ -4,6 +4,8 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 
 | Script | Uso | Notas |
 |---|---|---|
+| `env-a-up.sh` | `./scripts/env-a-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta A (build + up), espera ≤120 s y reporta HTTP; `--down` conserva la BD |
+| `env-b-up.sh` | `./scripts/env-b-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta B (build + up), espera ≤120 s y reporta HTTP; exige `.env` sin leerlo |
 | `db-import.sh` | `./scripts/db-import.sh legacy <dump.sql>` · `./scripts/db-import.sh next <dump.sql>` | Pide confirmación; verifica tablas; usa `mariadb` si no hay `mysql` |
 | `db-export.sh` | `./scripts/db-export.sh legacy` · `./scripts/db-export.sh next` | Genera dump con fecha y SHA-256; usa `mariadb-dump` si no hay `mysqldump` |
 | `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
