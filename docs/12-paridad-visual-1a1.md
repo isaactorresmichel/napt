@@ -47,9 +47,9 @@ Si el legacy tiene breakpoints propios (Bootstrap 3: 1200/992/768/480), revisar 
 
 ### Home ES
 
-La home ES canónica es **`/es/inicio/`**. `/es/` responde `301` a
-`/es/inicio/` (mismo host), por lo que la captura baseline usa siempre
-`/es/inicio/` y nunca la URL del alias.
+La home ES canónica es **`/es/inicio/`** en A y en B. `/es/` responde `301` a
+`/es/inicio/` (mismo host, en ambos entornos), por lo que las capturas y las
+pruebas usan siempre `/es/inicio/` y nunca la URL del alias.
 
 El carrusel de la home ES tiene una **excepción de orden**: A lo sirve aleatorio
 (`orderby=rand`) y B lo fija en “Entrenamiento personal” → “Coaching de running”

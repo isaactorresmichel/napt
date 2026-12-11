@@ -124,12 +124,9 @@ echo
 
 echo "· Páginas"
 check_page "/" "200" "Home EN"
-if [[ "$MODE" == "legacy" ]]; then
-  check_redirect "/es/" "301" "/es/inicio/" "Home ES (alias)"
-  check_page "/es/inicio/" "200" "Home ES"
-else
-  check_page "/es/" "200" "Home ES"
-fi
+# Regla única en A y B: /es/ nunca sirve 200, redirige con 301 a /es/inicio/.
+check_redirect "/es/" "301" "/es/inicio/" "Home ES (alias)"
+check_page "/es/inicio/" "200" "Home ES"
 
 echo
 echo "· Admin"

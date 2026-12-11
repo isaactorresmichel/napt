@@ -74,7 +74,30 @@ Push a main
 - **BD:** dump diario cifrado, retención 30 días.
 - **Uploads:** sincronización diaria a almacenamiento externo.
 - **Código:** git + imagen.
-- **Restauración probada** al menos una vez antes del lanzamiento.
+- La restauración es el único rollback disponible: ver el requisito previo al cutover.
+
+---
+
+## Requisito previo al cutover: prueba de restauración
+
+Ningún cutover se ejecuta sin una **prueba de restauración completa realizada en
+staging** y registrada en este documento. Un backup sin restauración verificada
+no cuenta como rollback disponible.
+
+| Campo | Contenido a registrar |
+|---|---|
+| Fecha | Fecha de ejecución |
+| Responsable | Rol (clienta, developer, infra), no nombre de persona |
+| Origen | Dump verificado por SHA-256 + tag de imagen |
+| Alcance | BD + uploads + imágenes, en staging |
+| Verificación | Smoke test + comparación visual 1440/1024/768/390 |
+| Resultado | OK / incidencias y tiempo total de restauración |
+
+- Guardar la evidencia (comando, SHA-256 del dump, tag de imagen y salida del
+  smoke test) junto a la tabla.
+- Repetir la prueba si cambian el hosting, el esquema de backups o el
+  procedimiento de despliegue.
+- Si la prueba falla, el cutover se pospone: no se lanza con rollback dudoso.
 
 ---
 
@@ -95,20 +118,36 @@ Push a main
 3. Exportar BD final y sanitizar para staging.
 4. Desplegar B en producción.
 5. Importar contenido definitivo (solo editorial).
-6. Configurar redirects 301.
+6. Configurar redirects 301, incluida la regla **`/es/` → `301` a `/es/inicio/`**
+   (ver [`09-mapa-urls-y-redirects.md`](09-mapa-urls-y-redirects.md)).
 7. Cambiar DNS.
 8. Verificar SSL, correo, formularios, pagos y analytics.
 9. Monitorear 404, errores PHP y tráfico.
-10. Mantener legacy accesible en un subdominio temporal por 30 días (sin indexar) para rollback.
+10. Confirmar que **A queda aislado**: sin DNS, sin subdominio y sin acceso
+    público. A no se publica en ninguna fase ni se usa como estrategia de
+    rollback.
 
 ---
 
 ## Rollback
 
-- DNS de vuelta al legacy.
-- Restaurar dump previo.
-- Restaurar imágenes.
-- Documentar causa y acciones.
+**Decisión cerrada: A no se expone públicamente en ninguna fase.** No hay
+ventana de “legacy público sin indexar”. El rollback se ejecuta sobre B
+desplegado, con la prueba de restauración previa como condición.
+
+1. **DNS:** revertir el cambio de DNS al valor anterior documentado si el fallo
+   es de resolución o TLS; si el DNS aún no apunta a B, no se toca.
+2. **Dump:** restaurar el último dump verificado (SHA-256 registrado) y
+   regenerar salts si el incidente lo requiere.
+3. **Imágenes:** redesplegar el tag de imagen del último estado saludable y
+   levantar el compose con el env de producción.
+4. **Causa:** documentar causa, hora, ventana de impacto, acciones y evidencias;
+   abrir la tarea de corrección y repetir la prueba de restauración si el fallo
+   fue de datos.
+
+> Si B no se recupera dentro de la ventana acordada, se mantiene la última imagen
+> estable de B. A sigue aislado: exponerlo exigiría antes cerrar el backdoor de
+> reseteo y `phpinfo()` (ver [`04-seguridad-hallazgos.md`](04-seguridad-hallazgos.md)).
 
 ---
 

@@ -11,8 +11,9 @@
 
 > **Productos:** se migran los 33 con sus slugs EN/ES. **Pedidos:** no se migran; el historial queda archivado en A.
 >
-> **Home ES:** la URL final es **`/es/inicio/`**. `/es/` responde `301` a
-> `/es/inicio/` en A (mismo host) y debe conservarse ese redirect en B.
+> **Home ES:** la URL final es **`/es/inicio/`**. `/es/` responde **`301`** a
+> `/es/inicio/` en A (mismo host) y la misma regla se fija para B:
+> `/es/` → `301` → `/es/inicio/`. No se sirve `/es/` con `200` en ningún entorno.
 
 ---
 

@@ -15,7 +15,7 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 ### `smoke-test.sh`
 
 - `/` `200`, HTML ≥ 5 KiB (`MIN_BYTES`), `<title>` y sin avisos PHP.
-- `/es/` `301` a `/es/inicio/` en A (en B, `/es/` se comprueba como `200`).
+- `/es/` `301` a `/es/inicio/` en A y en B (regla única; nunca `200`).
 - `/es/inicio/` `200` con HTML válido.
 - `/app/wp-admin/` `302` al login y `/app/wp-login.php` `200` (B usa `/wp/...`).
 - `/wp-json/` y `/feed/` `200` sin exigir `<title>`.
