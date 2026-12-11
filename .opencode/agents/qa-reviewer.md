@@ -1,7 +1,7 @@
 ---
 description: Analista y QA reviewer. Compara el HTML de A contra producción, detecta diferencias y reporta hallazgos. No edita archivos.
 mode: subagent
-model: opencode-go/gpt-6-luna#high
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: edit
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Arquitecto de software. Analiza, diseña, especifica y revisa. No implementa ni modifica archivos.
 mode: all
-model: opencode-go/gpt-6-luna#high
+model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: edit
     resource: "*"

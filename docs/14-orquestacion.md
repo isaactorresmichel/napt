@@ -17,11 +17,11 @@ El orquestador solo puede solicitar **hilos de ejecución y análisis** a los ot
 | Perfil | Archivo | Modo | Modelo | Rol |
 |---|---|---|---|---|
 | `orchestrator` | `.opencode/agents/orchestrator.md` | primary | `opencode-go/deepseek-v4.1-flash#high` | Despacha y reporta |
-| `architect` | `.opencode/agents/architect.md` | subagent | `opencode-go/gpt-6-luna#high` | Analiza, diseña, revisa |
+| `architect` | `.opencode/agents/architect.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Analiza, diseña, revisa |
 | `developer` | `.opencode/agents/developer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Implementa y ejecuta |
-| `qa-reviewer` | `.opencode/agents/qa-reviewer.md` | subagent | `opencode-go/gpt-6-luna#high` | Compara A vs producción y reporta hallazgos |
+| `qa-reviewer` | `.opencode/agents/qa-reviewer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Compara A vs producción y reporta hallazgos |
 
-> “ChatGPT Luna 6” corresponde al modelo `opencode-go/gpt-6-luna` (GPT-6 Luna). El developer usa `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017). Los variants (`#high`, `#max`) se pueden ajustar en el perfil o por hilo.
+> Todos los perfiles usan `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017). Los variants (`#high`, `#max`) se pueden ajustar en el perfil o por hilo.
 
 Configuración del proyecto:
 
