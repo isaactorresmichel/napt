@@ -1,6 +1,6 @@
 # T-017 — Extraer y versionar composer.lock de B
 
-- **Estado:** ⏳ pending
+- **Estado:** ✅ done (2026-12-11)
 - **Prioridad:** media
 - **Depende de:** T-006
 - **Documentos:** [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md)
@@ -22,7 +22,14 @@ Bedrock master no incluye `composer.lock`. El Dockerfile resuelve dependencias e
 
 ## Criterios de aceptación
 
-- [ ] `composer.lock` existe en el repo.
-- [ ] Build reproducible con el lock.
-- [ ] Versiones documentadas.
-- [ ] README actualizado.
+- [x] `composer.lock` existe en el repo.
+- [x] Build reproducible con el lock.
+- [x] Versiones documentadas.
+- [x] README actualizado.
+
+## Evidencia
+
+- `napt-next/composer.lock` versionado en el repo de B (189 KB), commit
+  `b965c05 chore(deps): pin composer lockfile`.
+- `git -C napt-next ls-files composer.lock` → `composer.lock` (archivo seguido
+  por git; el repo de B es independiente y está ignorado desde el workspace).
