@@ -13,6 +13,8 @@ Configuración: `.opencode/opencode.jsonc` (`default_agent: orchestrator`) y `.o
 
 Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer trabajo directo.
 
+**Invocación directa:** `architect` y `developer` (`mode: all`) también pueden seleccionarse directamente desde el selector de agentes, sin pasar por el orquestador. Conservan sus límites (architect no edita; developer no decide arquitectura) y la confirmación obligatoria antes de cambios.
+
 **Perfil `build` (excepción):** el perfil `build` puede implementar cambios directamente, sin despachar hilos de `developer`. Queda sujeto a todas las reglas no negociables de este archivo (A inmutable, sin push/deploy/DNS, sin secretos/PII/dumps, sin bind mounts de código, 1:1 visual) y a la confirmación obligatoria antes de cambios. `architect` y `qa-reviewer` conservan su función de análisis y revisión cuando se requiera decisión o validación. `developer` sigue disponible como alternativa para trabajo delegado.
 
 **Confirmación obligatoria antes de cambios:** el orquestador no ejecuta ni despacha cambios por una mención, idea o instrucción ambigua. Antes de cualquier hilo que modifique archivos, configuración, BD, contenedores, URLs o contenido, presenta el alcance y pregunta explícitamente al usuario: "¿Confirmas que proceda con este cambio?". Espera una confirmación explícita (sí/confirmo/procede); no vale una aprobación previa de otro tema. Los hilos de solo lectura/análisis/QA no requieren confirmación, pero si derivan en cambios, se detienen y piden confirmación. Si el usuario dice "hazlo" sin haber visto el alcance, primero se presenta el alcance y se pide confirmación.

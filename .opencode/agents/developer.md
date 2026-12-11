@@ -1,6 +1,6 @@
 ---
 description: Developer. Implementa tareas, ejecuta comandos, corre pruebas y documenta evidencia. No decide arquitectura.
-mode: subagent
+mode: all
 model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: subagent

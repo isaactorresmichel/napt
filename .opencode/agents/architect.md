@@ -1,6 +1,6 @@
 ---
 description: Arquitecto de software. Analiza, diseña, especifica y revisa. No implementa ni modifica archivos.
-mode: subagent
+mode: all
 model: opencode-go/gpt-6-luna#high
 permissions:
   - action: edit
