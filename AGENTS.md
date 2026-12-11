@@ -37,6 +37,27 @@ Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer t
 
 ---
 
+## Lectura mínima
+
+Contexto mínimo para toda tarea (3 pasos):
+
+1. `AGENTS.md` y el task file asignado en `tasks/`.
+2. `README.md` §"Decisiones cerradas" y §"Índice de documentación" (sustituye a `docs/00`).
+3. Solo si vas a ejecutar comandos: `scripts/README.md`.
+
+Obligatorio según tipo de tarea (lee únicamente lo que aplique):
+
+- Tema, SCSS, header/footer, 1:1 → `docs/12-paridad-visual-1a1.md` (+ `docs/05`, `docs/09` si hay URLs).
+- Docker, compose, rebuild → `docs/11-docker-sin-bind-mounts.md` (+ `docs/07` o `docs/08` del entorno).
+- BD, dump, migración de datos → `docs/03-base-de-datos.md`.
+- Seguridad, staging, despliegue → `docs/04-seguridad-hallazgos.md`, `docs/anexos/secretos-y-rotacion.md`, `docs/10-staging-y-despliegue.md`.
+- Plugins, versiones, actualizaciones → `docs/anexos/plugins-descargados.md`, `docs/13-actualizaciones-mensuales.md`.
+- Orquestación y hilos → `docs/14-orquestacion.md`.
+
+**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/backlog.md` y tasks cerrados.
+
+**Excepción:** lee el resto si cambia el alcance, hay decisión de arquitectura, seguridad, migración de datos, paridad 1:1 o despliegue, o el task file lo pide. Si dudas, pregunta al orquestador antes de leer todo.
+
 ## Contexto
 
 - **Sitio:** nutritionandpersonaltraining.com
