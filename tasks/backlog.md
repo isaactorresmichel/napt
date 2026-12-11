@@ -5,10 +5,10 @@
 | T-001 | Crear workspace y mover legacy a A | Alta | ✅ done | — |
 | T-002 | Congelar A, ordenar dump y documentar | Alta | ✅ done | T-001 |
 | T-003 | Scaffolding: README, AGENTS, docs, tasks | Alta | ✅ done | T-001 |
-| T-004 | Entorno local A + importación del dump | Alta | 🚧 in_progress | T-002 |
+| T-004 | Entorno local A + importación del dump | Alta | 🚧 in_progress (build/up, 93 tablas, smoke y baseline 92/92 verificados; falta snapshot post-importación) | T-002 |
 | T-005 | Decisiones de plugins para B | Alta | ✅ done | cliente |
-| T-006 | Scaffolding Bedrock + Docker de B | Alta | 🚧 in_progress | T-005 |
-| T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | ⏳ pending | T-006 |
+| T-006 | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
+| T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | 🚧 in_progress (WP, tema, Elementor Pro, Polylang y WooCommerce verificados; faltan LayerSlider activo, formulario a Mailpit y `wp theme list`) | T-006 |
 | T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (revisión Home cerrada; AJ-10 aprobado; residuales diferidos) | T-007 |
 | T-009 | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
@@ -18,7 +18,8 @@
 | T-014 | Docker sin bind mounts (A/B) | Alta | ✅ done | T-005 |
 | T-015 | Descargar y verificar plugins premium/free | Alta | ✅ done | T-005 |
 | T-016 | Actualizar documentación con decisiones finales | Alta | ✅ done | T-005 |
-| T-017 | Extraer `composer.lock` de B y versionarlo | Media | ⏳ pending | T-006 |
+| T-017 | Extraer `composer.lock` de B y versionarlo | Media | ✅ done (2026-12-11) | T-006 |
+| T-018 | Scripts y skills de arranque de entornos A/B | Media | ✅ done | T-004, T-014 |
 
 ## Notas de alcance
 
@@ -74,6 +75,7 @@
 
 ## Siguiente
 
-1. **T-004**: build de A, importar dump y capturar baseline.
-2. **T-006/T-007**: build de B e instalación.
-3. **T-008/T-009**: Home piloto y comparación 1:1.
+1. **T-004**: generar el snapshot post-importación con `scripts/db-export.sh legacy` (único criterio abierto).
+2. **T-007**: evidenciar LayerSlider activo, formulario a Mailpit y `wp theme list`.
+3. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
+4. **T-013**: staging y despliegue; la prueba de restauración completa en staging es requisito previo al cutover.

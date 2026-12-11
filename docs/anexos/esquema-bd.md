@@ -3,8 +3,12 @@
 Generado desde `napt-legacy/db/dumps/wordpress.napt-2026-12-08.sql`.
 
 - **Tablas:** 93
-- **Filas totales (solo tablas con INSERT):** 9,607
+- **Filas totales (solo tablas con INSERT):** 10,274
 - **Convención:** `0` = tabla vacía o sin `INSERT` en el dump.
+- **Nota (`wp_woocommerce_sessions`):** 967 filas. Un conteo anterior daba 300
+  (probablemente tomado en A después de que WooCommerce purgara sesiones
+  expiradas); el dump es la fuente y contiene 967. Por eso el total pasa de
+  9,607 a 10,274.
 
 | # | Tabla | Filas | Grupo |
 |---:|---|---:|---|
@@ -94,7 +98,7 @@ Generado desde `napt-legacy/db/dumps/wordpress.napt-2026-12-08.sql`.
 | 84 | `wp_woocommerce_order_items` | 133 | WooCommerce |
 | 85 | `wp_woocommerce_payment_tokenmeta` | 0 | WooCommerce |
 | 86 | `wp_woocommerce_payment_tokens` | 0 | WooCommerce |
-| 87 | `wp_woocommerce_sessions` | 300 | WooCommerce |
+| 87 | `wp_woocommerce_sessions` | 967 | WooCommerce |
 | 88 | `wp_woocommerce_shipping_zone_locations` | 0 | WooCommerce |
 | 89 | `wp_woocommerce_shipping_zone_methods` | 0 | WooCommerce |
 | 90 | `wp_woocommerce_shipping_zones` | 0 | WooCommerce |
@@ -112,7 +116,7 @@ Generado desde `napt-legacy/db/dumps/wordpress.napt-2026-12-08.sql`.
 | `wp_ewwwio_images` | 501 |
 | `wp_usermeta` | 437 |
 | `wp_posts` | 323 |
-| `wp_woocommerce_sessions` | 300 |
+| `wp_woocommerce_sessions` | 967 |
 | `wp_term_relationships` | 284 |
 | `wp_nf3_form_meta` | 220 |
 | `wp_nf3_action_meta` | 176 |

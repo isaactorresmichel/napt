@@ -91,7 +91,9 @@ Dominio local: `napt-next.localhost`.
 
 Detalle en [`11-docker-sin-bind-mounts.md`](11-docker-sin-bind-mounts.md).
 
-El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
+El compose fue validado con `docker compose config` (sin errores de sintaxis) y el
+build/up **ya se completó**: B está instalado y operativo (ver el estado al inicio
+del runbook y “Idiomas y páginas base”).
 
 ---
 

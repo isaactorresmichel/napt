@@ -1,6 +1,6 @@
 # T-007 — Instalación de WordPress + Elementor Pro en B
 
-- **Estado:** ⏳ pending
+- **Estado:** 🚧 in_progress (instalación y configuración verificadas; faltan LayerSlider activo, formulario a Mailpit y `wp theme list`)
 - **Prioridad:** alta
 - **Depende de:** T-006
 - **Documentos:** [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md)
@@ -43,15 +43,21 @@ Con el scaffolding de B listo, instalar WordPress, el tema, Elementor Pro y los 
 
 ## Criterios de aceptación
 
-- [ ] WordPress instalado y admin accesible.
-- [ ] Tema hijo activo.
-- [ ] Elementor Pro y LayerSlider operativos.
-- [ ] Polylang EN/ES operativo.
-- [ ] WooCommerce configurado.
-- [ ] Formulario de prueba envía correo.
-- [ ] `wp plugin list` y `wp theme list` revisados.
-- [ ] `composer.lock` versionado.
+- [x] WordPress instalado y admin accesible.
+- [x] Tema hijo activo.
+- [x] Elementor Pro operativo (editor y preview 200).
+- [ ] LayerSlider operativo: activación documentada, **sin evidencia de que esté activo**.
+- [x] Polylang EN/ES operativo (páginas base enlazadas por ID).
+- [x] WooCommerce configurado (USD, CA/AB, GST 5%, páginas EN/ES); PayPal sandbox sigue en pendientes.
+- [ ] Formulario de prueba envía correo a Mailpit: **sin evidencia**.
+- [x] `wp plugin list` sin errores (como `www-data`).
+- [ ] `wp theme list` revisado: **sin evidencia**.
+- [ ] `composer.lock` versionado → **alcance de T-017**.
 
 ## Evidencia
 
-(pendiente)
+[`docs/08`](../docs/08-entorno-b-next.md): WordPress 7.1.5, tema hijo, Elementor
+Pro (preview EN/ES 200), Polylang con parejas EN/ES, WooCommerce con las cuatro
+páginas base y `/home/`, `/es/inicio/`, `/shop/`, `/es/tienda/`, `/cart/`,
+`/my-cuenta/` respondiendo 200. Pendientes de esta tarea: LayerSlider activo,
+formulario a Mailpit y `wp theme list`.

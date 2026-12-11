@@ -2,7 +2,10 @@
 
 Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna con **Bedrock + Elementor Pro + tema hijo**.
 
-> **Estado:** Fase 1 completada. Legacy congelado en A, stack y plugins decididos, documentación actualizada y compose de Docker creado. **Aún no se levanta ningún entorno.**
+> **Estado (2026-12-11):** legacy congelado en A y A levantado en local (93 tablas,
+> baseline 92/92); B instalado con WordPress 7.1.5, Elementor Pro, Polylang EN/ES y
+> la Home piloto construida (residuales en fase de ajustes). Tareas abiertas en
+> [`tasks/backlog.md`](tasks/backlog.md).
 >
 > **Restricción de desarrollo:** sin bind mounts del código. El código se hornea en imágenes Docker; solo la BD y los uploads usan volúmenes nombrados. Ver [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md).
 
@@ -28,7 +31,7 @@ napt-workspace/
 | Directorio | Rol | Estado |
 |---|---|---|
 | `napt-legacy` (**A**) | Respaldo heredado: código 2019, dump 2026, uploads, Docker local. Solo lectura. | ✅ Congelado |
-| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🚧 Scaffolding creado |
+| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🚧 Instalado y en migración |
 
 ---
 
@@ -138,6 +141,8 @@ Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignor
 | [`docs/12-paridad-visual-1a1.md`](docs/12-paridad-visual-1a1.md) | Baseline y pruebas 1:1 |
 | [`docs/13-actualizaciones-mensuales.md`](docs/13-actualizaciones-mensuales.md) | Mantenimiento mensual |
 | [`docs/14-orquestacion.md`](docs/14-orquestacion.md) | Perfiles y protocolo de orquestación |
+| [`docs/15-ajustes-finales.md`](docs/15-ajustes-finales.md) | Residuales diferidos de la fase de ajustes |
+| [`docs/16-propuesta-terms.md`](docs/16-propuesta-terms.md) | Borrador de Términos y Condiciones (datos redactados) |
 | [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | 93 tablas y filas |
 | [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md) | Plugins y decisiones |
 | [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md) | Versiones y hashes |
@@ -156,13 +161,21 @@ Ver [`tasks/backlog.md`](tasks/backlog.md).
 | T-001 | Crear workspace y mover legacy a A | ✅ |
 | T-002 | Congelar A, ordenar dump y documentar | ✅ |
 | T-003 | Scaffolding: README, AGENTS, docs, tasks | ✅ |
-| T-004 | Entorno local A + importación del dump | 🚧 |
+| T-004 | Entorno local A + importación del dump | 🚧 (falta snapshot post-importación) |
 | T-005 | Decisiones de plugins para B | ✅ |
-| T-006 | Scaffolding Bedrock + Docker de B | 🚧 |
-| T-007 | Instalación de WordPress + Elementor en B | ⏳ |
-| T-008 | Página piloto Elementor EN/ES | ⏳ |
-| T-009 | Baseline visual 1:1 | ⏳ |
-| T-010 | Migración por olas | ⏳ |
+| T-006 | Scaffolding Bedrock + Docker de B | ✅ |
+| T-007 | Instalación de WordPress + Elementor en B | 🚧 (LayerSlider, Mailpit, `wp theme list`) |
+| T-008 | Página piloto Elementor EN/ES | 🚧 (revisión cerrada; residuales diferidos) |
+| T-009 | Baseline visual 1:1 | ✅ (92/92) |
+| T-010 | Migración ola 2: corporativas | ⏳ |
+| T-011 | Migración ola 3: tienda 33 productos | ⏳ |
+| T-012 | Redirects y SEO | ⏳ |
+| T-013 | Staging y despliegue | ⏳ |
+| T-014 | Docker sin bind mounts (A/B) | ✅ |
+| T-015 | Descargar y verificar plugins premium/free | ✅ |
+| T-016 | Actualizar documentación con decisiones finales | ✅ |
+| T-017 | Extraer `composer.lock` de B y versionarlo | ⏳ |
+| T-018 | Scripts y skills de arranque de entornos A/B | ✅ |
 
 ---
 

@@ -17,17 +17,39 @@ El orquestador solo puede solicitar **hilos de ejecución y análisis** a los ot
 | Perfil | Archivo | Modo | Modelo | Rol |
 |---|---|---|---|---|
 | `orchestrator` | `.opencode/agents/orchestrator.md` | primary | `opencode-go/deepseek-v4.1-flash#high` | Despacha y reporta |
-| `architect` | `.opencode/agents/architect.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Analiza, diseña, revisa |
-| `developer` | `.opencode/agents/developer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Implementa y ejecuta |
+| `architect` | `.opencode/agents/architect.md` | all | `opencode-go/deepseek-v4.1-flash#high` | Analiza, diseña, revisa |
+| `developer` | `.opencode/agents/developer.md` | all | `opencode-go/deepseek-v4.1-flash#high` | Implementa y ejecuta |
 | `qa-reviewer` | `.opencode/agents/qa-reviewer.md` | subagent | `opencode-go/deepseek-v4.1-flash#high` | Compara A vs producción y reporta hallazgos |
 
 > Todos los perfiles usan `opencode-go/deepseek-v4.1-flash` (DeepSeek V4.1 Flash 1017). Los variants (`#high`, `#max`) se pueden ajustar en el perfil o por hilo.
+
+**Modos reales:** `orchestrator` es `primary`; `architect` y `developer` son `all`
+(seleccionables directamente y también invocables como subagentes);
+`qa-reviewer` es `subagent` (solo se invoca desde el orquestador).
 
 Configuración del proyecto:
 
 - `.opencode/opencode.jsonc` define `default_agent: "orchestrator"`.
 - Sesiones nuevas usan el orquestador por defecto.
 - En una sesión existente, selecciona el agente `orchestrator` para activar la orquestación.
+
+### Invocación directa
+
+`architect` y `developer` tienen `mode: all`, así que también pueden elegirse
+**directamente** desde el selector de agentes, sin pasar por el orquestador.
+Conservan sus límites (el arquitecto no edita; el developer no decide
+arquitectura) y la confirmación obligatoria antes de cambios. Las dudas que
+excedan su rol se siguen escalando al orquestador.
+
+### Perfil `build` (excepción)
+
+OpenCode incluye el perfil `build`, que puede implementar cambios directamente
+sin despachar hilos de `developer`. Queda sujeto a **todas** las reglas no
+negociables de [`AGENTS.md`](../AGENTS.md): A inmutable, sin push/deploy/DNS, sin
+secretos/PII/dumps, sin bind mounts de código y 1:1 visual, además de la
+confirmación obligatoria antes de cambios. `architect` y `qa-reviewer` mantienen
+su función de análisis y revisión; `developer` sigue disponible para trabajo
+delegado.
 
 ---
 
@@ -36,7 +58,7 @@ Configuración del proyecto:
 ### Orquestador
 
 - Deniega todo.
-- Permite solo `subagent` para `architect` y `developer`.
+- Permite solo `subagent` para `architect`, `developer` y `qa-reviewer`.
 - No edita, no ejecuta shell, no lee archivos, no analiza.
 
 ### Arquitecto
@@ -164,11 +186,20 @@ El `subagent` devuelve un `sessionID`. Para continuar la misma conversación con
 
 ---
 
-## Estado actual (2026-12-08)
+## Estado actual (2026-12-11)
 
-- Build de A completado correctamente (`php-fpm` y `nginx`).
-- Siguiente hilo: `developer` para levantar A, importar el dump, verificar tablas y ejecutar smoke test.
-- Después: `developer` para baseline visual; `architect` para revisar paridad.
+- **A** levantado sin bind mounts: 93 tablas importadas y baseline visual
+  aceptado (92/92, 2026-12-08) con el override local de force SSL.
+- **B** instalado: WordPress 7.1.5, tema hijo, Elementor Pro, Polylang EN/ES y
+  WooCommerce configurados; páginas base y Home piloto construidos. La revisión
+  del Home está cerrada y los residuales (AJ-01 a AJ-09) quedan en la fase de
+  ajustes de [`15-ajustes-finales.md`](15-ajustes-finales.md).
+- **Arranque**: `./scripts/env-a-up.sh` y `./scripts/env-b-up.sh`, con skills
+  `napt-env-a` / `napt-env-b` disponibles (T-018).
+- **Abierto**: T-008 (ajustes finales), T-010 a T-013 (olas de migración,
+  redirects y despliegue) y T-017 (el `composer.lock` de B está versionado en el
+  commit `b965c05`, pero la tarea sigue como pendiente en el backlog; requiere
+  decisión antes de cerrarla).
 
 ---
 

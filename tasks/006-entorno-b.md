@@ -1,6 +1,6 @@
 # T-006 — Scaffolding Bedrock + Docker de B
 
-- **Estado:** 🚧 in_progress
+- **Estado:** ✅ done (scaffolding validado: build/up y `docker compose config`; instalación en T-007, lock en T-017)
 - **Prioridad:** alta
 - **Depende de:** T-005
 - **Documentos:** [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md), [`docs/11-docker-sin-bind-mounts.md`](../docs/11-docker-sin-bind-mounts.md)
@@ -32,11 +32,14 @@ Crear el esqueleto del sitio nuevo, sin contenido, reproducible y sin bind mount
 - [x] Plugins/temas extraídos.
 - [x] Compose sin bind mounts.
 - [x] `.env` fuera de git.
-- [ ] `docker compose config` válido.
-- [ ] Build/up validado.
-- [ ] `composer.lock` extraído y versionado.
-- [ ] WordPress instalado (T-007).
+- [x] `docker compose config` válido.
+- [x] Build/up validado (B opera: WordPress instalado y páginas base).
+- [ ] `composer.lock` extraído y versionado → **fuera de alcance de esta tarea**; se sigue en T-017.
+- [ ] WordPress instalado → **alcance de T-007** (ya verificado allí).
 
 ## Evidencia
 
-Archivos creados; pendiente build/up.
+Scaffolding completo en `napt-next/`; build y arranque evidenciados por
+[`docs/08`](../docs/08-entorno-b-next.md) (WordPress 7.1.5 instalado, tema hijo y
+plugins activos, Polylang EN/ES). El `composer.lock` queda en T-017 y la
+instalación en T-007.

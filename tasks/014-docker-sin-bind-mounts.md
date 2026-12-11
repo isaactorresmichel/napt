@@ -23,8 +23,10 @@ Los bind mounts del código son lentos en macOS. Se decidió hornear el código 
 - [x] `.env` fuera de la imagen.
 - [x] Documentación de rebuild.
 - [x] `docker compose config` validado en A y B.
-- [ ] Build/up validado (pendiente de Docker).
+- [x] Build/up validado (A importado y B instalado).
 
 ## Evidencia
 
-Archivos creados en A y B. Ver `docs/11`.
+Archivos creados en A y B. Build/up evidenciado por [`docs/07`](../docs/07-entorno-a-legacy.md)
+(A con 93 tablas y baseline 92/92) y [`docs/08`](../docs/08-entorno-b-next.md)
+(B instalado y operativo). Detalle en [`docs/11`](../docs/11-docker-sin-bind-mounts.md).
