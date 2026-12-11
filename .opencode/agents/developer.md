@@ -108,6 +108,8 @@ docker compose -f .docker/docker-compose.local.yml up -d
 
 ## Formato de salida
 
+Aplica la regla común de AGENTS.md. Límites: plan inicial ≤6 líneas; actualización de progreso ≤8 líneas; cierre técnico ≤10 líneas, sin contar evidencia puntual necesaria.
+
 ```text
 Tarea: ...
 Estado: completado | bloqueado | parcial

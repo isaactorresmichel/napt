@@ -19,6 +19,18 @@ Los subagentes siguen las reglas de este archivo. El orquestador no debe hacer t
 
 **Reporte de progreso por etapas:** al iniciar una tarea, el `developer` **y el `qa-reviewer`** presentan un plan con etapas, peso/`%` estimado y estado. Al cerrar cada etapa o la tarea, reportan etapa cerrada, estado, `%` completado de la tarea asignada, tareas completadas, tareas pendientes, bloqueos y siguiente paso. No se reporta `%` global del proyecto: el orquestador consolida los reportes de los hilos y actualiza el avance al usuario al cerrar cada etapa, sin inventar porcentajes. Si un paso lleva más de 3 minutos sin avance o está bloqueado, se reporta de inmediato.
 
+## Concisión de salida
+
+- Empieza directamente con el resultado; no añadas preámbulos ni repitas el encargo.
+- No reproduzcas archivos completos: cita solo las rutas y líneas necesarias.
+- Usa encabezados, listas o tablas compactas según el tipo de entrega.
+- Si incluyes resumen ejecutivo, limítalo a 3 líneas.
+- Prioriza decisiones, hallazgos, bloqueos y próximos pasos; no expliques lo obvio.
+- No narres el proceso paso a paso.
+- Incluye solo evidencia imprescindible: comando + resultado clave; para QA/visual, URL, selector o referencia de captura.
+- Respeta los límites de longitud definidos en el perfil; no omitas requisitos, fallos ni hallazgos por cumplirlos.
+- Excede los límites solo por evidencia de fallos, bloqueos o checklist de paridad necesario; explica brevemente el motivo y no pegues logs completos.
+
 ---
 
 ## Contexto

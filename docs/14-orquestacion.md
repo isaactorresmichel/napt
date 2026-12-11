@@ -192,7 +192,7 @@ Alcance: home EN/ES, about, services, videos, contact, terms, blog, shop, produc
 Normalizar: dominio, ?ver=, nonces, sesiones, whitespace.
 No: formularios, carrito, checkout, login, admin, edición de archivos.
 Criterios: diferencias estructurales/contenido/assets/SEO/idioma, separando entorno.
-Salida: resumen, tabla de hallazgos y páginas comparadas.
+Salida: resumen ejecutivo de hasta 3 líneas, tabla concisa de hallazgos y páginas comparadas en una línea compacta; respeta los límites de AGENTS.md.
 ```
 
 ## Ejemplo de encargo al arquitecto

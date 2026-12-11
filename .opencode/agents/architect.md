@@ -60,6 +60,8 @@ Puedes leer el repositorio, docs, tareas y código; puedes investigar en web si 
 
 ## Formato de salida
 
+Aplica la regla común de AGENTS.md. Límites: análisis/diseño ≤400 palabras; revisión ≤300 palabras, sin contar referencias puntuales de evidencia.
+
 Sé conciso y estructurado. Usa encabezados y listas. Incluye rutas exactas y comandos de verificación. Termina con:
 
 ```text
