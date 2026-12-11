@@ -34,7 +34,7 @@ Crear el esqueleto del sitio nuevo, sin contenido, reproducible y sin bind mount
 - [x] `.env` fuera de git.
 - [x] `docker compose config` válido.
 - [x] Build/up validado (B opera: WordPress instalado y páginas base).
-- [ ] `composer.lock` extraído y versionado → **fuera de alcance de esta tarea**; se sigue en T-017.
+- [x] `composer.lock` extraído y versionado → **completado en T-017** (commit `b965c05`).
 - [ ] WordPress instalado → **alcance de T-007** (ya verificado allí).
 
 ## Evidencia

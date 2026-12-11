@@ -211,7 +211,7 @@ docker compose -f .docker/docker-compose.local.yml config
 - [ ] Ningún servicio usa bind mount del código.
 - [ ] Solo volúmenes nombrados para BD/uploads.
 - [ ] `.env` fuera de la imagen.
-- [ ] Build reproducible (con `composer.lock` en B).
+- [x] Build reproducible (con `composer.lock` en B, versionado en `b965c05`).
 - [ ] Código read-only para PHP; solo uploads/cache/wflogs (y el mínimo de WP
       Rocket) escribibles.
 - [ ] `docker compose config` válido.

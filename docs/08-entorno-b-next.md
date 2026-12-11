@@ -1,7 +1,7 @@
 # 08 — Entorno local B (next)
 
-**Estado:** B instalado y operativo; WP-CLI como `www-data`, Polylang EN/ES y páginas base preparadas para el Home piloto (contenido pendiente).
-**Objetivo:** WordPress moderno, Bedrock, Elementor Pro y tema hijo, sin contenido, listo para la migración 1:1.
+**Estado:** B instalado y operativo tras `./scripts/env-b-up.sh`; WordPress 7.1.5 con WP-CLI como `www-data`, Elementor Pro, Polylang EN/ES y la Home piloto construida (residuales en fase de ajustes).
+**Objetivo:** WordPress moderno, Bedrock, Elementor Pro y tema hijo con el Home piloto como referencia, listo para la migración 1:1.
 
 ---
 
@@ -297,7 +297,7 @@ Pendiente de portar desde el legacy:
 - [ ] Formulario Elementor Pro envía a Mailpit (`http://localhost:8025`).
 - [ ] WooCommerce shop/cart/checkout.
 - [x] `wp plugin list` sin errores (`make wp`, como `www-data`).
-- [ ] `composer.lock` extraído y versionado.
+- [x] `composer.lock` extraído y versionado (commit `b965c05`, T-017).
 
 ---
 
@@ -311,14 +311,15 @@ Pendiente de portar desde el legacy:
 - [ ] Formulario de prueba envía correo.
 - [ ] WooCommerce configurado.
 - [ ] `.env` fuera de git.
-- [ ] `composer.lock` versionado.
+- [x] `composer.lock` versionado (commit `b965c05`, T-017).
 - [ ] README del proyecto actualizado.
 
 ---
 
 ## Pendientes
 
-- Construir el contenido del Home piloto (EN/ES) — **no iniciado por alcance**.
+- Residuales del Home piloto (AJ-01 a AJ-09) en fase de ajustes — ver
+  [`15-ajustes-finales.md`](15-ajustes-finales.md).
 - Portar header/footer/SCSS/plantillas del legacy.
 - Configurar Resend (cuando se defina).
 - Configurar license key de Wordfence si existe.

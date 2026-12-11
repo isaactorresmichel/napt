@@ -174,7 +174,7 @@ Ver [`tasks/backlog.md`](tasks/backlog.md).
 | T-014 | Docker sin bind mounts (A/B) | ✅ |
 | T-015 | Descargar y verificar plugins premium/free | ✅ |
 | T-016 | Actualizar documentación con decisiones finales | ✅ |
-| T-017 | Extraer `composer.lock` de B y versionarlo | ⏳ |
+| T-017 | Extraer `composer.lock` de B y versionarlo | ✅ |
 | T-018 | Scripts y skills de arranque de entornos A/B | ✅ |
 
 ---

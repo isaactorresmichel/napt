@@ -69,7 +69,7 @@ Extraer del legacy y fijar en el tema hijo + Elementor:
 
 ### Ola 1 — Piloto
 
-- **Home EN** (`/`) y **Home ES** (`/es/`).
+- **Home EN** (`/`) y **Home ES** (`/es/inicio/`; `/es/` es alias `301`).
 - Hero con LayerSlider.
 - Secciones de servicios, CTA y footer.
 - Comparación 1:1 y aprobación de la clienta.
