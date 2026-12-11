@@ -66,7 +66,9 @@ Los archivos originales del legacy (`.docker/docker-compose-services.yml`, `Dock
 
 Estos archivos viven en la rama **`local/docker`** de A. El snapshot congelado sigue en `legacy/frozen` y en el tag `legacy-snapshot-2026-12-08`.
 
-El compose fue validado con `docker compose config` (sin errores de sintaxis). El build/up queda pendiente de Docker Desktop.
+El compose fue validado con `docker compose config` (sin errores de sintaxis) y el
+build/up **ya se completó**: las imágenes están construidas y la BD importada
+(ver el estado al inicio del runbook y “Build y arranque”).
 
 ---
 
@@ -110,11 +112,16 @@ docker compose -f .docker/docker-compose.local.yml logs --tail=200 php-fpm
 
 ## Importación del dump
 
+> **Credenciales fuera de la documentación.** `MYSQL_ROOT_PASSWORD`, `DB_USER` y
+> `DB_PASSWORD` se definen en la configuración local no versionada de A
+> (`config/.env` y el compose local); este documento no reproduce sus valores.
+> Exporta las variables en la shell antes de ejecutar los comandos.
+
 El dump no está dentro de la imagen (`.dockerignore` excluye `db/`). Se importa desde el host:
 
 ```bash
 docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-  mysql -u root -proot wordpress_napt \
+  mysql -u root -p"$MYSQL_ROOT_PASSWORD" wordpress_napt \
   < db/dumps/wordpress.napt-2026-12-08.sql
 ```
 
@@ -122,7 +129,7 @@ Verificar:
 
 ```bash
 docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-  mysql -u root -proot -N -e \
+  mysql -u root -p"$MYSQL_ROOT_PASSWORD" -N -e \
   "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='wordpress_napt';"
 ```
 
@@ -145,8 +152,8 @@ El compose pasa las variables al contenedor PHP:
 ```yaml
 USE_MYSQL: "true"
 DB_NAME: wordpress_napt
-DB_USER: wp_napt
-DB_PASSWORD: napt_local_dev
+DB_USER: <usuario local>
+DB_PASSWORD: <clave local>
 DB_HOST: mariadb:3306
 DB_CHARSET: utf8mb4
 DB_COLLATE: utf8mb4_unicode_ci
@@ -154,6 +161,9 @@ DB_PREFIX: wp_
 WP_ENV: development
 DISABLE_WP_CRON: "true"
 ```
+
+Los valores reales de `DB_USER` y `DB_PASSWORD` están en la configuración local no
+versionada; no se documentan.
 
 `config/application.php` calcula `WP_HOME`/`WP_SITEURL` con `SERVER_NAME` y `SERVER_PORT`. NGINX fuerza `SERVER_PORT 8080` para que las URLs incluyan el puerto correcto.
 
@@ -225,7 +235,7 @@ de A (que sigue intacto en `2f28bb2`). Nunca se copia a otra base.
 ```bash
 cd napt-legacy
 docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-  mysql -u root -proot wordpress_napt \
+  mysql -u root -p"$MYSQL_ROOT_PASSWORD" wordpress_napt \
   -e "UPDATE wp_options SET option_value='no' \
       WHERE option_name='woocommerce_force_ssl_checkout' AND option_value='yes'; \
       SELECT ROW_COUNT() AS changed;"
@@ -238,7 +248,7 @@ Verificación:
 
 ```bash
 docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-  mysql -u root -proot wordpress_napt \
+  mysql -u root -p"$MYSQL_ROOT_PASSWORD" wordpress_napt \
   -e "SELECT option_name, option_value FROM wp_options \
       WHERE option_name IN ('woocommerce_force_ssl_checkout','woocommerce_unforce_ssl_checkout');"
 ```

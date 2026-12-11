@@ -200,7 +200,7 @@ uploads/
 ## Contenido y PII
 
 - `wp_nf3_*`: 91 envíos con nombre, email y mensaje.
-- `wp_comments`: 135 comentarios, en su mayoría notas de WooCommerce y de `isaac`; 2 pendientes.
+- `wp_comments`: 135 comentarios, en su mayoría notas de WooCommerce y de `usuario_02`; 2 pendientes.
 - `wp_woocommerce_order_itemmeta` y `wp_postmeta`: direcciones, teléfonos, emails, IPs y user agents.
 - `wp_woocommerce_sessions`: 967 filas con datos de sesión.
 

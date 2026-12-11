@@ -1,6 +1,6 @@
 # T-004 — Entorno local A e importación del dump
 
-- **Estado:** 🚧 in_progress
+- **Estado:** 🚧 in_progress (build/up, importación, smoke y baseline verificados; falta el snapshot post-importación)
 - **Prioridad:** alta
 - **Depende de:** T-002
 - **Documentos:** [`docs/07-entorno-a-legacy.md`](../docs/07-entorno-a-legacy.md), [`docs/11-docker-sin-bind-mounts.md`](../docs/11-docker-sin-bind-mounts.md)
@@ -21,7 +21,7 @@ El legacy está congelado. Se creó un compose local **sin bind mounts** para le
 5. Importar el dump:
    ```bash
    docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-     mysql -u root -proot wordpress_napt \
+     mysql -u root -p"$MYSQL_ROOT_PASSWORD" wordpress_napt \
      < db/dumps/wordpress.napt-2026-12-08.sql
    ```
 6. Ejecutar smoke test.
@@ -40,15 +40,15 @@ Los archivos originales del legacy no se modifican.
 
 ## Criterios de aceptación
 
-- [ ] Build de PHP 7.2/NGINX sin errores.
-- [ ] MariaDB healthy.
-- [ ] 93 tablas importadas.
-- [ ] Home EN/ES responde 200.
-- [ ] Admin accesible.
-- [ ] 29 adjuntos cargan.
-- [ ] Sin errores fatales en logs.
-- [ ] Baseline visual capturado.
-- [ ] Snapshot generado y documentado.
+- [x] Build de PHP 7.2/NGINX sin errores (`docs/07`, estado del entorno).
+- [x] MariaDB healthy.
+- [x] 93 tablas importadas.
+- [x] Home EN/ES responde 200.
+- [x] Admin accesible.
+- [x] 29 adjuntos cargan.
+- [x] Sin errores fatales en logs (avisos en logs, HTML limpio).
+- [x] Baseline visual capturado (92/92, 2026-12-08).
+- [ ] Snapshot generado y documentado (`scripts/db-export.sh legacy`): **sin evidencia**; `napt-legacy/db/dumps/` solo contiene el dump original.
 
 ## Riesgos
 
@@ -60,4 +60,7 @@ Los archivos originales del legacy no se modifican.
 
 ## Evidencia
 
-Compose y Dockerfiles creados; pendiente build/up.
+Runbook [`docs/07`](../docs/07-entorno-a-legacy.md): imágenes construidas, BD con 93
+tablas, avisos PHP a logs, override local de force SSL y baseline aceptado
+(92 entradas, 0 fallos, 2026-12-08). Único criterio sin evidencia: el snapshot
+post-importación con `scripts/db-export.sh legacy`.

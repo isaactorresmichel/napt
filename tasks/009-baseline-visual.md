@@ -52,7 +52,7 @@ un body de avisos en lugar de `301`/`302`.
 # 0. Override SOLO en la BD local importada (A local no sirve HTTPS)
 cd napt-legacy
 docker compose -f .docker/docker-compose.local.yml exec -T mariadb \
-  mysql -u root -proot wordpress_napt \
+  mysql -u root -p"$MYSQL_ROOT_PASSWORD" wordpress_napt \
   -e "UPDATE wp_options SET option_value='no' \
       WHERE option_name='woocommerce_force_ssl_checkout' AND option_value='yes'; \
       SELECT ROW_COUNT() AS changed;"

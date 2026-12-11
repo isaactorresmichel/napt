@@ -2,7 +2,7 @@
 
 - **Estado:** aceptado
 - **Fecha:** 2026-12-08
-- **Decisores:** Isaac Torres, Carla Rodríguez
+- **Decisores:** [CLIENTA] (negocio), [DEVELOPER] (técnico)
 
 ## Contexto
 

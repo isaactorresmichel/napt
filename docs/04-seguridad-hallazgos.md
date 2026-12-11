@@ -10,15 +10,32 @@
 
 | Severidad | Hallazgo | Estado |
 |---|---|---|
-| 🔴 Crítica | Backdoor de reseteo de contraseña en `/dev/password_reset.php` | **Abierto en producción** |
+| 🔴 Crítica | Backdoor de reseteo de contraseña en `/dev/password_reset.php` | **Abierto en A** — mitigación requerida antes de arrancar A fuera de localhost |
 | 🔴 Crítica | Credenciales live de PayPal y secreto OAuth dentro del dump | **Abierto en el respaldo** |
 | 🟠 Alta | Stack EOL: WordPress 5.2.1, PHP 7.2.34, plugins de 2019 | Abierto |
-| 🟠 Alta | `phpinfo()` público en `/info.php` y `/dev/index.php` | Abierto |
+| 🟠 Alta | `phpinfo()` público en `/info.php` y `/dev/index.php` | **Abierto en A** — mitigación requerida antes de arrancar A fuera de localhost |
 | 🟡 Media | XML-RPC, `readme.html`, `install.php` expuestos | Abierto |
 | 🟡 Media | `www` sin certificado TLS válido | Abierto |
-| 🟡 Media | Permisos atípicos de la cuenta `carla` | Revisar |
+| 🟡 Media | Permisos atípicos de la cuenta `usuario_01` | Revisar |
 | 🟢 Baja | `.info` con hash htpasswd versionado | Revisar |
 | 🟢 Baja | Logs de WooCommerce y Sucuri dentro de uploads | No migrar |
+
+---
+
+## Decisión — A no se expone públicamente
+
+**Fecha:** 2026-12-11. **Estado:** cerrada.
+
+- A permanece **aislado en todo el ciclo**: no hay ventana pública, ni subdominio
+  temporal, ni periodo de “legacy sin indexar” durante el cutover.
+- A se usa solo como **referencia local** (consulta, exportación y baseline). No
+  se actualiza, no recibe contenido nuevo y no es fallback de B.
+- Por tanto, **el backdoor `/dev/password_reset.php` y `phpinfo()`
+  (`/info.php`, `/dev/index.php`) deben cerrarse igualmente**: si A llegara a
+  arrancar fuera de `localhost` (prueba, migración puntual, soporte), la
+  mitigación es requisito previo, no opcional.
+- El rollback se resuelve sobre B (backup verificado + imágenes congeladas), ver
+  [`10-staging-y-despliegue.md`](10-staging-y-despliegue.md).
 
 ---
 
@@ -39,11 +56,12 @@ No hay token, nonce, autenticación ni verificación de identidad.
 
 ### Impacto
 
-Cualquiera que conozca un nombre de usuario (`carla`, `isaac`, `contacto` son enumerables) puede cambiar su contraseña y tomar la cuenta. Si la cuenta tiene permisos de administración o de tienda, el impacto es total.
+Cualquiera que conozca un nombre de usuario (`usuario_01`, `usuario_02`, `contacto` son enumerables) puede cambiar su contraseña y tomar la cuenta. Si la cuenta tiene permisos de administración o de tienda, el impacto es total.
 
 ### Acciones inmediatas
 
-1. **Eliminar o bloquear** `/dev/` en producción.
+1. **Eliminar o bloquear** `/dev/` en producción. **Mitigación requerida antes de
+   cualquier arranque de A fuera de localhost.**
 2. Revisar logs de acceso a `/dev/password_reset.php` (posible explotación).
 3. Forzar cambio de contraseña de todos los usuarios con privilegios.
 4. Regenerar salts (`AUTH_KEY`, `SECURE_AUTH_KEY`, etc.) para invalidar sesiones.
@@ -97,7 +115,8 @@ Además, `DISALLOW_FILE_MODS=true` impide actualizar desde el admin. Cada versi�
 
 Revela versión de PHP, SAPI, rutas del servidor (`DOCUMENT_ROOT`), módulos, variables de entorno y configuración. Facilita la explotación de otros fallos.
 
-**Acción:** eliminar ambos archivos del docroot de producción y no incluirlos en B.
+**Acción:** eliminar ambos archivos del docroot de producción y no incluirlos en
+B. **Mitigación requerida antes de cualquier arranque de A fuera de localhost.**
 
 ---
 
@@ -127,15 +146,15 @@ Revela versión de PHP, SAPI, rutas del servidor (`DOCUMENT_ROOT`), módulos, va
 
 ## 7. Permisos de usuarios (MEDIA)
 
-La cuenta `carla` es `subscriber` pero acumula `shop_manager`, `erp_crm_manager` y las capacidades `create_users`/`delete_users`. No es administradora, pero puede crear usuarios. Conviene revisar si es intencional y, en B, asignar el rol mínimo necesario (`shop_manager` o `editor` según el caso).
+La cuenta `usuario_01` (rol de la clienta) es `subscriber` pero acumula `shop_manager`, `erp_crm_manager` y las capacidades `create_users`/`delete_users`. No es administradora, pero puede crear usuarios. Conviene revisar si es intencional y, en B, asignar el rol mínimo necesario (`shop_manager` o `editor` según el caso).
 
-El usuario `isaac` es administrador y pertenece al equipo de desarrollo; en B conviene una cuenta administrativa propia de la clienta y cuentas de desarrollo separadas.
+El usuario `usuario_02` (rol de desarrollo) es administrador y pertenece al equipo de desarrollo; en B conviene una cuenta administrativa propia de la clienta y cuentas de desarrollo separadas.
 
 ---
 
 ## 8. `.info` con hash htpasswd (BAJA)
 
-El archivo `.info` en la raíz del repo contiene una línea `carla:$apr1$...` (hash de contraseña para autenticación básica). Está versionado y no se usa en la configuración encontrada. **Acción:** eliminarlo del repo y rotar la contraseña si se usó en algún entorno.
+El archivo `.info` en la raíz del repo contiene una línea `usuario_01:$apr1$...` (hash de contraseña para autenticación básica). Está versionado y no se usa en la configuración encontrada. **Acción:** eliminarlo del repo y rotar la contraseña si se usó en algún entorno.
 
 ---
 
@@ -174,7 +193,7 @@ Mitigaciones:
 
 - [ ] Bloquear `/dev/` y `/info.php`.
 - [ ] Revisar logs de acceso a `password_reset.php`.
-- [ ] Rotar contraseñas de administradores y de `carla`.
+- [ ] Rotar contraseñas de administradores y de `usuario_01`.
 - [ ] Regenerar salts.
 - [ ] Rotar PayPal (API y token).
 - [ ] Revisar usuarios y capacidades.

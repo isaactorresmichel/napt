@@ -12,7 +12,7 @@
 | Token PayPal estándar | `wp_options` → `woocommerce_paypal_settings` | No |
 | Secreto OAuth Ninja Forms | `wp_options` → `ninja_forms_oauth_client_secret` | No |
 | Hashes de contraseñas | `wp_users` | No |
-| Hash htpasswd `carla` | `napt-legacy/.info` | **Sí** (versionado) |
+| Hash htpasswd `usuario_01` | `napt-legacy/.info` | **Sí** (versionado) |
 | Credenciales SMTP | Posiblemente en `wp_options` (Easy WP SMTP) | No |
 | License keys de plugins GPL Club | Cuenta del club / `plugins/` / `.env` | No (`plugins/` ignorado) |
 | Credenciales de Resend | `.env` / gestor de contraseñas | No |

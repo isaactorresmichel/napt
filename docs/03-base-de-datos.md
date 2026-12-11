@@ -11,11 +11,16 @@
 | Prefijo | `wp_` |
 | Charset | `utf8mb4` / `utf8mb4_unicode_ci` |
 | Tablas | 93 |
-| Filas (tablas con INSERT) | 9,607 |
+| Filas (tablas con INSERT) | 10,274 |
 | Tamaño | 3.0 MB |
 | SHA-256 | `c3b1f0edc0e826859536950baaac601b904dde700805d86fcda3f482e655af6f` |
 
 El listado completo de tablas y filas está en [`anexos/esquema-bd.md`](anexos/esquema-bd.md).
+
+> **`wp_woocommerce_sessions`:** 967 filas según el dump. Un conteo previo de 300
+> (probablemente tomado en A después de que WooCommerce purgara sesiones
+> expiradas) producía un total de 9,607; el dump es la fuente, así que el total
+> es **10,274**.
 
 ---
 
@@ -70,24 +75,25 @@ Los precios y el contenido se mantienen; las actualizaciones de contenido se har
 
 ## Usuarios
 
-14 cuentas. No se listan emails completos por privacidad.
+14 cuentas. No se listan logins ni emails por privacidad; los logins se
+sustituyen por identificadores genéricos.
 
 | ID | Usuario | Rol principal | Notas |
 |---:|---|---|---|
-| 1 | `isaac` | Administrator + roles ERP | Cuenta de desarrollo (crayon.com.mx) |
-| 2 | `brenda` | Shop manager + CRM manager | Cuenta de diseño |
-| 3 | `carla` | Subscriber + Shop manager + CRM manager + `create_users`/`delete_users` | Cuenta de la clienta; permisos atípicos que conviene revisar |
-| 11 | `contacto` | Customer | Cuenta de agencia |
-| 12 | `k_donovan` | Customer | |
-| 13 | `a_rodriguez32` | Customer | |
-| 14 | `jenwaywitka` | Customer | |
-| 15 | `anjelicajuarez` | Customer | |
-| 16 | `rossemiranda` | Customer | |
-| 17 | `jennifermcdonald` | Customer | |
-| 18 | `beatrizlegorreta juarez` | Customer | El login contiene un espacio; revisar al migrar |
-| 19 | `tedbauer` | Customer | |
-| 20 | `wendy dawnporter` | Customer | El login contiene un espacio |
-| 21 | `karennielsen` | Customer | |
+| 1 | `usuario_01` | Administrator + roles ERP | Cuenta de desarrollo (crayon.com.mx) |
+| 2 | `usuario_02` | Shop manager + CRM manager | Cuenta de diseño |
+| 3 | `usuario_03` | Subscriber + Shop manager + CRM manager + `create_users`/`delete_users` | Cuenta de la clienta; permisos atípicos que conviene revisar |
+| 11 | `usuario_04` | Customer | Cuenta de agencia |
+| 12 | `usuario_05` | Customer | |
+| 13 | `usuario_06` | Customer | |
+| 14 | `usuario_07` | Customer | |
+| 15 | `usuario_08` | Customer | |
+| 16 | `usuario_09` | Customer | |
+| 17 | `usuario_10` | Customer | |
+| 18 | `usuario_11` | Customer | El login contiene un espacio; revisar al migrar |
+| 19 | `usuario_12` | Customer | |
+| 20 | `usuario_13` | Customer | El login contiene un espacio |
+| 21 | `usuario_14` | Customer | |
 
 > Los hashes de contraseña están en formato phpass (`$P$`) y bcrypt (`$2y$`). **No se migran** a B: los clientes se archivan y solo se recrean cuentas de staff.
 

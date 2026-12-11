@@ -2,12 +2,14 @@
 
 > **BORRADOR — REVISIÓN LEGAL PENDIENTE — NO PUBLICAR**
 
+> **Documento con datos redactados; los valores reales no se versionan.**
+
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-08 |
 | Autoría | interna (equipo de desarrollo NAPT) |
 | Estado | **borrador** |
-| Responsable de aprobación | clienta (Carla Rodríguez Dimitrescu) y revisión legal |
+| Responsable de aprobación | clienta ([NOMBRE_CLIENTA]) y revisión legal |
 | Uso | documento interno de trabajo |
 | Valor legal | **no sustituye asesoría legal**; no es el texto definitivo |
 
@@ -37,10 +39,10 @@ Solo se usan datos ya públicos y verificados en A/B:
 | Dato | Valor |
 |---|---|
 | Nombre público | Nutrition & Personal Training |
-| Titular pública mencionada | Dra. Carla Rodríguez Dimitrescu |
+| Titular pública mencionada | [NOMBRE_CLIENTA] |
 | Ubicación pública | Edmonton, Alberta, Canadá |
-| Correo | `carla@nutritionandpersonaltraining.com` |
-| Teléfono | `+1(780)903 4801` |
+| Correo | `[EMAIL_CLIENTE]` |
+| Teléfono | `[TELÉFONO]` |
 
 No se han añadido datos registrales, direcciones postales, números fiscales ni
 cualquier otro dato no confirmado.
@@ -56,12 +58,12 @@ inglés y el español son espejo uno de otro.
 
 **EN**
 > This website, **Nutrition & Personal Training**, is operated by
-> **Dra. Carla Rodríguez Dimitrescu** and presents nutrition and personal
+> **[NOMBRE_CLIENTA]** and presents nutrition and personal
 > training services based in **Edmonton, Alberta, Canada**.
 
 **ES**
-> Este sitio, **Nutrition & Personal Training**, es operado por la
-> **Dra. Carla Rodríguez Dimitrescu** y presenta servicios de nutrición y
+> Este sitio, **Nutrition & Personal Training**, es operado por
+> **[NOMBRE_CLIENTA]** y presenta servicios de nutrición y
 > entrenamiento personal con base en **Edmonton, Alberta, Canadá**.
 
 ### 3.2 Uso del contenido del sitio
@@ -134,12 +136,12 @@ inglés y el español son espejo uno de otro.
 
 **EN**
 > For questions about this site or these terms, contact:
-> `carla@nutritionandpersonaltraining.com` — **+1(780)903 4801** —
+> `[EMAIL_CLIENTE]` — **[TELÉFONO]** —
 > Edmonton, Alberta, Canada.
 
 **ES**
 > Para consultas sobre este sitio o estos términos, contacta:
-> `carla@nutritionandpersonaltraining.com` — **+1(780)903 4801** —
+> `[EMAIL_CLIENTE]` — **[TELÉFONO]** —
 > Edmonton, Alberta, Canadá.
 
 ---
