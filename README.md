@@ -171,7 +171,6 @@ Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
 | T-010 | Migración ola 2: corporativas | ⏳ |
 | T-011 | Migración ola 3: tienda 33 productos | ⏳ |
 | T-012 | Redirects y SEO | ⏳ |
-| T-013 | Staging y despliegue | ⏳ |
 | [T-014](tasks/done/014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | ✅ |
 | [T-015](tasks/done/015-plugins-descargados.md) | Descargar y verificar plugins premium/free | ✅ |
 | [T-016](tasks/done/016-documentacion-final.md) | Actualizar documentación con decisiones finales | ✅ |

@@ -196,8 +196,8 @@ El `subagent` devuelve un `sessionID`. Para continuar la misma conversación con
   ajustes de [`15-ajustes-finales.md`](15-ajustes-finales.md).
 - **Arranque**: `./scripts/env-a-up.sh` y `./scripts/env-b-up.sh`, con skills
   `napt-env-a` / `napt-env-b` disponibles (T-018).
-- **Abierto**: T-008 (ajustes finales) y T-010 a T-013 (olas de migración,
-  redirects y despliegue).
+- **Abierto**: T-008 (ajustes finales) y T-010 a T-012 (olas de migración y
+  redirects). El despliegue queda fuera de alcance (T-013 eliminada, 2026-12-11).
 - **Cerrado**: T-017 (el `composer.lock` de B está versionado en el commit
   `b965c05`; tarea cerrada en el backlog el 2026-12-11).
 

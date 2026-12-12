@@ -14,7 +14,6 @@
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
 | T-012 | Redirects y SEO | Media | ⏳ pending | T-010 |
-| T-013 | Staging y despliegue | Baja | ⏳ pending | T-012 |
 | [T-014](done/014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | Alta | ✅ done | T-005 |
 | [T-015](done/015-plugins-descargados.md) | Descargar y verificar plugins premium/free | Alta | ✅ done | T-005 |
 | [T-016](done/016-documentacion-final.md) | Actualizar documentación con decisiones finales | Alta | ✅ done | T-005 |
@@ -24,6 +23,10 @@
 Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/README.md).
 
 ## Notas de alcance
+
+- **T-013 eliminada.** Despliegue fuera de alcance por decisión del usuario (2026-12-11).
+  El staging se documenta en [`docs/10`](../docs/10-staging-y-despliegue.md) como referencia
+  operativa, pero ya no hay tarea asignada.
 
 - **T-008 — Home: fase de revisión cerrada (2026-12-08).** El usuario y el
   dictamen del arquitecto cerraron la revisión del Home de esta fase; QA R4 **no
@@ -80,4 +83,3 @@ Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/READM
 1. **T-004**: generar el snapshot post-importación con `scripts/db-export.sh legacy` (único criterio abierto).
 2. **T-007**: evidenciar LayerSlider activo, formulario a Mailpit y `wp theme list`.
 3. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
-4. **T-013**: staging y despliegue; la prueba de restauración completa en staging es requisito previo al cutover.
