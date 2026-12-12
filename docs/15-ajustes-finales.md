@@ -55,6 +55,9 @@ cerrada la revisión visual de esta fase.
 - **Viewports:** 1440×900, 1024×768, 768×1024, 390×844, 360×800.
 
 > Los artefactos de `/tmp` **no se versionan** (capturas y diffs fuera de Git).
+> `/tmp` es scratch con límite de 24 h; la ruta de evidencia, qué se versiona
+> (`report.md`, `manifest.json`) y las reglas de PII están en
+> [`docs/qa/evidencia/README.md`](qa/evidencia/README.md).
 > Ver [Criterios de la fase final](#criterios-de-la-fase-final).
 
 ---
@@ -156,7 +159,10 @@ Notas de las filas:
 - **Informe QA R4:** incorporar el veredicto (**bloqueado**), la matriz de
   regiones y la referencia de artefactos. *El informe no está en el repositorio
   (vive en `/tmp/napt-qa-home-r4/report.md`); se referencia desde este documento
-  y desde `docs/12`.*
+  y desde `docs/12`.* A partir de las tareas abiertas, la evidencia se registra
+  en `docs/qa/evidencia/<TASK-ID>/…` con solo `report.md` y `manifest.json`
+  versionados, según
+  [`docs/qa/evidencia/README.md`](qa/evidencia/README.md).
 - **T-008:** ✅ tarea cerrada el
   2026-12-11 y archivada en
   [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md), con AJ-01/AJ-03

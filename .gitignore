@@ -33,6 +33,13 @@ docs/visual-baseline-b/
 /docs/visual-baseline/768/
 /docs/visual-baseline/390/
 
+# Evidencia QA: se versionan solo report.md y manifest.json (ver docs/qa/evidencia/README.md)
+docs/qa/evidencia/**
+!docs/qa/evidencia/**/
+!docs/qa/evidencia/**/report.md
+!docs/qa/evidencia/**/manifest.json
+!docs/qa/evidencia/README.md
+
 # Repos anidados (cada uno tiene su propio .git)
 /napt-legacy/
 /napt-next/

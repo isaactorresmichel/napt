@@ -388,6 +388,8 @@ defecto del navegador en vez de Open Sans. Commits: `1a5d6b5` (napt-next, kit) y
   aprobación del usuario.
 - **Sin umbral global de pixelmatch:** diffs por región y revisión manual.
 - Capturas y diffs **fuera de Git**; conservarlos en almacenamiento accesible y
-  controlado.
+  controlado. La ruta, qué se versiona (`report.md` y `manifest.json`) y el
+  límite de `/tmp` están en
+  [`docs/qa/evidencia/README.md`](qa/evidencia/README.md).
 - Geometría **±2 CSS px** fuera del carrusel, wrapping completo y legible,
   assets correctos, sin overflow ni errores.
