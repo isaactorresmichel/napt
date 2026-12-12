@@ -165,7 +165,7 @@ Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
 | [T-004](tasks/done/004-entorno-a.md) | Entorno local A + importación del dump | ✅ |
 | [T-005](tasks/done/005-decisiones-plugins.md) | Decisiones de plugins para B | ✅ |
 | [T-006](tasks/done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | ✅ |
-| T-007 | Instalación de WordPress + Elementor en B | 🚧 (LayerSlider, Mailpit, `wp theme list`) |
+| [T-007](tasks/done/007-instalacion-b.md) | Instalación de WordPress + Elementor en B | ✅ |
 | T-008 | Página piloto Elementor EN/ES | 🚧 (revisión cerrada; residuales diferidos) |
 | [T-009](tasks/done/009-baseline-visual.md) | Baseline visual 1:1 | ✅ (92/92) |
 | T-010 | Migración ola 2: corporativas | ⏳ |

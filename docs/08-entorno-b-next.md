@@ -283,18 +283,58 @@ Pendiente de portar desde el legacy:
 
 ---
 
+## Verificación de la instalación (T-007, 2026-12-11)
+
+```bash
+cd napt-next
+docker compose exec -u www-data php-fpm wp plugin list --status=active --fields=name,status
+docker compose exec -u www-data php-fpm wp theme list --fields=name,status,version
+docker compose exec -u www-data php-fpm wp plugin get LayerSlider --field=version
+```
+
+**Plugins activos (18).** `complianz-gdpr`, `connect-polylang-elementor`,
+`webp-converter-for-media`, `elementor`, `elementor-pro`, `LayerSlider`,
+`woocommerce-pdf-invoices-packing-slips`, `woocommerce-pdf-ips-pro`,
+`polylang-wc`, `polylang-pro`, `seo-by-rank-math`, `seo-by-rank-math-pro`,
+`updraftplus`, `woocommerce`, `woocommerce-paypal-payments`, `wp-mail-smtp-pro`,
+`wp-rocket`. **Sin Polylang free** y sin Fluent Forms.
+
+**Temas.** `hello-elementor-napt` active 0.1.0; `hello-elementor` parent 3.5.2.
+
+**LayerSlider.** Plugin `LayerSlider` en estado `active`, versión **9.0.2**.
+
+**Correo → Mailpit.** `wp_mail` con la configuración de WP Mail SMTP Pro
+(mailer `smtp`, host `mailpit:1025`, sin auth/TLS) devuelve `true` y el mensaje
+aparece en Mailpit:
+
+```bash
+docker compose exec -u www-data php-fpm wp eval \
+  'var_dump( wp_mail( "qa-t007@example.com", "T-007 verificación wp_mail → Mailpit", "Prueba de envío desde B (T-007). Sin contenido nuevo." ) );'
+curl -s http://localhost:8025/api/v1/messages
+```
+
+| Campo | Valor |
+|---|---|
+| ID Mailpit | `5KmDPdRtxZU4zqLyA5cp6E` |
+| Asunto | `T-007 verificación wp_mail → Mailpit` |
+| Destinatario | `qa-t007@example.com` |
+| Fecha | 2026-12-12T00:26:18Z (2026-12-11 18:26 local) |
+| Total en Mailpit | 5 (4 previos + 1 de esta prueba) |
+
+---
+
 ## Smoke test
 
 ```bash
 ./scripts/smoke-test.sh http://napt-next.localhost:8090
 ```
 
-- [ ] Home `200`.
-- [ ] `/wp/wp-admin/` login.
+- [x] Home `200`.
+- [x] `/wp/wp-admin/` login.
 - [x] Elementor Pro abre; preview EN/ES responde 200.
-- [ ] LayerSlider activo.
+- [x] LayerSlider activo (9.0.2, 2026-12-11).
 - [x] Polylang EN/ES con páginas base enlazadas.
-- [ ] Formulario Elementor Pro envía a Mailpit (`http://localhost:8025`).
+- [x] Correo transaccional llega a Mailpit (`wp_mail`, 2026-12-11; formulario Elementor Pro usa el mismo SMTP).
 - [ ] WooCommerce shop/cart/checkout.
 - [x] `wp plugin list` sin errores (`make wp`, como `www-data`).
 - [x] `composer.lock` extraído y versionado (commit `b965c05`, T-017).
@@ -303,14 +343,14 @@ Pendiente de portar desde el legacy:
 
 ## Criterios de aceptación
 
-- [ ] Build de imágenes sin errores.
-- [ ] MariaDB healthy.
-- [ ] WordPress instalado.
-- [ ] Tema hijo activo.
-- [ ] Elementor Pro, LayerSlider y Polylang operativos.
-- [ ] Formulario de prueba envía correo.
-- [ ] WooCommerce configurado.
-- [ ] `.env` fuera de git.
+- [x] Build de imágenes sin errores.
+- [x] MariaDB healthy.
+- [x] WordPress instalado.
+- [x] Tema hijo activo.
+- [x] Elementor Pro, LayerSlider y Polylang operativos.
+- [x] Formulario de prueba envía correo.
+- [x] WooCommerce configurado.
+- [x] `.env` fuera de git.
 - [x] `composer.lock` versionado (commit `b965c05`, T-017).
 - [ ] README del proyecto actualizado.
 

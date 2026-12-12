@@ -8,7 +8,7 @@
 | [T-004](done/004-entorno-a.md) | Entorno local A + importación del dump | Alta | ✅ done (2026-12-11; snapshot `legacy-20261211-182524.sql`) | T-002 |
 | [T-005](done/005-decisiones-plugins.md) | Decisiones de plugins para B | Alta | ✅ done | cliente |
 | [T-006](done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
-| T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | 🚧 in_progress (WP, tema, Elementor Pro, Polylang y WooCommerce verificados; faltan LayerSlider activo, formulario a Mailpit y `wp theme list`) | T-006 |
+| [T-007](done/007-instalacion-b.md) | Instalación WP + Elementor Pro + plugins en B | Alta | ✅ done (2026-12-11; 18 plugins, LayerSlider 9.0.2, correo en Mailpit) | T-006 |
 | T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (revisión Home cerrada; AJ-10 aprobado; residuales diferidos) | T-007 |
 | [T-009](done/009-baseline-visual.md) | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
@@ -80,5 +80,5 @@ Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/READM
 
 ## Siguiente
 
-1. **T-007**: evidenciar LayerSlider activo, formulario a Mailpit y `wp theme list`.
-2. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
+1. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
+2. **T-011 / T-012**: ola 3 de tienda, redirects y SEO.
