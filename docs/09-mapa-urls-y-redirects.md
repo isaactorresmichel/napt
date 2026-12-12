@@ -79,6 +79,20 @@
 > “Tienda”, traducción de la **6**, y responde **`200`** con H1 `Tienda`
 > (página separada vacía, como `/shop/`; no es la shop archive). Resuelto en
 > [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) el 2026-12-12.
+>
+> **Verificación de cierre (P7.2, 2026-12-12):** el bucle de URLs comprueba
+> **56 URLs únicas** del sitemap (`post` 5, `page` 15, `product` 35,
+> `category` 2) con **0 status ≠ 200, 0 redirects y 0 cadenas**; las **34 rutas
+> de producto** responden `200` sin hops; `/services/`, `/es/servicios/`,
+> `/shop/` y `/es/tienda/` responden `200` con H1 propio (`Services`,
+> `Servicios`, `Shop`, `Tienda`) y **ningún redirect entre ellas**. Los únicos
+> `301` siguen siendo las 4 filas documentadas (`/es/`, `/sitemap.xml`,
+> `/wp-login.php`, `/app/wp-login.php`), a 1 salto; `/es/services/` sigue `410`.
+> Mapeo **cerrado**; evidencia en
+> [`qa/evidencia/T-011/2026-12-12-b-plantillas`](qa/evidencia/T-011/2026-12-12-b-plantillas/report.md).
+> Observación SEO menor: Rank Math incluye `/services/` en `page-sitemap.xml` y
+> también en `product-sitemap.xml` (shop page); misma URL canónica, sin
+> redirect.
 
 > **Singles de vídeo (B) — 404 intencional.** El CPT `videos` no tiene single
 > público en A, así que `/videos/<slug>/` y `/es/videos-es/<slug>/` responden

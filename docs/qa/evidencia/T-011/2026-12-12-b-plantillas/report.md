@@ -81,7 +81,37 @@ node scripts/visual-qa-woo.mjs http://napt-legacy.localhost:8080 \
 | AC7 40 capturas | ✅ 40/40, `failures=0`, desviaciones clasificadas arriba |
 | Dependencia de cierre T-012 | ⏳ bucle de 56 URLs pendiente |
 
-## 5. Evidencia de estado
+## 5. P7.2 — Bucle de URLs y mapeo `/services/` ↔ `/shop/` (2026-12-12)
+
+T-012 está cerrada (`58793e5`); se re-ejecuta su verificación porque dependía de
+que `/services/` existiera.
+
+```bash
+# purga de transients del sitemap y caché
+wp eval 'DELETE _transient%sitemap%rank_math%; rocket_clean_domain()'
+# 56 URLs únicas (post 5, page 15, product 35, category 2)
+curl -s .../sitemap_index.xml  # → 4 sub-sitemaps, 200
+while read -r u; do curl -s -o /dev/null -L -w "%{http_code} %{num_redirects} %{url_effective}\n" "$u"; done
+# rutas de producto desde get_permalink() (34)
+```
+
+| Comprobación | Resultado |
+|---|---|
+| URLs únicas del sitemap | **56** (post 5, page 15, product 35, category 2) |
+| Status ≠ `200` | **0** |
+| Redirects (`num_redirects > 0`) | **0** |
+| Cadenas (>1 salto) | **0** |
+| Rutas de producto (`get_permalink`, 34 EN/ES) | **34/34 `200`**, 0 hops |
+| `/services/`, `/es/servicios/`, `/shop/`, `/es/tienda/` | **`200`** cada una, H1 `Services`/`Servicios`/`Shop`/`Tienda`, sin redirect |
+| Redirects documentados (`/es/`, `/sitemap.xml`, `/wp-login.php`, `/app/wp-login.php`) | **1 salto** cada uno, destino correcto |
+| `/es/services/` (URL bloqueada) | **`410`** |
+| URLs fuera del mapa | **0** |
+
+Observación SEO menor: `/services/` aparece en `page-sitemap.xml` y en
+`product-sitemap.xml` (shop page). Misma URL canónica `200`, sin redirect; no
+bloquea. Mapeo registrado como **cerrado** en `docs/09`.
+
+## 6. Evidencia de estado
 
 - Capturas y artefactos: `/tmp/napt-t011-shots/` (no versionado).
 - `php -l` de `woocommerce/cart/cart.php`: sin errores.

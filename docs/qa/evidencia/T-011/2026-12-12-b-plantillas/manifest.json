@@ -12409,5 +12409,31 @@
         }
       ]
     }
-  ]
+  ],
+  "urlLoop": {
+    "sitemapUniqueUrls": 56,
+    "sitemapByType": {
+      "post": 5,
+      "page": 15,
+      "product": 35,
+      "category": 2
+    },
+    "non200": 0,
+    "redirects": 0,
+    "chainsOver1Hop": 0,
+    "productRoutes": 34,
+    "productRoutes200": 34,
+    "mappingUrls": {
+      "/services/": 200,
+      "/es/servicios/": 200,
+      "/shop/": 200,
+      "/es/tienda/": 200
+    },
+    "documentedRedirectsHops": 1,
+    "blocked410": [
+      "/es/services/"
+    ],
+    "urlsOutsideMap": 0,
+    "observation": "/services/ aparece en page-sitemap y product-sitemap (shop page); misma URL canonica, sin redirect."
+  }
 }

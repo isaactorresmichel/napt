@@ -1,10 +1,10 @@
 # T-011 — Migración ola 3: tienda y 34 productos
 
-- **Estado:** 🚧 en progreso (fases 1–6 verificadas; cierre pendiente de AC6.8 y del bucle de T-012)
+- **Estado:** 🚧 en progreso (fases 1–6 y bucle de T-012 verificados; cierre pendiente solo de AC6.8)
 - **Prioridad:** media
 - **Depende de:** T-007
 - **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
-- **Dependencia de cierre:** el mapeo `/services/` ↔ `/shop/` se aplica y verifica con el bucle de 56 URLs del AC 2 de [T-012](012-redirects-y-seo.md) antes de cerrar esta tarea.
+- **Dependencia de cierre (resuelta):** el mapeo `/services/` ↔ `/shop/` se aplica y se verificó con el bucle de URLs de T-012 el 2026-12-12 (56 URLs, 0 redirects); ver §P7.2 de la evidencia.
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/03-base-de-datos.md`](../docs/03-base-de-datos.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
 
 ## Contexto
@@ -319,12 +319,20 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
   [`docs/12`](../docs/12-paridad-visual-1a1.md#registro-de-desviaciones--ola-3-tienda-2026-12-12).
 - AC1/AC2/AC3/AC5/AC6.5–6.7/AC7 verificados de nuevo tras los cambios.
 
+### 2026-12-12 — P7.2 (bucle de URLs de T-012): verificado
+
+- T-012 cerrada (`58793e5`); se repite su verificación porque dependía de que
+  `/services/` existiera: **56 URLs únicas** del sitemap, **0 status ≠ 200**,
+  **0 redirects** y **0 cadenas**; **34/34 rutas de producto `200`**;
+  `/services/`, `/es/servicios/`, `/shop/` y `/es/tienda/` `200` con H1 propio y
+  sin redirect entre ellas; los 4 `301` documentados siguen a 1 salto y
+  `/es/services/` sigue `410`. Mapeo registrado como cerrado en `docs/09`.
+
 ### Pendiente para cerrar T-011
 
 - AC6.8: mover saludo/contacto/firma de `footer.php` a configuración. El
   mecanismo (Customizer/opción/widget) debe decidirlo el arquitecto; hoy
   `footer.php` líneas 38–39 mantienen `mailto:`/`tel:`.
-- Bucle de 56 URLs de T-012.
 
 ## Evidencia
 
