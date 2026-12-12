@@ -262,10 +262,11 @@ Detalle completo, evidencia y responsables en
 publicación**; los pendientes siguen abiertos hasta resolverse o aprobarse.
 
 **Cierre de la fase de revisión:** cerrada por dictamen del arquitecto el
-2026-12-08 (no se reabre QA R4). AJ-10 queda **verificado y aprobado**; AJ-01 y
-AJ-03 se **aceptan como desviación** y AJ-06 queda **aprobado** (2026-12-11);
-AJ-02, AJ-04 y AJ-05 **siguen pendientes** de decisión; AJ-07, AJ-08 y AJ-09
-permanecen diferidos.
+2026-12-08 (no se reabre QA R4). AJ-10 queda **verificado y aprobado**; AJ-01,
+AJ-03 y AJ-05 se **aceptan como desviación** y AJ-06 queda **aprobado**
+(2026-12-11); **AJ-02 y AJ-04 quedan resueltos** el 2026-12-11 con la pila
+tipográfica de A y la medición del block 4; AJ-07, AJ-08 y AJ-09 permanecen
+diferidos.
 
 ### Gate de consola
 
@@ -299,21 +300,61 @@ autoplay detenido y `document.fonts.ready` esperado antes de medir.
 |---|---|---|---|---|---|
 | AJ-01 | Home EN/ES · galería · **768** | Parte 1 de la galería: A **33.33 % (255.98 px)**, B **100 % (768 px)**. Tiles: A **127.98 / 127.98 / 255.98 px**, B **384 / 384 / 768 px**. Alto de la sección **300 px** en ambos. En **1440/1024** A y B coinciden (33.33 %); en **390/360** ambos al **100 % (350 px)** con `background-position` del tercer tile idéntico (`50 % 100 %`), sin delta medible. | A oculta `.part` 2 y 3 en 768/390/360 y deja la primera parte al 33.33 % en 768, con ~66 % del ancho vacío; B extiende la primera parte al 100 %. Efecto: en 768 la galería llena el ancho y cada tile **triplica** su ancho en px; composición (3 tiles), assets y orden se conservan. | **Aceptada como desviación** (no se corrige) | Sí — usuario, 2026-12-11 |
 | AJ-03 | Home EN/ES · CTA `.napt-services-cta .elementor-button` · 1440/1024/768/390/360 | `line-height`: A **18.5714 px** (`1.428571429` × 13 px) vs B **15.6 px**. `font-size` **13 px** y `font-weight` **300** iguales en ambos. Alto de la sección CTA **190 px** idéntico en A y B. | El botón CTA de B es **2.97 px más bajo** (caja de línea) con el mismo texto, color y padding. No cambia el alto de la sección; la posición hereda la deriva de AJ-05. | **Aceptada como desviación** (no se corrige) | Sí — usuario, 2026-12-11 |
+| AJ-05 | Home ES · blocks 2–4 · 1440/1024/768/390/360 | Posición relativa al borde inferior del hero (B − A): **−1.5 px** en 1440/1024/768; en **390/360**: block 2 fin **−3.5 px**, block 3 inicio **−3.5 px** y fin **−5.5 px**, block 4 **−5.5 px**. EN dentro de ±1.5 px. | Deriva vertical acumulada de la columna ES por las diferencias de wrapping de los blocks 2–4; no cambia el contenido, el orden ni los assets. | **Aceptada como desviación** (no se corrige) | Sí — usuario, 2026-12-11 |
 
 > Medición: `/tmp/napt-qa-t008-close/measure.json` y `gallery-768-A.png` /
 > `gallery-768-B.png` (fuera de Git). Los valores de esta tabla **sustituyen** a
-> los de QA R4 para AJ-01/AJ-03; en 390/360 ya no hay delta de galería.
+> los de QA R4 para AJ-01/AJ-03; en 390/360 ya no hay delta de galería. AJ-05 se
+> remedió el 2026-12-11 con el mismo método (borde inferior del hero) y conserva
+> los valores registrados en [`docs/15`](15-ajustes-finales.md).
 
 ### Residuales del Home (AJ-01 a AJ-06)
 
 | ID | Región | Hallazgo / Δ | Clasificación | Estado |
 |---|---|---|---|---|
 | AJ-01 | Galería | 768: A parte 1 33.33 %/255.98 px vs B 100 %/768 px (tiles 127.98/127.98/255.98 vs 384/384/768); 390/360 sin delta (100 %/350 px). | Aceptada como desviación | ✅ aceptada (2026-12-11) |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | Familia efectiva: A `Myriad Pro Regular` (fallback Open Sans/PT Sans) vs B `Open Sans`. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales en bloques; footer 15 px/400/21.4286 px igual. | Ajuste final | ⏳ pendiente de decisión (medido 2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | **Resuelto 2026-12-11:** `body` y `h1–h6` de B declaran `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, la pila de A (A declara literalmente `"Myriad Pro Regular"` primero). Sin `@font-face` ni archivos de fuente; se mantiene el enqueue de Open Sans + PT Sans. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales; footer 15 px/400/21.4286 px igual. | Resuelto | ✅ resuelto (2026-12-11) |
 | AJ-03 | CTA | `line-height` A 18.5714 px vs B 15.6 px (13 px/300 iguales). Selector `.napt-services-cta .elementor-button`. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
-| AJ-04 | Wrapping | Block 4: EN 1024 3→4 líneas, EN 768 4→5, EN 390/360 2→3, ES 768 4→5. Resto de bloques igual. Sin recorte ni texto oculto. | Ajuste final, salvo recorte (no bloqueante) | ⏳ pendiente de decisión (medido 2026-12-11) |
-| AJ-05 | Blocks 2–4 ES | Relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta **−3.5 / −5.5 px**. | Ajuste final, no bloqueante | ⏳ pendiente de decisión (medido 2026-12-11) |
+| AJ-04 | Wrapping | Block 4: mismo número de líneas que A en los 10 casos EN/ES × viewport (tabla abajo); antes B tenía +1 línea en 6 casos. Sin recorte ni texto oculto; 0 overflow. | Resuelto | ✅ resuelto (2026-12-11) |
+| AJ-05 | Blocks 2–4 ES | Relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta **−3.5 / −5.5 px**. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
 | AJ-06 | Hero | “Now Accepting clients!”: A 58.5 vs B 54 px (1440); A 19.0125 vs B 17.55 px (390). | Aprobación del usuario | ✅ aprobado (2026-12-11) |
+
+#### Medición AJ-02/AJ-04 (2026-12-11)
+
+Playwright **1.65.2** / Chromium **158.0.8127.108**, A vs B, `document.fonts.ready`
+y autoplay detenido. Líneas del párrafo completo del block 4 medidas con
+`Range.getClientRects()` agrupando cajas por línea (>2 px de tolerancia); los
+valores absolutos del registro previo (3/4/2) usaban otro criterio y quedan
+sustituidos por esta medición homogénea A/B.
+
+| Viewport | EN A | EN B | ES A | ES B |
+|---|---|---|---|---|
+| 1440 | 4 | 4 | 4 | 4 |
+| 1024 | 5 | 5 | 6 | 6 |
+| 768 | 7 | 7 | 8 | 8 |
+| 390 | 4 | 4 | 5 | 5 |
+| 360 | 5 | 5 | 5 | 5 |
+
+- Antes del ajuste B tenía **+1 línea** en EN 1024/768/390 y ES 1440/768/360.
+- Corrección: `width: 102 %` en el párrafo del block 4 (>480 px) y
+  `width: 100 %` + `font-size: 14.9 px` (≤480 px). El ancho extra queda dentro
+  del `padding` de 10 px; en móvil el cuerpo baja 0.67 % para no desbordar.
+- Verificación: `scrollWidth`/`clientWidth` sin recorte, tinta del texto dentro
+  del viewport y `document.scrollWidth === innerWidth` en los 10 casos.
+
+#### Nota sobre la pila tipográfica (AJ-02)
+
+- B declara `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`
+  en `body` y `h1–h6`, **sin** `@font-face` ni archivos de fuente.
+- A declara literalmente `"Myriad Pro Regular"` como primera familia. Ninguno de
+  los dos sirve Myriad: si el visitante tiene Myriad instalada, el navegador
+  resuelve la familia y la muestra; si no, cae en **Open Sans**. El pixel-diff
+  depende de las fuentes instaladas en cada máquina y no es estable entre
+  equipos.
+- El kit de Elementor (`post-4`, tipografías `primary/secondary/text/accent`)
+  sigue en `Open Sans`: cambiarlo por DB a `"Myriad Pro"` emitiría
+  `font-family: "Myriad Pro", Sans-serif` (sin fallback Open Sans) y rompería la
+  paridad en máquinas sin Myriad. **Pendiente de decisión**, no aplicado.
 
 ### Pendientes funcionales y de verificación (AJ-07 a AJ-10)
 
