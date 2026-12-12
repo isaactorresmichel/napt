@@ -4,8 +4,8 @@
 - **Sitios:** B `http://napt-next.localhost:8090`; A `http://napt-legacy.localhost:8080` (solo lectura).
 - **Versiones:** workspace `93108d7`; `napt-next` `d0bbf37` (archivo Woo: `08715c6` y `c32e82d`, 2026-12-09).
 - **Alcance:** inventario de A, categorías y productos EN/ES, `/services/` como archivo Woo.
-- **Veredicto:** **parcial / bloqueado**. La estructura está verificada, pero queda
-  una decisión de alcance (33 vs 34 productos) y el cierre de T-011 (plantillas y QA).
+- **Veredicto:** **parcial**. Estructura, alcance de 34 productos y `/es/tienda/`
+  verificados; el cierre de T-011 sigue pendiente por plantillas y QA visual (AC7).
 
 ## 1. Inventario de A (SQL, solo lectura)
 
@@ -88,10 +88,40 @@ Producto extra respecto a A: `charlas-de-nutricion-y-educacion-para-grupos`
 5. **ES `Uncategorized`.** B usa nombre `Uncategorized` y slug `uncategorized-es`;
    A usa `Sin categoría` / `sin-categoria`. La sidebar ES lo muestra como
    «Sin categoría», pero la URL del archivo ES difiere de A.
-6. **`/es/tienda/` responde 404.** AC5 y el bucle de 56 URLs de T-012 quedan para
-   el cierre de T-011 (no de esta fase).
+6. **`/es/tienda/` responde 404.** Resuelto el 2026-12-12 con la página ES 158
+   (`tienda`), traducción de `/shop/` (6); ver §6.
 
 ## 5. Evidencia de estado
 
 - `git status --short` en workspace y en `napt-next`: **vacío**.
 - No se modificó A ni el contenido/BD de B en esta ejecución.
+
+## 6. Actualización 2026-12-12 — AC, migración versionada y tienda ES
+
+Decisión del usuario: **mantener 34 productos** (17 EN + 17 ES). Se ajustaron
+AC1/AC3/AC6.6/6.7 de `tasks/011` a los datos reales.
+
+| Comprobación | Comando | Resultado |
+|---|---|---|
+| Productos publicados (AC1) | `wp post list --post_type=product --format=count` | **34** |
+| Precios con `_price` (AC3) | `diff /tmp/precios-A.csv /tmp/precios-B.csv` | **vacío**, 22 filas por lado |
+| Sidebar 6.6 | `sed -n '/<aside class="[^"]*sidebar"/' /tmp/services-b.html` | 5 entradas, incluida `uncategorized` |
+| Sidebar 6.7 | idem | `nav_menu` → `product_categories` → `shopping_cart`; `Menu/Services/Cart` |
+| `/es/tienda/` (AC5) | `curl` tras crear la página 158 | **`200`**, H1 `Tienda` |
+| `/shop/`, `/services/`, `/es/servicios/` | `curl` | **`200`** los tres |
+| Shop page | `wp option get woocommerce_shop_page_id` | **26** (sin cambios) |
+
+- Página ES **158** (`tienda`): `post_status=publish`, idioma `es`, enlazada a
+  la **6** (`/shop/`). Es página vacía, equivalente a `/shop/`; la shop archive
+  EN/ES sigue en 26/27 (`/services/`, `/es/servicios/`).
+- **Migración reproducible:** `scripts/wp-migrate-woo-catalog.php` (WP-CLI
+  `eval-file` dentro de B, inventario JSON como argumento). Sin credenciales,
+  rutas personales ni PII; validado con `php -l`.
+- `/checkout/` y `/es/caja/` responden `302` sin carrito (esperado; con producto,
+  `200`). No se ejecutaron pagos ni pedidos.
+- No se modificó A. Sin capturas ni dumps versionados.
+
+### Estado de git
+
+- Workspace: commit `docs(tasks): alinear AC de T-011 a 34 productos, versionar migración y tienda ES`.
+- `git status --short`: **vacío**.

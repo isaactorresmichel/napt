@@ -75,8 +75,10 @@
 > mapeo: `woocommerce_shop_page_id = 26` (Services, `/services/`), 27 es su
 > traducción ES (`/es/servicios/`, `200`) y 6 (`/shop/`) queda como página
 > separada `200` sin contenido. **No hay redirect entre `/services/` y
-> `/shop/`.** `/es/tienda/` (equivalente de la 480 de A) sigue pendiente en
-> [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md).
+> `/shop/`.** `/es/tienda/` (equivalente de la 480 de A) es la página ES **158**
+> “Tienda”, traducción de la **6**, y responde **`200`** con H1 `Tienda`
+> (página separada vacía, como `/shop/`; no es la shop archive). Resuelto en
+> [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) el 2026-12-12.
 
 > **Singles de vídeo (B) — 404 intencional.** El CPT `videos` no tiene single
 > público en A, así que `/videos/<slug>/` y `/es/videos-es/<slug>/` responden

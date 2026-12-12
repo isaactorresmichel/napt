@@ -1,6 +1,6 @@
-# T-011 — Migración ola 3: tienda y 33 productos
+# T-011 — Migración ola 3: tienda y 34 productos
 
-- **Estado:** 🚧 en progreso (fases 1–4 verificadas; bloqueo 33 vs 34)
+- **Estado:** 🚧 en progreso (fases 1–4 verificadas; alcance de 34 productos confirmado 2026-12-12)
 - **Prioridad:** media
 - **Depende de:** T-007
 - **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
@@ -9,12 +9,21 @@
 
 ## Contexto
 
-Ola 3 del plan de migración: tienda. Alcance: 33 productos con sus slugs EN/ES,
-más Services EN/ES diferido desde la Ola 2 (ver notas de alcance).
+Ola 3 del plan de migración: tienda. Alcance: 34 productos (17 EN + 17 ES) con
+sus slugs EN/ES, más Services EN/ES diferido desde la Ola 2 (ver notas de
+alcance).
+
+> **34 frente a 33 (decisión del usuario, 2026-12-12).** A publica 33 productos
+> (17 EN + 16 ES) porque su EN `group-nutrition-and-education-speaking` (256) no
+> tiene traducción ES. B mantiene **34** (17 EN + 17 ES): añade la traducción ES
+> asistida `charlas-de-nutricion-y-educacion-para-grupos` (B 151) para cumplir
+> AC2 (`sin_es=0`), marcada `_napt_translation_status=assisted_pending_editorial`
+> y pendiente de revisión editorial. A es la referencia de precios y slugs, no
+> de conteo.
 
 ## Alcance
 
-- **33 productos** EN/ES con precios actuales; sin pedidos históricos.
+- **34 productos** EN/ES (17 EN + 17 ES) con precios actuales; sin pedidos históricos.
 - Shop, producto, carrito, checkout y mi cuenta.
 - Plantillas Woo del tema hijo para 1:1.
 - **Services EN/ES** (`/services/`, `/es/servicios/`) con la plantilla de archivo
@@ -64,15 +73,17 @@ mecanismo se consulta al arquitecto; el 1:1 no cambia.
 > producto **no son comparables** entre A y B (B los crea nuevos); la clave de
 > comparación es el **slug**, que `docs/09` obliga a conservar.
 
-### 1. 33 productos publicados
+### 1. 34 productos publicados
 
 ```bash
 cd napt-next && make wp ARGS="post list --post_type=product --format=count"
 ```
 
-→ `33` (EN + traducciones ES; no se cuentan borradores).
+→ `34` (17 EN + 17 ES; no se cuentan borradores). A publica 33 porque su EN
+256 no tiene ES; B añade la traducción asistida 151 por decisión del usuario
+(2026-12-12).
 
-- [ ] `33` productos publicados.
+- [ ] `34` productos publicados (17 EN + 17 ES).
 
 ### 2. 0 productos sin traducción ES
 
@@ -84,33 +95,36 @@ cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/ht
 
 - [ ] `sin_es=0`.
 
-### 3. Precios idénticos a A
+### 3. Precios idénticos a A (22 productos con precio)
 
 ```bash
-cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval 'foreach (get_posts(["post_type"=>"product","numberposts"=>-1,"post_status"=>"publish","lang"=>""]) as $p) { echo $p->post_name.",".get_post_meta($p->ID,"_price",true)."\n"; }' | sort > /tmp/precios-B.csv
+cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval 'foreach (get_posts(["post_type"=>"product","numberposts"=>-1,"post_status"=>"publish","lang"=>""]) as $p) { $v=get_post_meta($p->ID,"_price",true); if ($v!=="") { echo $p->post_name.",".$v."\n"; } }' | sort > /tmp/precios-B.csv
 
-cd napt-legacy && docker compose -f .docker/docker-compose.local.yml exec -T mariadb mariadb -u wp_napt -pnapt_local_dev wordpress_napt -N -B -e "SELECT p.post_name, pm.meta_value FROM wp_posts p JOIN wp_postmeta pm ON pm.post_id=p.ID AND pm.meta_key='_price' WHERE p.post_type='product' AND p.post_status='publish' ORDER BY p.post_name;" | awk -F'\t' 'NF{print $1","$2}' | sort > /tmp/precios-A.csv
+cd napt-legacy && docker compose -f .docker/docker-compose.local.yml exec -T mariadb mariadb -u wp_napt -pnapt_local_dev wordpress_napt -N -B -e "SELECT p.post_name, pm.meta_value FROM wp_posts p JOIN wp_postmeta pm ON pm.post_id=p.ID AND pm.meta_key='_price' WHERE p.post_type='product' AND p.post_status='publish' AND pm.meta_value<>'' ORDER BY p.post_name;" | awk -F'\t' 'NF{print $1","$2}' | sort > /tmp/precios-A.csv
 
-diff /tmp/precios-A.csv /tmp/precios-B.csv
+diff /tmp/precios-A.csv /tmp/precios-B.csv && wc -l < /tmp/precios-A.csv && wc -l < /tmp/precios-B.csv
 ```
 
-→ `diff` **sin salida** (0 líneas): mismo slug y mismo `_price` en las 33 filas
-de A y B. A publica hoy **33** productos; si el conteo difiere, es fallo.
+→ `diff` **sin salida** (0 líneas) y **22 filas en cada lado**: mismo slug y
+mismo `_price` en los **22 productos con precio** de A y B. Los productos sin
+fila `_price` en A (6 con `_price` vacío + 5 sin fila = 11) se listan como **sin
+precio**; no se cuentan como diferencia. El producto 151 (ES asistido) tampoco
+tiene precio y queda fuera de la comparación.
 
-- [ ] `diff` vacío.
-- [ ] 33 filas en ambos lados.
+- [ ] `diff` vacío y 22 filas en ambos lados.
+- [ ] Los 11 productos sin `_price` en A quedan documentados como sin precio, no como diferencia.
 
-### 4. Las 33 rutas de producto responden `200`
+### 4. Las 34 rutas de producto responden `200`
 
 ```bash
 cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval 'foreach (get_posts(["post_type"=>"product","numberposts"=>-1,"post_status"=>"publish","lang"=>""]) as $p) { echo get_permalink($p)."\n"; }' | while read -r u; do curl -so /dev/null -w "%{http_code} $u\n" "$u"; done
 ```
 
-→ **33 líneas `200`**. `get_permalink()` respeta el idioma de cada producto, así
+→ **34 líneas `200`**. `get_permalink()` respeta el idioma de cada producto, así
 que la lista cubre `/product/<slug>/` (EN) y `/es/product/<slug>/` (ES); la base
 `/product/` la añade WooCommerce (ver `docs/09`).
 
-- [ ] 33/33 en `200`.
+- [ ] 34/34 en `200`.
 
 ### 5. Shop, cart, checkout y my-account EN/ES en `200`
 
@@ -172,21 +186,23 @@ tr -d '\n' < /tmp/services-b.html \
 **6.6 Sidebar con 5 entradas de categoría, `Uncategorized` incluida.**
 
 ```bash
-sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -o 'product-category/[a-z-]*/' | sort | uniq -c
+sed -n '/<aside class="[^"]*sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -o 'product-category/[a-z-]*/' | sort | uniq -c
 ```
 
 → **5 líneas con `1`** cada una: `nutrition-coaching`, `other-services`,
 `personal-training`, `running` y `uncategorized`. `Uncategorized` es la
 categoría por defecto de WooCommerce y en A **sí aparece** en la sidebar; si
-queda vacía, se oculta la entrada y el criterio falla.
+queda vacía, se oculta la entrada y el criterio falla. El selector acepta tanto
+`<aside class="sidebar">` (A) como `<aside class="napt-woo__sidebar sidebar">`
+(real de B); el resto de la estructura es idéntica.
 
 - [ ] 6.6 5 entradas, incluida `product-category/uncategorized/`.
 
 **6.7 Orden de los bloques de la sidebar: Menu → Services → Cart.**
 
 ```bash
-sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE 'widget_(nav_menu|product_categories|shopping_cart)' | uniq
-sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE '<h3>(Menu|Services|Cart)</h3>'
+sed -n '/<aside class="[^"]*sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE 'widget_(nav_menu|product_categories|shopping_cart)' | uniq
+sed -n '/<aside class="[^"]*sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE '<h3>(Menu|Services|Cart)</h3>'
 ```
 
 → 3 líneas `widget_nav_menu`, `widget_product_categories`,
@@ -243,18 +259,20 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
   4/4 con imagen y descripción por idioma. 29 adjuntos.
 - **1 EN sin traducción ES en A:** `group-nutrition-and-education-speaking` (256).
 
-### 2026-12-12 — Fases 2–3 (categorías y productos en B): verificadas, decisión pendiente
+### 2026-12-12 — Fases 2–3 (categorías y productos en B): verificadas
 
 - Catálogo creado en B el **2026-12-09** (commits `napt-next` `08715c6` y
-  `c32e82d`; la migración de contenido no está versionada).
+  `c32e82d`). La migración es reproducible con
+  [`scripts/wp-migrate-woo-catalog.php`](../scripts/wp-migrate-woo-catalog.php)
+  (versionado 2026-12-12; requiere el inventario JSON de A).
 - B: **34 productos** (17 EN + 17 ES); `sin_es=0`; 34/34 rutas `200`; 10
   categorías; 34/34 con imagen; precios de los 22 productos con precio
   **idénticos a A**.
 - El ES `charlas-de-nutricion-y-educacion-para-grupos` (151) es una traducción
   asistida de 256, marcada `_napt_translation_status=assisted_pending_editorial`.
-- **Bloqueo:** AC1 exige 33 y AC3 un `diff` vacío; AC2 exige `sin_es=0`. A tiene
-  33 pero su 256 no tiene ES. Con 34 se cumple AC2 y fallan AC1/AC3 (+1 fila);
-  con 33 (réplica de A) pasa AC1 y AC2 falla en 1 producto. Requiere decisión.
+- **Decisión 33/34 (usuario, 2026-12-12): mantener 34.** AC1 y AC3 se ajustaron
+  a los datos reales (34 publicados; comparación de precios solo sobre los 22
+  con `_price` en A).
 
 ### 2026-12-12 — Fase 4 (`/services/` como archivo): verificada
 
@@ -264,16 +282,25 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
   Menu → Services → Cart con 5 entradas (incluida `uncategorized`), 0
   `elementor-widget-` en el cuerpo.
 - `/es/servicios/` muestra 6/3/3/5 (A: 6/3/3/4 por la traducción asistida).
-- AC6.6/6.7: el `sed` del AC busca `<aside class="sidebar"`; B renderiza
-  `<aside class="napt-woo__sidebar sidebar">`. La estructura y el orden son
-  correctos; el selector debe ajustarse.
+- AC6.6/6.7: el selector del `sed` se ajustó a `/<aside class="[^"]*sidebar"/`,
+  que acepta `<aside class="napt-woo__sidebar sidebar">` (B) y
+  `<aside class="sidebar">` (A).
+
+### 2026-12-12 — `/es/tienda/` y cierre documental
+
+- Página ES **158** “Tienda”, slug `tienda`, enlazada como traducción de la
+  **6** (`/shop/`); `/es/tienda/` **`200`** con H1 `Tienda`, equivalente a
+  `/shop/` (página vacía, no la shop archive).
+- La shop page sigue siendo **26** (`/services/`), con ES **27**
+  (`/es/servicios/`, `200`); crear la 158 no movió el par 26↔27.
+- `/shop/`, `/services/` y `/es/servicios/` siguen `200`; `/checkout/` y
+  `/es/caja/` dan `302` sin carrito (esperado; con producto devuelven `200`).
 
 ### Pendiente para cerrar T-011
 
-- Decisión 33/34 y ajuste de AC2/AC3 (el comando de AC3 devuelve 28 filas en A).
 - Plantillas shop/producto/carrito/checkout/cuenta y QA 1:1 (AC7).
 - AC6.8: mover saludo/contacto/firma de `footer.php` a configuración.
-- `/es/tienda/` `200` (AC5) y bucle de 56 URLs de T-012.
+- Bucle de 56 URLs de T-012.
 
 ## Evidencia
 

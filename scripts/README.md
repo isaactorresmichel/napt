@@ -11,6 +11,21 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 | `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
 | `smoke-test.sh` | `./scripts/smoke-test.sh http://napt-legacy.localhost:8080` | Valida HTML, `<title>`, avisos, redirects EN/ES y admin |
 | `visual-baseline.mjs` | `node scripts/visual-baseline.mjs <url> docs/visual-baseline` | Screenshots 4 breakpoints + `manifest.json`; controla estado de checkout/cuenta |
+| `wp-migrate-woo-catalog.php` | `wp eval-file scripts/wp-migrate-woo-catalog.php <inventario.json>` dentro de B | Migra categorías y productos EN/ES de A; idempotente por slug; no toca A |
+
+### `wp-migrate-woo-catalog.php`
+
+- Se ejecuta **solo en B** con WP-CLI (`wp eval-file`), como `www-data`:
+  `docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval-file <ruta> <inventario.json>`.
+- El inventario JSON (productos, categorías y pares EN/ES de A) no se versiona:
+  se genera en la fase de inventario y se pasa como argumento, por
+  `NAPT_WOO_INVENTORY` o en `/tmp/napt-products.json`.
+- Crea/actualiza las páginas del mapeo (`26` Services = shop page, `27`
+  Servicios ES, `6` Shop), las categorías y los productos; enlaza traducciones y
+  marca el ES asistido 151 como `assisted_pending_editorial`.
+- No contiene credenciales ni PII. Los IDs de página y el mapa de adjuntos
+  corresponden al estado del 2026-12-12; revisarlos antes de reutilizarlo en otra
+  BD.
 
 ### `smoke-test.sh`
 
