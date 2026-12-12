@@ -360,6 +360,18 @@ sustituidos por esta medición homogénea A/B.
   `body` del tema, que es idéntica. Verificado: widget Elementor, botón y
   `.ls-wp-container` computan la pila completa; sin cambios de layout.
 
+#### Decisión A: pila del kit (2026-12-11)
+
+Se **mantiene la pila completa** en el kit aunque el CSS emitido sea inválido: el quirk es
+que Elementor aplica `font-family: "{{VALUE}}"` a cada tipografía global, así que una pila
+completa queda entrecomillada y el navegador descarta la declaración. Consecuencia
+esperada: los widgets heredan la pila de `body`, que es idéntica, y el resultado es
+correcto con o sin Myriad instalada; además la decisión sigue siendo válida si una versión
+futura de Elementor deja de entrecomillar. Se descarta guardar solo `Myriad Pro Regular`
+porque perdería el fallback: sin Myriad en la máquina del visitante caería en la fuente por
+defecto del navegador en vez de Open Sans. Commits: `1a5d6b5` (napt-next, kit) y `deedb16`
+(workspace, documentación).
+
 ### Pendientes funcionales y de verificación (AJ-07 a AJ-10)
 
 | ID | Punto | Estado |

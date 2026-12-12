@@ -40,6 +40,11 @@ Usamos **GPL Plugins Club** con actualizaciones **manuales mensuales**. No hay a
 - [ ] Preview de Elementor 200 en Home EN/ES.
 - [ ] Verificar idiomas y parejas Polylang EN/ES.
 - [ ] Comparación visual 1:1.
+- [ ] Assert de pila tipográfica del kit: `getComputedStyle` de
+      `.elementor-widget-text-editor`, `.elementor-button` y `.ls-wp-container` devuelve
+      `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`; ninguna
+      familia computada empieza por `""`; los `font-family` de `post-4.css` no contienen
+      otros valores del kit alterados.
 - [ ] Revisar logs y errores PHP/JS.
 - [ ] Probar formularios, pagos (sandbox) y checkout.
 
