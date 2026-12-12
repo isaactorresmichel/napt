@@ -186,7 +186,7 @@ Ninguno. Resueltos en esta tarea:
 2. **Página 16 (AC 4):** se reasignó la traducción ES de Services de 16 a 27, se
    verificó el menú ES y se movió 16 a papelera; `/es/services/` responde `410`.
 3. **AC 7:** `/services/` ↔ `/shop/` queda delegado a
-   [T-011](../011-migracion-ola-3-tienda.md), que lo aplica y verifica con el bucle
+   [T-011](011-migracion-ola-3-tienda.md), que lo aplica y verifica con el bucle
    del AC 2.
 4. **`?p=ID` / `?page_id=ID`:** decisión cerrada — no soportado, sin redirect
    (ver [`docs/09`](../../docs/09-mapa-urls-y-redirects.md)).

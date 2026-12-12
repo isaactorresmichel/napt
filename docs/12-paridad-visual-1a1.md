@@ -337,6 +337,22 @@ Notas:
 - Relacionados de WooCommerce en A son aleatorios (`orderby=rand`): solo se
   compara la presentación de la tarjeta, no el conjunto ni la altura total.
 
+### Aprobación de desviaciones (usuario, 2026-12-12)
+
+El usuario **aceptó el 2026-12-12** las desviaciones residuales de la ola 3 con
+su medición, incluidas las de **hasta 13.5 px**, y aprobó cerrar el QA con ellas:
+
+| Medición aceptada | Caso | Causa |
+|---|---|---|
+| +6 px | fila de la tabla del carrito en 768/390 (`cartForm`/`cartTable`) | tabla responsive de Woo 11 |
+| +13.5 px | posición del bloque de totales en 390 (`totalsTable`) | cross-sells aleatorios de A (más altos) desplazan el bloque |
+| +21.9 px | footer ES de `/es/tienda/` a 390 frente a `/shop/` EN | se compara contra EN por la excepción de shop ES; el footer ES difiere por longitud de texto |
+| Δ ≤ 1.5 px | cuenta, carrito, cabeceras y `page-header` | — |
+| Caja `main` (41–207 px de alto, 0 px de ancho/x) | carrito, cuenta, checkout ≤768 | A usa `margin-top` en el wrapper y B `padding-top` en `main`; el contenido coincide |
+
+Las diferencias de **pago** (PayPal Express en producto/carrito y métodos en
+checkout) **no** se aceptan aquí: siguen delegadas a T-019 y se volverán a medir.
+
 ---
 
 ## Riesgos

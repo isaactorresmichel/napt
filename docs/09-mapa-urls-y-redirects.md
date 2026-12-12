@@ -78,7 +78,7 @@
 > `/shop/`.** `/es/tienda/` (equivalente de la 480 de A) es la página ES **158**
 > “Tienda”, traducción de la **6**, y responde **`200`** con H1 `Tienda`
 > (página separada vacía, como `/shop/`; no es la shop archive). Resuelto en
-> [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) el 2026-12-12.
+> [`tasks/011`](../tasks/done/011-migracion-ola-3-tienda.md) el 2026-12-12.
 >
 > **Verificación de cierre (P7.2, 2026-12-12):** el bucle de URLs comprueba
 > **56 URLs únicas** del sitemap (`post` 5, `page` 15, `product` 35,

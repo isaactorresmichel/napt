@@ -154,12 +154,10 @@ ADR en [`docs/adr/`](docs/adr/).
 
 ## Tareas
 
-Solo se listan las tareas abiertas; cada task file es la fuente única de estado,
-prioridad, dependencias y evidencia (ver [`tasks/README.md`](tasks/README.md)).
-
-| ID | Tarea | Estado |
-|---|---|---|
-| [T-011](tasks/011-migracion-ola-3-tienda.md) | Migración ola 3: tienda 33 productos | ⏳ pending |
+No hay tareas abiertas. T-011 (tienda: 34 productos, plantillas Woo y QA 1:1) se
+cerró el 2026-12-12 y está en [`tasks/done/`](tasks/done/README.md). Cada task
+file es la fuente única de estado, prioridad, dependencias y evidencia (ver
+[`tasks/README.md`](tasks/README.md)).
 
 Las tareas **diferidas** (no prioritarias o bloqueadas por dependencias externas)
 están en [`tasks/deferred/`](tasks/deferred/README.md): T-019 (PayPal sandbox) y

@@ -4,8 +4,8 @@
 - **Sitios:** A `http://napt-legacy.localhost:8080` (solo lectura); B `http://napt-next.localhost:8090`.
 - **Versiones:** workspace `93077cc` + cambios de esta ejecución; `napt-next` `d0bbf37` + cambios (tema, cart.php, opciones Woo).
 - **Alcance:** plantillas Woo del tema hijo, carrito/checkout clásicos, QA de 40 capturas.
-- **Veredicto:** **parcial**. 40/40 capturas y 5 plantillas EN/ES correctas; AC6.8
-  sigue abierto (literales de contacto/firma en `footer.php`) y bloquea el cierre.
+- **Veredicto:** **pasa** (AC1–AC7). 40/40 capturas, 5 plantillas EN/ES correctas
+  y AC6.8 resuelto con `theme_mod`.
 
 ## 1. Plantillas de A y decisión
 
@@ -77,7 +77,7 @@ node scripts/visual-qa-woo.mjs http://napt-legacy.localhost:8080 \
 | AC4 34 rutas de producto | ✅ verificado en fase 1–4; sin cambios de slug |
 | AC5 shop/cart/checkout/cuenta EN/ES | ✅ **8/8 `200`** (checkout EN/ES con producto en carrito) |
 | AC6 `/services/` archivo Woo | ✅ 6/3/3/5, sidebar Menu→Services→Cart con `uncategorized`, 4 badges PayPal, 0 `elementor-widget-`; `/es/servicios/` `200` |
-| AC6.8 contacto/firma sin literales | ❌ `footer.php` líneas 38–39 siguen con `mailto:`/`tel:` (y la firma literal). Requiere decidir el mecanismo (Customizer/opción/widget) con el arquitecto |
+| AC6.8 contacto/firma sin literales | ✅ `theme_mod` (`inc/customizer.php`); 0 literales en el tema y 2 enlaces en el footer renderizado |
 | AC7 40 capturas | ✅ 40/40, `failures=0`, desviaciones clasificadas arriba |
 | Dependencia de cierre T-012 | ⏳ bucle de 56 URLs pendiente |
 
@@ -111,7 +111,22 @@ Observación SEO menor: `/services/` aparece en `page-sitemap.xml` y en
 `product-sitemap.xml` (shop page). Misma URL canónica `200`, sin redirect; no
 bloquea. Mapeo registrado como **cerrado** en `docs/09`.
 
-## 6. Evidencia de estado
+## 6. AC6.8 — contacto y firma desde configuración (2026-12-12)
+
+- `inc/customizer.php`: `napt_footer_email` (`sanitize_email`),
+  `napt_footer_phone` y `napt_footer_signature` (`sanitize_text_field`) +
+  helper `napt_footer_contact_href()`; `footer.php` usa `get_theme_mod()` con
+  `esc_url`/`esc_html` y el mismo markup/clases.
+- `theme_mod` sembrados en local con los valores previos (no se documentan).
+  `docs/08` recoge el sembrado obligatorio en cada entorno nuevo.
+
+```text
+grep -rnE 'mailto:|tel:\+' web/app/themes/hello-elementor-napt/ | wc -l   → 0
+curl -s .../services/ | sed -n '/id="main-footer"/,$p' | grep -cE 'mailto:|tel:' → 2
+texto del footer renderizado (contacto+firma) vs A                          → idéntico
+```
+
+## 7. Evidencia de estado
 
 - Capturas y artefactos: `/tmp/napt-t011-shots/` (no versionado).
 - `php -l` de `woocommerce/cart/cart.php`: sin errores.

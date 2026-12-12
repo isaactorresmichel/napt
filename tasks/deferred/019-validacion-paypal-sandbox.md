@@ -4,7 +4,7 @@
 - **Prioridad:** alta
 - **Depende de:** T-011 (tienda y 33 productos)
 - **Dependencias:** credenciales de PayPal sandbox (pendientes)
-- **Documentos:** [`T-011`](../011-migracion-ola-3-tienda.md), [`docs/04-seguridad-hallazgos.md`](../../docs/04-seguridad-hallazgos.md), [`docs/10-staging-y-despliegue.md`](../../docs/10-staging-y-despliegue.md), [`docs/anexos/secretos-y-rotacion.md`](../../docs/anexos/secretos-y-rotacion.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
+- **Documentos:** [`T-011`](../done/011-migracion-ola-3-tienda.md), [`docs/04-seguridad-hallazgos.md`](../../docs/04-seguridad-hallazgos.md), [`docs/10-staging-y-despliegue.md`](../../docs/10-staging-y-despliegue.md), [`docs/anexos/secretos-y-rotacion.md`](../../docs/anexos/secretos-y-rotacion.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
 
 ## Contexto
 

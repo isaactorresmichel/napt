@@ -219,6 +219,24 @@ docker compose exec -u www-data php-fpm wp plugin activate complianz-gdpr connec
 - Bloquear scripts de analítica/marketing si se añaden.
 - Estilo acorde a la identidad.
 
+### Tema hijo — contacto y firma del footer (AC6.8)
+
+El contacto y la firma del footer salen de `get_theme_mod()`; **no hay literales
+en `footer.php`**. En cada entorno nuevo (local, staging, producción) hay que
+sembrar los tres ajustes antes de validar el footer:
+
+```bash
+docker compose exec -u www-data php-fpm wp theme mod set napt_footer_email "<e-mail>"
+docker compose exec -u www-data php-fpm wp theme mod set napt_footer_phone "<teléfono visible>"
+docker compose exec -u www-data php-fpm wp theme mod set napt_footer_signature "<firma>"
+```
+
+- `napt_footer_phone` guarda el **texto visible**; el `href` `tel:` se normaliza
+  a E.164 con `napt_footer_contact_href()`.
+- Se editan también en Apariencia → Personalizar → *Footer NAPT*.
+- Verificación: `grep -rnE 'mailto:|tel:\+' web/app/themes/hello-elementor-napt/`
+  debe devolver `0`; el footer renderizado debe mostrar 2 enlaces de contacto.
+
 ---
 
 ## Idiomas y páginas base (2026-12-08)

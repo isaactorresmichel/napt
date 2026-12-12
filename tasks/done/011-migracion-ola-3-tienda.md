@@ -1,11 +1,11 @@
 # T-011 — Migración ola 3: tienda y 34 productos
 
-- **Estado:** 🚧 en progreso (fases 1–6 y bucle de T-012 verificados; cierre pendiente solo de AC6.8)
+- **Estado:** ✅ cerrada (2026-12-12; AC1–AC7 verificados, P7.1 y P7.2 cerradas)
 - **Prioridad:** media
 - **Depende de:** T-007
-- **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
+- **Dependencias:** validación de pago en [T-019](../deferred/019-validacion-paypal-sandbox.md)
 - **Dependencia de cierre (resuelta):** el mapeo `/services/` ↔ `/shop/` se aplica y se verificó con el bucle de URLs de T-012 el 2026-12-12 (56 URLs, 0 redirects); ver §P7.2 de la evidencia.
-- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/03-base-de-datos.md`](../docs/03-base-de-datos.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
+- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../../docs/06-plan-migracion-elementor.md), [`docs/03-base-de-datos.md`](../../docs/03-base-de-datos.md), [`docs/09-mapa-urls-y-redirects.md`](../../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../../docs/12-paridad-visual-1a1.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
 
 ## Contexto
 
@@ -31,7 +31,7 @@ alcance).
 - Shop, cart, checkout y my-account EN/ES con las plantillas del tema hijo.
 - **Sin migración de pedidos**: el historial de A queda archivado. El pedido de
   prueba con PayPal sandbox se valida en
-  [T-019](019-validacion-paypal-sandbox.md), fuera de esta tarea.
+  [T-019](../deferred/019-validacion-paypal-sandbox.md), fuera de esta tarea.
 
 ## Notas de alcance
 
@@ -63,7 +63,7 @@ mecanismo se consulta al arquitecto; el 1:1 no cambia.
 2. Plantilla de archivo Woo del tema hijo en paridad 1:1 (filas alternadas +
    sidebar) con datos reales.
 3. Resuelto el mapeo `/services/` vs `/shop/` (ver
-   [`docs/09`](../docs/09-mapa-urls-y-redirects.md)).
+   [`docs/09`](../../docs/09-mapa-urls-y-redirects.md)).
 4. QA 1:1 en 1440/1024/768/390/360 y verificación de enlaces.
 
 ## Criterios de aceptación
@@ -226,12 +226,13 @@ cd /Users/isaactorresmichel/Desktop/napt-workspace && grep -rnE 'mailto:|tel:\+'
 → 4 líneas únicas (`#footer-top`, el saludo, el logo y el enlace a Blog),
 `2` contactos y `0` literales en el tema: logo, saludo, enlace, contacto y
 firma salen de la configuración del tema o de un widget, nunca escritos en el
-HTML ni en la plantilla. Hoy `footer.php` tiene los dos contactos literales
-(líneas 38-39): este criterio los marca hasta que se muevan a configuración.
+HTML ni en la plantilla. Implementado el 2026-12-12 con `theme_mod`
+(`inc/customizer.php`) y helper de `href`; el contacto se siembra en cada
+entorno (ver `docs/08`).
 `#footer-top` aparece en una línea posterior a `</aside>`.
 
 - [x] 6.8 logo, saludo y enlace a Blog visibles tras `</aside>`.
-- [ ] 6.8 contacto y firma del negocio presentes, sin literales en el tema. **Bloqueo:** `footer.php` 38–39 siguen literales; el mecanismo (Customizer/opción/widget) lo decide el arquitecto.
+- [x] 6.8 contacto y firma del negocio presentes, sin literales en el tema (`theme_mod` + `get_theme_mod`; `grep` de literales = 0).
 
 ### 7. QA visual de las 5 plantillas
 
@@ -247,7 +248,7 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
 (no existe en A: se compara contra `/shop/`, ver `docs/12`).
 
 - [x] 40/40 capturadas en 1440/1024/768/390.
-- [ ] Δ ≤ ±2 px fuera de desviaciones registradas. **Tolerancia vigente 5 px** (política ola 2): residuales >5 px son datos dinámicos (cross-sells 6–13.5 px), pago (T-019) o caja no visual de `main`; ver reporte.
+- [x] Δ ≤ ±2 px fuera de desviaciones registradas. **Tolerancia vigente 5 px** (política ola 2) y el usuario aceptó el 2026-12-12 los residuales de hasta 13.5 px; pagos siguen en T-019. Ver reporte y `docs/12` §Aprobación.
 
 ## Progreso
 
@@ -263,7 +264,7 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
 
 - Catálogo creado en B el **2026-12-09** (commits `napt-next` `08715c6` y
   `c32e82d`). La migración es reproducible con
-  [`scripts/wp-migrate-woo-catalog.php`](../scripts/wp-migrate-woo-catalog.php)
+  [`scripts/wp-migrate-woo-catalog.php`](../../scripts/wp-migrate-woo-catalog.php)
   (versionado 2026-12-12; requiere el inventario JSON de A).
 - B: **34 productos** (17 EN + 17 ES); `sin_es=0`; 34/34 rutas `200`; 10
   categorías; 34/34 con imagen; precios de los 22 productos con precio
@@ -316,7 +317,7 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
 - **QA:** `scripts/visual-qa-woo.mjs` → **40/40 capturas**, `failures=0`,
   `consoleErrors=0`, `horizontalOverflow=0`. Desviaciones restantes: pago
   (T-019), relacionados aleatorios y caja no visual de `main`; registradas en
-  [`docs/12`](../docs/12-paridad-visual-1a1.md#registro-de-desviaciones--ola-3-tienda-2026-12-12).
+  [`docs/12`](../../docs/12-paridad-visual-1a1.md#registro-de-desviaciones--ola-3-tienda-2026-12-12).
 - AC1/AC2/AC3/AC5/AC6.5–6.7/AC7 verificados de nuevo tras los cambios.
 
 ### 2026-12-12 — P7.2 (bucle de URLs de T-012): verificado
@@ -328,14 +329,23 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
   sin redirect entre ellas; los 4 `301` documentados siguen a 1 salto y
   `/es/services/` sigue `410`. Mapeo registrado como cerrado en `docs/09`.
 
-### Pendiente para cerrar T-011
+### 2026-12-12 — P7.1 (AC6.8, contacto y firma desde configuración): verificado
 
-- AC6.8: mover saludo/contacto/firma de `footer.php` a configuración. El
-  mecanismo (Customizer/opción/widget) debe decidirlo el arquitecto; hoy
-  `footer.php` líneas 38–39 mantienen `mailto:`/`tel:`.
+- `inc/customizer.php` registra `napt_footer_email` (`sanitize_email`),
+  `napt_footer_phone` y `napt_footer_signature` (`sanitize_text_field`) y el
+  helper `napt_footer_contact_href()`; `footer.php` usa `get_theme_mod()` +
+  `esc_url`/`esc_html` con el markup y las clases intactos.
+- `theme_mod` sembrados en local con los valores previos del footer (sin
+  exponerlos en documentación). En cada entorno nuevo hay que sembrarlos
+  (`docs/08`).
+- Verificación: `grep -rnE 'mailto:|tel:\+'` sobre el tema = **0**;
+  `/services/` y `/es/servicios/` muestran **2** enlaces de contacto en el
+  footer y el texto renderizado coincide con A (incluida la firma).
+- El usuario **aceptó el 2026-12-12** las desviaciones residuales ≤13.5 px de
+  la ola 3 (registradas en `docs/12` §Aprobación).
 
 ## Evidencia
 
-[`docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md`](../docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md)
-y [`docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md`](../docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md)
+[`docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md`](../../docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md)
+y [`docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md`](../../docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md)
 (con `manifest.json`). No se versionan capturas, diffs ni traces.
