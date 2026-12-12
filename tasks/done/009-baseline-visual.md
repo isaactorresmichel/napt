@@ -3,7 +3,7 @@
 - **Estado:** ✅ completado (baseline de A capturado y aceptado: 92 entradas, 92 capturadas, 0 no capturadas, 0 fallos; capturas fuera de Git)
 - **Prioridad:** alta
 - **Depende de:** T-004
-- **Documentos:** [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/07-entorno-a-legacy.md`](../docs/07-entorno-a-legacy.md)
+- **Documentos:** [`docs/12-paridad-visual-1a1.md`](../../docs/12-paridad-visual-1a1.md), [`docs/07-entorno-a-legacy.md`](../../docs/07-entorno-a-legacy.md)
 
 ## Contexto
 
@@ -190,7 +190,7 @@ Se considera válida una comparación A vs B cuando:
    corrige o se aprueba explícitamente.
 6. **Registro:** cada desviación queda documentada con página, breakpoint, causa
    (markup, CSS, fuente, imagen, Elementor, Woo), ¿corregible?, decisión y
-   aprobación, según [`docs/12`](../docs/12-paridad-visual-1a1.md).
+   aprobación, según [`docs/12`](../../docs/12-paridad-visual-1a1.md).
 7. **Higiene:** las capturas de A y de B permanecen fuera de Git; solo se
    versionan los manifiestos y la documentación.
 
@@ -244,8 +244,8 @@ Se considera válida una comparación A vs B cuando:
   **borrador** y con `post_name` vacío: no hay URL ES publicada.
   **Decisión (arquitecto):** excluir `shop-es` del baseline de A; `/es/tienda/`
   es el slug objetivo de B y se comparará contra `/shop/`. Ver
-  [`docs/09`](../docs/09-mapa-urls-y-redirects.md) y
-  [`docs/12`](../docs/12-paridad-visual-1a1.md).
+  [`docs/09`](../../docs/09-mapa-urls-y-redirects.md) y
+  [`docs/12`](../../docs/12-paridad-visual-1a1.md).
 - **Force SSL local resuelto.** El snapshot de A conserva
   `woocommerce_force_ssl_checkout=yes`; en la **BD local importada** se puso a
   `no` (autorizado por el arquitecto) para capturar checkout/cuenta por HTTP.
@@ -261,13 +261,13 @@ Se considera válida una comparación A vs B cuando:
   `animating = false`). Consecuencia: **las capturas de home de este baseline son
   una muestra del orden aleatorio de A** y no valen como oráculo de orden (sí
   como referencia de layout/estilos). Ver
-  [`docs/qa/qa-a-vs-produccion-2026-12-08.md`](../docs/qa/qa-a-vs-produccion-2026-12-08.md)
-  y [`docs/12`](../docs/12-paridad-visual-1a1.md).
+  [`docs/qa/qa-a-vs-produccion-2026-12-08.md`](../../docs/qa/qa-a-vs-produccion-2026-12-08.md)
+  y [`docs/12`](../../docs/12-paridad-visual-1a1.md).
 - **Productos relacionados aleatorios:** no bloquean la captura; la comparación
   se hace solo por **presentación** (columnas, tamaños, tipografía, botones,
   espaciados), no por conjunto ni orden.
 - **Base de permalinks de producto:** las URLs publicadas añaden `/product/`
   (`/es/product/` en ES). `/es/una-persona/` sin base da `404`, así que el
   baseline usa `/product/…` y `/es/product/una-persona/`. La tabla de
-  [`docs/09`](../docs/09-mapa-urls-y-redirects.md) lista slugs, no URLs
+  [`docs/09`](../../docs/09-mapa-urls-y-redirects.md) lista slugs, no URLs
   completas de producto: revisar antes de construir B (no cambia slugs).

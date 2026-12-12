@@ -3,7 +3,7 @@
 - **Estado:** ✅ done
 - **Prioridad:** alta
 - **Depende de:** T-005
-- **Documentos:** [`docs/11-docker-sin-bind-mounts.md`](../docs/11-docker-sin-bind-mounts.md)
+- **Documentos:** [`docs/11-docker-sin-bind-mounts.md`](../../docs/11-docker-sin-bind-mounts.md)
 
 ## Contexto
 
@@ -27,6 +27,6 @@ Los bind mounts del código son lentos en macOS. Se decidió hornear el código 
 
 ## Evidencia
 
-Archivos creados en A y B. Build/up evidenciado por [`docs/07`](../docs/07-entorno-a-legacy.md)
-(A con 93 tablas y baseline 92/92) y [`docs/08`](../docs/08-entorno-b-next.md)
-(B instalado y operativo). Detalle en [`docs/11`](../docs/11-docker-sin-bind-mounts.md).
+Archivos creados en A y B. Build/up evidenciado por [`docs/07`](../../docs/07-entorno-a-legacy.md)
+(A con 93 tablas y baseline 92/92) y [`docs/08`](../../docs/08-entorno-b-next.md)
+(B instalado y operativo). Detalle en [`docs/11`](../../docs/11-docker-sin-bind-mounts.md).

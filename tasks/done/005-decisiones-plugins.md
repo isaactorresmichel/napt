@@ -3,7 +3,7 @@
 - **Estado:** ✅ done
 - **Prioridad:** alta
 - **Depende de:** —
-- **Documentos:** [`docs/anexos/matriz-plugins.md`](../docs/anexos/matriz-plugins.md), [`docs/anexos/plugins-descargados.md`](../docs/anexos/plugins-descargados.md), [`docs/adr/`](../docs/adr/)
+- **Documentos:** [`docs/anexos/matriz-plugins.md`](../../docs/anexos/matriz-plugins.md), [`docs/anexos/plugins-descargados.md`](../../docs/anexos/plugins-descargados.md), [`docs/adr/`](../../docs/adr/)
 
 ## Decisiones
 

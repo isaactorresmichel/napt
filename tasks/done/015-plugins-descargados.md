@@ -3,7 +3,7 @@
 - **Estado:** ✅ done
 - **Prioridad:** alta
 - **Depende de:** T-005
-- **Documentos:** [`docs/anexos/plugins-descargados.md`](../docs/anexos/plugins-descargados.md)
+- **Documentos:** [`docs/anexos/plugins-descargados.md`](../../docs/anexos/plugins-descargados.md)
 
 ## Contexto
 

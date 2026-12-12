@@ -3,7 +3,7 @@
 - **Estado:** ✅ done
 - **Prioridad:** media
 - **Depende de:** T-004, T-014
-- **Documentos:** [`scripts/README.md`](../scripts/README.md), [`docs/07-entorno-a-legacy.md`](../docs/07-entorno-a-legacy.md), [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md)
+- **Documentos:** [`scripts/README.md`](../../scripts/README.md), [`docs/07-entorno-a-legacy.md`](../../docs/07-entorno-a-legacy.md), [`docs/08-entorno-b-next.md`](../../docs/08-entorno-b-next.md)
 
 ## Contexto
 

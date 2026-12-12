@@ -3,7 +3,7 @@
 - **Estado:** ✅ done
 - **Prioridad:** alta
 - **Depende de:** T-001
-- **Documentos:** [`docs/01-inventario-legacy.md`](../docs/01-inventario-legacy.md), [`docs/03-base-de-datos.md`](../docs/03-base-de-datos.md)
+- **Documentos:** [`docs/01-inventario-legacy.md`](../../docs/01-inventario-legacy.md), [`docs/03-base-de-datos.md`](../../docs/03-base-de-datos.md)
 
 ## Contexto
 

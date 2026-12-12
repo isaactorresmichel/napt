@@ -3,7 +3,7 @@
 - **Estado:** ✅ done (2026-12-11)
 - **Prioridad:** media
 - **Depende de:** T-006
-- **Documentos:** [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md)
+- **Documentos:** [`docs/08-entorno-b-next.md`](../../docs/08-entorno-b-next.md)
 
 ## Contexto
 

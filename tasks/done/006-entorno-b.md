@@ -3,7 +3,7 @@
 - **Estado:** ✅ done (scaffolding validado: build/up y `docker compose config`; instalación en T-007, lock en T-017)
 - **Prioridad:** alta
 - **Depende de:** T-005
-- **Documentos:** [`docs/08-entorno-b-next.md`](../docs/08-entorno-b-next.md), [`docs/11-docker-sin-bind-mounts.md`](../docs/11-docker-sin-bind-mounts.md)
+- **Documentos:** [`docs/08-entorno-b-next.md`](../../docs/08-entorno-b-next.md), [`docs/11-docker-sin-bind-mounts.md`](../../docs/11-docker-sin-bind-mounts.md)
 
 ## Contexto
 
@@ -40,6 +40,6 @@ Crear el esqueleto del sitio nuevo, sin contenido, reproducible y sin bind mount
 ## Evidencia
 
 Scaffolding completo en `napt-next/`; build y arranque evidenciados por
-[`docs/08`](../docs/08-entorno-b-next.md) (WordPress 7.1.5 instalado, tema hijo y
+[`docs/08`](../../docs/08-entorno-b-next.md) (WordPress 7.1.5 instalado, tema hijo y
 plugins activos, Polylang EN/ES). El `composer.lock` queda en T-017 y la
 instalación en T-007.
