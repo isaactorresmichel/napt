@@ -17,6 +17,7 @@ reabren sin decisión del usuario.
 | [T-007](007-instalacion-b.md) | Instalación de WordPress + Elementor Pro en B | 2026-12-11 | 18 plugins activos, tema hijo activo, LayerSlider 9.0.2; correo en Mailpit (ID `5KmDPdRtxZU4zqLyA5cp6E`) |
 | [T-008](008-pagina-piloto-elementor.md) | Página piloto Elementor EN/ES (Home) | 2026-12-11 | Commit `4984bf3`; smoke test OK, HTTP 200/301, logs y consola limpios, carrusel ES verificado en 4 viewports; AJ-01/AJ-03 aceptadas como desviación y copy aprobado; AJ-02/04/05 pendientes de decisión |
 | [T-009](009-baseline-visual.md) | Baseline visual 1:1 de A | 2026-12-08 | 92 entradas, 92 capturadas, 0 fallos; `manifest.json.generatedAt` = `2026-12-08T19:45:50.358Z`; capturas fuera de Git |
+| [T-010](010-migracion-ola-2-corporativas.md) | Migración ola 2: corporativas | 2026-12-12 | AC1-7 ✅; 10/10 rutas, 40/40 capturas, Mailpit +2, smoke `exit 0`; NF-7 resuelto (solo `Open Sans:300` + `PT Sans:400`; red real 0 px y mismas líneas); evidencia `docs/qa/evidencia/T-010/2026-12-12-b-ola2/` |
 | [T-014](014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | — | Compose sin `.:/app`; volúmenes nombrados solo para BD/uploads |
 | [T-015](015-plugins-descargados.md) | Descargar y verificar plugins premium/free | — | 10 premium (GPL Club) + 10 free (WP.org); versiones en `docs/anexos/plugins-descargados.md` |
 | [T-016](016-documentacion-final.md) | Actualizar documentación con decisiones finales | — | `docs/`, `README.md` y `AGENTS.md` alineados con las decisiones cerradas |

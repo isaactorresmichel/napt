@@ -1,9 +1,9 @@
 # T-010 — Migración ola 2: corporativas
 
-- **Estado:** 🔄 in_progress (verificación final 2026-12-12; AC1-4/7 ✅, AC5/AC6 ✅ con tolerancia ≤5; bloqueo abierto NF-7 de fuentes)
+- **Estado:** ✅ done (2026-12-12; AC1-7 ✅; NF-7 resuelto y re-medido con red real)
 - **Prioridad:** media
 - **Depende de:** T-008, T-009
-- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
+- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../../docs/06-plan-migracion-elementor.md), [`docs/09-mapa-urls-y-redirects.md`](../../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../../docs/12-paridad-visual-1a1.md), [`docs/15-ajustes-finales.md`](../../docs/15-ajustes-finales.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
 
 ## Contexto
 
@@ -42,7 +42,7 @@ quede abierto.
 
 - **Pendientes de la fase final.** La Home y sus residuales no forman parte de
   esta ola: quedan en la fase de ajustes de
-  [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md).
+  [`docs/15-ajustes-finales.md`](../../docs/15-ajustes-finales.md).
 - **Videos EN/ES** ya está construido (cerrado el 2026-12-09); el registro
   técnico vive en `docs/06` §“Ola 2 — Corporativas”. Queda fuera de esta ola el
   QA visual final de Videos.
@@ -149,6 +149,7 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
 - [x] 40/40 capturadas en las 10 rutas de la ola, `failures = 0`.
 - [x] Δ ≤ ±5 px por región (política de la ola 2) en el protocolo determinista. **0 fuera de tolerancia**; aceptados: AJ-37/AJ-38 (+3), AJ-41 (+5), AJ-45 (+3).
 - [x] Gate de consola con la única excepción `favicon.ico`. *(Además: 3 `console.error` de los iframes de YouTube — AJ-59, externo, pendiente de aprobación.)*
+- [x] **Red real (NF-7):** 0 px de `contentTop`/`textTop` y mismas líneas en About/Contact/Blog EN/Videos/Terms; Blog ES no comparable (NF-3); block 4 del Home 10/10 en wrapping.
 
 ### 6. Residuales AJ-11…AJ-64 cerrados o aprobados
 
@@ -170,25 +171,27 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
 ## Evidencia
 
 **Ejecución 2026-12-12 (local):**
-[`docs/qa/evidencia/T-010/2026-12-12-b-ola2/`](../docs/qa/evidencia/T-010/2026-12-12-b-ola2/)
-(`report.md`, `manifest.json`). Versiones: workspace `f97f725`; `napt-next` `93e3243`.
+[`docs/qa/evidencia/T-010/2026-12-12-b-ola2/`](../../docs/qa/evidencia/T-010/2026-12-12-b-ola2/)
+(`report.md`, `manifest.json`). Versiones: workspace `f97f725` + commit de cierre de T-010;
+`napt-next` `d0bbf37` (`fix(theme): alinear carga de Open Sans con A`).
 
 - **AC1–AC4 y AC7: pasan.** 10/10 rutas `200`; 10/10 parejas Polylang; blog
   2+2 tarjetas con traducciones 156/157 y enlaces recíprocos; Mailpit 5→7 (+2);
   smoke test `exit 0`.
-- **AC5: pasa (≤5 px).** 40/40 capturadas, `failures=0`; 0 `pageerror`, 0
-  recursos fallidos, 0 HTTP ≥400; único `favicon.ico` 404 (AJ-07) y
-  `console.error` de YouTube (AJ-59). **0 residuales fuera de tolerancia** en el
-  protocolo determinista (recursos externos bloqueados).
+- **AC5: pasa.** 40/40 capturadas, `failures=0`; 0 `pageerror`, 0 recursos
+  fallidos, 0 HTTP ≥400; único `favicon.ico` 404 (AJ-07) y `console.error` de
+  YouTube (AJ-59). **0 residuales fuera de tolerancia** en el protocolo
+  determinista. Con red real (NF-7): 0 px y mismas líneas en las corporativas.
 - **AC6: pasa.** 55 filas con estado final: corregidas, ≤2 px, aceptadas ≤5 px
   (AJ-37/38 +3, AJ-41 +5, AJ-45 +3), no medidas 360 o AJ-65 diferido a T-020.
 - **Correcciones:** G1 pila tipográfica y HTML de About; G2 crop de About a
   350 px; G3 page-header 84.89 px y header 768; G4 columnas de Contact; G5
   `.page-header` full width y contenedores Blog/Videos a 1024. Además NF-5
   (header 768) y NF-6 (footer 1024).
-- **Bloqueo abierto (NF-7):** con Google Fonts reales, A (Open Sans 300) y B
-  (300–900) cambian saltos de línea en 390/768/1024 (>5 px). Requiere decisión
-  del arquitecto: alinear el enqueue con A o aceptar la variante con red real.
+- **NF-7 resuelto (2026-12-12):** enqueue global solo `Open Sans:300` +
+  `PT Sans:400`; kit de Elementor sin peticiones extra; AJ-04 re-medido 10/10 y
+  compensaciones `102 %`/`14.9 px` retiradas. Detalle en `report.md` §“Cierre
+  NF-7” y `docs/12` §“NF-7 — carga de fuentes”.
 - **No bloqueantes:** NF-4 (`<title>` EN/ES idéntico, también en A); AJ-59
   (consola externa); AJ-65 (T-020).
 

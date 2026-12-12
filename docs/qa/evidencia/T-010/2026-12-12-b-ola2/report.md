@@ -2,7 +2,8 @@
 
 - **Fecha:** 2026-12-12 (local).
 - **Sitio:** `http://napt-next.localhost:8090` (B). Referencia: A `http://napt-legacy.localhost:8080`.
-- **Versiones:** workspace `f97f725`; `napt-next` `93e3243`.
+- **Versiones:** medición original workspace `f97f725`, `napt-next` `93e3243`;
+  cierre NF-7 workspace `f97f725` + commit de cierre de T-010, `napt-next` `d0bbf37`.
 - **Herramientas:** Node v24.19.0, Playwright 1.65.2 / Chromium 158.0.8127.108.
 - **Método:** A vs B en 1440/1024/768/390, EN/ES, `document.fonts.ready` y
   **recursos externos bloqueados** (Google Fonts/YouTube), igual que el baseline
@@ -15,9 +16,10 @@ ola 2** (≤5 px documentados): 40/40 capturadas, 0 fallos y **0 residuales fuer
 tolerancia** en el protocolo determinista. Quedan **3 px** en el panel de Contact,
 **5 px** en el textarea y **0 px** en el resto de regiones de página.
 
-**T-010 no se cierra todavía:** NF-7 (carga de fuentes con red real) puede cambiar
-saltos de línea a 390/768/1024 (>5 px) y requiere una decisión de fuentes del
-arquitecto. El resto del trabajo está completo.
+**T-010 se cierra el 2026-12-12:** NF-7 (carga de fuentes con red real) se
+resolvió alineando el enqueue con A y se re-midió con red real; ver
+[“Cierre NF-7”](#cierre-nf-7-2026-12-12) al final. El resto del trabajo ya estaba
+completo.
 
 ## Criterios de aceptación
 
@@ -65,7 +67,7 @@ Resto de filas AJ-11…AJ-64: corregidas o dentro de ≤2 px. Detalle en
 | NF-4 | `<title>` Videos/Blog idéntico EN/ES (también en A) | Abierto, no bloqueante |
 | NF-5 | Header 768: A 340 vs B 340 (antes 275.69) | Corregido |
 | NF-6 | Footer 1024: Δ −1 (antes −22.42) | Corregido |
-| NF-7 | Con Google Fonts reales: About +21.42 (390/768 EN; 1024 ES +42.84), Blog +21.42 (390) | **Decisión de fuentes pendiente** |
+| NF-7 | Con Google Fonts reales: About +21.42 (390/768 EN; 1024 ES +42.84), Blog +21.42 (390) | **Resuelto** (2026-12-12) |
 
 ### NF-7 (detalle)
 
@@ -90,5 +92,47 @@ desviación documentada. No se aplica en T-010.
 
 - `docs/qa/evidencia/T-010/2026-12-12-b-ola2/report.md` (este archivo).
 - `docs/qa/evidencia/T-010/2026-12-12-b-ola2/manifest.json` (AC, consola,
-  geometría final A/B, 55 residuales, hallazgos).
+  geometría final A/B, 55 residuales, hallazgos, `finalNF7` con la pasada de red
+  real).
 - Capturas del baseline B: `docs/visual-baseline-b/` (ignorado por Git).
+
+## Cierre NF-7 (2026-12-12)
+
+**Decisión aplicada:** enqueue global con solo `Open Sans:300` + `PT Sans:400`,
+igual que A. `functions.php` → `family=Open+Sans:300%7CPT+Sans:400&display=swap`.
+El kit de Elementor conserva `system_typography` con pesos 400/600/700, pero son
+declaraciones CSS sobre la única cara 300 (negrita sintética); no generan
+peticiones a Google Fonts. No se modificó la BD; el respaldo del postmeta quedó
+en `/tmp` fuera de Git.
+
+**Protocolo:** segunda pasada del protocolo de dos pasadas — red real (sin
+bloquear Google Fonts/YouTube), `document.fonts.ready` — sobre A y B en
+1440/1024/768/390, EN/ES, Home + 5 corporativas. La primera pasada
+(externos bloqueados) sigue siendo la referencia de geometría fina.
+
+### Medición con red real (Δ B−A)
+
+| Página | Δ `contentTop` | Δ `textTop` | Líneas A/B (390/768/1024/1440) |
+|---|---|---|---|
+| About EN | 0 | 0 | 36/36 · 22/22 · 29/29 · 25/25 |
+| About ES | 0 | 0 | 41/41 · 23/23 · 31/31 · 28/28 |
+| Contact EN | 0 | 0 | 7/7 · 7/7 · 6/6 · 6/6 |
+| Contact ES | 0 | 0 | 7/7 · 7/7 · 6/6 · 6/6 |
+| Blog EN | 0 | 0 | 7/7 · 4/4 · 6/6 · 5/5 |
+| Blog ES | 0 | — | N/A: A no lista artículos (NF-3) |
+| Videos EN/ES | 0 | 0 | 18/18 · 18/18 · 12/12 · 12/12 |
+| Terms EN/ES | 0 | 0 | 0/0 (solo H1 en ambos) |
+| Home (block 4) | −1.5; ES 390 −5.5 (AJ-05 aceptada) | desfase de logo preexistente | EN 4/4 · 7/7 · 5/5 · 4/4; ES 5/5 · 8/8 · 6/6 · 4/4 |
+
+- **Red de B:** solo el CSS `Open Sans:300|PT Sans:400` y el woff2 de Open Sans
+  300; Roboto aparece únicamente en `/videos/` por los iframes de YouTube. Cero
+  peticiones de Elementor o de pesos 400/700 de Open Sans.
+- **`document.fonts.check('300 15px "Open Sans"')`:** `true` en B.
+- **AJ-04:** block 4 con las mismas líneas que A en 10/10 (360/390/768/1024/1440,
+  EN/ES), mismo ancho por viewport (437/305/224/370/342 px), sin recorte ni
+  overflow. Se retiraron `width: 102 %` y `font-size: 14.9 px`.
+- **Home:** el block 4 conserva un desfase vertical del logo (`::before` de
+  altura fluida + divisor de 1 px en A; 100 px fijos y sin divisor en B), ajeno a
+  NF-7 y fuera del alcance de T-010. El wrapping sí queda igual a A.
+- **Regresiones:** 10/10 rutas `200`; smoke test `exit 0`; header/footer sin
+  cambios atribuibles a fuentes (Δ ≤2 px, footer ≤1 px; Blog ES no comparable).

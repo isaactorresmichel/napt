@@ -4,8 +4,8 @@
  "environment": "local",
  "url": "http://napt-next.localhost:8090",
  "versions": {
-  "workspace": "58793e5",
-  "naptNext": "460a0af"
+  "workspace": "f97f725 + commit de cierre T-010",
+  "naptNext": "d0bbf37"
  },
  "tools": {
   "playwright": "1.65.2",
@@ -1354,8 +1354,8 @@
     "768",
     "1024"
    ],
-   "status": "bloqueo/decision de fuentes",
-   "note": "A carga Open Sans:300; B 300-900. About contentTop +21.42 (390/768 EN; 1024 ES +42.84); Blog tarjeta +21.42 (390). Con externos bloqueados: 0."
+   "status": "resuelto",
+   "note": "B encola solo Open Sans:300 + PT Sans:400. Red real 2026-12-12: contentTop/textTop 0 y mismas líneas en About, Contact, Blog EN, Videos y Terms; Blog ES no comparable (NF-3). Block 4 del Home 10/10 en wrapping."
   }
  ],
  "geometry": [
@@ -16505,5 +16505,367 @@
   },
   "tolerance": "<=5 px documentados; bloquea si cambia saltos, recorte, overflow o estructura",
   "verdict": "AC1-4 y AC7 pasan; AC5/AC6 al 100% en el protocolo deterministico. NF-7 (carga de fuentes con red real) queda como decision abierta."
+ },
+ "finalNF7": {
+  "date": "2026-12-12",
+  "versions": {
+   "naptNext": "d0bbf37"
+  },
+  "protocol": "red real (sin bloqueo de Google Fonts/YouTube); document.fonts.ready; segunda pasada del protocolo de dos pasadas",
+  "enqueue": "https://fonts.googleapis.com/css?family=Open+Sans:300%7CPT+Sans:400&display=swap",
+  "fontRequestsB": {
+   "css": [
+    "https://fonts.googleapis.com/css?family=Open+Sans:300%7CPT+Sans:400&display=swap"
+   ],
+   "woff2": [
+    "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsiH0B4gaVIUwaEQbjA.woff2"
+   ],
+   "externalYoutube": "Roboto solo en /videos/ (iframe de YouTube)"
+  },
+  "fontCheck300": true,
+  "summary": {
+   "about-en": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     36,
+     22,
+     29,
+     25
+    ],
+    "linesB": [
+     36,
+     22,
+     29,
+     25
+    ]
+   },
+   "about-es": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     41,
+     23,
+     31,
+     28
+    ],
+    "linesB": [
+     41,
+     23,
+     31,
+     28
+    ]
+   },
+   "blog-en": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     7,
+     4,
+     6,
+     5
+    ],
+    "linesB": [
+     7,
+     4,
+     6,
+     5
+    ]
+   },
+   "blog-es": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [],
+    "linesA": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "linesB": [
+     9,
+     5,
+     8,
+     7
+    ]
+   },
+   "contact-en": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     7,
+     7,
+     6,
+     6
+    ],
+    "linesB": [
+     7,
+     7,
+     6,
+     6
+    ]
+   },
+   "contact-es": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     7,
+     7,
+     6,
+     6
+    ],
+    "linesB": [
+     7,
+     7,
+     6,
+     6
+    ]
+   },
+   "home-en": {
+    "dContentY": [
+     -1.5,
+     0,
+     0,
+     0
+    ],
+    "dTextY": [
+     20.5,
+     15.55,
+     13.77,
+     11.44
+    ],
+    "linesA": [
+     4,
+     7,
+     5,
+     4
+    ],
+    "linesB": [
+     4,
+     7,
+     5,
+     4
+    ]
+   },
+   "home-es": {
+    "dContentY": [
+     -5.5,
+     -1.5,
+     -1.5,
+     -1.5
+    ],
+    "dTextY": [
+     16.5,
+     14.72,
+     13.22,
+     9.94
+    ],
+    "linesA": [
+     5,
+     8,
+     6,
+     4
+    ],
+    "linesB": [
+     5,
+     8,
+     6,
+     4
+    ]
+   },
+   "terms-en": {
+    "dContentY": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dTextY": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "linesA": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "linesB": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "terms-es": {
+    "dContentY": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "dTextY": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "linesA": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "linesB": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "videos-en": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     18,
+     18,
+     12,
+     12
+    ],
+    "linesB": [
+     18,
+     18,
+     12,
+     12
+    ]
+   },
+   "videos-es": {
+    "dContentY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dTextY": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "linesA": [
+     18,
+     18,
+     12,
+     12
+    ],
+    "linesB": [
+     18,
+     18,
+     12,
+     12
+    ]
+   }
+  },
+  "aj04": {
+   "viewports": [
+    360,
+    390,
+    768,
+    1024,
+    1440
+   ],
+   "cases": 10,
+   "sameLines": true,
+   "pWidthPx": {
+    "1440": 436.94,
+    "1024": 305.22,
+    "768": 224.16,
+    "390": 370.5,
+    "360": 342
+   },
+   "overflow": false,
+   "clip": false
+  },
+  "home": {
+   "block4LinesSame": true,
+   "contentTopMaxDelta": 5.5,
+   "note": "El desfase vertical interno del logo (::before) y el divisor de A son preexistentes y ajenos a NF-7; el contentTop ES 390 (-5.5 px) ya está aceptado como AJ-05. T-010 no mide Home en AC5."
+  },
+  "kit": {
+   "system_typography_weights": [
+    700,
+    400,
+    400,
+    600
+   ],
+   "googleFontsRequests": 0,
+   "note": "Los pesos son declarativos sobre la única cara 300 (negrita sintética), igual que A."
+  }
  }
 }

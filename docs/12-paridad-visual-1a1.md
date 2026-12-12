@@ -215,10 +215,15 @@ Vigente para las páginas corporativas de T-010:
   bloqueados** (Google Fonts, YouTube), igual que el baseline que originó los
   residuales. Así A y B renderizan con la misma pila local y la comparación es
   determinista entre corridas.
-- **Nota NF-7:** al permitir la carga real de Google Fonts, A (solo
-  `Open Sans:300`) y B (`300,400,600,700,800,900`) resuelven pesos distintos y
-  cambian saltos de línea a 390/768/1024 (>5 px). No es un defecto de CSS de la
-  página: requiere una decisión de carga de fuentes. Ver el registro de la ola 2.
+- **Protocolo de dos pasadas (NF-7):** la pasada determinista (externos
+  bloqueados) mide geometría fina y se repite entre corridas; la pasada de
+  **red real** (sin bloquear Google Fonts/YouTube) valida la carga de fuentes y
+  el wrapping. Ambas se registran y el cierre exige que la red real no cambie
+  líneas ni supere la tolerancia.
+- **NF-7 resuelto (2026-12-12):** B encola solo `Open Sans:300` + `PT Sans:400`,
+  igual que A. El kit de Elementor mantiene los pesos declarativos 400/600/700
+  (negrita sintética sobre la única cara 300, como A) y **no** añade peticiones
+  de Google Fonts.
 
 ---
 
@@ -232,12 +237,12 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 
 ### Ola 2 — corporativas (medición final 2026-12-12)
 
-Medición A vs B sobre `napt-next` `93e3243` y workspace `f97f725`, en
-1440/1024/768/390, EN/ES, con recursos externos bloqueados (método del baseline).
-Evidencia completa en
+Medición A vs B sobre `napt-next` `d0bbf37` y workspace `f97f725` + commit de cierre de T-010, en 1440/1024/768/390, EN/ES. La pasada determinista
+bloquea recursos externos; la pasada de red real se registra en la sección
+NF-7. Evidencia completa en
 [`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/).
-Las filas AJ-11…AJ-65 quedan resueltas o aceptadas ≤5 px; el único bloqueo
-abierto es **NF-7** (carga de fuentes con red real), ajeno al CSS de página.
+Las filas AJ-11…AJ-65 quedan resueltas o aceptadas ≤5 px; **NF-7 resuelto**, sin
+bloqueos abiertos.
 
 | Página | Resultado final | Estado |
 |---|---|---|
@@ -249,7 +254,7 @@ abierto es **NF-7** (carga de fuentes con red real), ajeno al CSS de página.
 
 **Residuales aceptados (≤5 px):** AJ-37/AJ-38 (+3 px, móvil), AJ-41
 (textarea +5 px), AJ-43/AJ-44/AJ-45 (+3 px). **No aceptados:** ninguno dentro del
-protocolo determinista. **Bloqueo abierto:** NF-7 (ver abajo).
+protocolo determinista. **Bloqueos abiertos:** ninguno; NF-7 resuelto (ver abajo).
 
 **Hallazgos nuevos (2026-12-12):**
 
@@ -261,7 +266,47 @@ protocolo determinista. **Bloqueo abierto:** NF-7 (ver abajo).
 | NF-4 | Videos/Blog `<title>` | EN/ES idénticos (también en A). | **Abierto, no bloqueante**: paridad con A; mejora SEO pendiente de decisión. |
 | NF-5 | Header global 768 | A 340 px vs B 275.69 px (Δ −64.31). | **Corregido**: ítems de menú a 50 px (340 px). |
 | NF-6 | Footer 1024 | A 598.2 px vs B 575.78 px (Δ −22.42). | **Corregido**: padding de columna 15 px; Δ −1. |
-| NF-7 | About/Blog 390/768/1024 con Google Fonts reales | A carga `Open Sans:300`; B `300–900`. Con red, B usa 400/700 reales y añade líneas: About contentTop +21.42 px (390/768 EN; 1024 ES +42.84); Blog tarjeta +21.42 px (390). Con externos bloqueados: 0. | **Bloqueo/decisión de fuentes**: alinear el enqueue con A o aceptar la variante con red. No se modifica en T-010. |
+| NF-7 | About/Blog/Contact/Home con Google Fonts reales | A carga `Open Sans:300`; B `300–900`. Con red, B usaba 400/700 reales y añadía líneas (About contentTop +21.42 px; Blog +21.42 px). **Corregido:** B encola solo `Open Sans:300` + `PT Sans:400`; red real 2026-12-12: 0 px y mismas líneas en About/Contact/Blog/Videos/Terms; block 4 del Home 10/10. | **Resuelto** (2026-12-12) |
+
+
+### NF-7 — carga de fuentes (resuelto 2026-12-12)
+
+**Cambio aplicado:** `functions.php` encola
+`https://fonts.googleapis.com/css?family=Open+Sans:300%7CPT+Sans:400&display=swap`.
+El kit de Elementor conserva `system_typography` con pesos 400/600/700, pero son
+declaraciones CSS sobre la única cara 300 (negrita sintética); no generan
+peticiones a Google Fonts. El único `<link>` de fuentes del sitio es
+`napt-fonts-css`.
+
+**Protocolo de dos pasadas:**
+
+1. **Determinista:** bloqueo de `fonts.googleapis.com`, `fonts.gstatic.com` y
+   YouTube; se usa para geometría fina entre corridas.
+2. **Red real:** sin bloqueos, `document.fonts.ready`; valida la carga real y el
+   wrapping. Se registran las peticiones de fuentes y `document.fonts.check()`.
+
+**Medición con red real (A vs B, 2026-12-12):**
+
+| Página | Δ `contentTop` (máx.) | Líneas A/B (390/768/1024/1440) | Estado |
+|---|---|---|---|
+| About EN | 0 | 36/36 · 22/22 · 29/29 · 25/25 | ✅ |
+| About ES | 0 | 41/41 · 23/23 · 31/31 · 28/28 | ✅ |
+| Contact EN | 0 | 7/7 · 7/7 · 6/6 · 6/6 | ✅ |
+| Contact ES | 0 | 7/7 · 7/7 · 6/6 · 6/6 | ✅ |
+| Blog EN | 0 | 7/7 · 4/4 · 6/6 · 5/5 | ✅ |
+| Blog ES | 0 | N/A (A no lista artículos; NF-3) | ✅ aprobado |
+| Videos EN/ES | 0 | 18/18 · 18/18 · 12/12 · 12/12 | ✅ |
+| Terms EN/ES | 0 | 0/0 (solo H1 en ambos) | ✅ |
+| Home (block 4) | −1.5; ES 390 −5.5 (AJ-05 aceptada) | EN 4/4 · 7/7 · 5/5 · 4/4; ES 5/5 · 8/8 · 6/6 · 4/4 | ✅ AJ-04 |
+
+- **Red de B:** solo `https://fonts.googleapis.com/css?family=Open+Sans:300%7CPT+Sans:400&display=swap`
+  y el woff2 de Open Sans 300 (más Roboto de los iframes de YouTube en Videos).
+  Cero peticiones de Elementor o de pesos 400/700 de Open Sans.
+- **`document.fonts.check('300 15px "Open Sans"')`:** `true` en B.
+- **Home:** el bloque central del block 4 conserva un desfase vertical del logo
+  (A usa un `::before` de altura fluida y un divisor de 1 px; B fija 100 px y
+  oculta el divisor), ajeno a NF-7 y fuera del alcance de T-010. El wrapping del
+  párrafo sí queda igual a A en los 10 casos EN/ES × 360/390/768/1024/1440.
 
 
 ---
@@ -367,9 +412,9 @@ autoplay detenido y `document.fonts.ready` esperado antes de medir.
 | ID | Región | Hallazgo / Δ | Clasificación | Estado |
 |---|---|---|---|---|
 | AJ-01 | Galería | 768: A parte 1 33.33 %/255.98 px vs B 100 %/768 px (tiles 127.98/127.98/255.98 vs 384/384/768); 390/360 sin delta (100 %/350 px). | Aceptada como desviación | ✅ aceptada (2026-12-11) |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | **Resuelto 2026-12-11:** `body` y `h1–h6` de B declaran `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, la pila de A (A declara literalmente `"Myriad Pro Regular"` primero). Sin `@font-face` ni archivos de fuente; se mantiene el enqueue de Open Sans + PT Sans. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales; footer 15 px/400/21.4286 px igual. | Resuelto | ✅ resuelto (2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | **Resuelto 2026-12-11:** `body` y `h1–h6` de B declaran `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, la pila de A (A declara literalmente `"Myriad Pro Regular"` primero). Sin `@font-face` ni archivos de fuente; desde NF-7 el enqueue carga solo `Open Sans:300` + `PT Sans:400`. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales; footer 15 px/400/21.4286 px igual. | Resuelto | ✅ resuelto (2026-12-11) |
 | AJ-03 | CTA | `line-height` A 18.5714 px vs B 15.6 px (13 px/300 iguales). Selector `.napt-services-cta .elementor-button`. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
-| AJ-04 | Wrapping | Block 4: mismo número de líneas que A en los 10 casos EN/ES × viewport (tabla abajo); antes B tenía +1 línea en 6 casos. Sin recorte ni texto oculto; 0 overflow. | Resuelto | ✅ resuelto (2026-12-11) |
+| AJ-04 | Wrapping | Block 4: mismo número de líneas que A en los 10 casos EN/ES × viewport (tabla abajo). **Re-medido 2026-12-12 con red real** tras NF-7: se retiraron `width: 102 %` y `font-size: 14.9 px`, ya innecesarios; A y B comparten ancho (437/305/224/370/342 px) y líneas. Sin recorte ni texto oculto; 0 overflow. | Resuelto | ✅ resuelto (2026-12-12) |
 | AJ-05 | Blocks 2–4 ES | Relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta **−3.5 / −5.5 px**. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
 | AJ-06 | Hero | “Now Accepting clients!”: A 58.5 vs B 54 px (1440); A 19.0125 vs B 17.55 px (390). | Aprobación del usuario | ✅ aprobado (2026-12-11) |
 
@@ -390,9 +435,13 @@ sustituidos por esta medición homogénea A/B.
 | 360 | 5 | 5 | 5 | 5 |
 
 - Antes del ajuste B tenía **+1 línea** en EN 1024/768/390 y ES 1440/768/360.
-- Corrección: `width: 102 %` en el párrafo del block 4 (>480 px) y
-  `width: 100 %` + `font-size: 14.9 px` (≤480 px). El ancho extra queda dentro
-  del `padding` de 10 px; en móvil el cuerpo baja 0.67 % para no desbordar.
+- Corrección original (2026-12-11): `width: 102 %` en el párrafo del block 4
+  (>480 px) y `width: 100 %` + `font-size: 14.9 px` (≤480 px).
+- **Re-medición 2026-12-12 (NF-7, red real):** al cargar B solo
+  `Open Sans:300`, las compensaciones de ancho y cuerpo dejaron de ser válidas y
+  se retiraron. El párrafo vuelve al ancho de A (`95 %` y 15 px) y rompe en las
+  mismas líneas en 10/10 casos; `scrollWidth === clientWidth` y
+  `document.scrollWidth === innerWidth` en todos.
 - Verificación: `scrollWidth`/`clientWidth` sin recorte, tinta del texto dentro
   del viewport y `document.scrollWidth === innerWidth` en los 10 casos.
 

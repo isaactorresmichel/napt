@@ -92,8 +92,10 @@ Decisiones del usuario registradas el 2026-12-11; **no se reabren**:
   `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, sin
   `@font-face` ni archivos de fuente. A declara `"Myriad Pro Regular"`; ambos
   caen en Open Sans cuando Myriad no está instalada.
-- **AJ-04 — resuelto.** Block 4 rompe en las mismas líneas que A en EN/ES ×
-  1440/1024/768/390/360 (10/10), sin recorte ni overflow (tabla en `docs/12`).
+- **AJ-04 — resuelto y re-medido.** Block 4 rompe en las mismas líneas que A
+  en EN/ES × 1440/1024/768/390/360 (10/10), sin recorte ni overflow (tabla en
+  `docs/12`). Con red real y solo `Open Sans:300` se retiraron las
+  compensaciones de ancho/cuerpo del 2026-12-11; el ancho coincide con A.
 - **AJ-06 — aprobado** con el tamaño actual de B (hero, desviación tipográfica
   aceptada; ver fila correspondiente).
 - **Copy del Home EN/ES — aprobado.** El copy de la Home EN y ES queda aprobado
@@ -111,9 +113,9 @@ completo y legible, assets correctos, sin overflow ni errores.
 | ID | Región | Idioma | Viewport | Hallazgo / Δ | Evidencia | Clasificación | Criterio de cierre | Responsable | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AJ-01 | Galería | EN/ES | 768 | **Medido 2026-12-11:** A parte 1 33.33 % (255.98 px) con tiles 127.98/127.98/255.98; B 100 % (768 px) con tiles 384/384/768. Alto 300 px en ambos. 1440/1024: 33.33 % en ambos. 390/360: **sin delta** (100 %/350 px, crop idéntico). | `/tmp/napt-qa-t008-close/measure.json`, `gallery-768-A.png`, `gallery-768-B.png` (fuera de Git) | **Aceptada como desviación** (no se corrige) | No aplica (desviación aprobada) | Usuario | Fase final | ✅ aceptada (2026-12-11) |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | EN/ES | 1440/1024/768/390/360 | **Resuelto 2026-12-11:** B declara `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif` en `body` y `h1–h6`. A declara `"Myriad Pro Regular"`; ambos fallback a Open Sans si Myriad no está instalada. Sin `@font-face` ni archivos; enqueue de Open Sans + PT Sans intacto. Kit de Elementor sigue en Open Sans (pendiente de decisión). | `assets/css/main.css` (body y headings) | Resuelto | No aplica | Developer | Fase final | ✅ resuelto (2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | EN/ES | 1440/1024/768/390/360 | **Resuelto 2026-12-11:** B declara `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif` en `body` y `h1–h6`. A declara `"Myriad Pro Regular"`; ambos fallback a Open Sans si Myriad no está instalada. Sin `@font-face` ni archivos; desde NF-7 el enqueue carga solo `Open Sans:300` + `PT Sans:400`. | `assets/css/main.css` (body y headings) | Resuelto | No aplica | Developer | Fase final | ✅ resuelto (2026-12-11) |
 | AJ-03 | CTA | EN/ES | Todos | **Medido 2026-12-11:** `line-height` A **18.5714 px** vs B **15.6 px** (13 px/300 iguales) en los cinco viewports. | `measure.json` (cta.button) | **Aceptada como desviación** (no se corrige) | No aplica (desviación aprobada) | Usuario | Fase final | ✅ aceptada (2026-12-11) |
-| AJ-04 | Wrapping | EN/ES | 1440/1024/768/390/360 | **Resuelto 2026-12-11:** mismo número de líneas que A en los 10 casos (tabla en `docs/12`); antes B tenía +1 línea en EN 1024/768/390 y ES 1440/768/360. Ajuste: `width: 102 %` (>480 px) y `width: 100 %` + `font-size: 14.9 px` (≤480 px). **Sin recorte ni texto oculto; 0 overflow.** | `.tmp/t013-final-block4.json` (local), `docs/12` | Resuelto | Wrapping completo y legible; sin recorte ni texto oculto | Developer | Fase final | ✅ resuelto (2026-12-11) |
+| AJ-04 | Wrapping | EN/ES | 1440/1024/768/390/360 | **Resuelto y re-medido 2026-12-12 con red real:** mismo número de líneas que A en los 10 casos (tabla en `docs/12`); A y B comparten ancho (437/305/224/370/342 px). Tras NF-7 se retiraron `width: 102 %` y `font-size: 14.9 px`. **Sin recorte ni texto oculto; 0 overflow.** | `docs/qa/evidencia/T-010/2026-12-12-b-ola2/`, `docs/12` | Resuelto | Wrapping completo y legible; sin recorte ni texto oculto | Developer | Fase final | ✅ resuelto (2026-12-12) |
 | AJ-05 | Blocks 2–4 ES | ES | 1440/1024/768/390/360 | **Aceptado como desviación 2026-12-11** (relativo al borde inferior del hero): −1.5 px en 1440/1024/768; en **390/360**: block 2 fin −3.5, block 3 inicio −3.5 y fin −5.5, block 4 −5.5. EN dentro de ±1.5 px. | `measure.json` (blocks) | **Aceptada como desviación** (no se corrige) | No aplica (desviación aprobada) | Usuario | Fase final | ✅ aceptada (2026-12-11) |
 | AJ-06 | Hero | EN/ES | 1440 / 390 | “Now Accepting clients!”: A **58.5** vs B **54 px** (1440); A **19.0125** vs B **17.55 px** (390). | `regions.csv` (hero), capturas hero | **Aprobada por el usuario** (desviación tipográfica aceptada) | Tamaño justificado y aprobado por el usuario, o corregido a A | Developer + usuario | Fase final | ✅ aprobado por el usuario (2026-12-11) |
 
@@ -124,16 +126,18 @@ Notas de las filas:
   [`docs/12`](12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11)).
 - **AJ-02** no autoriza a cambiar `line-height: 2.1` en párrafos de bloques: ese
   valor ya coincide con A y debe conservarse.
-- **AJ-02 y AJ-04 quedan resueltos** el 2026-12-11; el detalle de la pila
-  tipográfica y la tabla de líneas están en
-  [`docs/12`](12-paridad-visual-1a1.md#medición-aj-02aj-04-2026-12-11).
+- **AJ-02 y AJ-04 quedan resueltos** el 2026-12-11; AJ-04 se re-midió el
+  2026-12-12 con red real tras NF-7. El detalle de la pila tipográfica, la carga
+  de fuentes y la tabla de líneas están en
+  [`docs/12`](12-paridad-visual-1a1.md#medición-aj-02aj-04-2026-12-11) y
+  [`docs/12`](12-paridad-visual-1a1.md#nf-7--carga-de-fuentes-resuelto-2026-12-12).
 - **AJ-04** solo volvería a ser bloqueante si el wrapping recorta u oculta
   texto; la verificación del 2026-12-11 no detectó recorte ni overflow.
 - **AJ-06** no se cierra por medición: **aprobado por el usuario el 2026-12-11**
   con el tamaño actual de B (desviación tipográfica aceptada, no corregida).
-- **Pendiente de decisión:** tipografía global del kit de Elementor
-  (`system_typography` en Open Sans). Cambiarla por DB a `"Myriad Pro"` perdería
-  el fallback Open Sans en máquinas sin Myriad; no se aplicó.
+- **NF-7 resuelto (2026-12-12):** la tipografía global del kit de Elementor
+  (`system_typography` en Open Sans) conserva sus pesos declarativos 400/600/700
+  sobre la única cara 300; no se cambió por DB y no añade peticiones de fuentes.
 
 ---
 
@@ -200,8 +204,8 @@ Notas de las filas:
 - **AJ-02 y AJ-04: resueltos** el 2026-12-11 (pila tipográfica de A y wrapping
   del block 4 igual a A, sin recorte).
 - **Copy del Home EN/ES: aprobado** por el usuario el 2026-12-11.
-- **Pendiente de decisión:** tipografía global del kit de Elementor
-  (`system_typography` en Open Sans).
+- **NF-7 resuelto (2026-12-12):** B carga solo `Open Sans:300` + `PT Sans:400`,
+  alineado con A; el kit de Elementor no añade peticiones de Google Fonts.
 - **Diferidos:** AJ-07, AJ-08 y AJ-09 (funcional/verificación).
 - **T-008 (piloto del Home): cerrada el 2026-12-11** con evidencia en
   [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md). El cierre es
@@ -347,12 +351,13 @@ Notas Terms:
 
 ## Medición T-010 (final, 2026-12-12)
 
-Medición final de la ola 2 sobre `napt-next` `93e3243` y workspace `f97f725`;
-evidencia completa en
+Medición final de la ola 2 sobre `napt-next` `93e3243` (original) y `d0bbf37`
+(cierre NF-7), workspace `f97f725` + commit de cierre de T-010; evidencia completa en
 [`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/)
-(`report.md`, `manifest.json`). Playwright 1.65.2 / Chromium 158.0.8127.108,
-A vs B en 1440/1024/768/390 (AC5 no incluye 360), con recursos externos
-bloqueados (método del baseline). Tolerancia de la ola 2: ≤5 px documentados.
+(`report.md`, `manifest.json`). Playwright 1.65.2 /
+Chromium 158.0.8127.108, A vs B en 1440/1024/768/390 (AC5 no incluye 360), con
+recursos externos bloqueados (método del baseline) y una segunda pasada con red
+real para NF-7. Tolerancia de la ola 2: ≤5 px documentados.
 
 | Grupo | Resultado final |
 |---|---|
@@ -373,11 +378,19 @@ sin tocar tamaños ni pesos. Además se repuso el HTML de About
 
 **Myriad Pro Regular no está instalada en la máquina de medición** (se verificó
 `system_profiler`/`fc-list`): ambos sitios caen en Open Sans. A carga solo
-`Open Sans:300`; B carga `300,400,600,700,800,900`. Con recursos externos
+`Open Sans:300`; B cargaba `300,400,600,700,800,900`. Con recursos externos
 bloqueados la comparación es determinista y da 0 px. Con Google Fonts reales, B
-usa 400/700 y cambia saltos de línea en 390/768/1024 (>5 px): **NF-7**, registrado
-en [`docs/12`](12-paridad-visual-1a1.md#política-de-tolerancia-de-la-ola-2-2026-12-12).
-No se modifica el enqueue en T-010: es una decisión de carga de fuentes.
+usaba 400/700 y cambiaba saltos de línea en 390/768/1024 (>5 px): **NF-7**.
+
+**NF-7 resuelto el 2026-12-12.** B encola solo
+`Open Sans:300%7CPT+Sans:400`; el kit de Elementor mantiene 400/600/700 como
+pesos declarativos sobre la única cara 300 (negrita sintética, igual que A) y no
+genera peticiones de Google Fonts. Medición con red real: 0 px de
+`contentTop`/`textTop` y mismas líneas en About, Contact, Blog EN, Videos y
+Terms; Blog ES sigue no comparable (NF-3). Block 4 del Home queda 10/10 en
+wrapping tras retirar las compensaciones del 2026-12-11. Detalle y protocolo de
+dos pasadas en
+[`docs/12`](12-paridad-visual-1a1.md#nf-7--carga-de-fuentes-resuelto-2026-12-12).
 
 ### Hallazgos nuevos (resueltos en T-010)
 
