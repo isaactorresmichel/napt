@@ -1,6 +1,6 @@
 # T-011 — Migración ola 3: tienda y 34 productos
 
-- **Estado:** 🚧 en progreso (fases 1–4 verificadas; alcance de 34 productos confirmado 2026-12-12)
+- **Estado:** 🚧 en progreso (fases 1–6 verificadas; cierre pendiente de AC6.8 y del bucle de T-012)
 - **Prioridad:** media
 - **Depende de:** T-007
 - **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
@@ -83,7 +83,7 @@ cd napt-next && make wp ARGS="post list --post_type=product --format=count"
 256 no tiene ES; B añade la traducción asistida 151 por decisión del usuario
 (2026-12-12).
 
-- [ ] `34` productos publicados (17 EN + 17 ES).
+- [x] `34` productos publicados (17 EN + 17 ES).
 
 ### 2. 0 productos sin traducción ES
 
@@ -93,7 +93,7 @@ cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/ht
 
 → `sin_es=0`, sin IDs listados.
 
-- [ ] `sin_es=0`.
+- [x] `sin_es=0`.
 
 ### 3. Precios idénticos a A (22 productos con precio)
 
@@ -111,8 +111,8 @@ fila `_price` en A (6 con `_price` vacío + 5 sin fila = 11) se listan como **si
 precio**; no se cuentan como diferencia. El producto 151 (ES asistido) tampoco
 tiene precio y queda fuera de la comparación.
 
-- [ ] `diff` vacío y 22 filas en ambos lados.
-- [ ] Los 11 productos sin `_price` en A quedan documentados como sin precio, no como diferencia.
+- [x] `diff` vacío y 22 filas en ambos lados.
+- [x] Los 11 productos sin `_price` en A quedan documentados como sin precio, no como diferencia.
 
 ### 4. Las 34 rutas de producto responden `200`
 
@@ -124,7 +124,7 @@ cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/ht
 que la lista cubre `/product/<slug>/` (EN) y `/es/product/<slug>/` (ES); la base
 `/product/` la añade WooCommerce (ver `docs/09`).
 
-- [ ] 34/34 en `200`.
+- [x] 34/34 en `200`.
 
 ### 5. Shop, cart, checkout y my-account EN/ES en `200`
 
@@ -134,7 +134,7 @@ for p in /shop/ /es/tienda/ /cart/ /es/carrito-de-compras/ /checkout/ /es/caja/ 
 
 → **8 líneas `200`** (status final tras redirects; sin `force-ssl` local).
 
-- [ ] 8/8 en `200`.
+- [x] 8/8 en `200`.
 
 ### 6. `/services/` renderiza el archivo Woo, no contenido estático
 
@@ -152,10 +152,10 @@ curl -s http://napt-next.localhost:8090/services/ | grep -c 'elementor-widget-' 
 - **0 contenido estático embebido**: el cuerpo no lleva filas ni bloques
   Elementor con el contenido de la landing; todo sale del archivo Woo.
 
-- [ ] `woocommerce_shop_page_id` apunta a Services y `/es/servicios/` responde `200`.
-- [ ] 4 categorías, sidebar y badge PayPal visibles.
-- [ ] 0 contenido estático embebido.
-- [ ] Mapeo `/services/` ↔ `/shop/` documentado en `docs/09`.
+- [x] `woocommerce_shop_page_id` apunta a Services y `/es/servicios/` responde `200`.
+- [x] 4 categorías, sidebar y badge PayPal visibles.
+- [x] 0 contenido estático embebido.
+- [x] Mapeo `/services/` ↔ `/shop/` documentado en `docs/09`.
 
 **Estructura real de `/services/` en producción (2026-12-12).** Los cuatro
 detalles de 6.5–6.8 se verificaron con HTTP `200` en
@@ -181,7 +181,7 @@ tr -d '\n' < /tmp/services-b.html \
 `Personal Training (6)`, `Running Coaching (3)`, `Nutrition Coaching (3)`,
 `Other services available (5)`.
 
-- [ ] 6.5 los 4 títulos llevan texto y conteo idénticos a A.
+- [x] 6.5 los 4 títulos llevan texto y conteo idénticos a A.
 
 **6.6 Sidebar con 5 entradas de categoría, `Uncategorized` incluida.**
 
@@ -196,7 +196,7 @@ queda vacía, se oculta la entrada y el criterio falla. El selector acepta tanto
 `<aside class="sidebar">` (A) como `<aside class="napt-woo__sidebar sidebar">`
 (real de B); el resto de la estructura es idéntica.
 
-- [ ] 6.6 5 entradas, incluida `product-category/uncategorized/`.
+- [x] 6.6 5 entradas, incluida `product-category/uncategorized/`.
 
 **6.7 Orden de los bloques de la sidebar: Menu → Services → Cart.**
 
@@ -209,7 +209,7 @@ sed -n '/<aside class="[^"]*sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep 
 `widget_shopping_cart` y 3 encabezados `<h3>Menu</h3>`, `<h3>Services</h3>`,
 `<h3>Cart</h3>`, en ese orden exacto.
 
-- [ ] 6.7 menú de tienda, categorías y carrito, en ese orden.
+- [x] 6.7 menú de tienda, categorías y carrito, en ese orden.
 
 **6.8 Bloque de cierre tras la sidebar.** En A **no está dentro de la sidebar**:
 es el footer global (`#footer-top`: logo, `Thanks for contacting me!` y enlace a
@@ -230,8 +230,8 @@ HTML ni en la plantilla. Hoy `footer.php` tiene los dos contactos literales
 (líneas 38-39): este criterio los marca hasta que se muevan a configuración.
 `#footer-top` aparece en una línea posterior a `</aside>`.
 
-- [ ] 6.8 logo, saludo y enlace a Blog visibles tras `</aside>`.
-- [ ] 6.8 contacto y firma del negocio presentes, sin literales en el tema.
+- [x] 6.8 logo, saludo y enlace a Blog visibles tras `</aside>`.
+- [ ] 6.8 contacto y firma del negocio presentes, sin literales en el tema. **Bloqueo:** `footer.php` 38–39 siguen literales; el mecanismo (Customizer/opción/widget) lo decide el arquitecto.
 
 ### 7. QA visual de las 5 plantillas
 
@@ -246,8 +246,8 @@ jq '[.entries[] | select(.page | test("^(shop|product|cart|checkout|account)-"))
 y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de A
 (no existe en A: se compara contra `/shop/`, ver `docs/12`).
 
-- [ ] 40/40 capturadas en 1440/1024/768/390.
-- [ ] Δ ≤ ±2 px fuera de desviaciones registradas.
+- [x] 40/40 capturadas en 1440/1024/768/390.
+- [ ] Δ ≤ ±2 px fuera de desviaciones registradas. **Tolerancia vigente 5 px** (política ola 2): residuales >5 px son datos dinámicos (cross-sells 6–13.5 px), pago (T-019) o caja no visual de `main`; ver reporte.
 
 ## Progreso
 
@@ -296,13 +296,38 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
 - `/shop/`, `/services/` y `/es/servicios/` siguen `200`; `/checkout/` y
   `/es/caja/` dan `302` sin carrito (esperado; con producto devuelven `200`).
 
+### 2026-12-12 — Fases 5–6 (plantillas Woo y QA 1:1): verificadas
+
+- **Plantillas de A:** solo `content-product_cat.php` aplica y ya estaba portada;
+  `woocommerce.php` depende del wrapper Sage/Timber, `checkout/thankyou.php` es la
+  vista de pedido (T-019) y `pdf/Crayon/*` requiere configurar PDF (T-019). Se
+  añade `woocommerce/cart/cart.php` (Woo 11.3) con la cabecera `Total` de A.
+- **Estilos:** `assets/css/woocommerce.css` copia literal del bloque Woo de A
+  (`dist/css/main.css` 13576–15540) + fuentes `star.*`/`WooCommerce.*`; se retira
+  `woocommerce-general` como en A.
+- **Carrito y checkout clásicos:** páginas 7/8/13/14 pasan de bloques a
+  `[woocommerce_cart]`/`[woocommerce_checkout]`.
+- **Cross-sells:** `_crosssell_ids` migrado en 22 productos (clave de Woo 11.3);
+  el carrito vuelve a mostrar "You may be interested in…".
+- **Opciones Woo alineadas:** sufijo de precio, login en checkout, página de
+  términos (75), alta en checkout, empresa opcional, calculadora de envío y
+  campos de dirección opcionales para carritos virtuales. 34 productos con
+  reseñas cerradas como A.
+- **QA:** `scripts/visual-qa-woo.mjs` → **40/40 capturas**, `failures=0`,
+  `consoleErrors=0`, `horizontalOverflow=0`. Desviaciones restantes: pago
+  (T-019), relacionados aleatorios y caja no visual de `main`; registradas en
+  [`docs/12`](../docs/12-paridad-visual-1a1.md#registro-de-desviaciones--ola-3-tienda-2026-12-12).
+- AC1/AC2/AC3/AC5/AC6.5–6.7/AC7 verificados de nuevo tras los cambios.
+
 ### Pendiente para cerrar T-011
 
-- Plantillas shop/producto/carrito/checkout/cuenta y QA 1:1 (AC7).
-- AC6.8: mover saludo/contacto/firma de `footer.php` a configuración.
+- AC6.8: mover saludo/contacto/firma de `footer.php` a configuración. El
+  mecanismo (Customizer/opción/widget) debe decidirlo el arquitecto; hoy
+  `footer.php` líneas 38–39 mantienen `mailto:`/`tel:`.
 - Bucle de 56 URLs de T-012.
 
 ## Evidencia
 
 [`docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md`](../docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md)
+y [`docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md`](../docs/qa/evidencia/T-011/2026-12-12-b-plantillas/report.md)
 (con `manifest.json`). No se versionan capturas, diffs ni traces.

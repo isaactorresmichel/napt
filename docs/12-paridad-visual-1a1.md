@@ -311,6 +311,34 @@ peticiones a Google Fonts. El único `<link>` de fuentes del sitio es
 
 ---
 
+## Registro de desviaciones — Ola 3 (tienda, 2026-12-12)
+
+Medición con `scripts/visual-qa-woo.mjs` (A vs B, 1440/1024/768/390, EN/ES):
+40/40 capturas de B, `failures=0`, `consoleErrors=0`, sin overflow horizontal.
+Evidencia en
+[`qa/evidencia/T-011/2026-12-12-b-plantillas/`](qa/evidencia/T-011/2026-12-12-b-plantillas/).
+
+| Página | Resultado | Estado |
+|---|---|---|
+| Shop (`/shop/`, `/es/tienda/`) | `page-header`, `main`, footer Δ ≤ 0.5 px (ES 390 +21.9 solo por longitud del texto ES del footer) | **Corregido** (ancho completo como A) |
+| Producto | Título, precio, tabs y panel 0 px; carrito lateral, relacionados y bloque inferior dependen de PayPal Express (T-019) y de relacionados aleatorios | **Diferido T-019** + relacionados aceptados |
+| Carrito | Tabla, filas y cabecera 0 px; totales 122 px más bajos que A por el botón PayPal Express del carrito | **Diferido T-019**; etiqueta `Total` restaurada |
+| Checkout | Formulario, campos opcionales y `Your order` Δ ≤ 6 px; falta la sección de pago (sin pasarelas) | **Diferido T-019** |
+| Cuenta | Login 0 px; footer Δ 1.5 px | **Corregido** |
+
+Notas:
+
+- A no publica shop ES (`/es/tienda/` = `404`); B se compara con `/shop/`
+  (excepción ya aprobada arriba).
+- A renderiza PayPal Express (plugin antiguo) en producto y carrito; B usará
+  PayPal Payments. Esas diferencias se cierran en T-019 y se vuelven a medir.
+- `main` se compara por su **caja de contenido**: A usa `margin-top` en el
+  wrapper y B `padding-top` en `main`; el contenido coincide.
+- Relacionados de WooCommerce en A son aleatorios (`orderby=rand`): solo se
+  compara la presentación de la tarjeta, no el conjunto ni la altura total.
+
+---
+
 ## Riesgos
 
 | Riesgo | Mitigación |

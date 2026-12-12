@@ -11,7 +11,24 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 | `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
 | `smoke-test.sh` | `./scripts/smoke-test.sh http://napt-legacy.localhost:8080` | Valida HTML, `<title>`, avisos, redirects EN/ES y admin |
 | `visual-baseline.mjs` | `node scripts/visual-baseline.mjs <url> docs/visual-baseline` | Screenshots 4 breakpoints + `manifest.json`; controla estado de checkout/cuenta |
+| `visual-qa-woo.mjs` | `node scripts/visual-qa-woo.mjs <urlA> <urlB> <dir-salida> [dir-capturas]` | QA 1:1 de las 5 plantillas Woo (shop, producto, carrito, checkout, cuenta) EN/ES × 4 breakpoints; mide geometría A vs B y genera `manifest.json` |
 | `wp-migrate-woo-catalog.php` | `wp eval-file scripts/wp-migrate-woo-catalog.php <inventario.json>` dentro de B | Migra categorías y productos EN/ES de A; idempotente por slug; no toca A |
+
+### `visual-qa-woo.mjs`
+
+- 40 capturas de B (5 plantillas × EN/ES × 1440/1024/768/390) y 36 de A
+  (`shop-es` no existe en A; B `/es/tienda/` se compara con `/shop/`).
+- `cart`/`checkout` añaden al carrito el producto `137` en A y `121` en B
+  (`NAPT_CART_ID_A`/`NAPT_CART_ID_B` los sobrescriben; no son comparables entre
+  sitios). Una primera carga consume el aviso "added to your cart" antes de
+  capturar.
+- Mide regiones equivalentes (`#main-header`, `.page-header`, `main`, sidebar,
+  tablas, formularios, footer) y calcula Δx/Δy/Δw/Δh contra A; la tolerancia es
+  **5 CSS px**. `main` se mide por su caja de contenido (A usa margen y B
+  padding en el wrapper).
+- Registra errores de consola/página por entrada (`consoleErrors`) y
+  desbordamiento horizontal. Exit `1` solo si alguna captura de B falla.
+- Capturas fuera de Git: se escriben en el directorio de artefactos indicado.
 
 ### `wp-migrate-woo-catalog.php`
 
