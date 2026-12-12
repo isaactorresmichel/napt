@@ -35,10 +35,11 @@ cerrada la revisión visual de esta fase.
   redefinido: cero `pageerror`, cero errores JS y cero fallos de recursos de
   página, **excepto** el `favicon.ico` 404 conocido y diferido. **Ningún otro
   404 queda excluido.**
-- **Siguen diferidos:** AJ-01…AJ-05, AJ-08 y AJ-09. **AJ-06 aprobado por el
-  usuario el 2026-12-11.**
-- **El Home NO queda listo para producción:** AJ-01…AJ-05 y la aprobación del
-  copy siguen en la fase de ajustes (el hero, AJ-06, fue aprobado el 2026-12-11).
+- **Siguen diferidos:** AJ-02, AJ-04, AJ-05, AJ-08 y AJ-09. **AJ-01 y AJ-03
+  aceptadas como desviación y AJ-06 aprobado por el usuario el 2026-12-11.**
+- **El Home NO queda listo para producción:** AJ-02, AJ-04 y AJ-05 y el sign-off
+  de la clienta de la página siguen abiertos; el copy y el hero (AJ-06) fueron
+  aprobados el 2026-12-11.
 
 ### Evidencia de origen
 
@@ -67,27 +68,54 @@ cerrada la revisión visual de esta fase.
 
 ---
 
-## Pendientes diferidos (Home)
+### Aprobaciones del 2026-12-11
+
+Decisiones del usuario registradas el 2026-12-11; **no se reabren**:
+
+- **AJ-01 — aceptada como desviación.** Galería del Home en **768 px**: A
+  33.33 % (255.98 px) vs B 100 % (768 px); tiles A 127.98/127.98/255.98 vs B
+  384/384/768; alto 300 px en ambos. En 1440/1024 coincide y en 390/360 ambos
+  van al 100 % con crop idéntico, sin delta medible. Registro en
+  [`12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11).
+- **AJ-03 — aceptada como desviación.** `line-height` del CTA
+  `.napt-services-cta .elementor-button`: A **18.5714 px** vs B **15.6 px**
+  (13 px/300 iguales) en los cinco viewports. Mismo registro en `docs/12`.
+- **AJ-06 — aprobado** con el tamaño actual de B (hero, desviación tipográfica
+  aceptada; ver fila correspondiente).
+- **Copy del Home EN/ES — aprobado.** El copy de la Home EN y ES queda aprobado
+  por el usuario el 2026-12-11 sin cambios adicionales; es el texto construido
+  en B y verificado en la tarea [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md)
+  (hoy en `tasks/done/`).
+
+---
+
+## Residuales del Home (estado 2026-12-11)
 
 Criterio de cierre común: **geometría ±2 CSS px fuera del carrusel**, wrapping
 completo y legible, assets correctos, sin overflow ni errores.
 
 | ID | Región | Idioma | Viewport | Hallazgo / Δ | Evidencia | Clasificación | Criterio de cierre | Responsable | Fase | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
-| AJ-01 | Galería | EN/ES | 768 / 390 / 360 | A primera parte 33.33 % / 300 px; B 100 % / 350 px. Crop del tercer tile difiere en 390/360. | `regions.csv` (galería), diffs de galería | Ajuste final, no bloqueante | Layout de la galería igual a A en 768; crop del tercer tile igual en 390/360 | Developer | Fase final | ⏳ diferido |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | EN/ES | 1440/1024/768/390/360 | Pila no-hero distinta; B visualmente más pesado. **Mantener `line-height: 2.1`** en párrafos de bloques, que coincide con A. | `regions.csv`, capturas por región | Ajuste final | Tipografía y peso visual equivalentes a A fuera del hero; `line-height: 2.1` conservado | Developer | Fase final | ⏳ diferido |
-| AJ-03 | CTA | EN/ES | Todos | `line-height` A **18.57 px** (`1.428571429` con 13 px) vs B **15.6 px**. Selector objetivo `.napt-services-cta .elementor-button`. | `regions.csv` (CTA), capturas CTA | Ajuste final | `line-height` del botón CTA igual a A (18.57 px) | Developer | Fase final | ⏳ diferido |
-| AJ-04 | Wrapping | EN 1024/768/390; ES 1440/768/360 | Ver idioma | Saltos de línea distintos a A. | Capturas por idioma/viewport | Ajuste final, **salvo que recorte u oculte texto** (entonces bloqueante) | Wrapping completo y legible; sin recorte ni texto oculto | Developer | Fase final | ⏳ diferido |
-| AJ-05 | Blocks 2–4 ES | ES | 390 / 360 | Desde el borde inferior del hero: Δ **−3.5**, **−5.5** y **−5.5 px**. | `regions.csv` (blocks 2–4 ES) | Ajuste final, no bloqueante | Deriva ≤ ±2 CSS px desde el borde inferior del hero | Developer | Fase final | ⏳ diferido |
-| AJ-06 | Hero | EN/ES | 1440 / 390 | “Now Accepting clients!”: A **58.5** vs B **54 px** (1440); A **19.0125** vs B **17.55 px** (390). | `regions.csv` (hero), capturas hero | **Requiere aprobación del usuario antes del sign-off final** | Tamaño justificado y aprobado por el usuario, o corregido a A | Developer + usuario | Fase final | ✅ aprobado por el usuario (2026-12-11) |
+| AJ-01 | Galería | EN/ES | 768 | **Medido 2026-12-11:** A parte 1 33.33 % (255.98 px) con tiles 127.98/127.98/255.98; B 100 % (768 px) con tiles 384/384/768. Alto 300 px en ambos. 1440/1024: 33.33 % en ambos. 390/360: **sin delta** (100 %/350 px, crop idéntico). | `/tmp/napt-qa-t008-close/measure.json`, `gallery-768-A.png`, `gallery-768-B.png` (fuera de Git) | **Aceptada como desviación** (no se corrige) | No aplica (desviación aprobada) | Usuario | Fase final | ✅ aceptada (2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | EN/ES | 1440/1024/768/390/360 | **Medido 2026-12-11:** familia efectiva A `Myriad Pro Regular` (fallback Open Sans/PT Sans) vs B `Open Sans`; tamaño 15 px, peso 600 y `line-height` 31.5 px idénticos en bloques; footer 15 px/400/21.4286 px idéntico. Sin otro delta tipográfico medible. | `measure.json` (textBoxes/footer) | Ajuste final | Misma familia efectiva o fallback documentado; `line-height: 2.1` conservado | Developer | Fase final | ⏳ pendiente de decisión |
+| AJ-03 | CTA | EN/ES | Todos | **Medido 2026-12-11:** `line-height` A **18.5714 px** vs B **15.6 px** (13 px/300 iguales) en los cinco viewports. | `measure.json` (cta.button) | **Aceptada como desviación** (no se corrige) | No aplica (desviación aprobada) | Usuario | Fase final | ✅ aceptada (2026-12-11) |
+| AJ-04 | Wrapping | EN 1024/768/390/360; ES 768 | Ver idioma | **Medido 2026-12-11:** block 4 EN 1024 3→4 líneas, EN 768 4→5, EN 390/360 2→3, ES 768 4→5; resto de bloques igual. **Sin recorte ni texto oculto** (`scrollWidth`/`clientWidth` sin clipping en los 20 casos). | `measure.json` (lines + clip) | Ajuste final, no bloqueante | Wrapping completo y legible; sin recorte ni texto oculto | Developer | Fase final | ⏳ pendiente de decisión |
+| AJ-05 | Blocks 2–4 ES | ES | 1440/1024/768/390/360 | **Medido 2026-12-11** (relativo al borde inferior del hero): −1.5 px en 1440/1024/768; en **390/360**: block 2 fin −3.5, block 3 inicio −3.5 y fin −5.5, block 4 −5.5. EN queda dentro de ±1.5 px. | `measure.json` (blocks) | Ajuste final, no bloqueante | Deriva ≤ ±2 CSS px desde el borde inferior del hero | Developer | Fase final | ⏳ pendiente de decisión |
+| AJ-06 | Hero | EN/ES | 1440 / 390 | “Now Accepting clients!”: A **58.5** vs B **54 px** (1440); A **19.0125** vs B **17.55 px** (390). | `regions.csv` (hero), capturas hero | **Aprobada por el usuario** (desviación tipográfica aceptada) | Tamaño justificado y aprobado por el usuario, o corregido a A | Developer + usuario | Fase final | ✅ aprobado por el usuario (2026-12-11) |
 
 Notas de las filas:
 
+- **AJ-01 y AJ-03 no se corrigen:** son desviaciones **aprobadas por el usuario**
+  el 2026-12-11 y quedan fuera del gate de ±2 px (registro en
+  [`docs/12`](12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11)).
 - **AJ-02** no autoriza a cambiar `line-height: 2.1` en párrafos de bloques: ese
   valor ya coincide con A y debe conservarse.
-- **AJ-04** escala a bloqueante solo si el wrapping recorta u oculta texto.
+- **AJ-04** escala a bloqueante solo si el wrapping recorta u oculta texto; en la
+  medición del 2026-12-11 no se detectó recorte en ninguno de los 20 casos.
 - **AJ-06** no se cierra por medición: **aprobado por el usuario el 2026-12-11**
   con el tamaño actual de B (desviación tipográfica aceptada, no corregida).
+- **AJ-02/04/05 quedan pendientes de decisión**: medidos el 2026-12-11 y **no
+  aprobados** por este hilo.
 
 ---
 
@@ -107,15 +135,17 @@ Notas de las filas:
 
 ## Pendientes documentales
 
-- [`docs/12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md): registrar la
-  excepción aprobada del carrusel y los residuales diferidos con su
-  clasificación.
+- [`docs/12-paridad-visual-1a1.md`](12-paridad-visual-1a1.md): ✅ registradas la
+  excepción aprobada del carrusel, las **desviaciones aceptadas AJ-01/AJ-03**
+  (2026-12-11) y los residuales con su clasificación.
 - **Informe QA R4:** incorporar el veredicto (**bloqueado**), la matriz de
   regiones y la referencia de artefactos. *El informe no está en el repositorio
   (vive en `/tmp/napt-qa-home-r4/report.md`); se referencia desde este documento
   y desde `docs/12`.*
-- **T-008 / [`tasks/backlog.md`](../tasks/backlog.md):** registrar el cierre de
-  la fase Home con los residuales diferidos.
+- **T-008 / [`tasks/backlog.md`](../tasks/backlog.md):** ✅ tarea cerrada el
+  2026-12-11 y archivada en
+  [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md), con AJ-01/AJ-03
+  aceptadas y AJ-02/04/05 pendientes de decisión.
 
 ---
 
@@ -142,11 +172,16 @@ Notas de las filas:
 - **AJ-10: verificado y aprobado** (switcher accesible, B `1c7e81e`).
 - **AJ-06: aprobado por el usuario** el 2026-12-11 (hero, desviación tipográfica
   aceptada).
-- **Diferidos a la fase de ajustes:** AJ-01…AJ-05 (visual) y AJ-07, AJ-08,
-  AJ-09 (funcional/verificación).
-- **Home: NO listo para publicación ni aprobado.** AJ-01…AJ-05 siguen abiertos
-  y falta el sign-off de la clienta (verificación técnica del 2026-12-11 en
-  [`tasks/008`](../tasks/008-pagina-piloto-elementor.md)).
+- **AJ-01 y AJ-03: aceptadas como desviación** por el usuario el 2026-12-11; no
+  se corrigen (registro en [`docs/12`](12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11)).
+- **Copy del Home EN/ES: aprobado** por el usuario el 2026-12-11.
+- **Pendientes de decisión:** AJ-02 (familia tipográfica), AJ-04 (wrapping de
+  block 4, sin recorte) y AJ-05 (deriva ES de hasta −5.5 px en 390/360).
+- **Diferidos:** AJ-07, AJ-08 y AJ-09 (funcional/verificación).
+- **T-008 (piloto del Home): cerrada el 2026-12-11** con evidencia en
+  [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md). El cierre es
+  del **piloto**, no una publicación: el Home sigue sin despliegue y AJ-02/04/05
+  no están aprobados.
 
 ---
 

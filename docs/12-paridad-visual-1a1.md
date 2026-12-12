@@ -262,8 +262,10 @@ Detalle completo, evidencia y responsables en
 publicación**; los pendientes siguen abiertos hasta resolverse o aprobarse.
 
 **Cierre de la fase de revisión:** cerrada por dictamen del arquitecto el
-2026-12-08 (no se reabre QA R4). AJ-10 queda **verificado y aprobado**; AJ-01…AJ-06,
-AJ-07, AJ-08 y AJ-09 permanecen **diferidos** a la fase final de ajustes.
+2026-12-08 (no se reabre QA R4). AJ-10 queda **verificado y aprobado**; AJ-01 y
+AJ-03 se **aceptan como desviación** y AJ-06 queda **aprobado** (2026-12-11);
+AJ-02, AJ-04 y AJ-05 **siguen pendientes** de decisión; AJ-07, AJ-08 y AJ-09
+permanecen diferidos.
 
 ### Gate de consola
 
@@ -285,16 +287,33 @@ AJ-07, AJ-08 y AJ-09 permanecen **diferidos** a la fase final de ajustes.
 Esta excepción es independiente de la [excepción de orden del carrusel
 ES](#verificación-del-carrusel-es) ya documentada.
 
-### Residuales diferidos (AJ-01 a AJ-06)
+### Desviaciones aceptadas (2026-12-11)
+
+Desviaciones 1:1 **aprobadas por el usuario el 2026-12-11**. No se corrigen en
+la fase final y quedan fuera del gate de geometría ±2 CSS px. Medición propia de
+ese día con Playwright **1.65.2** / Chromium **158.0.8127.108** en 1440/1024/768/390/360,
+A `http://napt-legacy.localhost:8080` vs B `http://napt-next.localhost:8090`,
+autoplay detenido y `document.fonts.ready` esperado antes de medir.
+
+| ID | Página / breakpoint | Diferencia medida (B vs A) | Causa / efecto visual | Estado | Aprobado |
+|---|---|---|---|---|---|
+| AJ-01 | Home EN/ES · galería · **768** | Parte 1 de la galería: A **33.33 % (255.98 px)**, B **100 % (768 px)**. Tiles: A **127.98 / 127.98 / 255.98 px**, B **384 / 384 / 768 px**. Alto de la sección **300 px** en ambos. En **1440/1024** A y B coinciden (33.33 %); en **390/360** ambos al **100 % (350 px)** con `background-position` del tercer tile idéntico (`50 % 100 %`), sin delta medible. | A oculta `.part` 2 y 3 en 768/390/360 y deja la primera parte al 33.33 % en 768, con ~66 % del ancho vacío; B extiende la primera parte al 100 %. Efecto: en 768 la galería llena el ancho y cada tile **triplica** su ancho en px; composición (3 tiles), assets y orden se conservan. | **Aceptada como desviación** (no se corrige) | Sí — usuario, 2026-12-11 |
+| AJ-03 | Home EN/ES · CTA `.napt-services-cta .elementor-button` · 1440/1024/768/390/360 | `line-height`: A **18.5714 px** (`1.428571429` × 13 px) vs B **15.6 px**. `font-size` **13 px** y `font-weight` **300** iguales en ambos. Alto de la sección CTA **190 px** idéntico en A y B. | El botón CTA de B es **2.97 px más bajo** (caja de línea) con el mismo texto, color y padding. No cambia el alto de la sección; la posición hereda la deriva de AJ-05. | **Aceptada como desviación** (no se corrige) | Sí — usuario, 2026-12-11 |
+
+> Medición: `/tmp/napt-qa-t008-close/measure.json` y `gallery-768-A.png` /
+> `gallery-768-B.png` (fuera de Git). Los valores de esta tabla **sustituyen** a
+> los de QA R4 para AJ-01/AJ-03; en 390/360 ya no hay delta de galería.
+
+### Residuales del Home (AJ-01 a AJ-06)
 
 | ID | Región | Hallazgo / Δ | Clasificación | Estado |
 |---|---|---|---|---|
-| AJ-01 | Galería | 768: A primera parte 33.33 %/300 px; B 100 %/350 px. Crop del tercer tile difiere en 390/360. | Ajuste final, no bloqueante | ⏳ diferido |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | Pila no-hero distinta; B visualmente más pesado. Mantener `line-height: 2.1` en párrafos de bloques (coincide con A). | Ajuste final | ⏳ diferido |
-| AJ-03 | CTA | `line-height` A 18.57 px (`1.428571429` con 13 px) vs B 15.6 px. Selector `.napt-services-cta .elementor-button`. | Ajuste final | ⏳ diferido |
-| AJ-04 | Wrapping | EN 1024/768/390; ES 1440/768/360. | Ajuste final, salvo que recorte u oculte texto | ⏳ diferido |
-| AJ-05 | Blocks 2–4 ES | 390/360 desde el borde inferior del hero: Δ −3.5, −5.5 y −5.5 px. | Ajuste final, no bloqueante | ⏳ diferido |
-| AJ-06 | Hero | “Now Accepting clients!”: A 58.5 vs B 54 px (1440); A 19.0125 vs B 17.55 px (390). | **Requiere aprobación del usuario** antes del sign-off final | ⏳ pendiente |
+| AJ-01 | Galería | 768: A parte 1 33.33 %/255.98 px vs B 100 %/768 px (tiles 127.98/127.98/255.98 vs 384/384/768); 390/360 sin delta (100 %/350 px). | Aceptada como desviación | ✅ aceptada (2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | Familia efectiva: A `Myriad Pro Regular` (fallback Open Sans/PT Sans) vs B `Open Sans`. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales en bloques; footer 15 px/400/21.4286 px igual. | Ajuste final | ⏳ pendiente de decisión (medido 2026-12-11) |
+| AJ-03 | CTA | `line-height` A 18.5714 px vs B 15.6 px (13 px/300 iguales). Selector `.napt-services-cta .elementor-button`. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
+| AJ-04 | Wrapping | Block 4: EN 1024 3→4 líneas, EN 768 4→5, EN 390/360 2→3, ES 768 4→5. Resto de bloques igual. Sin recorte ni texto oculto. | Ajuste final, salvo recorte (no bloqueante) | ⏳ pendiente de decisión (medido 2026-12-11) |
+| AJ-05 | Blocks 2–4 ES | Relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta **−3.5 / −5.5 px**. | Ajuste final, no bloqueante | ⏳ pendiente de decisión (medido 2026-12-11) |
+| AJ-06 | Hero | “Now Accepting clients!”: A 58.5 vs B 54 px (1440); A 19.0125 vs B 17.55 px (390). | Aprobación del usuario | ✅ aprobado (2026-12-11) |
 
 ### Pendientes funcionales y de verificación (AJ-07 a AJ-10)
 

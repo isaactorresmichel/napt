@@ -9,7 +9,7 @@
 | [T-005](done/005-decisiones-plugins.md) | Decisiones de plugins para B | Alta | ✅ done | cliente |
 | [T-006](done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
 | [T-007](done/007-instalacion-b.md) | Instalación WP + Elementor Pro + plugins en B | Alta | ✅ done (2026-12-11; 18 plugins, LayerSlider 9.0.2, correo en Mailpit) | T-006 |
-| T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (verificado 2026-12-11; hero AJ-06 aprobado; AJ-01…AJ-05 abiertos) | T-007 |
+| [T-008](done/008-pagina-piloto-elementor.md) | Página piloto Elementor EN/ES | Alta | ✅ done (2026-12-11; AJ-01/AJ-03 aceptadas como desviación, copy aprobado; AJ-02/04/05 pendientes de decisión) | T-007 |
 | [T-009](done/009-baseline-visual.md) | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
@@ -28,28 +28,26 @@ Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/READM
   El staging se documenta en [`docs/10`](../docs/10-staging-y-despliegue.md) como referencia
   operativa, pero ya no hay tarea asignada.
 
-- **T-008 — Home: fase de revisión cerrada (2026-12-08).** El usuario y el
-  dictamen del arquitecto cerraron la revisión del Home de esta fase; QA R4 **no
-  se reabre** y no hace falta otra pasada visual. Los residuales pasan a una
-  **fase final de ajustes** (ver
-  [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md)).
+- **T-008 — Home: piloto cerrado (2026-12-11).** La tarea pasa a
+  [`tasks/done/008`](done/008-pagina-piloto-elementor.md) con el commit de
+  verificación `4984bf3`. El cierre es del **piloto**, no una publicación.
+  - **Decisiones del usuario (2026-12-11):** **AJ-01 y AJ-03 aceptadas como
+    desviación** (galería al 100 % en 768; `line-height` del CTA 15.6 px) y
+    **copy del Home EN/ES aprobado**. Registro en
+    [`docs/12`](../docs/12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11).
   - **Carrusel `#personal-training` (Swiper): aprobado** y excluido de
     revisiones, pixelmatch y correcciones (no tocar `line-height` 31.5 px,
     offset ni estilo).
   - **AJ-10 (switcher accesible): aprobado/verificado** en B `1c7e81e` y
     workspace `0fdc5a9`; evidencia `/tmp/napt-qa-switcher-r2/` (fuera de Git).
-    Nombres accesibles “English”/“Español”, Tab/foco/Enter correctos, geometría
-    vs R4 con 0 px en 10 combinaciones idioma × viewport.
-  - **Hero: aprobado por el usuario (AJ-06) el 2026-12-11**; verificación
-    técnica (smoke, HTTP, logs, Playwright) del 2026-12-11 en
-    [`tasks/008`](008-pagina-piloto-elementor.md). El cierre de la tarea sigue
-    bloqueado por la aprobación del copy y por AJ-01/AJ-03 (no resueltos) y
-    AJ-02/AJ-04/AJ-05 (sin medición vigente).
-  - **Residuales diferidos:** AJ-01 a AJ-05 (visual) y AJ-07 (favicon 404,
-    excepción única del gate de consola), AJ-08 (enlace x.com) y AJ-09 (schema
-    SEO).
-  - **El Home NO está publicado ni aprobado:** “diferido” no significa
-    “corregido”; solo lo bloqueante retiene el gate.
+  - **Hero (AJ-06): aprobado por el usuario el 2026-12-11.**
+  - **AJ-02/AJ-04/AJ-05: medidos el 2026-12-11 y pendientes de decisión** en la
+    fase final: familia tipográfica (A `Myriad Pro Regular` vs B `Open Sans`),
+    wrapping de block 4 sin recorte y deriva ES de hasta −5.5 px en 390/360.
+  - **Diferidos:** AJ-07 (favicon 404, excepción única del gate de consola),
+    AJ-08 (enlace x.com) y AJ-09 (schema SEO).
+  - **El Home NO está publicado:** “diferido” no significa “corregido”; solo lo
+    bloqueante retiene el gate.
   - Versiones de la evidencia visual: B `c2a6469`; workspace `2aee839`. Informe
     QA R4 con veredicto **bloqueado**; artefactos en `/tmp/napt-qa-home-r4/`
     (fuera de Git).
@@ -84,5 +82,6 @@ Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/READM
 
 ## Siguiente
 
-1. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
+1. **T-010**: ola 2 de páginas corporativas (Home y sus residuales quedan en la
+   fase final de ajustes de [`docs/15`](../docs/15-ajustes-finales.md)).
 2. **T-011 / T-012**: ola 3 de tienda, redirects y SEO.

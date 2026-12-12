@@ -166,7 +166,7 @@ Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
 | [T-005](tasks/done/005-decisiones-plugins.md) | Decisiones de plugins para B | ✅ |
 | [T-006](tasks/done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | ✅ |
 | [T-007](tasks/done/007-instalacion-b.md) | Instalación de WordPress + Elementor en B | ✅ |
-| T-008 | Página piloto Elementor EN/ES | 🚧 (revisión cerrada; residuales diferidos) |
+| [T-008](tasks/done/008-pagina-piloto-elementor.md) | Página piloto Elementor EN/ES | ✅ (piloto; AJ-01/AJ-03 aceptadas, AJ-02/04/05 pendientes) |
 | [T-009](tasks/done/009-baseline-visual.md) | Baseline visual 1:1 | ✅ (92/92) |
 | T-010 | Migración ola 2: corporativas | ⏳ |
 | T-011 | Migración ola 3: tienda 33 productos | ⏳ |

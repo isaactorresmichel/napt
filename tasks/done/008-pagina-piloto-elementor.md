@@ -1,9 +1,9 @@
 # T-008 — Página piloto Elementor EN/ES
 
-- **Estado:** 🟡 in_progress — verificado 2026-12-11; cierre bloqueado por copy/AJ-01/AJ-03
+- **Estado:** ✅ done — cerrada el 2026-12-11 (verificación técnica, copy aprobado y AJ-01/AJ-03 aceptadas como desviación)
 - **Prioridad:** alta
 - **Depende de:** T-007 (instalación de B)
-- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md)
+- **Documentos:** [`docs/06-plan-migracion-elementor.md`](../../docs/06-plan-migracion-elementor.md)
 
 ## Contexto
 
@@ -32,21 +32,26 @@ Antes de migrar todo el sitio, reconstruir la Home EN/ES como piloto para valida
    - El orden ES **no se extrapola a EN** sin evidencia: la home EN se replica
      contra su propia referencia de A.
    - Verificación por título/índice en 1440, 1024, 768 y 390 según
-     [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md#verificación-del-carrusel-es).
+     [`docs/12-paridad-visual-1a1.md`](../../docs/12-paridad-visual-1a1.md#verificación-del-carrusel-es).
 8. Revisar responsive, performance y accesibilidad.
 9. Presentar a la clienta y registrar ajustes.
 
 ## Criterios de aceptación
 
 - [x] Home EN y ES publicadas en local (200; 2026-12-11).
-- [ ] Copy aprobado (sin registro de aprobación del copy).
-- [ ] Imágenes optimizadas con alt (0 sin `alt`; “optimizadas” sin verificar).
+- [x] Copy aprobado por el usuario el 2026-12-11 (EN/ES, sin cambios
+      adicionales).
+- [x] Imágenes con `alt`: 14 imágenes por Home, 0 sin `alt` (2 `alt=""` =
+      banderas decorativas del switcher, data-URI; 2026-12-11). La
+      “optimización” de assets queda para la fase final, fuera del piloto.
 - [x] Header/footer funcionando (`#main-header`/`#main-footer`, menús, 0 errores).
 - [x] Carrusel ES con los dos slides y orden estable “Entrenamiento personal” →
       “Coaching de running” verificado en 1440/1024/768/390 (2026-12-11).
 - [x] Switcher EN/ES (`current-lang`, hreflang; AJ-10 aprobado).
 - [x] Sin errores de PHP/JS (logs limpios; 0 `console`/`pageerror`/request fallido).
-- [ ] Feedback de la clienta documentado (solo aprobación del hero, 2026-12-11).
+- [x] Feedback de la clienta documentado: hero (AJ-06) aprobado, copy aprobado y
+      AJ-01/AJ-03 aceptadas como desviación el 2026-12-11. **No hay sign-off de
+      publicación de la página**: la Home no se despliega en este cierre.
 
 ## Evidencia
 
@@ -155,26 +160,42 @@ Entorno: B `http://napt-next.localhost:8090`, compose up (sin rebuild). Workspac
 
 | ID | Estado | Criterio aplicado |
 |---|---|---|
-| AJ-01 | ⏳ pendiente | Medido hoy: `.napt-gallery-part-1` 100 % a 768/390 (referencia A 33.33 % a 768). No resuelto ni aprobado como desviación. |
-| AJ-02 | ⏳ pendiente | Sin comparación A/B vigente en este hilo. |
-| AJ-03 | ⏳ pendiente | Medido hoy: `.napt-services-cta .elementor-button` `line-height` **15.6 px** (A 18.57 px). |
-| AJ-04 | ⏳ pendiente | Sin comparación A/B; no se detectó recorte ni texto oculto. |
-| AJ-05 | ⏳ pendiente | Sin medición A/B (390/360 ES). |
+| AJ-01 | ✅ aceptada como desviación (2026-12-11) | Medido 2026-12-11: en **768** A 33.33 % (255.98 px; tiles 127.98/127.98/255.98) vs B 100 % (768 px; tiles 384/384/768), alto 300 px en ambos; 1440/1024 iguales; 390/360 sin delta (100 %/350 px). Aprobada por el usuario; registrada en `docs/12`. |
+| AJ-02 | ⏳ pendiente de decisión | Medido 2026-12-11: familia efectiva A `Myriad Pro Regular` vs B `Open Sans`; 15 px/600/31.5 px y footer 15 px/400/21.4286 px idénticos. Delta solo de familia. |
+| AJ-03 | ✅ aceptada como desviación (2026-12-11) | Medido 2026-12-11: `line-height` CTA **15.6 px** (A 18.5714 px) con 13 px/300 iguales, en los 5 viewports. Aprobada por el usuario; registrada en `docs/12`. |
+| AJ-04 | ⏳ pendiente de decisión | Medido 2026-12-11: block 4 EN 1024 3→4, EN 768 4→5, EN 390/360 2→3, ES 768 4→5 líneas; resto igual. Sin recorte ni texto oculto. |
+| AJ-05 | ⏳ pendiente de decisión | Medido 2026-12-11 relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta −3.5/−5.5 px (ES). |
 | AJ-06 | ✅ aprobado | Aprobación explícita del usuario el 2026-12-11. |
 | AJ-07 | ⏸ diferido (no bloqueante) | 404 confirmado hoy; excepción única del gate de consola. |
 | AJ-08 | ⏳ pendiente de decisión | `x.com` 404; no bloquea lo visual, requiere decisión de la clienta. |
 | AJ-09 | ⏸ diferido | Schema SEO sin verificación en este hilo. |
 | AJ-11…AJ-65 | fuera de alcance | Otras páginas; no afectan al Home. |
 
-### Bloqueo de cierre (2026-12-11)
+### Cierre de la tarea (2026-12-11)
 
-- Criterio **“Copy aprobado”** sin registro de aprobación del usuario.
-- **AJ-01** y **AJ-03** con delta medible hoy, sin corregir ni aprobar como desviación.
-- **AJ-02/AJ-04/AJ-05** sin medición vigente (no se reabre QA R4 sin decisión).
-- Sin sign-off de la clienta de la Home como página.
-- Consecuencia: la tarea **permanece `in_progress`**; no se mueve a `tasks/done/`.
+- **Decisión del usuario (2026-12-11):** AJ-01 y AJ-03 se **aceptan como
+  desviación** y el **copy del Home EN/ES se aprueba**. Con ello se cierra el
+  piloto T-008.
+- **Commit de verificación:** `4984bf3` (`docs(tasks): verificar Home EN/ES y
+  registrar aprobación AJ-06`), workspace `main`.
+- **Desviaciones aceptadas:** registradas en
+  [`docs/12-paridad-visual-1a1.md`](../../docs/12-paridad-visual-1a1.md#desviaciones-aceptadas-2026-12-11)
+  (AJ-01 galería en 768; AJ-03 `line-height` del CTA).
+- **Medición A/B del cierre** (Playwright 1.65.2 / Chromium 158, 1440/1024/768/390/360,
+  EN/ES, autoplay detenido): `overflow` 0 en los 20 casos; AJ-02 solo difiere en
+  familia tipográfica; AJ-04 difiere en el wrapping de block 4 sin recorte;
+  AJ-05 deriva ES de hasta −5.5 px en 390/360. Artefactos en
+  `/tmp/napt-qa-t008-close/` (`measure.json`, `gallery-768-A.png`,
+  `gallery-768-B.png`), fuera de Git.
+- **AJ-02, AJ-04 y AJ-05 NO se aprueban en este cierre**: quedan medidos y
+  pendientes de decisión (no bloquean el cierre del piloto).
+- La tarea se archiva en `tasks/done/`; **el cierre es del piloto**, no una
+  publicación. La Home no se despliega.
 
 ### Pendiente
 
-- Revisión visual manual lado a lado contra baseline y feedback de la clienta.
+- Decisión sobre AJ-02 (familia tipográfica), AJ-04 (wrapping) y AJ-05 (deriva
+  ES móvil) en la fase final de ajustes.
+- Revisión visual manual lado a lado contra baseline y sign-off de publicación
+  de la Home por la clienta.
 - Contenido real de las páginas placeholder (fuera del alcance del piloto).
