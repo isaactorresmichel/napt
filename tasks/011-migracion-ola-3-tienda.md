@@ -40,6 +40,14 @@ productos en B no hay 1:1 posible ni enlaces válidos; por decisión del
 arquitecto (2026-12-08) no se construye con contenido estático. Los
 placeholders 26/27 se mantienen sin editar para no dejar enlaces de menú rotos.
 
+**Datos de contacto y firma: no hardcodear.** El saludo `Thanks for contacting
+me!`, el logo, el enlace a Blog, los datos de contacto y la firma del negocio se
+leen de la configuración del tema (opción/Customizer) o de un widget, con sus
+cadenas EN/ES; no se escriben literales en `footer.php` ni en la plantilla del
+archivo Woo, y la paridad se mide sobre el HTML renderizado (criterio 6.8). El
+mecanismo concreto se define al ejecutar ese criterio y cualquier cambio de
+mecanismo se consulta al arquitecto; el 1:1 no cambia.
+
 **Criterios para retomarlo:**
 
 1. Categorías de producto EN/ES creadas en B con descripción e imágenes.
@@ -134,6 +142,80 @@ curl -s http://napt-next.localhost:8090/services/ | grep -c 'elementor-widget-' 
 - [ ] 4 categorías, sidebar y badge PayPal visibles.
 - [ ] 0 contenido estático embebido.
 - [ ] Mapeo `/services/` ↔ `/shop/` documentado en `docs/09`.
+
+**Estructura real de `/services/` en producción (2026-12-12).** Los cuatro
+detalles de 6.5–6.8 se verificaron con HTTP `200` en
+`https://nutritionandpersonaltraining.com/services/` y no los cubren los
+criterios anteriores. Base común: bajar el HTML de B.
+
+```bash
+curl -s http://napt-next.localhost:8090/services/ -o /tmp/services-b.html
+```
+
+**6.5 Conteo de productos en el título de cada categoría.** A muestra
+`Personal Training (6)`, `Running Coaching (3)`, `Nutrition Coaching (3)` y
+`Other services available (5)`; el número va en `<mark class="count">`.
+
+```bash
+tr -d '\n' < /tmp/services-b.html \
+  | grep -oE 'woocommerce-loop-category__title">[[:space:]]*<span>[^<]*</span>[^<]*<mark class="count">\([0-9]+\)</mark>' \
+  | sed -E 's/.*<span>([^<]*)<\/span>(.*)<mark class="count">(\([0-9]+\)).*/\1\2\3/' \
+  | sed -E 's/[[:space:]]+/ /g; s/^ //; s/ $//'
+```
+
+→ **4 líneas**, en este orden y con estos números:
+`Personal Training (6)`, `Running Coaching (3)`, `Nutrition Coaching (3)`,
+`Other services available (5)`.
+
+- [ ] 6.5 los 4 títulos llevan texto y conteo idénticos a A.
+
+**6.6 Sidebar con 5 entradas de categoría, `Uncategorized` incluida.**
+
+```bash
+sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -o 'product-category/[a-z-]*/' | sort | uniq -c
+```
+
+→ **5 líneas con `1`** cada una: `nutrition-coaching`, `other-services`,
+`personal-training`, `running` y `uncategorized`. `Uncategorized` es la
+categoría por defecto de WooCommerce y en A **sí aparece** en la sidebar; si
+queda vacía, se oculta la entrada y el criterio falla.
+
+- [ ] 6.6 5 entradas, incluida `product-category/uncategorized/`.
+
+**6.7 Orden de los bloques de la sidebar: Menu → Services → Cart.**
+
+```bash
+sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE 'widget_(nav_menu|product_categories|shopping_cart)' | uniq
+sed -n '/<aside class="sidebar"/,/<\/aside>/p' /tmp/services-b.html | grep -oE '<h3>(Menu|Services|Cart)</h3>'
+```
+
+→ 3 líneas `widget_nav_menu`, `widget_product_categories`,
+`widget_shopping_cart` y 3 encabezados `<h3>Menu</h3>`, `<h3>Services</h3>`,
+`<h3>Cart</h3>`, en ese orden exacto.
+
+- [ ] 6.7 menú de tienda, categorías y carrito, en ese orden.
+
+**6.8 Bloque de cierre tras la sidebar.** En A **no está dentro de la sidebar**:
+es el footer global (`#footer-top`: logo, `Thanks for contacting me!` y enlace a
+Blog; `#footer-bottom`: datos de contacto y firma del negocio) y aparece en
+`/services/` justo después de `</aside>`. Se verifica sobre el HTML del archivo
+porque es la vista que el usuario compara, no por duplicarlo en la plantilla Woo.
+
+```bash
+sed -n '/id="footer-top"/,/<\/footer>/p' /tmp/services-b.html | grep -oE 'id="footer-top"|Thanks for contacting me!|logo-full|href="[^"]*blog"' | sort -u
+sed -n '/id="main-footer"/,$p' /tmp/services-b.html | grep -cE 'mailto:|tel:'      # 2 (contacto: e-mail + teléfono)
+cd /Users/isaactorresmichel/Desktop/napt-workspace && grep -rnE 'mailto:|tel:\+' napt-next/web/app/themes/hello-elementor-napt/ | wc -l  # 0 (sin literales en el tema)
+```
+
+→ 4 líneas únicas (`#footer-top`, el saludo, el logo y el enlace a Blog),
+`2` contactos y `0` literales en el tema: logo, saludo, enlace, contacto y
+firma salen de la configuración del tema o de un widget, nunca escritos en el
+HTML ni en la plantilla. Hoy `footer.php` tiene los dos contactos literales
+(líneas 38-39): este criterio los marca hasta que se muevan a configuración.
+`#footer-top` aparece en una línea posterior a `</aside>`.
+
+- [ ] 6.8 logo, saludo y enlace a Blog visibles tras `</aside>`.
+- [ ] 6.8 contacto y firma del negocio presentes, sin literales en el tema.
 
 ### 7. QA visual de las 5 plantillas
 
