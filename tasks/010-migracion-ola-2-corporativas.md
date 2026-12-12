@@ -1,6 +1,6 @@
 # T-010 — Migración ola 2: corporativas
 
-- **Estado:** ⏳ pending
+- **Estado:** 🔄 in_progress (verificación 2026-12-12; AC6 bloqueado por residuales sin decisión)
 - **Prioridad:** media
 - **Depende de:** T-008, T-009
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
@@ -60,7 +60,7 @@ for p in /about-us/ /es/nosotros/ /contact/ /es/contacto/ /videos/ /es/videos-es
 
 → **10 líneas `200`** (sin `3xx` ni `404`).
 
-- [ ] 10/10 en `200`.
+- [x] 10/10 en `200`.
 
 ### 2. Cada página enlaza su pareja Polylang
 
@@ -82,7 +82,7 @@ done
 → **10 líneas `ok`**, 0 `FAIL`. El `href` puede ser absoluto o relativo; se
 acepta cualquier prefijo antes de la ruta destino.
 
-- [ ] 10/10 parejas enlazadas.
+- [x] 10/10 parejas enlazadas.
 
 ### 3. Blog EN/ES lista 2 posts
 
@@ -106,9 +106,9 @@ cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/ht
 `get_permalink()` de cada traducción debe aparecer como `href` de una tarjeta en
 `/es/blog-es/` (mismos títulos que la pareja EN, traducidos).
 
-- [ ] 2 tarjetas en `/blog/` y 2 en `/es/blog-es/`.
-- [ ] Las 2 tarjetas ES son `pll_get_post(88,'es')` y `pll_get_post(89,'es')`, publicadas.
-- [ ] Cada post ES enlaza su pareja EN y viceversa (enlace recíproco Polylang).
+- [x] 2 tarjetas en `/blog/` y 2 en `/es/blog-es/`.
+- [x] Las 2 tarjetas ES son `pll_get_post(88,'es')` y `pll_get_post(89,'es')`, publicadas.
+- [x] Cada post ES enlaza su pareja EN y viceversa (enlace recíproco Polylang).
 
 ### 4. Contact EN/ES llega a Mailpit
 
@@ -121,9 +121,9 @@ curl -s http://localhost:8025/api/v1/messages | jq .total   # total después
 → `total` final = inicial **+2**, un mensaje por idioma, con los campos del
 formulario (nombre, e-mail, mensaje) y el remitente esperado.
 
-- [ ] Envío EN recibido en Mailpit.
-- [ ] Envío ES recibido en Mailpit.
-- [ ] `total` incrementado en 2 y sin `PHP notice`/`mail() failed` en `make logs`.
+- [x] Envío EN recibido en Mailpit.
+- [x] Envío ES recibido en Mailpit.
+- [x] `total` incrementado en 2 y sin `PHP notice`/`mail() failed` en `make logs`.
 
 ### 5. QA 1:1 y gate de consola
 
@@ -146,16 +146,16 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
   recursos; **única excepción** el `404` de `/favicon.ico` (AJ-07). Ningún otro
   `404` queda excluido.
 
-- [ ] 40/40 capturadas en las 10 rutas de la ola, `failures = 0`.
-- [ ] Δ ≤ ±2 px por región fuera de desviaciones aprobadas.
-- [ ] Gate de consola con la única excepción `favicon.ico`.
+- [x] 40/40 capturadas en las 10 rutas de la ola, `failures = 0`.
+- [ ] Δ ≤ ±2 px por región fuera de desviaciones aprobadas. **33 residuales abiertos** (ver `report.md`).
+- [x] Gate de consola con la única excepción `favicon.ico`. *(Además: 3 `console.error` de los iframes de YouTube — AJ-59, externo, pendiente de aprobación.)*
 
 ### 6. Residuales AJ-11…AJ-64 cerrados o aprobados
 
 - Cada fila de `docs/15` §“Detalles diferidos por página” (AJ-11…AJ-64) queda en
   estado **cerrado** (Δ dentro de su criterio, p. ej. Δh ≤ ±2 px) o
   **aceptado como desviación** con fila en `docs/12` y aprobación del usuario.
-- [ ] 0 residuales en estado `⏳ diferido` sin decisión registrada.
+- [ ] 0 residuales en estado `⏳ diferido` sin decisión registrada. **Bloqueado:** 33 abiertos + AJ-65 pendiente de aprobación.
 
 ### 7. Smoke test en verde
 
@@ -165,12 +165,36 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
 
 → `exit 0`.
 
-- [ ] Smoke test `exit 0`.
+- [x] Smoke test `exit 0`.
 
 ## Evidencia
 
-(pendiente)
+**Ejecución 2026-12-12 (local):**
+[`docs/qa/evidencia/T-010/2026-12-12-b-ola2/`](../docs/qa/evidencia/T-010/2026-12-12-b-ola2/)
+(`report.md`, `manifest.json`). Versiones: workspace `58793e5`; `napt-next` `460a0af`.
 
-Ruta según [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md):
-`docs/qa/evidencia/T-010/<YYYY-MM-DD>-local-<slug>/` — se versionan `report.md`
-y `manifest.json`; capturas, diffs y traces quedan fuera de Git.
+- **AC1–AC4 y AC7: pasan.** 10/10 rutas `200`; 10/10 parejas Polylang; blog
+  2+2 tarjetas con traducciones 156/157 y enlaces recíprocos; Mailpit 5→7 (+2,
+  asuntos EN/ES, campos completos, sin avisos PHP); smoke test `exit 0`.
+- **AC5: parcial.** Baseline B 92/92 (40/40 corporativas, `failures=0`);
+  0 `pageerror`, 0 recursos fallidos, 0 HTTP ≥400; `console.error` solo de
+  YouTube (`compute-pressure`, AJ-59); `favicon.ico` 404. **33 residuales fuera
+  de ±2 px.**
+- **AC6: bloqueado.** 55 filas de `docs/15`: 4 resueltas (AJ-51, AJ-56, AJ-63,
+  AJ-64), 8 dentro de tolerancia (AJ-17, AJ-21, AJ-23, AJ-33, AJ-35, AJ-42,
+  AJ-50, AJ-53), 8 no medidas (solo 360 px), 1 observación externa (AJ-59),
+  1 pendiente de aprobación (AJ-65) y 33 abiertas.
+- **Corrección aplicada:** AJ-51 — `field_label` del textarea ES
+  `"Message"` → `"Mensaje"` en `_elementor_data` de la página 33; JSON validado,
+  `elementor flush-css`, HTTP 200.
+- **Hallazgos nuevos:** Videos 1024 con grid de 1024 px vs 970 de A (Δw +54);
+  widgets de About/Contact/Videos/Blog computan `Open Sans` mientras A usa la
+  pila con `Myriad Pro Regular` (instalada en la máquina de medición), causa
+  probable de los Δ de About; Blog ES no comparable contra A (A no lista
+  artículos); `<title>` de Videos y Blog idéntico EN/ES (también en A).
+- **Decisiones pendientes:** aceptar/corregir los 33 residuales abiertos;
+  AJ-65 (texto legal); AJ-59 (excepción de consola externa); NF-1 (ancho de
+  Videos a 1024); NF-2 (tipografía de widgets/kit); NF-4 (`<title>` EN/ES).
+
+Las capturas del baseline B quedan en `docs/visual-baseline-b/` (ignorado por
+Git); solo `report.md` y `manifest.json` se versionan.

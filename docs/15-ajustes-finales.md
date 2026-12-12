@@ -342,3 +342,44 @@ Notas Terms:
   proxy o CDN), lo que puede falsear una comparación visual.
 - **Pendiente de decidir:** bump del asset a `0.1.1` y/o versionado por
   `filemtime()` para invalidar de forma automática. No se aplica en este hilo.
+
+---
+
+## Medición T-010 (2026-12-12)
+
+Verificación de cierre de la ola 2 sobre B `460a0af`; evidencia completa en
+[`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/)
+(`report.md`, `manifest.json`). Playwright 1.65.2 / Chromium 158.0.8127.108,
+A vs B en 1440/1024/768/390 (AC5 no incluye 360). **Ninguna fila se aprueba
+aquí**: solo se actualiza el estado medido.
+
+| Grupo | Resultado 2026-12-12 |
+|---|---|
+| **Resueltas / dentro de tolerancia** | AJ-17 (−1.56), AJ-21/AJ-23 (−1.50), AJ-33/35/53 (Δy −1), AJ-42/AJ-50 (±1), **AJ-51 resuelto** (label ES `Mensaje`), **AJ-56 resuelto** (separación 390 = 30/30), **AJ-63 resuelto** (pila de Terms igual a A), **AJ-64 resuelto** (canonical, T-012) |
+| **Abiertas en About** | AJ-11…AJ-14, AJ-16, AJ-18, AJ-19 (contentTop −22.98 a −44.41); AJ-27 (−24.50), AJ-29 (+22.19); AJ-31/AJ-32: media-top B 570×607.64 y 470×693.33 vs A 350 de alto |
+| **Abiertas en Contact** | AJ-34 (−2.5), AJ-36/48 (−9.86), AJ-37/38 (+11), AJ-39/40 (+6.63/+6.7), AJ-41 (+5), AJ-43 (+292.48), AJ-44 (+321.06), AJ-45 (+10.5), AJ-46/47 (−10.36), AJ-49 (−9.86) |
+| **Abiertas en Blog/Videos** | AJ-52 (−2.5), AJ-54 (−3.5), AJ-55 (**+20** a 1440; antes +80), AJ-57 (+4.42 a 390), AJ-58 (−3.5) |
+| **Abiertas en Terms** | AJ-60 (x +150 / w −300 a 1440; +84/−168 a 768; +10/−20 a 390), AJ-61 (+59 a 768/390; −1 a 1440), AJ-62 (padding-bottom 0 vs 9.5) |
+| **No medidas** | AJ-15, AJ-20, AJ-22, AJ-24, AJ-25, AJ-26, AJ-28, AJ-30 (solo 360 px, fuera de AC5) |
+| **Pendiente de aprobación** | AJ-65 (texto legal vacío) |
+| **Observación externa** | AJ-59 confirmada: `console.error` de `https://www.youtube.com/player/…/base.js` (`compute-pressure`) |
+
+### Causa raíz probable de los Δ de About (NF-2)
+
+`main.css` fija `font-family: "Open Sans", "PT Sans", …` en
+`.napt-about`, `.napt-about__title`, `.napt-contact`, `.napt-videos` y
+`.napt-blog` (y componentes asociados). A computa
+`"Myriad Pro Regular", "Open Sans", …` en `h1` y párrafos. Como **Myriad Pro
+Regular está instalada** en la máquina de medición, la diferencia tipográfica es
+visible y explica el wrapping y los Δh de `contentTop` (AJ-11…AJ-20). El cierre
+de AJ-02 solo cubrió `body` y `h1–h6`. **Requiere decisión de tipografía/kit**:
+no se corrige en este hilo.
+
+### Hallazgos nuevos sin ID
+
+- **Videos a 1024:** grid B 1024 px (x0) vs A 970 px (x27): Δw +54, Δx −27.
+- **Blog ES:** A `/es/blog-es/` no lista artículos; B muestra 2 tarjetas
+  (traducciones 156/157 de 88/89, T-012). No comparable 1:1 contra A.
+- **`<title>` de Videos y Blog:** idéntico EN/ES en A y B; el paso 5 de T-010
+  pide que sean distintos.
+

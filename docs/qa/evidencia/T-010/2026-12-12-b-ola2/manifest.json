@@ -1,0 +1,8019 @@
+{
+  "task": "T-010",
+  "date": "2026-12-12",
+  "environment": "local",
+  "url": "http://napt-next.localhost:8090",
+  "versions": {
+    "workspace": "58793e5",
+    "naptNext": "460a0af"
+  },
+  "tools": {
+    "playwright": "1.65.2",
+    "chromium": "158.0.8127.108",
+    "node": "v24.19.0"
+  },
+  "acceptance": {
+    "AC1": {
+      "status": "pass",
+      "command": "curl -o /dev/null -w \"%{http_code}\" por ruta",
+      "routes": [
+        {
+          "path": "/about-us/",
+          "status": 200
+        },
+        {
+          "path": "/es/nosotros/",
+          "status": 200
+        },
+        {
+          "path": "/contact/",
+          "status": 200
+        },
+        {
+          "path": "/es/contacto/",
+          "status": 200
+        },
+        {
+          "path": "/videos/",
+          "status": 200
+        },
+        {
+          "path": "/es/videos-es/",
+          "status": 200
+        },
+        {
+          "path": "/terms-and-conditions/",
+          "status": 200
+        },
+        {
+          "path": "/es/terminos-y-condiciones/",
+          "status": 200
+        },
+        {
+          "path": "/blog/",
+          "status": 200
+        },
+        {
+          "path": "/es/blog-es/",
+          "status": 200
+        }
+      ]
+    },
+    "AC2": {
+      "status": "pass",
+      "pairs": [
+        {
+          "from": "/about-us/",
+          "to": "/es/nosotros/",
+          "ok": true
+        },
+        {
+          "from": "/es/nosotros/",
+          "to": "/about-us/",
+          "ok": true
+        },
+        {
+          "from": "/contact/",
+          "to": "/es/contacto/",
+          "ok": true
+        },
+        {
+          "from": "/es/contacto/",
+          "to": "/contact/",
+          "ok": true
+        },
+        {
+          "from": "/videos/",
+          "to": "/es/videos-es/",
+          "ok": true
+        },
+        {
+          "from": "/es/videos-es/",
+          "to": "/videos/",
+          "ok": true
+        },
+        {
+          "from": "/terms-and-conditions/",
+          "to": "/es/terminos-y-condiciones/",
+          "ok": true
+        },
+        {
+          "from": "/es/terminos-y-condiciones/",
+          "to": "/terms-and-conditions/",
+          "ok": true
+        },
+        {
+          "from": "/blog/",
+          "to": "/es/blog-es/",
+          "ok": true
+        },
+        {
+          "from": "/es/blog-es/",
+          "to": "/blog/",
+          "ok": true
+        }
+      ]
+    },
+    "AC3": {
+      "status": "pass",
+      "blogEnCards": 2,
+      "blogEsCards": 2,
+      "translations": [
+        {
+          "en": 88,
+          "es": 156,
+          "esUrl": "http://napt-next.localhost:8090/es/entrenar-en-cuestas-puede-ser-divertido/",
+          "lang": "es",
+          "status": "publish"
+        },
+        {
+          "en": 89,
+          "es": 157,
+          "esUrl": "http://napt-next.localhost:8090/es/entrenamiento-en-linea/",
+          "lang": "es",
+          "status": "publish"
+        }
+      ],
+      "reciprocalLinks": 4
+    },
+    "AC4": {
+      "status": "pass",
+      "mailpitBefore": 5,
+      "mailpitAfter": 7,
+      "messages": [
+        {
+          "lang": "en",
+          "subject": "New message from QA T-010 EN",
+          "from": "dev@example.com",
+          "to": "dev@example.com",
+          "fields": {
+            "name": "QA T-010 EN",
+            "email": "qa@example.test",
+            "message": "presente"
+          }
+        },
+        {
+          "lang": "es",
+          "subject": "New message from QA T-010 ES",
+          "from": "dev@example.com",
+          "to": "dev@example.com",
+          "fields": {
+            "name": "QA T-010 ES",
+            "email": "qa@example.test",
+            "message": "presente"
+          }
+        }
+      ],
+      "logs": "sin PHP notice/warning/fatal ni mail() failed"
+    },
+    "AC5": {
+      "status": "partial",
+      "capture": {
+        "captured": 40,
+        "expected": 40,
+        "notCaptured": 0,
+        "failures": 0
+      },
+      "console": {
+        "pageErrors": 0,
+        "failedRequests": 0,
+        "httpResponses4xx5xx": 0,
+        "consoleErrors": 3,
+        "consoleWarnings": 56,
+        "consoleErrorSources": [
+          "https://www.youtube.com/s/player/…/base.js"
+        ],
+        "faviconStatus": 404,
+        "notes": "Los 3 console error y los warnings (No available adapters / web-share) provienen de los iframes de YouTube. No hay errores del sitio ni recursos fallidos."
+      },
+      "geometryTolerance": "Δ ≤ ±2 px fuera del carrusel y de desviaciones aprobadas",
+      "outOfTolerance": [
+        "AJ-11",
+        "AJ-12",
+        "AJ-13",
+        "AJ-14",
+        "AJ-16",
+        "AJ-18",
+        "AJ-19",
+        "AJ-27",
+        "AJ-29",
+        "AJ-31",
+        "AJ-32",
+        "AJ-34",
+        "AJ-36",
+        "AJ-37",
+        "AJ-38",
+        "AJ-39",
+        "AJ-40",
+        "AJ-41",
+        "AJ-43",
+        "AJ-44",
+        "AJ-45",
+        "AJ-46",
+        "AJ-47",
+        "AJ-48",
+        "AJ-49",
+        "AJ-52",
+        "AJ-54",
+        "AJ-55",
+        "AJ-57",
+        "AJ-58",
+        "AJ-60",
+        "AJ-61",
+        "AJ-62"
+      ],
+      "registeredIn": "docs/12 §Registro de desviaciones y docs/15 §Detalle diferido; pendientes de aprobación"
+    },
+    "AC6": {
+      "status": "blocked",
+      "openResiduals": [
+        "AJ-11",
+        "AJ-12",
+        "AJ-13",
+        "AJ-14",
+        "AJ-16",
+        "AJ-18",
+        "AJ-19",
+        "AJ-27",
+        "AJ-29",
+        "AJ-31",
+        "AJ-32",
+        "AJ-34",
+        "AJ-36",
+        "AJ-37",
+        "AJ-38",
+        "AJ-39",
+        "AJ-40",
+        "AJ-41",
+        "AJ-43",
+        "AJ-44",
+        "AJ-45",
+        "AJ-46",
+        "AJ-47",
+        "AJ-48",
+        "AJ-49",
+        "AJ-52",
+        "AJ-54",
+        "AJ-55",
+        "AJ-57",
+        "AJ-58",
+        "AJ-60",
+        "AJ-61",
+        "AJ-62",
+        "AJ-65"
+      ]
+    },
+    "AC7": {
+      "status": "pass",
+      "exit": 0
+    }
+  },
+  "titles": [
+    {
+      "path": "/about-us/",
+      "title": "About us - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/about-us/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/es/nosotros/",
+      "title": "Acerca de nosotros - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/es/nosotros/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/contact/",
+      "title": "Contact - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/contact/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/es/contacto/",
+      "title": "Contacto - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/es/contacto/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/videos/",
+      "title": "Videos - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/videos/",
+      "distinctFromPair": false
+    },
+    {
+      "path": "/es/videos-es/",
+      "title": "Videos - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/es/videos-es/",
+      "distinctFromPair": false
+    },
+    {
+      "path": "/terms-and-conditions/",
+      "title": "Terms and conditions - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/es/terminos-y-condiciones/",
+      "title": "Términos y condiciones - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "distinctFromPair": true
+    },
+    {
+      "path": "/blog/",
+      "title": "Blog - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/blog/",
+      "distinctFromPair": false
+    },
+    {
+      "path": "/es/blog-es/",
+      "title": "Blog - Nutrition & Personal Training",
+      "canonical": "http://napt-next.localhost:8090/es/blog-es/",
+      "distinctFromPair": false
+    }
+  ],
+  "internalLinks": {
+    "checked": 22,
+    "broken": 0
+  },
+  "residuals": [
+    {
+      "id": "AJ-11",
+      "page": "about",
+      "region": "content-top",
+      "lang": "en",
+      "viewports": [
+        "1440"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1440": -44.41
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-12",
+      "page": "about",
+      "region": "content-top",
+      "lang": "en",
+      "viewports": [
+        "1024"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1024": -44.4
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-13",
+      "page": "about",
+      "region": "content-top",
+      "lang": "en",
+      "viewports": [
+        "768"
+      ],
+      "status": "abierto",
+      "measured": {
+        "768": -22.98
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-14",
+      "page": "about",
+      "region": "content-top",
+      "lang": "en",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -22.99
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-15",
+      "page": "about",
+      "region": "content-top",
+      "lang": "en",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-16",
+      "page": "about",
+      "region": "content-top",
+      "lang": "es",
+      "viewports": [
+        "1440"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1440": -44.4
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-17",
+      "page": "about",
+      "region": "content-top",
+      "lang": "es",
+      "viewports": [
+        "1024"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "1024": -1.56
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-18",
+      "page": "about",
+      "region": "content-top",
+      "lang": "es",
+      "viewports": [
+        "768"
+      ],
+      "status": "abierto",
+      "measured": {
+        "768": -22.98
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-19",
+      "page": "about",
+      "region": "content-top",
+      "lang": "es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -22.99
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-20",
+      "page": "about",
+      "region": "content-top",
+      "lang": "es",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-21",
+      "page": "about",
+      "region": "image-top",
+      "lang": "en",
+      "viewports": [
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": -1.5
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-22",
+      "page": "about",
+      "region": "image-top",
+      "lang": "en",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-23",
+      "page": "about",
+      "region": "image-top",
+      "lang": "es",
+      "viewports": [
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": -1.5
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-24",
+      "page": "about",
+      "region": "image-top",
+      "lang": "es",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-25",
+      "page": "about",
+      "region": "content-bottom",
+      "lang": "en",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "docs/15 lo daba dentro de tolerancia; sin 360 en esta pasada"
+    },
+    {
+      "id": "AJ-26",
+      "page": "about",
+      "region": "content-bottom",
+      "lang": "es",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-27",
+      "page": "about",
+      "region": "image-bottom",
+      "lang": "en",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -24.5
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-28",
+      "page": "about",
+      "region": "image-bottom",
+      "lang": "en",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-29",
+      "page": "about",
+      "region": "image-bottom",
+      "lang": "es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 22.19
+      },
+      "note": "Δh (B−A)"
+    },
+    {
+      "id": "AJ-30",
+      "page": "about",
+      "region": "image-bottom",
+      "lang": "es",
+      "viewports": [],
+      "status": "no medido (360 fuera de AC5)",
+      "measured": {},
+      "note": "AC5 mide 1440/1024/768/390"
+    },
+    {
+      "id": "AJ-31",
+      "page": "about",
+      "region": "media-top (crop)",
+      "lang": "en/es",
+      "viewports": [
+        "1440"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1440": {
+          "a": {
+            "x": 150,
+            "y": 245.89,
+            "w": 570,
+            "h": 350
+          },
+          "b": {
+            "x": 150,
+            "y": 222.39,
+            "w": 570,
+            "h": 607.64
+          }
+        }
+      },
+      "note": "B 570×607.64 vs A 570×350; background-size cover con alto estirado"
+    },
+    {
+      "id": "AJ-32",
+      "page": "about",
+      "region": "media-top (crop)",
+      "lang": "en/es",
+      "viewports": [
+        "1024"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1024": {
+          "a": {
+            "x": 42,
+            "y": 245.89,
+            "w": 470,
+            "h": 350
+          },
+          "b": {
+            "x": 42,
+            "y": 222.39,
+            "w": 470,
+            "h": 693.33
+          }
+        }
+      },
+      "note": "B 470×693.33 vs A 470×350"
+    },
+    {
+      "id": "AJ-33",
+      "page": "about",
+      "region": "h1",
+      "lang": "en/es",
+      "viewports": [
+        "1440"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "1440": -1
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-34",
+      "page": "contact",
+      "region": "header",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -2.5,
+        "768": -2.5,
+        "1024": -2.5,
+        "1440": -2.5
+      },
+      "note": "Δh sistemático; A 84.89, B 82.39"
+    },
+    {
+      "id": "AJ-35",
+      "page": "contact",
+      "region": "h1",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": -1,
+        "768": -1,
+        "1024": -1,
+        "1440": -1
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-36",
+      "page": "contact",
+      "region": "band",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768"
+      ],
+      "status": "abierto",
+      "measured": {
+        "768": -9.86,
+        "1024": -9.86,
+        "1440": -9.86
+      },
+      "note": "Δy"
+    },
+    {
+      "id": "AJ-37",
+      "page": "contact",
+      "region": "form-col",
+      "lang": "en/es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 11
+      },
+      "note": "Δy; el formulario interno arrastra +52.42"
+    },
+    {
+      "id": "AJ-38",
+      "page": "contact",
+      "region": "redes sociales",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": {
+          "a": 312.6,
+          "b": 323.6,
+          "delta": 11
+        },
+        "1440": {
+          "a": 351.2,
+          "b": 362.2,
+          "delta": 11
+        }
+      },
+      "note": "Δy +11 en 1440 y 390 (menu-item del panel informativo)"
+    },
+    {
+      "id": "AJ-39",
+      "page": "contact",
+      "region": "button",
+      "lang": "en",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": {
+          "b": 112.63,
+          "aDocs": 106,
+          "deltaDocs": 6.63
+        },
+        "768": {
+          "b": 112.63,
+          "aDocs": 106,
+          "deltaDocs": 6.63
+        },
+        "1024": {
+          "b": 112.63,
+          "aDocs": 106,
+          "deltaDocs": 6.63
+        },
+        "1440": {
+          "b": 112.63,
+          "aDocs": 106,
+          "deltaDocs": 6.63
+        }
+      },
+      "note": "B 112.63 vs A 106 (docs/15); el submit de A ocupa el ancho del field, no es comparable por bounding box"
+    },
+    {
+      "id": "AJ-40",
+      "page": "contact",
+      "region": "button",
+      "lang": "es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": {
+          "b": 107.7,
+          "aDocs": 101,
+          "deltaDocs": 6.7
+        },
+        "768": {
+          "b": 107.7,
+          "aDocs": 101,
+          "deltaDocs": 6.7
+        },
+        "1024": {
+          "b": 107.7,
+          "aDocs": 101,
+          "deltaDocs": 6.7
+        },
+        "1440": {
+          "b": 107.7,
+          "aDocs": 101,
+          "deltaDocs": 6.7
+        }
+      },
+      "note": "B 107.70 vs A 101 (docs/15)"
+    },
+    {
+      "id": "AJ-41",
+      "page": "contact",
+      "region": "textarea",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 5,
+        "768": 5,
+        "1024": 5,
+        "1440": 5
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-42",
+      "page": "contact",
+      "region": "footer",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": 1,
+        "768": 0.23,
+        "1024": -0.5,
+        "1440": -0.5
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-43",
+      "page": "contact",
+      "region": "panel",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1024": 292.48,
+        "1440": 292.48
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-44",
+      "page": "contact",
+      "region": "panel",
+      "lang": "en/es",
+      "viewports": [
+        "768"
+      ],
+      "status": "abierto",
+      "measured": {
+        "768": 321.06
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-45",
+      "page": "contact",
+      "region": "panel",
+      "lang": "en/es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 10.5
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-46",
+      "page": "contact",
+      "region": "form-col",
+      "lang": "en/es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -10.36
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-47",
+      "page": "contact",
+      "region": "form-col",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768"
+      ],
+      "status": "abierto",
+      "measured": {
+        "768": -10.36,
+        "1024": -10.36,
+        "1440": -10.36
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-48",
+      "page": "contact",
+      "region": "band",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 0.64,
+        "768": -9.86,
+        "1024": -9.86,
+        "1440": -9.86
+      },
+      "note": "Δy"
+    },
+    {
+      "id": "AJ-49",
+      "page": "contact",
+      "region": "footer",
+      "lang": "es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 0.64,
+        "768": -9.86,
+        "1024": -9.86,
+        "1440": -9.86
+      },
+      "note": "Δy"
+    },
+    {
+      "id": "AJ-50",
+      "page": "contact",
+      "region": "footer",
+      "lang": "es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": 0.5,
+        "768": -0.26,
+        "1024": -1,
+        "1440": -1
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-51",
+      "page": "contact",
+      "region": "label oculto textarea",
+      "lang": "es",
+      "viewports": [
+        "todos"
+      ],
+      "status": "resuelto 2026-12-12",
+      "measured": {
+        "fieldLabel": "Mensaje"
+      },
+      "note": "_elementor_data de la página 33: field_label \"Message\" → \"Mensaje\"; JSON validado; Elementor CSS flush; HTTP 200"
+    },
+    {
+      "id": "AJ-52",
+      "page": "blog/videos",
+      "region": "header",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -2.5,
+        "768": -2.5,
+        "1024": -2.5,
+        "1440": -2.5
+      },
+      "note": "Δh sistemático"
+    },
+    {
+      "id": "AJ-53",
+      "page": "blog/videos",
+      "region": "h1",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "cerrado (medido dentro de tolerancia)",
+      "measured": {
+        "390": -1,
+        "768": -1,
+        "1024": -1,
+        "1440": -1
+      },
+      "note": "dentro de tolerancia"
+    },
+    {
+      "id": "AJ-54",
+      "page": "blog/videos",
+      "region": "inicio de contenido",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -3.5,
+        "768": -3.5,
+        "1024": -3.5,
+        "1440": -3.5
+      },
+      "note": "Δy del contenedor (blog); videos grid −3.5"
+    },
+    {
+      "id": "AJ-55",
+      "page": "blog",
+      "region": "separación entre tarjetas",
+      "lang": "en/es",
+      "viewports": [
+        "1440"
+      ],
+      "status": "abierto",
+      "measured": {
+        "1440": {
+          "a": 0,
+          "b": 20,
+          "delta": 20
+        }
+      },
+      "note": "Δ actual +20 px (docs/15 registraba +80)"
+    },
+    {
+      "id": "AJ-56",
+      "page": "blog",
+      "region": "separación entre tarjetas",
+      "lang": "en/es",
+      "viewports": [
+        "390"
+      ],
+      "status": "resuelto (medido)",
+      "measured": {
+        "a": 30,
+        "b": 30,
+        "delta": 0
+      },
+      "note": "ambos 30 px; docs/15 registraba +27"
+    },
+    {
+      "id": "AJ-57",
+      "page": "blog",
+      "region": "altura tarjeta 1",
+      "lang": "en/es",
+      "viewports": [
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": 4.42
+      },
+      "note": "Δh"
+    },
+    {
+      "id": "AJ-58",
+      "page": "videos",
+      "region": "grid",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": -3.5,
+        "768": -3.5,
+        "1024": -3.5,
+        "1440": -3.5
+      },
+      "note": "Δy; a 1024 además Δw +54 px (ver hallazgo nuevo)"
+    },
+    {
+      "id": "AJ-59",
+      "page": "videos",
+      "region": "consola YouTube",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "1024",
+        "768",
+        "390"
+      ],
+      "status": "observación externa confirmada",
+      "measured": {
+        "consoleErrors": 3,
+        "source": "https://www.youtube.com/s/player/…/base.js"
+      },
+      "note": "Permissions policy violation: compute-pressure; origen youtube.com, no del sitio"
+    },
+    {
+      "id": "AJ-60",
+      "page": "terms",
+      "region": "page-header / h1 ancho y x",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "768",
+        "390"
+      ],
+      "status": "abierto",
+      "measured": {
+        "390": {
+          "dx": 10,
+          "dw": -20
+        },
+        "768": {
+          "dx": 84,
+          "dw": -168
+        },
+        "1440": {
+          "dx": 150,
+          "dw": -300
+        }
+      },
+      "note": "B max-width 1170 y padding 0 15px; A sin max-width"
+    },
+    {
+      "id": "AJ-61",
+      "page": "terms",
+      "region": "h1 offset",
+      "lang": "en/es",
+      "viewports": [
+        "1440",
+        "768",
+        "390"
+      ],
+      "status": "parcial",
+      "measured": {
+        "390": 59,
+        "768": 59,
+        "1440": -1
+      },
+      "note": "1440 −1 (dentro); 768/390 +59 (docs/15 +80)"
+    },
+    {
+      "id": "AJ-62",
+      "page": "terms",
+      "region": "padding-bottom header",
+      "lang": "en/es",
+      "viewports": [
+        "todos"
+      ],
+      "status": "abierto",
+      "measured": {
+        "todos": {
+          "a": 9.5,
+          "b": 0,
+          "delta": -9.5
+        }
+      },
+      "note": "A 9.5 px (calculado 0 15px 9.5px), B 0"
+    },
+    {
+      "id": "AJ-63",
+      "page": "terms",
+      "region": "pila tipográfica",
+      "lang": "en/es",
+      "viewports": [
+        "todos"
+      ],
+      "status": "resuelto (medido)",
+      "measured": {
+        "a": "\"Myriad Pro Regular\", \"Open Sans\", \"PT Sans\", …",
+        "b": "\"Myriad Pro Regular\", \"Open Sans\", \"PT Sans\", …"
+      },
+      "note": "h1 de Terms computa la misma pila que A"
+    },
+    {
+      "id": "AJ-64",
+      "page": "terms",
+      "region": "canonical",
+      "lang": "en/es",
+      "viewports": [
+        "todos"
+      ],
+      "status": "resuelto (T-012)",
+      "measured": {
+        "en": "http://napt-next.localhost:8090/terms-and-conditions/",
+        "es": "http://napt-next.localhost:8090/es/terminos-y-condiciones/"
+      },
+      "note": "emitido en las 10 rutas, sin duplicados"
+    },
+    {
+      "id": "AJ-65",
+      "page": "terms",
+      "region": "texto legal",
+      "lang": "en/es",
+      "viewports": [
+        "todos"
+      ],
+      "status": "pendiente de aprobación",
+      "measured": {
+        "en": "vacío",
+        "es": "vacío"
+      },
+      "note": "A y producción también sin texto; no se inventa contenido"
+    }
+  ],
+  "newFindings": [
+    {
+      "id": "NF-1",
+      "page": "videos",
+      "region": "grid",
+      "viewports": [
+        "1024"
+      ],
+      "measured": {
+        "a": {
+          "w": 970,
+          "x": 27
+        },
+        "b": {
+          "w": 1024,
+          "x": 0
+        },
+        "delta": {
+          "w": 54,
+          "x": -27
+        }
+      },
+      "note": "B ocupa el ancho completo a 1024; A usa contenedor de 970 px. No estaba en docs/15."
+    },
+    {
+      "id": "NF-2",
+      "page": "about/contact/videos/blog",
+      "region": "tipografía de widgets",
+      "viewports": [
+        "todos"
+      ],
+      "measured": {
+        "a": "\"Myriad Pro Regular\", \"Open Sans\", \"PT Sans\", Helvetica, Arial, sans-serif",
+        "b": "\"Open Sans\", \"PT Sans\", Helvetica, Arial, sans-serif"
+      },
+      "note": "main.css declara Open Sans en componentes .napt-about/.napt-contact/.napt-videos/.napt-blog; Myriad Pro Regular está instalada localmente, por lo que la diferencia es visible. Causa probable de los Δ de About. Requiere decisión (kit/tipografía)."
+    },
+    {
+      "id": "NF-3",
+      "page": "blog",
+      "region": "blog ES",
+      "viewports": [
+        "todos"
+      ],
+      "measured": {
+        "aArticles": 0,
+        "bCards": 2
+      },
+      "note": "A /es/blog-es/ no lista artículos; B muestra 2 traducciones (156/157 de 88/89) por T-012. No comparable contra A."
+    },
+    {
+      "id": "NF-4",
+      "page": "videos/blog",
+      "region": "<title> EN/ES",
+      "viewports": [
+        "todos"
+      ],
+      "measured": {
+        "videos": "idéntico",
+        "blog": "idéntico"
+      },
+      "note": "AC de la tarea pide <title> distinto EN/ES; A también los tiene idénticos. Paridad 1:1 vs criterio del AC: requiere decisión."
+    }
+  ],
+  "geometry": [
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/about-us/",
+      "urlB": "http://napt-next.localhost:8090/about-us/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 712.05
+          },
+          "b": {
+            "x": 135,
+            "y": 192.39,
+            "w": 1170,
+            "h": 667.64
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.41
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 150,
+            "y": 245.89,
+            "w": 570,
+            "h": 350
+          },
+          "b": {
+            "x": 150,
+            "y": 222.39,
+            "w": 570,
+            "h": 607.64
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 257.64
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 720,
+            "y": 245.89,
+            "w": 570,
+            "h": 652.05
+          },
+          "b": {
+            "x": 720,
+            "y": 222.39,
+            "w": 570,
+            "h": 607.64
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.41
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 927.94,
+            "w": 1440,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 860.03,
+            "w": 1440,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 135,
+            "y": 1337.94,
+            "w": 1170,
+            "h": 410
+          },
+          "b": {
+            "x": 135,
+            "y": 1270.03,
+            "w": 1170,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 150,
+            "y": 1367.94,
+            "w": 570,
+            "h": 350
+          },
+          "b": {
+            "x": 150,
+            "y": 1300.03,
+            "w": 570,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 1747.94,
+            "w": 1440,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1680.03,
+            "w": 1440,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2157.94,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 2090.03,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "urlB": "http://napt-next.localhost:8090/es/nosotros/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 776.31
+          },
+          "b": {
+            "x": 135,
+            "y": 192.39,
+            "w": 1170,
+            "h": 731.91
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.4
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 150,
+            "y": 245.89,
+            "w": 570,
+            "h": 350
+          },
+          "b": {
+            "x": 150,
+            "y": 222.39,
+            "w": 570,
+            "h": 671.91
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 321.91
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 720,
+            "y": 245.89,
+            "w": 570,
+            "h": 716.31
+          },
+          "b": {
+            "x": 720,
+            "y": 222.39,
+            "w": 570,
+            "h": 671.91
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.4
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 992.2,
+            "w": 1440,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 924.3,
+            "w": 1440,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.9,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 135,
+            "y": 1402.2,
+            "w": 1170,
+            "h": 410
+          },
+          "b": {
+            "x": 135,
+            "y": 1334.3,
+            "w": 1170,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.9,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 150,
+            "y": 1432.2,
+            "w": 570,
+            "h": 350
+          },
+          "b": {
+            "x": 150,
+            "y": 1364.3,
+            "w": 570,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.9,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 1812.2,
+            "w": 1440,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1744.3,
+            "w": 1440,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.9,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2222.2,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 2154.3,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.9,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/contact/",
+      "urlB": "http://napt-next.localhost:8090/contact/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 473.11
+          },
+          "b": {
+            "x": 135,
+            "y": 216.39,
+            "w": 1170,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 150,
+            "y": 215.89,
+            "w": 570,
+            "h": 170.27
+          },
+          "b": {
+            "x": 150,
+            "y": 216.39,
+            "w": 570,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 292.48
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 720,
+            "y": 215.89,
+            "w": 570,
+            "h": 473.11
+          },
+          "b": {
+            "x": 720,
+            "y": 216.39,
+            "w": 570,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 735,
+            "y": 215.89,
+            "w": 540,
+            "h": 448.11
+          },
+          "b": {
+            "x": 735,
+            "y": 257.81,
+            "w": 540,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 735,
+            "y": 392.16,
+            "w": 540,
+            "h": 200
+          },
+          "b": {
+            "x": 735,
+            "y": 392.72,
+            "w": 540,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 735,
+            "y": 257.31,
+            "w": 540,
+            "h": 42.42
+          },
+          "b": {
+            "x": 735,
+            "y": 622.72,
+            "w": 112.63,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -427.37,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 689,
+            "w": 1440,
+            "h": 810
+          },
+          "b": {
+            "x": 0,
+            "y": 679.14,
+            "w": 1440,
+            "h": 810
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 135,
+            "y": 1010.31,
+            "w": 1170,
+            "h": 167.36
+          },
+          "b": {
+            "x": 135,
+            "y": 1001.95,
+            "w": 1170,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1499,
+            "w": 1440,
+            "h": 173.34
+          },
+          "b": {
+            "x": 0,
+            "y": 1489.14,
+            "w": 1440,
+            "h": 172.84
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/es/contacto/",
+      "urlB": "http://napt-next.localhost:8090/es/contacto/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 473.11
+          },
+          "b": {
+            "x": 135,
+            "y": 216.39,
+            "w": 1170,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 150,
+            "y": 215.89,
+            "w": 570,
+            "h": 170.27
+          },
+          "b": {
+            "x": 150,
+            "y": 216.39,
+            "w": 570,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 292.48
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 720,
+            "y": 215.89,
+            "w": 570,
+            "h": 473.11
+          },
+          "b": {
+            "x": 720,
+            "y": 216.39,
+            "w": 570,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 735,
+            "y": 215.89,
+            "w": 540,
+            "h": 448.11
+          },
+          "b": {
+            "x": 735,
+            "y": 257.81,
+            "w": 540,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 735,
+            "y": 392.16,
+            "w": 540,
+            "h": 200
+          },
+          "b": {
+            "x": 735,
+            "y": 392.72,
+            "w": 540,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 735,
+            "y": 257.31,
+            "w": 540,
+            "h": 42.42
+          },
+          "b": {
+            "x": 735,
+            "y": 622.72,
+            "w": 107.7,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -432.3,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 689,
+            "w": 1440,
+            "h": 810
+          },
+          "b": {
+            "x": 0,
+            "y": 679.14,
+            "w": 1440,
+            "h": 810
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 135,
+            "y": 1010.31,
+            "w": 1170,
+            "h": 167.36
+          },
+          "b": {
+            "x": 135,
+            "y": 1001.95,
+            "w": 1170,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1499,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 1489.14,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/videos/",
+      "urlB": "http://napt-next.localhost:8090/videos/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 1680
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 1680
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 480
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 480
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1983.22,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 1973.81,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "urlB": "http://napt-next.localhost:8090/es/videos-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 1680
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 1680
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 480
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 480
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1983.22,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 1973.81,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "urlB": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 150,
+            "y": 130,
+            "w": 1140,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 150,
+            "y": 20,
+            "w": -300,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 165,
+            "y": 130,
+            "w": 1110,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 150,
+            "y": -1,
+            "w": -300,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 150,
+            "y": 182.89,
+            "w": 1140,
+            "h": 40
+          },
+          "delta": {
+            "x": 150,
+            "y": 72.89,
+            "w": -300,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 215.89,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": 7,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "urlB": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 150,
+            "y": 130,
+            "w": 1140,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 150,
+            "y": 20,
+            "w": -300,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 165,
+            "y": 130,
+            "w": 1110,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 150,
+            "y": -1,
+            "w": -300,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 150,
+            "y": 182.89,
+            "w": 1140,
+            "h": 40
+          },
+          "delta": {
+            "x": 150,
+            "y": 72.89,
+            "w": -300,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 215.89,
+            "w": 1440,
+            "h": 576.78
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 1440,
+            "h": 575.78
+          },
+          "delta": {
+            "x": 0,
+            "y": 7,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/blog/",
+      "urlB": "http://napt-next.localhost:8090/blog/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 560
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 640
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 80
+          }
+        },
+        "card1": {
+          "a": {
+            "x": 150,
+            "y": 215.89,
+            "w": 1140,
+            "h": 280
+          },
+          "b": {
+            "x": 150,
+            "y": 212.39,
+            "w": 1140,
+            "h": 280
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "card2": {
+          "a": {
+            "x": 150,
+            "y": 495.89,
+            "w": 1140,
+            "h": 280
+          },
+          "b": {
+            "x": 150,
+            "y": 512.39,
+            "w": 1140,
+            "h": 280
+          },
+          "delta": {
+            "x": 0,
+            "y": 16.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 795.89,
+            "w": 1440,
+            "h": 173.34
+          },
+          "b": {
+            "x": 0,
+            "y": 852.39,
+            "w": 1440,
+            "h": 172.84
+          },
+          "delta": {
+            "x": 0,
+            "y": 56.5,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "1440",
+      "urlA": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "urlB": "http://napt-next.localhost:8090/es/blog-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1440,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 1410,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 1410,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 135,
+            "y": 215.89,
+            "w": 1170,
+            "h": 109.84
+          },
+          "b": {
+            "x": 135,
+            "y": 212.39,
+            "w": 1170,
+            "h": 640
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 530.16
+          }
+        },
+        "card1": {
+          "a": null,
+          "b": {
+            "x": 150,
+            "y": 212.39,
+            "w": 1140,
+            "h": 280
+          },
+          "delta": null
+        },
+        "card2": {
+          "a": null,
+          "b": {
+            "x": 150,
+            "y": 512.39,
+            "w": 1140,
+            "h": 280
+          },
+          "delta": null
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 345.73,
+            "w": 1440,
+            "h": 173.34
+          },
+          "b": {
+            "x": 0,
+            "y": 852.39,
+            "w": 1440,
+            "h": 172.84
+          },
+          "delta": {
+            "x": 0,
+            "y": 506.66,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/about-us/",
+      "urlB": "http://napt-next.localhost:8090/about-us/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 797.73
+          },
+          "b": {
+            "x": 27,
+            "y": 192.39,
+            "w": 970,
+            "h": 753.33
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.4
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 42,
+            "y": 245.89,
+            "w": 470,
+            "h": 350
+          },
+          "b": {
+            "x": 42,
+            "y": 222.39,
+            "w": 470,
+            "h": 693.33
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 343.33
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 512,
+            "y": 245.89,
+            "w": 470,
+            "h": 737.73
+          },
+          "b": {
+            "x": 512,
+            "y": 222.39,
+            "w": 470,
+            "h": 693.33
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -44.4
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1013.63,
+            "w": 1024,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 945.72,
+            "w": 1024,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 27,
+            "y": 1423.63,
+            "w": 970,
+            "h": 410
+          },
+          "b": {
+            "x": 27,
+            "y": 1355.72,
+            "w": 970,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 42,
+            "y": 1453.63,
+            "w": 470,
+            "h": 350
+          },
+          "b": {
+            "x": 42,
+            "y": 1385.72,
+            "w": 470,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 1833.63,
+            "w": 1024,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1765.72,
+            "w": 1024,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2243.63,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2175.72,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": -67.91,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "urlB": "http://napt-next.localhost:8090/es/nosotros/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 840.58
+          },
+          "b": {
+            "x": 27,
+            "y": 192.39,
+            "w": 970,
+            "h": 839.02
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -1.56
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 42,
+            "y": 245.89,
+            "w": 470,
+            "h": 350
+          },
+          "b": {
+            "x": 42,
+            "y": 222.39,
+            "w": 470,
+            "h": 779.02
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 429.02
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 512,
+            "y": 245.89,
+            "w": 470,
+            "h": 780.58
+          },
+          "b": {
+            "x": 512,
+            "y": 222.39,
+            "w": 470,
+            "h": 779.02
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -1.56
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1056.47,
+            "w": 1024,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1031.41,
+            "w": 1024,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.06,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 27,
+            "y": 1466.47,
+            "w": 970,
+            "h": 410
+          },
+          "b": {
+            "x": 27,
+            "y": 1441.41,
+            "w": 970,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.06,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 42,
+            "y": 1496.47,
+            "w": 470,
+            "h": 350
+          },
+          "b": {
+            "x": 42,
+            "y": 1471.41,
+            "w": 470,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.06,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 1876.47,
+            "w": 1024,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1851.41,
+            "w": 1024,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.06,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2286.47,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2261.41,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.06,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/contact/",
+      "urlB": "http://napt-next.localhost:8090/contact/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 473.11
+          },
+          "b": {
+            "x": 27,
+            "y": 216.39,
+            "w": 970,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 42,
+            "y": 215.89,
+            "w": 470,
+            "h": 170.27
+          },
+          "b": {
+            "x": 42,
+            "y": 216.39,
+            "w": 470,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 292.48
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 512,
+            "y": 215.89,
+            "w": 470,
+            "h": 473.11
+          },
+          "b": {
+            "x": 512,
+            "y": 216.39,
+            "w": 470,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 527,
+            "y": 215.89,
+            "w": 440,
+            "h": 448.11
+          },
+          "b": {
+            "x": 527,
+            "y": 257.81,
+            "w": 440,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 527,
+            "y": 392.16,
+            "w": 440,
+            "h": 200
+          },
+          "b": {
+            "x": 527,
+            "y": 392.72,
+            "w": 440,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 527,
+            "y": 257.31,
+            "w": 440,
+            "h": 42.42
+          },
+          "b": {
+            "x": 527,
+            "y": 622.72,
+            "w": 112.63,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -327.37,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 689,
+            "w": 1024,
+            "h": 810
+          },
+          "b": {
+            "x": 0,
+            "y": 679.14,
+            "w": 1024,
+            "h": 810
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 30,
+            "y": 1010.31,
+            "w": 964,
+            "h": 167.36
+          },
+          "b": {
+            "x": 30,
+            "y": 1001.95,
+            "w": 964,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1499,
+            "w": 1024,
+            "h": 194.77
+          },
+          "b": {
+            "x": 0,
+            "y": 1489.14,
+            "w": 1024,
+            "h": 194.27
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/es/contacto/",
+      "urlB": "http://napt-next.localhost:8090/es/contacto/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 473.11
+          },
+          "b": {
+            "x": 27,
+            "y": 216.39,
+            "w": 970,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 42,
+            "y": 215.89,
+            "w": 470,
+            "h": 170.27
+          },
+          "b": {
+            "x": 42,
+            "y": 216.39,
+            "w": 470,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 292.48
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 512,
+            "y": 215.89,
+            "w": 470,
+            "h": 473.11
+          },
+          "b": {
+            "x": 512,
+            "y": 216.39,
+            "w": 470,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 527,
+            "y": 215.89,
+            "w": 440,
+            "h": 448.11
+          },
+          "b": {
+            "x": 527,
+            "y": 257.81,
+            "w": 440,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 527,
+            "y": 392.16,
+            "w": 440,
+            "h": 200
+          },
+          "b": {
+            "x": 527,
+            "y": 392.72,
+            "w": 440,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 527,
+            "y": 257.31,
+            "w": 440,
+            "h": 42.42
+          },
+          "b": {
+            "x": 527,
+            "y": 622.72,
+            "w": 107.7,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -332.3,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 689,
+            "w": 1024,
+            "h": 810
+          },
+          "b": {
+            "x": 0,
+            "y": 679.14,
+            "w": 1024,
+            "h": 810
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 30,
+            "y": 1010.31,
+            "w": 964,
+            "h": 167.36
+          },
+          "b": {
+            "x": 30,
+            "y": 1001.95,
+            "w": 964,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1499,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 1489.14,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/videos/",
+      "urlB": "http://napt-next.localhost:8090/videos/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 1680
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 1680
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 480
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 480
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1983.22,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 1973.81,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "urlB": "http://napt-next.localhost:8090/es/videos-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 1680
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 1680
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 480
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 480
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1983.22,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 1973.81,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "urlB": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 112,
+            "y": 130,
+            "w": 800,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 112,
+            "y": 20,
+            "w": -224,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 127,
+            "y": 130,
+            "w": 770,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 112,
+            "y": -1,
+            "w": -224,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 112,
+            "y": 182.89,
+            "w": 800,
+            "h": 40
+          },
+          "delta": {
+            "x": 112,
+            "y": 72.89,
+            "w": -224,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 215.89,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 7,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "urlB": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 112,
+            "y": 130,
+            "w": 800,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 112,
+            "y": 20,
+            "w": -224,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 127,
+            "y": 130,
+            "w": 770,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 112,
+            "y": -1,
+            "w": -224,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 112,
+            "y": 182.89,
+            "w": 800,
+            "h": 40
+          },
+          "delta": {
+            "x": 112,
+            "y": 72.89,
+            "w": -224,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 215.89,
+            "w": 1024,
+            "h": 598.2
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 1024,
+            "h": 597.2
+          },
+          "delta": {
+            "x": 0,
+            "y": 7,
+            "w": 0,
+            "h": -1
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/blog/",
+      "urlB": "http://napt-next.localhost:8090/blog/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 579.05
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 640
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 60.95
+          }
+        },
+        "card1": {
+          "a": {
+            "x": 42,
+            "y": 215.89,
+            "w": 940,
+            "h": 280
+          },
+          "b": {
+            "x": 15,
+            "y": 212.39,
+            "w": 994,
+            "h": 280
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 0
+          }
+        },
+        "card2": {
+          "a": {
+            "x": 42,
+            "y": 495.89,
+            "w": 940,
+            "h": 299.05
+          },
+          "b": {
+            "x": 15,
+            "y": 512.39,
+            "w": 994,
+            "h": 280
+          },
+          "delta": {
+            "x": -27,
+            "y": 16.5,
+            "w": 54,
+            "h": -19.05
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 814.94,
+            "w": 1024,
+            "h": 194.77
+          },
+          "b": {
+            "x": 0,
+            "y": 852.39,
+            "w": 1024,
+            "h": 194.27
+          },
+          "delta": {
+            "x": 0,
+            "y": 37.45,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "1024",
+      "urlA": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "urlB": "http://napt-next.localhost:8090/es/blog-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 110,
+            "w": 1024,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 131,
+            "w": 994,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 130,
+            "w": 994,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 27,
+            "y": 215.89,
+            "w": 970,
+            "h": 109.84
+          },
+          "b": {
+            "x": 0,
+            "y": 212.39,
+            "w": 1024,
+            "h": 642.05
+          },
+          "delta": {
+            "x": -27,
+            "y": -3.5,
+            "w": 54,
+            "h": 532.21
+          }
+        },
+        "card1": {
+          "a": null,
+          "b": {
+            "x": 15,
+            "y": 212.39,
+            "w": 994,
+            "h": 280
+          },
+          "delta": null
+        },
+        "card2": {
+          "a": null,
+          "b": {
+            "x": 15,
+            "y": 512.39,
+            "w": 994,
+            "h": 282.05
+          },
+          "delta": null
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 345.73,
+            "w": 1024,
+            "h": 194.77
+          },
+          "b": {
+            "x": 0,
+            "y": 854.44,
+            "w": 1024,
+            "h": 194.27
+          },
+          "delta": {
+            "x": 0,
+            "y": 508.71,
+            "w": 0,
+            "h": -0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/about-us/",
+      "urlB": "http://napt-next.localhost:8090/about-us/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 997.78
+          },
+          "b": {
+            "x": 9,
+            "y": 132.39,
+            "w": 750,
+            "h": 974.8
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.98
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 24,
+            "y": 185.89,
+            "w": 720,
+            "h": 350
+          },
+          "b": {
+            "x": 24,
+            "y": 162.39,
+            "w": 720,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 24,
+            "y": 535.89,
+            "w": 720,
+            "h": 587.78
+          },
+          "b": {
+            "x": 24,
+            "y": 512.39,
+            "w": 720,
+            "h": 564.8
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.98
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1153.67,
+            "w": 768,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1107.19,
+            "w": 768,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 9,
+            "y": 1563.67,
+            "w": 750,
+            "h": 760
+          },
+          "b": {
+            "x": 9,
+            "y": 1517.19,
+            "w": 750,
+            "h": 760
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 24,
+            "y": 1593.67,
+            "w": 720,
+            "h": 350
+          },
+          "b": {
+            "x": 24,
+            "y": 1547.19,
+            "w": 720,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 2323.67,
+            "w": 768,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 2277.19,
+            "w": 768,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2733.67,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2687.19,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "urlB": "http://napt-next.localhost:8090/es/nosotros/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 1019.2
+          },
+          "b": {
+            "x": 9,
+            "y": 132.39,
+            "w": 750,
+            "h": 996.22
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.98
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 24,
+            "y": 185.89,
+            "w": 720,
+            "h": 350
+          },
+          "b": {
+            "x": 24,
+            "y": 162.39,
+            "w": 720,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 24,
+            "y": 535.89,
+            "w": 720,
+            "h": 609.2
+          },
+          "b": {
+            "x": 24,
+            "y": 512.39,
+            "w": 720,
+            "h": 586.22
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.98
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1175.09,
+            "w": 768,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 1128.61,
+            "w": 768,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 9,
+            "y": 1585.09,
+            "w": 750,
+            "h": 760
+          },
+          "b": {
+            "x": 9,
+            "y": 1538.61,
+            "w": 750,
+            "h": 760
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 24,
+            "y": 1615.09,
+            "w": 720,
+            "h": 350
+          },
+          "b": {
+            "x": 24,
+            "y": 1568.61,
+            "w": 720,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 2345.09,
+            "w": 768,
+            "h": 410
+          },
+          "b": {
+            "x": 0,
+            "y": 2298.61,
+            "w": 768,
+            "h": 410
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2755.09,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2708.61,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.48,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/contact/",
+      "urlB": "http://napt-next.localhost:8090/contact/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 523.11
+          },
+          "b": {
+            "x": 9,
+            "y": 156.39,
+            "w": 750,
+            "h": 512.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 24,
+            "y": 155.89,
+            "w": 360,
+            "h": 191.69
+          },
+          "b": {
+            "x": 24,
+            "y": 156.39,
+            "w": 360,
+            "h": 512.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 321.06
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 384,
+            "y": 205.89,
+            "w": 360,
+            "h": 473.11
+          },
+          "b": {
+            "x": 384,
+            "y": 206.39,
+            "w": 360,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 399,
+            "y": 205.89,
+            "w": 330,
+            "h": 448.11
+          },
+          "b": {
+            "x": 399,
+            "y": 247.81,
+            "w": 330,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 399,
+            "y": 382.16,
+            "w": 330,
+            "h": 200
+          },
+          "b": {
+            "x": 399,
+            "y": 382.72,
+            "w": 330,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 399,
+            "y": 247.31,
+            "w": 330,
+            "h": 42.42
+          },
+          "b": {
+            "x": 399,
+            "y": 612.72,
+            "w": 112.63,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -217.37,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 679,
+            "w": 768,
+            "h": 921.59
+          },
+          "b": {
+            "x": 0,
+            "y": 669.14,
+            "w": 768,
+            "h": 921.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 65.41,
+            "y": 1056.11,
+            "w": 637.19,
+            "h": 167.36
+          },
+          "b": {
+            "x": 65.41,
+            "y": 1047.75,
+            "w": 637.19,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1600.59,
+            "w": 768,
+            "h": 224.77
+          },
+          "b": {
+            "x": 0,
+            "y": 1590.73,
+            "w": 768,
+            "h": 225
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0.23
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/es/contacto/",
+      "urlB": "http://napt-next.localhost:8090/es/contacto/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 523.11
+          },
+          "b": {
+            "x": 9,
+            "y": 156.39,
+            "w": 750,
+            "h": 512.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 24,
+            "y": 155.89,
+            "w": 360,
+            "h": 191.69
+          },
+          "b": {
+            "x": 24,
+            "y": 156.39,
+            "w": 360,
+            "h": 512.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 321.06
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 384,
+            "y": 205.89,
+            "w": 360,
+            "h": 473.11
+          },
+          "b": {
+            "x": 384,
+            "y": 206.39,
+            "w": 360,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 399,
+            "y": 205.89,
+            "w": 330,
+            "h": 448.11
+          },
+          "b": {
+            "x": 399,
+            "y": 247.81,
+            "w": 330,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 41.92,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 399,
+            "y": 382.16,
+            "w": 330,
+            "h": 200
+          },
+          "b": {
+            "x": 399,
+            "y": 382.72,
+            "w": 330,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.56,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 399,
+            "y": 247.31,
+            "w": 330,
+            "h": 42.42
+          },
+          "b": {
+            "x": 399,
+            "y": 612.72,
+            "w": 107.7,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 365.41,
+            "w": -222.3,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 679,
+            "w": 768,
+            "h": 921.59
+          },
+          "b": {
+            "x": 0,
+            "y": 669.14,
+            "w": 768,
+            "h": 921.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 65.41,
+            "y": 1056.11,
+            "w": 637.19,
+            "h": 167.36
+          },
+          "b": {
+            "x": 65.41,
+            "y": 1047.75,
+            "w": 637.19,
+            "h": 164.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -8.36,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1600.59,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 1590.73,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.86,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/videos/",
+      "urlB": "http://napt-next.localhost:8090/videos/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 2259.19
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 2259.19
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 409.59
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 409.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2502.41,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2493,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "urlB": "http://napt-next.localhost:8090/es/videos-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 2259.19
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 2259.19
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 409.59
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 409.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2502.41,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 2493,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.41,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "urlB": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 84,
+            "y": 130,
+            "w": 600,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 84,
+            "y": 80,
+            "w": -168,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 99,
+            "y": 130,
+            "w": 570,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 84,
+            "y": 59,
+            "w": -168,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 84,
+            "y": 182.89,
+            "w": 600,
+            "h": 40
+          },
+          "delta": {
+            "x": 84,
+            "y": 132.89,
+            "w": -168,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": 67,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "urlB": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 84,
+            "y": 130,
+            "w": 600,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 84,
+            "y": 80,
+            "w": -168,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 99,
+            "y": 130,
+            "w": 570,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 84,
+            "y": 59,
+            "w": -168,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 84,
+            "y": 182.89,
+            "w": 600,
+            "h": 40
+          },
+          "delta": {
+            "x": 84,
+            "y": 132.89,
+            "w": -168,
+            "h": -44.89
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 768,
+            "h": 628.2
+          },
+          "b": {
+            "x": 0,
+            "y": 222.89,
+            "w": 768,
+            "h": 627.94
+          },
+          "delta": {
+            "x": 0,
+            "y": 67,
+            "w": 0,
+            "h": -0.26
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/blog/",
+      "urlB": "http://napt-next.localhost:8090/blog/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 1003.88
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 1009.88
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 6
+          }
+        },
+        "card1": {
+          "a": {
+            "x": 24,
+            "y": 155.89,
+            "w": 720,
+            "h": 450.52
+          },
+          "b": {
+            "x": 24,
+            "y": 152.39,
+            "w": 720,
+            "h": 433.52
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": -17
+          }
+        },
+        "card2": {
+          "a": {
+            "x": 24,
+            "y": 636.41,
+            "w": 720,
+            "h": 493.36
+          },
+          "b": {
+            "x": 24,
+            "y": 615.91,
+            "w": 720,
+            "h": 476.36
+          },
+          "delta": {
+            "x": 0,
+            "y": -20.5,
+            "w": 0,
+            "h": -17
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1179.77,
+            "w": 768,
+            "h": 224.77
+          },
+          "b": {
+            "x": 0,
+            "y": 1162.27,
+            "w": 768,
+            "h": 225
+          },
+          "delta": {
+            "x": 0,
+            "y": -17.5,
+            "w": 0,
+            "h": 0.23
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "768",
+      "urlA": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "urlB": "http://napt-next.localhost:8090/es/blog-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 768,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 738,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 738,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 9,
+            "y": 155.89,
+            "w": 750,
+            "h": 109.84
+          },
+          "b": {
+            "x": 9,
+            "y": 152.39,
+            "w": 750,
+            "h": 1052.72
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 942.88
+          }
+        },
+        "card1": {
+          "a": null,
+          "b": {
+            "x": 24,
+            "y": 152.39,
+            "w": 720,
+            "h": 454.94
+          },
+          "delta": null
+        },
+        "card2": {
+          "a": null,
+          "b": {
+            "x": 24,
+            "y": 637.33,
+            "w": 720,
+            "h": 497.78
+          },
+          "delta": null
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 285.73,
+            "w": 768,
+            "h": 224.77
+          },
+          "b": {
+            "x": 0,
+            "y": 1205.11,
+            "w": 768,
+            "h": 225
+          },
+          "delta": {
+            "x": 0,
+            "y": 919.38,
+            "w": 0,
+            "h": 0.23
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/about-us/",
+      "urlB": "http://napt-next.localhost:8090/about-us/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 1297.69
+          },
+          "b": {
+            "x": 0,
+            "y": 132.39,
+            "w": 390,
+            "h": 1274.7
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.99
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 15,
+            "y": 185.89,
+            "w": 360,
+            "h": 350
+          },
+          "b": {
+            "x": 15,
+            "y": 162.39,
+            "w": 360,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 15,
+            "y": 535.89,
+            "w": 360,
+            "h": 887.69
+          },
+          "b": {
+            "x": 15,
+            "y": 512.39,
+            "w": 360,
+            "h": 864.7
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.99
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1453.58,
+            "w": 390,
+            "h": 508.56
+          },
+          "b": {
+            "x": 0,
+            "y": 1407.09,
+            "w": 390,
+            "h": 507.06
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.49,
+            "w": 0,
+            "h": -1.5
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 0,
+            "y": 1962.14,
+            "w": 390,
+            "h": 760
+          },
+          "b": {
+            "x": 0,
+            "y": 1914.16,
+            "w": 390,
+            "h": 760
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 15,
+            "y": 1992.14,
+            "w": 360,
+            "h": 350
+          },
+          "b": {
+            "x": 15,
+            "y": 1944.16,
+            "w": 360,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 2722.14,
+            "w": 390,
+            "h": 606.75
+          },
+          "b": {
+            "x": 0,
+            "y": 2674.16,
+            "w": 390,
+            "h": 582.25
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": -24.5
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 3328.89,
+            "w": 390,
+            "h": 743.72
+          },
+          "b": {
+            "x": 0,
+            "y": 3256.41,
+            "w": 390,
+            "h": 744.22
+          },
+          "delta": {
+            "x": 0,
+            "y": -72.48,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/es/nosotros/",
+      "urlB": "http://napt-next.localhost:8090/es/nosotros/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "content-top": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 1404.8
+          },
+          "b": {
+            "x": 0,
+            "y": 132.39,
+            "w": 390,
+            "h": 1381.81
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.99
+          }
+        },
+        "media-top": {
+          "a": {
+            "x": 15,
+            "y": 185.89,
+            "w": 360,
+            "h": 350
+          },
+          "b": {
+            "x": 15,
+            "y": 162.39,
+            "w": 360,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "text-top": {
+          "a": {
+            "x": 15,
+            "y": 535.89,
+            "w": 360,
+            "h": 994.8
+          },
+          "b": {
+            "x": 15,
+            "y": 512.39,
+            "w": 360,
+            "h": 971.81
+          },
+          "delta": {
+            "x": 0,
+            "y": -23.5,
+            "w": 0,
+            "h": -22.99
+          }
+        },
+        "image-top": {
+          "a": {
+            "x": 0,
+            "y": 1560.69,
+            "w": 390,
+            "h": 614.13
+          },
+          "b": {
+            "x": 0,
+            "y": 1514.2,
+            "w": 390,
+            "h": 612.63
+          },
+          "delta": {
+            "x": 0,
+            "y": -46.49,
+            "w": 0,
+            "h": -1.5
+          }
+        },
+        "content-bottom": {
+          "a": {
+            "x": 0,
+            "y": 2174.81,
+            "w": 390,
+            "h": 760
+          },
+          "b": {
+            "x": 0,
+            "y": 2126.83,
+            "w": 390,
+            "h": 760
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "media-bottom": {
+          "a": {
+            "x": 15,
+            "y": 2204.81,
+            "w": 360,
+            "h": 350
+          },
+          "b": {
+            "x": 15,
+            "y": 2156.83,
+            "w": 360,
+            "h": 350
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "image-bottom": {
+          "a": {
+            "x": 0,
+            "y": 2934.81,
+            "w": 390,
+            "h": 469.69
+          },
+          "b": {
+            "x": 0,
+            "y": 2886.83,
+            "w": 390,
+            "h": 491.88
+          },
+          "delta": {
+            "x": 0,
+            "y": -47.98,
+            "w": 0,
+            "h": 22.19
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 3404.5,
+            "w": 390,
+            "h": 765.14
+          },
+          "b": {
+            "x": 0,
+            "y": 3378.7,
+            "w": 390,
+            "h": 765.64
+          },
+          "delta": {
+            "x": 0,
+            "y": -25.8,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/contact/",
+      "urlB": "http://napt-next.localhost:8090/contact/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 714.8
+          },
+          "b": {
+            "x": 0,
+            "y": 156.39,
+            "w": 390,
+            "h": 714.94
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 0.14
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 15,
+            "y": 155.89,
+            "w": 360,
+            "h": 191.69
+          },
+          "b": {
+            "x": 15,
+            "y": 156.39,
+            "w": 360,
+            "h": 202.19
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 10.5
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 15,
+            "y": 397.58,
+            "w": 360,
+            "h": 473.11
+          },
+          "b": {
+            "x": 15,
+            "y": 408.58,
+            "w": 360,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 11,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 30,
+            "y": 397.58,
+            "w": 330,
+            "h": 448.11
+          },
+          "b": {
+            "x": 30,
+            "y": 450,
+            "w": 330,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 52.42,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 30,
+            "y": 573.84,
+            "w": 330,
+            "h": 200
+          },
+          "b": {
+            "x": 30,
+            "y": 584.91,
+            "w": 330,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 11.07,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 30,
+            "y": 439,
+            "w": 330,
+            "h": 42.42
+          },
+          "b": {
+            "x": 30,
+            "y": 814.91,
+            "w": 112.63,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 375.91,
+            "w": -217.37,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 870.69,
+            "w": 390,
+            "h": 759.59
+          },
+          "b": {
+            "x": 0,
+            "y": 871.33,
+            "w": 390,
+            "h": 759.59
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.64,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 46.5,
+            "y": 1123.91,
+            "w": 297,
+            "h": 253.14
+          },
+          "b": {
+            "x": 46.5,
+            "y": 1126.05,
+            "w": 297,
+            "h": 250.14
+          },
+          "delta": {
+            "x": 0,
+            "y": 2.14,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1630.28,
+            "w": 390,
+            "h": 311.69
+          },
+          "b": {
+            "x": 0,
+            "y": 1630.92,
+            "w": 390,
+            "h": 312.69
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.64,
+            "w": 0,
+            "h": 1
+          }
+        }
+      }
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/es/contacto/",
+      "urlB": "http://napt-next.localhost:8090/es/contacto/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "main": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 714.8
+          },
+          "b": {
+            "x": 0,
+            "y": 156.39,
+            "w": 390,
+            "h": 714.94
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 0.14
+          }
+        },
+        "panel": {
+          "a": {
+            "x": 15,
+            "y": 155.89,
+            "w": 360,
+            "h": 191.69
+          },
+          "b": {
+            "x": 15,
+            "y": 156.39,
+            "w": 360,
+            "h": 202.19
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.5,
+            "w": 0,
+            "h": 10.5
+          }
+        },
+        "form-col": {
+          "a": {
+            "x": 15,
+            "y": 397.58,
+            "w": 360,
+            "h": 473.11
+          },
+          "b": {
+            "x": 15,
+            "y": 408.58,
+            "w": 360,
+            "h": 462.75
+          },
+          "delta": {
+            "x": 0,
+            "y": 11,
+            "w": 0,
+            "h": -10.36
+          }
+        },
+        "form": {
+          "a": {
+            "x": 30,
+            "y": 397.58,
+            "w": 330,
+            "h": 448.11
+          },
+          "b": {
+            "x": 30,
+            "y": 450,
+            "w": 330,
+            "h": 431.33
+          },
+          "delta": {
+            "x": 0,
+            "y": 52.42,
+            "w": 0,
+            "h": -16.78
+          }
+        },
+        "textarea": {
+          "a": {
+            "x": 30,
+            "y": 573.84,
+            "w": 330,
+            "h": 200
+          },
+          "b": {
+            "x": 30,
+            "y": 584.91,
+            "w": 330,
+            "h": 205
+          },
+          "delta": {
+            "x": 0,
+            "y": 11.07,
+            "w": 0,
+            "h": 5
+          }
+        },
+        "button": {
+          "a": {
+            "x": 30,
+            "y": 439,
+            "w": 330,
+            "h": 42.42
+          },
+          "b": {
+            "x": 30,
+            "y": 814.91,
+            "w": 107.7,
+            "h": 41.42
+          },
+          "delta": {
+            "x": 0,
+            "y": 375.91,
+            "w": -222.3,
+            "h": -1
+          }
+        },
+        "band": {
+          "a": {
+            "x": 0,
+            "y": 870.69,
+            "w": 390,
+            "h": 759.59
+          },
+          "b": {
+            "x": 0,
+            "y": 871.33,
+            "w": 390,
+            "h": 759.59
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.64,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "band-inner": {
+          "a": {
+            "x": 46.5,
+            "y": 1102.47,
+            "w": 297,
+            "h": 296.03
+          },
+          "b": {
+            "x": 46.5,
+            "y": 1104.61,
+            "w": 297,
+            "h": 293.03
+          },
+          "delta": {
+            "x": 0,
+            "y": 2.14,
+            "w": 0,
+            "h": -3
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1630.28,
+            "w": 390,
+            "h": 765.14
+          },
+          "b": {
+            "x": 0,
+            "y": 1630.92,
+            "w": 390,
+            "h": 765.64
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.64,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/videos/",
+      "urlB": "http://napt-next.localhost:8090/videos/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 2025.56
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 2025.56
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 337.59
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 337.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2268.78,
+            "w": 390,
+            "h": 743.72
+          },
+          "b": {
+            "x": 0,
+            "y": 2259.38,
+            "w": 390,
+            "h": 744.22
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.4,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/es/videos-es/",
+      "urlB": "http://napt-next.localhost:8090/es/videos-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "grid": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 2025.56
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 2025.56
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "first-video": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 337.59
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 337.59
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 2268.78,
+            "w": 390,
+            "h": 765.14
+          },
+          "b": {
+            "x": 0,
+            "y": 2259.38,
+            "w": 390,
+            "h": 765.64
+          },
+          "delta": {
+            "x": 0,
+            "y": -9.4,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+      "urlB": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 127.78
+          },
+          "b": {
+            "x": 10,
+            "y": 130,
+            "w": 370,
+            "h": 85.78
+          },
+          "delta": {
+            "x": 10,
+            "y": 80,
+            "w": -20,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 85.78
+          },
+          "b": {
+            "x": 25,
+            "y": 130,
+            "w": 340,
+            "h": 85.78
+          },
+          "delta": {
+            "x": 10,
+            "y": 59,
+            "w": -20,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 127.78
+          },
+          "b": {
+            "x": 10,
+            "y": 225.78,
+            "w": 370,
+            "h": 40
+          },
+          "delta": {
+            "x": 10,
+            "y": 175.78,
+            "w": -20,
+            "h": -87.78
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 198.78,
+            "w": 390,
+            "h": 743.72
+          },
+          "b": {
+            "x": 0,
+            "y": 265.78,
+            "w": 390,
+            "h": 744.22
+          },
+          "delta": {
+            "x": 0,
+            "y": 67,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/es/terminos-y-condiciones/",
+      "urlB": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 127.78
+          },
+          "b": {
+            "x": 10,
+            "y": 130,
+            "w": 370,
+            "h": 85.78
+          },
+          "delta": {
+            "x": 10,
+            "y": 80,
+            "w": -20,
+            "h": -42
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 85.78
+          },
+          "b": {
+            "x": 25,
+            "y": 130,
+            "w": 340,
+            "h": 85.78
+          },
+          "delta": {
+            "x": 10,
+            "y": 59,
+            "w": -20,
+            "h": 0
+          }
+        },
+        "content": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 127.78
+          },
+          "b": {
+            "x": 10,
+            "y": 225.78,
+            "w": 370,
+            "h": 40
+          },
+          "delta": {
+            "x": 10,
+            "y": 175.78,
+            "w": -20,
+            "h": -87.78
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 198.78,
+            "w": 390,
+            "h": 765.14
+          },
+          "b": {
+            "x": 0,
+            "y": 265.78,
+            "w": 390,
+            "h": 765.64
+          },
+          "delta": {
+            "x": 0,
+            "y": 67,
+            "w": 0,
+            "h": 0.5
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/blog/",
+      "urlB": "http://napt-next.localhost:8090/blog/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 1189.02
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 1216.44
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 27.42
+          }
+        },
+        "card1": {
+          "a": {
+            "x": 15,
+            "y": 155.89,
+            "w": 360,
+            "h": 528.55
+          },
+          "b": {
+            "x": 15,
+            "y": 152.39,
+            "w": 360,
+            "h": 532.97
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 4.42
+          }
+        },
+        "card2": {
+          "a": {
+            "x": 15,
+            "y": 714.44,
+            "w": 360,
+            "h": 600.47
+          },
+          "b": {
+            "x": 15,
+            "y": 715.36,
+            "w": 360,
+            "h": 583.47
+          },
+          "delta": {
+            "x": 0,
+            "y": 0.92,
+            "w": 0,
+            "h": -17
+          }
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 1364.91,
+            "w": 390,
+            "h": 311.69
+          },
+          "b": {
+            "x": 0,
+            "y": 1368.83,
+            "w": 390,
+            "h": 312.69
+          },
+          "delta": {
+            "x": 0,
+            "y": 3.92,
+            "w": 0,
+            "h": 1
+          }
+        }
+      }
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "390",
+      "urlA": "http://napt-legacy.localhost:8080/es/blog-es/",
+      "urlB": "http://napt-next.localhost:8090/es/blog-es/",
+      "regions": {
+        "header": {
+          "a": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 84.89
+          },
+          "b": {
+            "x": 0,
+            "y": 50,
+            "w": 390,
+            "h": 82.39
+          },
+          "delta": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": -2.5
+          }
+        },
+        "h1": {
+          "a": {
+            "x": 15,
+            "y": 71,
+            "w": 360,
+            "h": 42.89
+          },
+          "b": {
+            "x": 15,
+            "y": 70,
+            "w": 360,
+            "h": 42.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -1,
+            "w": 0,
+            "h": 0
+          }
+        },
+        "list": {
+          "a": {
+            "x": 0,
+            "y": 155.89,
+            "w": 390,
+            "h": 124.42
+          },
+          "b": {
+            "x": 0,
+            "y": 152.39,
+            "w": 390,
+            "h": 1315.89
+          },
+          "delta": {
+            "x": 0,
+            "y": -3.5,
+            "w": 0,
+            "h": 1191.47
+          }
+        },
+        "card1": {
+          "a": null,
+          "b": {
+            "x": 15,
+            "y": 152.39,
+            "w": 360,
+            "h": 554.39
+          },
+          "delta": null
+        },
+        "card2": {
+          "a": null,
+          "b": {
+            "x": 15,
+            "y": 736.78,
+            "w": 360,
+            "h": 661.5
+          },
+          "delta": null
+        },
+        "footer": {
+          "a": {
+            "x": 0,
+            "y": 300.31,
+            "w": 390,
+            "h": 311.69
+          },
+          "b": {
+            "x": 0,
+            "y": 1468.28,
+            "w": 390,
+            "h": 312.69
+          },
+          "delta": {
+            "x": 0,
+            "y": 1167.97,
+            "w": 0,
+            "h": 1
+          }
+        }
+      }
+    }
+  ],
+  "console": [
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/about-us/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/es/nosotros/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/contact/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/es/contacto/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/videos/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/es/videos-es/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/blog/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "1440",
+      "url": "http://napt-next.localhost:8090/es/blog-es/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/about-us/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/es/nosotros/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/contact/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/es/contacto/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/videos/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/es/videos-es/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "error",
+          "text": "Permissions policy violation: compute-pressure is not allowed in this document."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/blog/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "1024",
+      "url": "http://napt-next.localhost:8090/es/blog-es/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/about-us/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/es/nosotros/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/contact/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/es/contacto/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/videos/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "error",
+          "text": "Permissions policy violation: compute-pressure is not allowed in this document."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/es/videos-es/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/blog/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "768",
+      "url": "http://napt-next.localhost:8090/es/blog-es/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "en",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/about-us/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "about",
+      "lang": "es",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/es/nosotros/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "en",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/contact/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "contact",
+      "lang": "es",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/es/contacto/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "en",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/videos/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "error",
+          "text": "Permissions policy violation: compute-pressure is not allowed in this document."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "videos",
+      "lang": "es",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/es/videos-es/",
+      "console": [
+        {
+          "type": "warning",
+          "text": "Unrecognized feature: 'web-share'."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        },
+        {
+          "type": "warning",
+          "text": "No available adapters."
+        }
+      ],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "en",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/terms-and-conditions/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "terms",
+      "lang": "es",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/es/terminos-y-condiciones/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "en",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/blog/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    },
+    {
+      "page": "blog",
+      "lang": "es",
+      "bp": "390",
+      "url": "http://napt-next.localhost:8090/es/blog-es/",
+      "console": [],
+      "pageErrors": [],
+      "failedReq": [],
+      "badResponses": []
+    }
+  ]
+}

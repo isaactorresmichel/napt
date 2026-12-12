@@ -159,7 +159,7 @@ prioridad, dependencias y evidencia (ver [`tasks/README.md`](tasks/README.md)).
 
 | ID | Tarea | Estado |
 |---|---|---|
-| [T-010](tasks/010-migracion-ola-2-corporativas.md) | Migración ola 2: corporativas | ⏳ pending |
+| [T-010](tasks/010-migracion-ola-2-corporativas.md) | Migración ola 2: corporativas | 🔄 in_progress |
 | [T-011](tasks/011-migracion-ola-3-tienda.md) | Migración ola 3: tienda 33 productos | ⏳ pending |
 | [T-019](tasks/019-validacion-paypal-sandbox.md) | Validación de pago con PayPal sandbox | ⏳ pending |
 

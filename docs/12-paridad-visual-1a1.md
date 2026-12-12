@@ -210,6 +210,22 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 |---|---|---|---|---|---|
 | `/` | 768 | ... | ... | Abierta/Corregida/Aceptada | Sí/No |
 
+### Ola 2 — corporativas (medición 2026-12-12)
+
+Diferencias fuera de ±2 px medidas en T-010 sobre B `460a0af`; detalle por fila
+en [`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/)
+y en [`15-ajustes-finales.md`](15-ajustes-finales.md#medición-t-010-2026-12-12).
+**Ninguna está aprobada**: quedan como `Abierta` hasta decisión del usuario.
+
+| Página | Breakpoint | Diferencia | Causa | Estado | Aprobado |
+|---|---|---|---|---|---|
+| About EN/ES | 1440/1024/768/390 | contentTop Δh −22.98 a −44.41; imageBottom Δh −24.50/+22.19; media-top estirado 607.64/693.33 vs 350 | Tipografía de widgets Open Sans vs Myriad (NF-2) y alto del panel de imagen | Abierta | No |
+| Contact EN/ES | 1440/1024/768/390 | header −2.5; banda −9.86; panel +292.48/+321.06/+10.5; formulario −10.36; botón +6.63/+6.7; textarea +5; redes +11 | Layout Elementor vs Bootstrap legacy | Abierta | No |
+| Blog / Videos EN/ES | 1440/1024/768/390 | header −2.5; contenido −3.5; separación tarjetas +20 (1440); tarjeta +4.42 (390); grid Videos 1024 Δw +54 | Layout y contenedores | Abierta | No |
+| Terms EN/ES | 1440/768/390 | header x +150/84/10, w −300/−168/−20; H1 +59 (768/390); padding-bottom 0 vs 9.5 | `page-header` con `max-width` y sin padding-bottom | Abierta | No |
+| Videos / Blog | todos | `<title>` idéntico EN/ES (también en A) | Contenido/SEO | Abierta | No |
+
+
 ---
 
 ## Riesgos
