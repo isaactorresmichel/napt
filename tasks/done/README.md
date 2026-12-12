@@ -13,6 +13,7 @@ reabren sin decisión del usuario.
 | [T-003](003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs y tasks | — | `README.md`, `AGENTS.md`, `.gitignore`, `.editorconfig`, `docs/` y `tasks/` creados |
 | [T-005](005-decisiones-plugins.md) | Decisiones de plugins para B | — | Tabla de decisiones en la tarea; reflejada en `docs/anexos/matriz-plugins.md` y `docs/adr/` |
 | [T-006](006-entorno-b.md) | Scaffolding Bedrock + Docker de B | — | `docker compose build`/`up` y `docker compose config` validados (instalación en T-007, lock en T-017) |
+| [T-004](004-entorno-a.md) | Entorno local A e importación del dump | 2026-12-11 | 93 tablas y baseline 92/92; snapshot `legacy-20261211-182524.sql` (4.6M, SHA-256 `f8d1e9c…3fc3`) fuera de Git |
 | [T-009](009-baseline-visual.md) | Baseline visual 1:1 de A | 2026-12-08 | 92 entradas, 92 capturadas, 0 fallos; `manifest.json.generatedAt` = `2026-12-08T19:45:50.358Z`; capturas fuera de Git |
 | [T-014](014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | — | Compose sin `.:/app`; volúmenes nombrados solo para BD/uploads |
 | [T-015](015-plugins-descargados.md) | Descargar y verificar plugins premium/free | — | 10 premium (GPL Club) + 10 free (WP.org); versiones en `docs/anexos/plugins-descargados.md` |

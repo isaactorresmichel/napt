@@ -354,6 +354,25 @@ datos de contacto visibles) y solo se versiona el manifiesto. Ver
 
 ---
 
+## Snapshot post-importación (2026-12-11)
+
+```bash
+./scripts/db-export.sh legacy
+```
+
+| Campo | Valor |
+|---|---|
+| Fecha | 2026-12-11, 18:25 (hora local) |
+| Ruta | `napt-legacy/db/dumps/legacy-20261211-182524.sql` |
+| Tamaño | 4 769 357 bytes (4.6M; 4660 KiB) |
+| SHA-256 | `f8d1e9c03254128f59c0abed2a0dc6b5aabe3969e1ac7ede2708aa8d73bf3fc3` |
+| Tablas | 93 (`CREATE TABLE`) |
+| Git | fuera de Git (`*.sql` en `.gitignore`) |
+
+El dump contiene PII y credenciales: no se versiona, no se commitea y no se comparte.
+
+---
+
 ## Problemas esperados
 
 | Problema | Causa | Solución |
@@ -383,12 +402,12 @@ datos de contacto visibles) y solo se versiona el manifiesto. Ver
 
 ## Criterios de aceptación
 
-- [ ] Build de PHP 7.2 y NGINX sin errores.
-- [ ] MariaDB healthy.
-- [ ] 93 tablas importadas.
-- [ ] Home EN/ES responde 200 (`/es/` hace `301` a `/es/inicio/`).
-- [ ] HTML sin avisos PHP; avisos visibles en `logs php-fpm`.
-- [ ] Admin accesible (`/app/wp-admin/` → `302` al login).
-- [ ] 29 adjuntos cargan.
-- [ ] Baseline visual capturado.
-- [ ] Snapshot post-importación con `scripts/db-export.sh legacy`.
+- [x] Build de PHP 7.2 y NGINX sin errores.
+- [x] MariaDB healthy.
+- [x] 93 tablas importadas.
+- [x] Home EN/ES responde 200 (`/es/` hace `301` a `/es/inicio/`).
+- [x] HTML sin avisos PHP; avisos visibles en `logs php-fpm`.
+- [x] Admin accesible (`/app/wp-admin/` → `302` al login).
+- [x] 29 adjuntos cargan.
+- [x] Baseline visual capturado.
+- [x] Snapshot post-importación con `scripts/db-export.sh legacy` (2026-12-11).

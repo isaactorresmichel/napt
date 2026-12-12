@@ -162,7 +162,7 @@ Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
 | [T-001](tasks/done/001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | ✅ |
 | [T-002](tasks/done/002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | ✅ |
 | [T-003](tasks/done/003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs, tasks | ✅ |
-| T-004 | Entorno local A + importación del dump | 🚧 (falta snapshot post-importación) |
+| [T-004](tasks/done/004-entorno-a.md) | Entorno local A + importación del dump | ✅ |
 | [T-005](tasks/done/005-decisiones-plugins.md) | Decisiones de plugins para B | ✅ |
 | [T-006](tasks/done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | ✅ |
 | T-007 | Instalación de WordPress + Elementor en B | 🚧 (LayerSlider, Mailpit, `wp theme list`) |

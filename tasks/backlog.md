@@ -5,7 +5,7 @@
 | [T-001](done/001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | Alta | ✅ done | — |
 | [T-002](done/002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | Alta | ✅ done | T-001 |
 | [T-003](done/003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs, tasks | Alta | ✅ done | T-001 |
-| T-004 | Entorno local A + importación del dump | Alta | 🚧 in_progress (build/up, 93 tablas, smoke y baseline 92/92 verificados; falta snapshot post-importación) | T-002 |
+| [T-004](done/004-entorno-a.md) | Entorno local A + importación del dump | Alta | ✅ done (2026-12-11; snapshot `legacy-20261211-182524.sql`) | T-002 |
 | [T-005](done/005-decisiones-plugins.md) | Decisiones de plugins para B | Alta | ✅ done | cliente |
 | [T-006](done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
 | T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | 🚧 in_progress (WP, tema, Elementor Pro, Polylang y WooCommerce verificados; faltan LayerSlider activo, formulario a Mailpit y `wp theme list`) | T-006 |
@@ -80,6 +80,5 @@ Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/READM
 
 ## Siguiente
 
-1. **T-004**: generar el snapshot post-importación con `scripts/db-export.sh legacy` (único criterio abierto).
-2. **T-007**: evidenciar LayerSlider activo, formulario a Mailpit y `wp theme list`.
-3. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
+1. **T-007**: evidenciar LayerSlider activo, formulario a Mailpit y `wp theme list`.
+2. **T-008 / T-010**: fase de ajustes de la Home y ola 2 de páginas corporativas.
