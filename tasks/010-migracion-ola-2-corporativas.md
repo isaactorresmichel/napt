@@ -7,9 +7,9 @@
 
 ## Contexto
 
-Ola 2 del plan de migración: páginas corporativas. El alcance lo declara
-[`tasks/backlog.md`](backlog.md) y la lista de páginas, `docs/06` §“Ola 2 —
-Corporativas” (About, Contact, Videos, Terms y Blog, EN/ES).
+Ola 2 del plan de migración: páginas corporativas. La lista de páginas y el
+alcance operativo están en `docs/06` §“Ola 2 — Corporativas” (About, Contact,
+Videos, Terms y Blog, EN/ES).
 
 ## Alcance
 
@@ -19,6 +19,15 @@ Corporativas” (About, Contact, Videos, Terms y Blog, EN/ES).
   arquitecto (2026-12-08).
 - Criterios de aceptación: **por definir** en esta tarea; no se detallan aquí
   para no inventar alcance.
+
+## Notas de alcance
+
+- **Pendientes de la fase final.** La Home y sus residuales no forman parte de
+  esta ola: quedan en la fase de ajustes de
+  [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md).
+- **Videos EN/ES** ya está construido (cerrado el 2026-12-09); el registro
+  técnico vive en `docs/06` §“Ola 2 — Corporativas”. Queda fuera de esta ola el
+  QA visual final de Videos.
 
 ## Criterios de aceptación
 

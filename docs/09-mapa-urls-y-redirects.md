@@ -75,7 +75,7 @@
 > lista ambas páginas por separado; **el mapeo final `/services/` ↔ `/shop/` no
 > se decide aquí**: queda pendiente para la Ola 3, cuando se definan la página
 > de tienda y las URLs canónicas en B. No crear redirects entre ambas hasta esa
-> decisión (ver [`tasks/backlog.md`](../tasks/backlog.md)).
+> decisión (ver [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md)).
 
 > **Singles de vídeo (B) — 404 intencional.** El CPT `videos` no tiene single
 > público en A, así que `/videos/<slug>/` y `/es/videos-es/<slug>/` responden

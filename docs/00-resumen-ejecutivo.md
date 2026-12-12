@@ -12,7 +12,7 @@
 |---|---|
 | Auditoría legacy | ✅ Completada |
 | Directorio A congelado | ✅ Completado |
-| Documentación y backlog | ✅ Actualizado con decisiones finales |
+| Documentación y tareas | ✅ Actualizado con decisiones finales |
 | Plugins premium/free | ✅ Descargados y verificados (20 ZIPs) |
 | Compose Docker A/B sin bind mounts | ✅ Creado y validado con `docker compose config`; pendiente build/up |
 | Entorno B / instalación WordPress | ⏳ Pendiente |

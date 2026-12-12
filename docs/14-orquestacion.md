@@ -191,20 +191,19 @@ El `subagent` devuelve un `sessionID`. Para continuar la misma conversación con
 - **A** levantado sin bind mounts: 93 tablas importadas y baseline visual
   aceptado (92/92, 2026-12-08) con el override local de force SSL.
 - **B** instalado: WordPress 7.1.5, tema hijo, Elementor Pro, Polylang EN/ES y
-  WooCommerce configurados; páginas base y Home piloto construidos. El piloto
-  del Home (T-008) se cerró el 2026-12-11; los residuales AJ-02/AJ-04/AJ-05
-  quedan pendientes de decisión en la fase de ajustes de
-  [`15-ajustes-finales.md`](15-ajustes-finales.md), con AJ-01/AJ-03 aceptadas
-  como desviación.
+  WooCommerce configurados; páginas base y Home piloto construidos. Los
+  residuales AJ-02/AJ-04/AJ-05 quedan pendientes de decisión en la fase de
+  ajustes de [`15-ajustes-finales.md`](15-ajustes-finales.md), con AJ-01/AJ-03
+  aceptadas como desviación.
 - **Arranque**: `./scripts/env-a-up.sh` y `./scripts/env-b-up.sh`, con skills
-  `napt-env-a` / `napt-env-b` disponibles (T-018).
-- **Abierto**: T-010 a T-012 (olas de migración y redirects). El despliegue queda
-  fuera de alcance (T-013 eliminada, 2026-12-11).
-- **Cerrado**: T-004 (snapshot post-importación `legacy-20261211-182524.sql`,
-  2026-12-11), T-007 (instalación de B verificada: plugins, temas, LayerSlider y
-  correo en Mailpit, 2026-12-11), T-008 (piloto Home, commit `4984bf3`,
-  2026-12-11) y T-017 (el `composer.lock` de B está versionado en el commit
-  `b965c05`; tarea cerrada en el backlog el 2026-12-11).
+  `napt-env-a` / `napt-env-b` disponibles.
+- **Despliegue**: fuera de alcance; el staging se documenta en
+  [`10-staging-y-despliegue.md`](10-staging-y-despliegue.md) como referencia
+  operativa, sin tarea asignada.
+
+El estado, la prioridad, las dependencias y la evidencia de cada tarea viven solo
+en su task file: abiertas en [`tasks/`](../tasks/README.md) y cerradas en
+[`tasks/done/`](../tasks/done/README.md). Este documento no replica el listado.
 
 ---
 

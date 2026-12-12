@@ -5,7 +5,7 @@ Workspace de migración del sitio **Nutrition & Personal Training** desde un Wor
 > **Estado (2026-12-11):** legacy congelado en A y A levantado en local (93 tablas,
 > baseline 92/92); B instalado con WordPress 7.1.5, Elementor Pro, Polylang EN/ES y
 > la Home piloto construida (residuales en fase de ajustes). Tareas abiertas en
-> [`tasks/backlog.md`](tasks/backlog.md).
+> [`tasks/`](tasks/README.md).
 >
 > **Restricción de desarrollo:** sin bind mounts del código. El código se hornea en imágenes Docker; solo la BD y los uploads usan volúmenes nombrados. Ver [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md).
 
@@ -154,28 +154,16 @@ ADR en [`docs/adr/`](docs/adr/).
 
 ## Tareas
 
-Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
-[`tasks/done/`](tasks/done/README.md).
+Solo se listan las tareas abiertas; cada task file es la fuente única de estado,
+prioridad, dependencias y evidencia (ver [`tasks/README.md`](tasks/README.md)).
 
 | ID | Tarea | Estado |
 |---|---|---|
-| [T-001](tasks/done/001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | ✅ |
-| [T-002](tasks/done/002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | ✅ |
-| [T-003](tasks/done/003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs, tasks | ✅ |
-| [T-004](tasks/done/004-entorno-a.md) | Entorno local A + importación del dump | ✅ |
-| [T-005](tasks/done/005-decisiones-plugins.md) | Decisiones de plugins para B | ✅ |
-| [T-006](tasks/done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | ✅ |
-| [T-007](tasks/done/007-instalacion-b.md) | Instalación de WordPress + Elementor en B | ✅ |
-| [T-008](tasks/done/008-pagina-piloto-elementor.md) | Página piloto Elementor EN/ES | ✅ (piloto; AJ-01/AJ-03 aceptadas, AJ-02/04/05 pendientes) |
-| [T-009](tasks/done/009-baseline-visual.md) | Baseline visual 1:1 | ✅ (92/92) |
-| T-010 | Migración ola 2: corporativas | ⏳ |
-| T-011 | Migración ola 3: tienda 33 productos | ⏳ |
-| T-012 | Redirects y SEO | ⏳ |
-| [T-014](tasks/done/014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | ✅ |
-| [T-015](tasks/done/015-plugins-descargados.md) | Descargar y verificar plugins premium/free | ✅ |
-| [T-016](tasks/done/016-documentacion-final.md) | Actualizar documentación con decisiones finales | ✅ |
-| [T-017](tasks/done/017-composer-lock.md) | Extraer `composer.lock` de B y versionarlo | ✅ |
-| [T-018](tasks/done/018-scripts-y-skills-entornos.md) | Scripts y skills de arranque de entornos A/B | ✅ |
+| [T-010](tasks/010-migracion-ola-2-corporativas.md) | Migración ola 2: corporativas | ⏳ pending |
+| [T-011](tasks/011-migracion-ola-3-tienda.md) | Migración ola 3: tienda 33 productos | ⏳ pending |
+| [T-012](tasks/012-redirects-y-seo.md) | Redirects y SEO | ⏳ pending |
+
+Las tareas cerradas están en [`tasks/done/`](tasks/done/README.md).
 
 ---
 

@@ -142,7 +142,7 @@ Notas de las filas:
   regiones y la referencia de artefactos. *El informe no está en el repositorio
   (vive en `/tmp/napt-qa-home-r4/report.md`); se referencia desde este documento
   y desde `docs/12`.*
-- **T-008 / [`tasks/backlog.md`](../tasks/backlog.md):** ✅ tarea cerrada el
+- **T-008:** ✅ tarea cerrada el
   2026-12-11 y archivada en
   [`tasks/done/008`](../tasks/done/008-pagina-piloto-elementor.md), con AJ-01/AJ-03
   aceptadas y AJ-02/04/05 pendientes de decisión.

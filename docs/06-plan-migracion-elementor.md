@@ -85,6 +85,16 @@ Extraer del legacy y fijar en el tema hijo + Elementor:
 | `/terms-and-conditions/` | `/es/terminos-y-condiciones/` |
 | `/blog/` | `/es/blog-es/` |
 
+**Videos EN/ES — cerrado (2026-12-09).** Páginas `/videos/` y `/es/videos-es/`
+(IDs 30/31 en B) con `template-videos.php`; CPT `videos` (`public=false`, sin
+rewrite) con 9 entradas y orden por fecha descendente. Listado: 6 en la página 1
+con patrón `1,2,3,1,3,2` y 3 en la página 2 con `1,2,3`, en EN y ES. Los iframes
+llenan el 100 % de la tarjeta en 1440/1024/768/390/360 (el `[embed]` de
+`wpautop` se corrige con CSS acotado). Los singles `/videos/<slug>/` y
+`/es/videos-es/<slug>/` son **404 intencional** por paridad con A (ver
+[`09-mapa-urls-y-redirects.md`](09-mapa-urls-y-redirects.md)). Sin regresión en
+Home, About ni Contact. Queda pendiente el QA visual final de Videos.
+
 ### Ola 3 — Tienda
 
 - 33 productos EN/ES con precios actuales.
