@@ -4,6 +4,7 @@
 - **Prioridad:** media
 - **Depende de:** T-007
 - **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
+- **Dependencia de cierre:** el mapeo `/services/` ↔ `/shop/` se aplica y verifica con el bucle de 56 URLs del AC 2 de [T-012](012-redirects-y-seo.md) antes de cerrar esta tarea.
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/03-base-de-datos.md`](../docs/03-base-de-datos.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
 
 ## Contexto

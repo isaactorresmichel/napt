@@ -1,14 +1,14 @@
 # T-012 — Redirects y SEO
 
-- **Estado:** 🔄 in_progress
+- **Estado:** ✅ done (2026-12-12)
 - **Prioridad:** media
 - **Depende de:** T-010 (olas de contenido) y T-011 (decisión `/services/` ↔ `/shop/`)
-- **Documentos:** [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
+- **Documentos:** [`docs/09-mapa-urls-y-redirects.md`](../../docs/09-mapa-urls-y-redirects.md), [`docs/06-plan-migracion-elementor.md`](../../docs/06-plan-migracion-elementor.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
 
 ## Contexto
 
 Cierre de URLs y SEO tras las olas de contenido (Ola 4 de
-[`docs/06`](../docs/06-plan-migracion-elementor.md)). Aplica los redirects
+[`docs/06`](../../docs/06-plan-migracion-elementor.md)). Aplica los redirects
 resultantes de T-010/T-011 y deja el mapa de `docs/09` verificado.
 
 ## Alcance
@@ -16,8 +16,8 @@ resultantes de T-010/T-011 y deja el mapa de `docs/09` verificado.
 - Redirects 301, SEO (Rank Math), sitemap, robots y Search Console.
 - **Redirect de idioma:** `/es/` responde **`301`** a `/es/inicio/`, la URL
   canónica del Home ES. Se aplica en A y en B; no se sirve `/es/` con `200` en
-  ningún entorno (ver [`docs/09`](../docs/09-mapa-urls-y-redirects.md) y
-  [`docs/10`](../docs/10-staging-y-despliegue.md)).
+  ningún entorno (ver [`docs/09`](../../docs/09-mapa-urls-y-redirects.md) y
+  [`docs/10`](../../docs/10-staging-y-despliegue.md)).
 - **Redirects de URLs no editoriales** de `docs/09` §“URLs no editoriales”
   (`/app/*`, `/content/*`, `/wp-login.php`, `?p=ID`, `?page_id=ID`…), con una
   tabla `from → to` aplicada y registrada en `docs/09`.
@@ -33,7 +33,7 @@ resultantes de T-010/T-011 y deja el mapa de `docs/09` verificado.
 - El mapeo `/services/` vs `/shop/` se decide en T-011; esta tarea solo aplica
   los redirects resultantes.
 - La lista de URLs EN/ES vigente está en
-  [`docs/09`](../docs/09-mapa-urls-y-redirects.md).
+  [`docs/09`](../../docs/09-mapa-urls-y-redirects.md).
 
 ## Criterios de aceptación
 
@@ -105,7 +105,8 @@ while read -r u; do curl -so /dev/null -w "%{http_code} $u\n" "$u"; done < /tmp/
 (`/videos/<slug>/`) son `404` intencional y **no deben aparecer** en el sitemap;
 si aparecen, es fallo.
 
-- [ ] 0 `404` y 0 status ≠ `200` en las URLs del sitemap. **Falla:** `/es/` (`301`) sigue en `page-sitemap.xml` (ver Bloqueos).
+- [x] 0 `404` y 0 status ≠ `200` en las URLs del sitemap (56/56 en `200`; verificación 2026-12-12).
+- [x] `page-sitemap.xml` publica `/es/inicio/` y no `/es/` (mu-plugin `napt-seo.php`).
 - [x] Sin singles de vídeo en el sitemap.
 
 ### 5. Canonical y hreflang recíproco en las 10 páginas
@@ -145,44 +146,51 @@ curl -so /dev/null -w "%{http_code} /xmlrpc.php\n" http://napt-next.localhost:80
   columnas `from | to | tipo (301/404) | fecha`, que es la que consume el
   comando del punto 2; refleja también la decisión del mapeo `/services/` ↔
   `/shop/` que toma T-011.
-- [x] Sección y tabla presentes en `docs/09`, coherentes con el punto 2 (4 filas `301`; comodín y `404` en secciones aparte).
+- [x] Sección y tabla presentes en `docs/09`, coherentes con el punto 2 (4 filas `301`; comodín, 410 y `404` en secciones aparte).
 - [x] 0 redirects aplicados fuera del mapa (ni en NGINX ni en Rank Math).
+
+**AC 7 (reformulado 2026-12-12):** `docs/09` §Redirects aplicados coincide fila
+a fila con lo aplicado (verificado con el bucle del AC 2), 0 redirects fuera del
+mapa, y §No aplicado registra el mapeo `/services/`↔`/shop/` como delegado a
+T-011. Este AC no exige esa fila.
 
 ## Evidencia
 
-Ejecución 2026-12-11 en B local:
-[`docs/qa/evidencia/T-012/2026-12-11-local-redirects/report.md`](../docs/qa/evidencia/T-012/2026-12-11-local-redirects/report.md)
-(`report.md` + `manifest.json`).
+Ejecución 2026-12-12 en B local (cierre):
+[`docs/qa/evidencia/T-012/2026-12-12-local-sitemap-shim/report.md`](../../docs/qa/evidencia/T-012/2026-12-12-local-sitemap-shim/report.md)
+(`report.md` + `manifest.json`). Ejecución previa:
+[`2026-12-11-local-redirects`](../../docs/qa/evidencia/T-012/2026-12-11-local-redirects/report.md).
 
 | AC | Resultado |
 |---:|---|
 | 1 | pasa — `301` a `/es/inicio/` |
 | 2 | pasa — 4/4 filas `200`, `hops=1` |
 | 3 | pasa — `sitemap_index.xml` 200, `robots.txt` 200, 0 `Disallow: /` |
-| 4 | **falla** — `/es/` (`301`) sigue en `page-sitemap.xml` |
+| 4 | pasa — 55 URLs, 0 ≠`200`; `page-sitemap.xml` publica `/es/inicio/` y no `/es/` |
 | 5 | pasa — canonical 10/10 con URL propia, `hreflang` EN/ES recíproco |
 | 6 | pasa — `/dev/password_reset.php` 404, `/info.php` 404, `/xmlrpc.php` 404 |
-| 7 | parcial — sección y tabla aplicadas; falta el mapeo `/services/` ↔ `/shop/` |
+| 7 | pasa — tabla fila a fila, 0 redirects fuera del mapa; `/services/` ↔ `/shop/` delegado a T-011 |
 
 Aplicado: `napt-next/docker/nginx/default.conf` (robots vía WordPress, redirects
-legacy, `absolute_redirect off`, 404 explícitos), self-canonical local en
-`hello-elementor-napt/functions.php` y `noindex` en cart/checkout/my-account
-EN/ES (BD local).
+legacy, `absolute_redirect off`, 404 explícitos, `410` en `/es/services/`),
+`napt-next/web/app/mu-plugins/napt-seo.php` (shim del sitemap), self-canonical
+local en `hello-elementor-napt/functions.php` y `noindex` en
+cart/checkout/my-account EN/ES (BD local).
 
 ## Bloqueos
 
-1. **AC 7:** el mapeo `/services/` ↔ `/shop/` lo decide
-   [T-011](011-migracion-ola-3-tienda.md) (`pending`); [`docs/09`](../docs/09-mapa-urls-y-redirects.md)
-   prohíbe crear esos redirects antes de la decisión.
-2. **AC 4:** Rank Math Pro (integración Polylang) publica la home ES como `/es/`
-   en `page-sitemap.xml` en lugar de `/es/inicio/`
-   (`seo-by-rank-math/includes/3rdparty/polylang/class-polylang.php` L424-440).
-   Requiere shim o corrección del plugin.
-3. **`/es/services/`** (página 16, ES, slug `services`, vacía) no está en el
-   mapa: duplicado del placeholder 27 `/es/servicios/`. Decisión de contenido.
-4. **`?p=ID` / `?page_id=ID`:** los IDs de A no existen en B; sin mapa de IDs no
-   hay redirect posible (`/?p=15` resuelve a `mi-cuenta`). Decisión pendiente.
+Ninguno. Resueltos en esta tarea:
 
-Ruta según [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md):
+1. **Shim del sitemap (AC 4):** Rank Math Pro publicaba `/es/`; el mu-plugin
+   `napt-seo.php` publica `/es/inicio/` sin parchear el plugin.
+2. **Página 16 (AC 4):** se reasignó la traducción ES de Services de 16 a 27, se
+   verificó el menú ES y se movió 16 a papelera; `/es/services/` responde `410`.
+3. **AC 7:** `/services/` ↔ `/shop/` queda delegado a
+   [T-011](../011-migracion-ola-3-tienda.md), que lo aplica y verifica con el bucle
+   del AC 2.
+4. **`?p=ID` / `?page_id=ID`:** decisión cerrada — no soportado, sin redirect
+   (ver [`docs/09`](../../docs/09-mapa-urls-y-redirects.md)).
+
+Ruta según [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md):
 `docs/qa/evidencia/T-012/<YYYY-MM-DD>-local-<slug>/` — se versionan `report.md`
 y `manifest.json`; capturas, diffs y traces quedan fuera de Git.

@@ -22,6 +22,7 @@ reabren sin decisión del usuario.
 | [T-016](016-documentacion-final.md) | Actualizar documentación con decisiones finales | — | `docs/`, `README.md` y `AGENTS.md` alineados con las decisiones cerradas |
 | [T-017](017-composer-lock.md) | Extraer y versionar `composer.lock` de B | 2026-12-11 | `composer.lock` versionado y build reproducible |
 | [T-018](018-scripts-y-skills-entornos.md) | Scripts y skills de arranque de entornos | — | `scripts/env-a-up.sh`, `scripts/env-b-up.sh`, `scripts/README.md`, skills `napt-env-a`/`napt-env-b` (commits `ac5d995`, `9d5d0bb`) |
+| [T-012](012-redirects-y-seo.md) | Redirects y SEO | 2026-12-12 | 7/7 AC; shim `/es/inicio/` en `page-sitemap.xml`, 55 URLs 0≠200, página 16 en papelera (`/es/services/` 410); smoke test exit 0; evidencia `docs/qa/evidencia/T-012/2026-12-12-local-sitemap-shim/` |
 
 Las fechas se toman de la evidencia registrada en cada tarea; `—` significa que el archivo
 no consigna fecha.

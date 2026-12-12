@@ -1,0 +1,137 @@
+{
+  "task": "T-012",
+  "title": "Redirects y SEO",
+  "date": "2026-12-12",
+  "environment": "local",
+  "base_url": "http://napt-next.localhost:8090",
+  "legacy_url": "http://napt-legacy.localhost:8080",
+  "verdict": "passed",
+  "summary": {
+    "criteria_total": 7,
+    "passed": 7,
+    "failed": 0,
+    "partial": 0,
+    "sitemap_urls": 55,
+    "sitemap_non_200": 0,
+    "sitemap_video_singles": 0,
+    "sitemap_has_home_es_canonical": true,
+    "sitemap_has_bare_home_es": false,
+    "redirect_rows": 4,
+    "redirect_rows_ok": 4,
+    "canonical_ok": 10,
+    "canonical_total": 10,
+    "smoke_test_exit": 0
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "/es/ -> 301 -> /es/inicio/",
+      "status": "passed",
+      "evidence": "HTTP/1.1 301 Moved Permanently; Location: http://napt-next.localhost:8090/es/inicio/"
+    },
+    {
+      "id": 2,
+      "name": "Cada fila de docs/09 responde 200 con hops=1",
+      "status": "passed",
+      "evidence": [
+        "/es/ -> 200 hops=1 final=/es/inicio/",
+        "/sitemap.xml -> 200 hops=1 final=/sitemap_index.xml",
+        "/wp-login.php -> 200 hops=1 final=/wp/wp-login.php",
+        "/app/wp-login.php -> 200 hops=1 final=/wp/wp-login.php"
+      ],
+      "failures": 0
+    },
+    {
+      "id": 3,
+      "name": "sitemap_index.xml y robots.txt en 200 sin Disallow: /",
+      "status": "passed",
+      "evidence": {
+        "sitemap_index": 200,
+        "robots_txt": 200,
+        "disallow_root_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "name": "URLs del sitemap en 200, sin singles de video, home ES canonica",
+      "status": "passed",
+      "evidence": {
+        "urls": 55,
+        "non_200": 0,
+        "video_singles": 0,
+        "page_sitemap_home_es": "/es/inicio/",
+        "page_sitemap_bare_home_es": 0,
+        "previous_offenders_fixed": [
+          "301 http://napt-next.localhost:8090/es/",
+          "http://napt-next.localhost:8090/es/services/"
+        ]
+      },
+      "cause": "mu-plugin napt-seo.php (rank_math/sitemap/xml_post_url, prioridad 20) + purga de transients sitemap y WP Rocket"
+    },
+    {
+      "id": 5,
+      "name": "Canonical unico y hreflang EN/ES reciproco en las 10 paginas",
+      "status": "passed",
+      "evidence": {
+        "canonical": "10/10 con rel=canonical propio",
+        "hreflang": "en, en-CA, es, es-MX en las 10"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Scripts heredados inaccesibles",
+      "status": "passed",
+      "evidence": {
+        "/dev/password_reset.php": 404,
+        "/info.php": 404,
+        "/xmlrpc.php": 404
+      }
+    },
+    {
+      "id": 7,
+      "name": "docs/09 coincide fila a fila, 0 redirects fuera del mapa, /services/ <-> /shop/ delegado a T-011",
+      "status": "passed",
+      "evidence": {
+        "table_rows": 4,
+        "rows_ok": 4,
+        "redirects_outside_map": 0,
+        "wildcards_documented": ["/content/*", "/app/wp-admin/*"],
+        "blocked_410": ["/es/services/"],
+        "delegated": "/services/ <-> /shop/ -> T-011"
+      }
+    }
+  ],
+  "page_16": {
+    "id": 16,
+    "status": "trash",
+    "post_name": "services__trashed",
+    "translation_before": "pll_get_post(26,'es') = 16",
+    "translation_after": "pll_get_post(26,'es') = 27",
+    "menu_es_item_db_id": 42,
+    "menu_es_points_to": 27,
+    "es_services_status": 410,
+    "es_servicios_status": 200
+  },
+  "changes": [
+    "napt-next/web/app/mu-plugins/napt-seo.php",
+    "napt-next/docker/nginx/default.conf",
+    "docs/09-mapa-urls-y-redirects.md",
+    "tasks/012-redirects-y-seo.md",
+    "tasks/011-migracion-ola-3-tienda.md"
+  ],
+  "db_changes_local": [
+    "page 16 -> trash",
+    "traducciones: 26<->27; 16 aislada"
+  ],
+  "blockers": [],
+  "out_of_scope": [
+    "Search Console",
+    "analitica",
+    "despliegue",
+    "T-010/T-011/T-019"
+  ],
+  "artifacts": {
+    "versioned": ["report.md", "manifest.json"],
+    "not_versioned": []
+  }
+}

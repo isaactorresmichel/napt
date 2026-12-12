@@ -1,6 +1,6 @@
 # T-012 — Redirects y SEO: evidencia local
 
-- **Tarea:** [`tasks/012-redirects-y-seo.md`](../../../../../tasks/012-redirects-y-seo.md)
+- **Tarea:** [`tasks/012-redirects-y-seo.md`](../../../../../tasks/done/012-redirects-y-seo.md)
 - **Entorno:** B local (`http://napt-next.localhost:8090`), imágenes rebuild el 2026-12-11
 - **A:** solo lectura (`http://napt-legacy.localhost:8080`), sin cambios
 - **Veredicto:** **bloqueado** — 5/7 criterios pasan; AC 4 y AC 7 no se cumplen

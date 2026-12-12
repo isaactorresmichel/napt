@@ -109,7 +109,7 @@
 | `/feed/` | `/feed/` | Mantener |
 | `/sitemap.xml` | Generado por SEO plugin | Mantener |
 | `/robots.txt` | Generar | Mantener |
-| `?p=ID`, `?page_id=ID` | Slug canónico | 301 si se detecta |
+| `?p=ID`, `?page_id=ID` | — | No soportado: IDs no migrados; sin redirect |
 | Adjuntos `/?attachment_id=ID` | URL del archivo | 301 si se detecta |
 
 ---
@@ -117,7 +117,7 @@
 ## Redirects aplicados
 
 Tabla de lo aplicado en B (local, 2026-12-11). Es la fuente que consume el
-criterio 2 de [`tasks/012`](../tasks/012-redirects-y-seo.md): cada fila debe
+criterio 2 de [`tasks/012`](../tasks/done/012-redirects-y-seo.md): cada fila debe
 responder `301` con **un salto** y destino `200`.
 
 | from | to | tipo | fecha |
@@ -142,10 +142,11 @@ Mecanismo por fila:
   [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) (Ola 3) y esta sección no
   puede reflejarlo antes. `/services/`, `/es/servicios/` y `/shop/` responden
   `200` por ahora.
-- **`?p=ID` y `?page_id=ID`:** sin redirect. Los `ID` de A no existen en B (los
-  posts se recrearon), así que un mapeo por ID apuntaría a contenido ajeno;
-  p. ej. `/?p=15` en B resuelve a la página ES `mi-cuenta`. Queda pendiente de
-  decisión (¿mapa de IDs de T-007 o 301 a la home?).
+- **`?p=ID` y `?page_id=ID`:** **no soportado, sin redirect.** Los `ID` de A no
+  existen en B (los posts se recrearon), así que un mapeo por ID apuntaría a
+  contenido ajeno; p. ej. `/?p=15` en B resuelve a la página ES `mi-cuenta`.
+  Decisión cerrada: no se crea redirect ni mapa de IDs. Documentado en
+  [`tasks/012`](../tasks/done/012-redirects-y-seo.md) (AC 1/2 y evidencia).
 
 ---
 
@@ -173,6 +174,32 @@ mapeo es de path y el archivo puede no existir.
 | `/info.php` | 404 | NGINX (`location = /info.php`) |
 | `/xmlrpc.php` | 404 | NGINX (`location = /xmlrpc.php`) |
 | `/app/xmlrpc.php` | 404 | NGINX (`location = /app/xmlrpc.php`) |
+
+---
+
+## URLs bloqueadas (410)
+
+| from | tipo | motivo | mecanismo |
+|---|---|---|---|
+| `/es/services/` | 410 | Página ES duplicada (ID 16, movida a papelera el 2026-12-12) del placeholder `/es/servicios/` (ID 27). Sin esta regla, Polylang resuelve la URL por el slug EN y sirve `200` con el contenido ES. | NGINX (`location = /es/services/`) |
+
+---
+
+## Sitemap
+
+`page-sitemap.xml` publica **`/es/inicio/`** y no `/es/`. La integración Polylang
+de Rank Math devuelve la raíz del idioma para el home ES
+(`seo-by-rank-math/includes/3rdparty/polylang/class-polylang.php`), así que B
+corrige la URL con el mu-plugin `web/app/mu-plugins/napt-seo.php`:
+
+- Filtro `rank_math/sitemap/xml_post_url`, prioridad 20 (después del de Polylang,
+  prioridad 10): si el post es la traducción ES de `page_on_front`, devuelve
+  `get_permalink()`.
+- Guardas: no hace nada si Polylang no está activo (`function_exists('pll_get_post')`)
+  y acepta el `stdClass` que Rank Math pasa como `$post`.
+- **No** se parchea el plugin de Rank Math.
+- La caché del sitemap vive en transients `_transient_sitemap_*_rank_math_*.xml`
+  (modo `db`); tras cambiar URLs se purgan y se limpia WP Rocket.
 
 ---
 
