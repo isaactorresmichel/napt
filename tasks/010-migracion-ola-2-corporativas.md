@@ -93,13 +93,22 @@ for u in /blog/ /es/blog-es/; do printf '%s ' "$u"; curl -s "http://napt-next.lo
 → `2` y `2`. El selector es la tarjeta del tema hijo (`.napt-blog__card`, la que
 usa `/blog/`); un simple `grep -c '<article'` contaría también otros bloques.
 
-**Estado verificado el 2026-12-11 (referencia, no AC):** `/blog/` = 2 tarjetas;
-`/es/blog-es/` = **0** — no hay posts ES publicados (solo existen los EN 88 y
-89) y la página ES no renderiza tarjetas. Cerrar este AC implica publicar los 2
-posts ES y servirlos con la plantilla del tema; **qué par de posts ES** (posts
-propios o traducciones de 88/89) es decisión de contenido, no de esta tarea.
+**Estado verificado el 2026-12-11 (referencia, no AC):** `/blog/` = 2 tarjetas
+(posts EN 88 y 89); `/es/blog-es/` = **0**. El par ES son **traducciones
+Polylang** de 88/89, no posts independientes: este AC exige que las 2 tarjetas
+ES sean las traducciones y que cada pareja se enlace de forma recíproca.
+
+```bash
+cd napt-next && docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval 'foreach ([88,89] as $en) { $es = pll_get_post($en, "es"); echo $en." -> ".($es ? $es." ".get_permalink($es)." lang=".pll_get_post_language($es) : "sin traduccion")."\n"; }'
+```
+
+→ dos líneas `88 -> <ID> http://…/es/… lang=es` y `89 -> <ID> … lang=es`; el
+`get_permalink()` de cada traducción debe aparecer como `href` de una tarjeta en
+`/es/blog-es/` (mismos títulos que la pareja EN, traducidos).
 
 - [ ] 2 tarjetas en `/blog/` y 2 en `/es/blog-es/`.
+- [ ] Las 2 tarjetas ES son `pll_get_post(88,'es')` y `pll_get_post(89,'es')`, publicadas.
+- [ ] Cada post ES enlaza su pareja EN y viceversa (enlace recíproco Polylang).
 
 ### 4. Contact EN/ES llega a Mailpit
 

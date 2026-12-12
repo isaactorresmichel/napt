@@ -3,6 +3,7 @@
 - **Estado:** ⏳ pending
 - **Prioridad:** media
 - **Depende de:** T-007
+- **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/03-base-de-datos.md`](../docs/03-base-de-datos.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
 
 ## Contexto
@@ -18,8 +19,9 @@ más Services EN/ES diferido desde la Ola 2 (ver notas de alcance).
 - **Services EN/ES** (`/services/`, `/es/servicios/`) con la plantilla de archivo
   Woo, no con contenido estático; criterios en las notas de alcance de abajo.
 - Shop, cart, checkout y my-account EN/ES con las plantillas del tema hijo.
-- **Sin migración de pedidos**: el historial de A queda archivado; en B solo se
-  registra un pedido de prueba en sandbox.
+- **Sin migración de pedidos**: el historial de A queda archivado. El pedido de
+  prueba con PayPal sandbox se valida en
+  [T-019](019-validacion-paypal-sandbox.md), fuera de esta tarea.
 
 ## Notas de alcance
 
@@ -132,24 +134,7 @@ curl -s http://napt-next.localhost:8090/services/ | grep -c 'elementor-widget-' 
 - [ ] 0 contenido estático embebido.
 - [ ] Mapeo `/services/` ↔ `/shop/` documentado en `docs/09`.
 
-### 7. Checkout de prueba en sandbox
-
-```bash
-cd napt-next && make wp ARGS="wc shop_order list --format=count"                       # 1
-cd napt-next && make wp ARGS="option get woocommerce-ppcp-settings --format=json" | jq '.sandbox_on'   # true / 1
-```
-
-- **1 pedido** creado de punta a punta con **PayPal Payments en sandbox**
-  (cuenta sandbox, transacción visible en el panel de PayPal sandbox).
-- **0 pedidos live**: `wc shop_order list --format=count` = 1 y su método de pago
-  es el gateway en sandbox; no hay cargos reales.
-- Requiere credenciales de **PayPal sandbox**; si no están disponibles, la tarea
-  queda `blocked` en este punto (no se simula un pedido sin pasarela).
-
-- [ ] 1 pedido sandbox registrado.
-- [ ] 0 pedidos live.
-
-### 8. QA visual de las 5 plantillas
+### 7. QA visual de las 5 plantillas
 
 ```bash
 cd napt-workspace && node scripts/visual-baseline.mjs http://napt-next.localhost:8090 docs/visual-baseline-b
