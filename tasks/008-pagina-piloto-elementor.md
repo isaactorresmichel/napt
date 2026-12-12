@@ -1,6 +1,6 @@
 # T-008 — Página piloto Elementor EN/ES
 
-- **Estado:** 🟡 listo para QA local (piloto Home EN/ES)
+- **Estado:** 🟡 in_progress — verificado 2026-12-11; cierre bloqueado por copy/AJ-01/AJ-03
 - **Prioridad:** alta
 - **Depende de:** T-007 (instalación de B)
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md)
@@ -38,15 +38,15 @@ Antes de migrar todo el sitio, reconstruir la Home EN/ES como piloto para valida
 
 ## Criterios de aceptación
 
-- [ ] Home EN y ES publicadas en local.
-- [ ] Copy aprobado.
-- [ ] Imágenes optimizadas con alt.
-- [ ] Header/footer funcionando.
-- [ ] Carrusel ES con los dos slides y orden estable “Entrenamiento personal” →
-      “Coaching de running” verificado en los 4 breakpoints.
-- [ ] Switcher EN/ES.
-- [ ] Sin errores de PHP/JS.
-- [ ] Feedback de la clienta documentado.
+- [x] Home EN y ES publicadas en local (200; 2026-12-11).
+- [ ] Copy aprobado (sin registro de aprobación del copy).
+- [ ] Imágenes optimizadas con alt (0 sin `alt`; “optimizadas” sin verificar).
+- [x] Header/footer funcionando (`#main-header`/`#main-footer`, menús, 0 errores).
+- [x] Carrusel ES con los dos slides y orden estable “Entrenamiento personal” →
+      “Coaching de running” verificado en 1440/1024/768/390 (2026-12-11).
+- [x] Switcher EN/ES (`current-lang`, hreflang; AJ-10 aprobado).
+- [x] Sin errores de PHP/JS (logs limpios; 0 `console`/`pageerror`/request fallido).
+- [ ] Feedback de la clienta documentado (solo aprobación del hero, 2026-12-11).
 
 ## Evidencia
 
@@ -131,6 +131,48 @@ Fecha: 2026-12-08. Entorno B: `http://napt-next.localhost:8090` (sin cambios de 
 - Ajustes acotados al Home: cola EN de 12 px (equivalente al `<p>` vacío de A)
   y ancho ES 54% en 769–1199; footer con `padding-bottom:72px` en ≤767.
 - Verificación: overflow 0, 0 errores de consola/red, links y previews 200.
+
+### Verificación de cierre — 2026-12-11
+
+Entorno: B `http://napt-next.localhost:8090`, compose up (sin rebuild). Workspace
+`main` en `1e1b131`.
+
+| Verificación | Resultado |
+|---|---|
+| `./scripts/smoke-test.sh http://napt-next.localhost:8090` | ✅ `Smoke test OK` (Home EN 200/98338 B; ES 200/98811 B; alias 301) |
+| `/` · `/es/inicio/` · `/es/` · `/home/` | 200 · 200 · 301→`/es/inicio/` · 301→`/` |
+| Logs `nginx` y `php-fpm` (`--tail=100`) | 0 errores; 0 `Fatal/Warning/Notice/Deprecated` PHP |
+| PHP en HTML servido | 0 avisos PHP |
+| Playwright 1440/1024/768/390 × EN/ES | overflow 0; 0 `console` error; 0 `pageerror`; 0 fallos de red |
+| Secciones clave | `.napt-hero`, `.napt-block-1..4`, `.napt-gallery`, `.napt-services-cta`: 7/7 en las 8 combinaciones; `#main-header`/`#main-footer` presentes |
+| Carrusel | ES `Entrenamiento personal` → `Coaching de running`, activo “Entrenamiento personal” en los 4 anchos; EN `Personal Training` → `RUNNING COACHING` |
+| i18n | `hreflang` en/es, `html lang` `en-CA`/`es-MX`, canonical local por idioma |
+| Imágenes | 14 por Home, 0 sin `alt`; 2 `alt=""` = banderas decorativas del switcher (data-URI) |
+| Hero | 100vh (900 px en 1440×900); **aprobado por el usuario (AJ-06) el 2026-12-11** |
+| `/favicon.ico` | 404 (AJ-07, excepción conocida del gate) |
+
+### Residuales de Home — clasificación 2026-12-11
+
+| ID | Estado | Criterio aplicado |
+|---|---|---|
+| AJ-01 | ⏳ pendiente | Medido hoy: `.napt-gallery-part-1` 100 % a 768/390 (referencia A 33.33 % a 768). No resuelto ni aprobado como desviación. |
+| AJ-02 | ⏳ pendiente | Sin comparación A/B vigente en este hilo. |
+| AJ-03 | ⏳ pendiente | Medido hoy: `.napt-services-cta .elementor-button` `line-height` **15.6 px** (A 18.57 px). |
+| AJ-04 | ⏳ pendiente | Sin comparación A/B; no se detectó recorte ni texto oculto. |
+| AJ-05 | ⏳ pendiente | Sin medición A/B (390/360 ES). |
+| AJ-06 | ✅ aprobado | Aprobación explícita del usuario el 2026-12-11. |
+| AJ-07 | ⏸ diferido (no bloqueante) | 404 confirmado hoy; excepción única del gate de consola. |
+| AJ-08 | ⏳ pendiente de decisión | `x.com` 404; no bloquea lo visual, requiere decisión de la clienta. |
+| AJ-09 | ⏸ diferido | Schema SEO sin verificación en este hilo. |
+| AJ-11…AJ-65 | fuera de alcance | Otras páginas; no afectan al Home. |
+
+### Bloqueo de cierre (2026-12-11)
+
+- Criterio **“Copy aprobado”** sin registro de aprobación del usuario.
+- **AJ-01** y **AJ-03** con delta medible hoy, sin corregir ni aprobar como desviación.
+- **AJ-02/AJ-04/AJ-05** sin medición vigente (no se reabre QA R4 sin decisión).
+- Sin sign-off de la clienta de la Home como página.
+- Consecuencia: la tarea **permanece `in_progress`**; no se mueve a `tasks/done/`.
 
 ### Pendiente
 

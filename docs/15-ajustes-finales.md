@@ -35,9 +35,10 @@ cerrada la revisión visual de esta fase.
   redefinido: cero `pageerror`, cero errores JS y cero fallos de recursos de
   página, **excepto** el `favicon.ico` 404 conocido y diferido. **Ningún otro
   404 queda excluido.**
-- **Siguen diferidos:** AJ-01…AJ-06, AJ-08 y AJ-09.
-- **El Home NO queda listo para producción:** los residuales visuales y la
-  aprobación final del hero siguen en la fase de ajustes.
+- **Siguen diferidos:** AJ-01…AJ-05, AJ-08 y AJ-09. **AJ-06 aprobado por el
+  usuario el 2026-12-11.**
+- **El Home NO queda listo para producción:** AJ-01…AJ-05 y la aprobación del
+  copy siguen en la fase de ajustes (el hero, AJ-06, fue aprobado el 2026-12-11).
 
 ### Evidencia de origen
 
@@ -78,14 +79,15 @@ completo y legible, assets correctos, sin overflow ni errores.
 | AJ-03 | CTA | EN/ES | Todos | `line-height` A **18.57 px** (`1.428571429` con 13 px) vs B **15.6 px**. Selector objetivo `.napt-services-cta .elementor-button`. | `regions.csv` (CTA), capturas CTA | Ajuste final | `line-height` del botón CTA igual a A (18.57 px) | Developer | Fase final | ⏳ diferido |
 | AJ-04 | Wrapping | EN 1024/768/390; ES 1440/768/360 | Ver idioma | Saltos de línea distintos a A. | Capturas por idioma/viewport | Ajuste final, **salvo que recorte u oculte texto** (entonces bloqueante) | Wrapping completo y legible; sin recorte ni texto oculto | Developer | Fase final | ⏳ diferido |
 | AJ-05 | Blocks 2–4 ES | ES | 390 / 360 | Desde el borde inferior del hero: Δ **−3.5**, **−5.5** y **−5.5 px**. | `regions.csv` (blocks 2–4 ES) | Ajuste final, no bloqueante | Deriva ≤ ±2 CSS px desde el borde inferior del hero | Developer | Fase final | ⏳ diferido |
-| AJ-06 | Hero | EN/ES | 1440 / 390 | “Now Accepting clients!”: A **58.5** vs B **54 px** (1440); A **19.0125** vs B **17.55 px** (390). | `regions.csv` (hero), capturas hero | **Requiere aprobación del usuario antes del sign-off final** | Tamaño justificado y aprobado por el usuario, o corregido a A | Developer + usuario | Fase final | ⏳ pendiente de aprobación |
+| AJ-06 | Hero | EN/ES | 1440 / 390 | “Now Accepting clients!”: A **58.5** vs B **54 px** (1440); A **19.0125** vs B **17.55 px** (390). | `regions.csv` (hero), capturas hero | **Requiere aprobación del usuario antes del sign-off final** | Tamaño justificado y aprobado por el usuario, o corregido a A | Developer + usuario | Fase final | ✅ aprobado por el usuario (2026-12-11) |
 
 Notas de las filas:
 
 - **AJ-02** no autoriza a cambiar `line-height: 2.1` en párrafos de bloques: ese
   valor ya coincide con A y debe conservarse.
 - **AJ-04** escala a bloqueante solo si el wrapping recorta u oculta texto.
-- **AJ-06** no se cierra por medición: exige decisión explícita del usuario.
+- **AJ-06** no se cierra por medición: **aprobado por el usuario el 2026-12-11**
+  con el tamaño actual de B (desviación tipográfica aceptada, no corregida).
 
 ---
 
@@ -138,10 +140,13 @@ Notas de las filas:
 - **Revisión del Home de esta fase: cerrada** por decisión del usuario y
   dictamen del arquitecto (2026-12-08). No se reabre QA R4.
 - **AJ-10: verificado y aprobado** (switcher accesible, B `1c7e81e`).
-- **Diferidos a la fase de ajustes:** AJ-01…AJ-06 (visual) y AJ-07, AJ-08,
+- **AJ-06: aprobado por el usuario** el 2026-12-11 (hero, desviación tipográfica
+  aceptada).
+- **Diferidos a la fase de ajustes:** AJ-01…AJ-05 (visual) y AJ-07, AJ-08,
   AJ-09 (funcional/verificación).
-- **Home: NO listo para publicación ni aprobado.** Los residuales visuales y la
-  aprobación final del hero (AJ-06) siguen abiertos.
+- **Home: NO listo para publicación ni aprobado.** AJ-01…AJ-05 siguen abiertos
+  y falta el sign-off de la clienta (verificación técnica del 2026-12-11 en
+  [`tasks/008`](../tasks/008-pagina-piloto-elementor.md)).
 
 ---
 
