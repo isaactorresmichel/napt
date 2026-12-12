@@ -90,7 +90,7 @@ Actualizar `docs/anexos/plugins-descargados.md` con versiones/hashes.
 
 Los cambios en `scripts/` y `.opencode/skills/` **no** son versiones de plugins y
 no entran en la tabla anterior; se registran en la tarea del backlog que los
-introduce. Último registro: [`tasks/018`](../tasks/018-scripts-y-skills-entornos.md)
+introduce. Último registro: [`tasks/018`](../tasks/done/018-scripts-y-skills-entornos.md)
 — `env-a-up.sh`, `env-b-up.sh`, `scripts/README.md` y skills `napt-env-a` /
 `napt-env-b` (commits `ac5d995` y `9d5d0bb`).
 

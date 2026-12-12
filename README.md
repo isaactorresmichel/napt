@@ -154,28 +154,29 @@ ADR en [`docs/adr/`](docs/adr/).
 
 ## Tareas
 
-Ver [`tasks/backlog.md`](tasks/backlog.md).
+Ver [`tasks/backlog.md`](tasks/backlog.md). Las tareas cerradas viven en
+[`tasks/done/`](tasks/done/README.md).
 
 | ID | Tarea | Estado |
 |---|---|---|
-| T-001 | Crear workspace y mover legacy a A | ✅ |
-| T-002 | Congelar A, ordenar dump y documentar | ✅ |
-| T-003 | Scaffolding: README, AGENTS, docs, tasks | ✅ |
+| [T-001](tasks/done/001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | ✅ |
+| [T-002](tasks/done/002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | ✅ |
+| [T-003](tasks/done/003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs, tasks | ✅ |
 | T-004 | Entorno local A + importación del dump | 🚧 (falta snapshot post-importación) |
-| T-005 | Decisiones de plugins para B | ✅ |
-| T-006 | Scaffolding Bedrock + Docker de B | ✅ |
+| [T-005](tasks/done/005-decisiones-plugins.md) | Decisiones de plugins para B | ✅ |
+| [T-006](tasks/done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | ✅ |
 | T-007 | Instalación de WordPress + Elementor en B | 🚧 (LayerSlider, Mailpit, `wp theme list`) |
 | T-008 | Página piloto Elementor EN/ES | 🚧 (revisión cerrada; residuales diferidos) |
-| T-009 | Baseline visual 1:1 | ✅ (92/92) |
+| [T-009](tasks/done/009-baseline-visual.md) | Baseline visual 1:1 | ✅ (92/92) |
 | T-010 | Migración ola 2: corporativas | ⏳ |
 | T-011 | Migración ola 3: tienda 33 productos | ⏳ |
 | T-012 | Redirects y SEO | ⏳ |
 | T-013 | Staging y despliegue | ⏳ |
-| T-014 | Docker sin bind mounts (A/B) | ✅ |
-| T-015 | Descargar y verificar plugins premium/free | ✅ |
-| T-016 | Actualizar documentación con decisiones finales | ✅ |
-| T-017 | Extraer `composer.lock` de B y versionarlo | ✅ |
-| T-018 | Scripts y skills de arranque de entornos A/B | ✅ |
+| [T-014](tasks/done/014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | ✅ |
+| [T-015](tasks/done/015-plugins-descargados.md) | Descargar y verificar plugins premium/free | ✅ |
+| [T-016](tasks/done/016-documentacion-final.md) | Actualizar documentación con decisiones finales | ✅ |
+| [T-017](tasks/done/017-composer-lock.md) | Extraer `composer.lock` de B y versionarlo | ✅ |
+| [T-018](tasks/done/018-scripts-y-skills-entornos.md) | Scripts y skills de arranque de entornos A/B | ✅ |
 
 ---
 

@@ -54,7 +54,9 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 - Plugins, versiones, actualizaciones → `docs/anexos/plugins-descargados.md`, `docs/13-actualizaciones-mensuales.md`.
 - Orquestación y hilos → `docs/14-orquestacion.md`.
 
-**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/backlog.md` y tasks cerrados.
+**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/backlog.md` y `tasks/done/**`.
+
+**Tareas archivadas:** `tasks/done/**` no se revisa ni se relee. Solo se consulta al cerrar una tarea relacionada o en una auditoría explícita; no se reabre sin decisión del usuario.
 
 **Excepción:** lee el resto si cambia el alcance, hay decisión de arquitectura, seguridad, migración de datos, paridad 1:1 o despliegue, o el task file lo pide. Si dudas, pregunta al orquestador antes de leer todo.
 

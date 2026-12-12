@@ -2,24 +2,26 @@
 
 | ID | Tarea | Prioridad | Estado | Depende de |
 |---|---|---|---|---|
-| T-001 | Crear workspace y mover legacy a A | Alta | ✅ done | — |
-| T-002 | Congelar A, ordenar dump y documentar | Alta | ✅ done | T-001 |
-| T-003 | Scaffolding: README, AGENTS, docs, tasks | Alta | ✅ done | T-001 |
+| [T-001](done/001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | Alta | ✅ done | — |
+| [T-002](done/002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | Alta | ✅ done | T-001 |
+| [T-003](done/003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs, tasks | Alta | ✅ done | T-001 |
 | T-004 | Entorno local A + importación del dump | Alta | 🚧 in_progress (build/up, 93 tablas, smoke y baseline 92/92 verificados; falta snapshot post-importación) | T-002 |
-| T-005 | Decisiones de plugins para B | Alta | ✅ done | cliente |
-| T-006 | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
+| [T-005](done/005-decisiones-plugins.md) | Decisiones de plugins para B | Alta | ✅ done | cliente |
+| [T-006](done/006-entorno-b.md) | Scaffolding Bedrock + Docker de B | Alta | ✅ done (build/up y compose validados; lock en T-017, instalación en T-007) | T-005 |
 | T-007 | Instalación WP + Elementor Pro + plugins en B | Alta | 🚧 in_progress (WP, tema, Elementor Pro, Polylang y WooCommerce verificados; faltan LayerSlider activo, formulario a Mailpit y `wp theme list`) | T-006 |
 | T-008 | Página piloto Elementor EN/ES | Alta | 🚧 in_progress (revisión Home cerrada; AJ-10 aprobado; residuales diferidos) | T-007 |
-| T-009 | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
+| [T-009](done/009-baseline-visual.md) | Baseline visual 1:1 de A | Alta | ✅ done (92/92) | T-004 |
 | T-010 | Migración ola 2: corporativas (Services diferido a Ola 3) | Media | ⏳ pending | T-008, T-009 |
 | T-011 | Migración ola 3: tienda 33 productos | Media | ⏳ pending | T-007 |
 | T-012 | Redirects y SEO | Media | ⏳ pending | T-010 |
 | T-013 | Staging y despliegue | Baja | ⏳ pending | T-012 |
-| T-014 | Docker sin bind mounts (A/B) | Alta | ✅ done | T-005 |
-| T-015 | Descargar y verificar plugins premium/free | Alta | ✅ done | T-005 |
-| T-016 | Actualizar documentación con decisiones finales | Alta | ✅ done | T-005 |
-| T-017 | Extraer `composer.lock` de B y versionarlo | Media | ✅ done (2026-12-11) | T-006 |
-| T-018 | Scripts y skills de arranque de entornos A/B | Media | ✅ done | T-004, T-014 |
+| [T-014](done/014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | Alta | ✅ done | T-005 |
+| [T-015](done/015-plugins-descargados.md) | Descargar y verificar plugins premium/free | Alta | ✅ done | T-005 |
+| [T-016](done/016-documentacion-final.md) | Actualizar documentación con decisiones finales | Alta | ✅ done | T-005 |
+| [T-017](done/017-composer-lock.md) | Extraer `composer.lock` de B y versionarlo | Media | ✅ done (2026-12-11) | T-006 |
+| [T-018](done/018-scripts-y-skills-entornos.md) | Scripts y skills de arranque de entornos A/B | Media | ✅ done | T-004, T-014 |
+
+Las tareas cerradas (`✅ done`) están archivadas en [`tasks/done/`](done/README.md).
 
 ## Notas de alcance
 

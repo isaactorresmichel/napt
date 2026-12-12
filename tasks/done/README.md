@@ -1,0 +1,24 @@
+# tasks/done — Archivo de tareas cerradas
+
+Archivo de tareas cerradas; no se revisan salvo excepción de `AGENTS.md`.
+
+Los archivos se conservan íntegros (contexto, pasos, criterios y evidencia) y no se editan.
+Solo se consultan al cerrar una tarea relacionada o en una auditoría explícita; no se
+reabren sin decisión del usuario.
+
+| Tarea | Título | Fecha/hito | Evidencia |
+|---|---|---|---|
+| [T-001](001-workspace-y-mover-legacy.md) | Crear workspace y mover legacy a A | — | `napt-legacy` movido con `.git`, `vendor`, uploads y dump intactos |
+| [T-002](002-congelar-a-y-dump.md) | Congelar A, ordenar dump y documentar | 2026-12-08 | Commit `5719812`, tag `legacy-snapshot-2026-12-08`, dump con SHA-256 en `db/` |
+| [T-003](003-scaffolding-y-docs.md) | Scaffolding: README, AGENTS, docs y tasks | — | `README.md`, `AGENTS.md`, `.gitignore`, `.editorconfig`, `docs/` y `tasks/` creados |
+| [T-005](005-decisiones-plugins.md) | Decisiones de plugins para B | — | Tabla de decisiones en la tarea; reflejada en `docs/anexos/matriz-plugins.md` y `docs/adr/` |
+| [T-006](006-entorno-b.md) | Scaffolding Bedrock + Docker de B | — | `docker compose build`/`up` y `docker compose config` validados (instalación en T-007, lock en T-017) |
+| [T-009](009-baseline-visual.md) | Baseline visual 1:1 de A | 2026-12-08 | 92 entradas, 92 capturadas, 0 fallos; `manifest.json.generatedAt` = `2026-12-08T19:45:50.358Z`; capturas fuera de Git |
+| [T-014](014-docker-sin-bind-mounts.md) | Docker sin bind mounts (A/B) | — | Compose sin `.:/app`; volúmenes nombrados solo para BD/uploads |
+| [T-015](015-plugins-descargados.md) | Descargar y verificar plugins premium/free | — | 10 premium (GPL Club) + 10 free (WP.org); versiones en `docs/anexos/plugins-descargados.md` |
+| [T-016](016-documentacion-final.md) | Actualizar documentación con decisiones finales | — | `docs/`, `README.md` y `AGENTS.md` alineados con las decisiones cerradas |
+| [T-017](017-composer-lock.md) | Extraer y versionar `composer.lock` de B | 2026-12-11 | `composer.lock` versionado y build reproducible |
+| [T-018](018-scripts-y-skills-entornos.md) | Scripts y skills de arranque de entornos | — | `scripts/env-a-up.sh`, `scripts/env-b-up.sh`, `scripts/README.md`, skills `napt-env-a`/`napt-env-b` (commits `ac5d995`, `9d5d0bb`) |
+
+Las fechas se toman de la evidencia registrada en cada tarea; `—` significa que el archivo
+no consigna fecha.

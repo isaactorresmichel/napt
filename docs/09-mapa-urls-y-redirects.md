@@ -60,11 +60,11 @@
 > `/?page_id=480` también. Por tanto `/es/tienda/` es el **destino propuesto en
 > B**, no una URL publicada de A: no hay contenido ni redirect que conservar.
 > El baseline de A no la captura (ver
-> [`tasks/009`](../tasks/009-baseline-visual.md)).
+> [`tasks/009`](../tasks/done/009-baseline-visual.md)).
 
 > **Base de productos:** verificada en A. Sin esa base, `/es/una-persona/`
 > responde `404`; la URL real es `/es/product/una-persona/` y es la que usa el
-> baseline de A (ver [`tasks/009`](../tasks/009-baseline-visual.md)).
+> baseline de A (ver [`tasks/009`](../tasks/done/009-baseline-visual.md)).
 
 > **Discrepancia `/services/` vs `/shop/` (pendiente, Ola 3):** en A la opción
 > `woocommerce_shop_page_id` apunta a la **página 30 “Services”**
