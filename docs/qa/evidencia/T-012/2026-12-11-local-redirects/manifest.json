@@ -1,0 +1,124 @@
+{
+  "task": "T-012",
+  "title": "Redirects y SEO",
+  "date": "2026-12-11",
+  "environment": "local",
+  "base_url": "http://napt-next.localhost:8090",
+  "legacy_url": "http://napt-legacy.localhost:8080",
+  "verdict": "blocked",
+  "summary": {
+    "criteria_total": 7,
+    "passed": 5,
+    "failed": 1,
+    "partial": 1,
+    "sitemap_urls": 56,
+    "sitemap_non_200": 1,
+    "sitemap_video_singles": 0,
+    "redirect_rows": 4,
+    "redirect_rows_ok": 4,
+    "canonical_ok": 10,
+    "canonical_total": 10
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "/es/ -> 301 -> /es/inicio/",
+      "status": "passed",
+      "evidence": "HTTP/1.1 301 Moved Permanently; Location: http://napt-next.localhost:8090/es/inicio/"
+    },
+    {
+      "id": 2,
+      "name": "Cada fila de docs/09 responde 200 con hops=1",
+      "status": "passed",
+      "evidence": [
+        "/es/ -> 200 hops=1 final=/es/inicio/",
+        "/sitemap.xml -> 200 hops=1 final=/sitemap_index.xml",
+        "/wp-login.php -> 200 hops=1 final=/wp/wp-login.php",
+        "/app/wp-login.php -> 200 hops=1 final=/wp/wp-login.php"
+      ],
+      "failures": 0
+    },
+    {
+      "id": 3,
+      "name": "sitemap_index.xml y robots.txt en 200 sin Disallow: /",
+      "status": "passed",
+      "evidence": {
+        "sitemap_index": 200,
+        "robots_txt": 200,
+        "disallow_root_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "name": "URLs del sitemap en 200, 0 404, sin singles de video",
+      "status": "failed",
+      "evidence": {
+        "urls": 56,
+        "non_200": 1,
+        "offenders": ["301 http://napt-next.localhost:8090/es/"],
+        "video_singles": 0
+      },
+      "cause": "Rank Math Pro + Polylang reescribe la home ES al home de idioma /es/ en page-sitemap.xml (3rdparty/polylang/class-polylang.php L424-440)"
+    },
+    {
+      "id": 5,
+      "name": "Canonical unico y hreflang EN/ES reciproco en las 10 paginas",
+      "status": "passed",
+      "evidence": {
+        "canonical": "10/10 con rel=canonical propio",
+        "pairs": [
+          "/about-us/ <-> /es/nosotros/",
+          "/contact/ <-> /es/contacto/",
+          "/videos/ <-> /es/videos-es/",
+          "/terms-and-conditions/ <-> /es/terminos-y-condiciones/",
+          "/blog/ <-> /es/blog-es/"
+        ],
+        "note": "canonical emitido por el tema hijo en local porque DISALLOW_INDEXING fuerza blog_public=0"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Scripts heredados inaccesibles",
+      "status": "passed",
+      "evidence": {
+        "/dev/password_reset.php": 404,
+        "/info.php": 404,
+        "/xmlrpc.php": 404
+      }
+    },
+    {
+      "id": 7,
+      "name": "docs/09 con la tabla aplicada y sin redirects fuera del mapa",
+      "status": "partial",
+      "evidence": "Seccion ## Redirects aplicados con tabla from|to|tipo|fecha (4 filas) y reglas comodin documentadas",
+      "missing": [
+        "mapeo /services/ <-> /shop/ pendiente de T-011",
+        "sitemap aun publica /es/ (AC 4)"
+      ]
+    }
+  ],
+  "changes": [
+    "napt-next/docker/nginx/default.conf",
+    "napt-next/web/app/themes/hello-elementor-napt/functions.php",
+    "docs/09-mapa-urls-y-redirects.md"
+  ],
+  "db_changes_local": [
+    "post_meta rank_math_robots=noindex en pages 7, 8, 9, 13, 14, 15 (cart, checkout, my-account EN/ES)"
+  ],
+  "blockers": [
+    "T-011 pending: decision /services/ <-> /shop/ (docs/09 prohibe redirects antes de esa decision)",
+    "Rank Math Pro + Polylang publica /es/ (301) en page-sitemap.xml",
+    "Pagina ID 16 (/es/services/) no mapeada en docs/09",
+    "IDs de A no mapeables en B: sin redirect para ?p=ID / ?page_id=ID"
+  ],
+  "out_of_scope": [
+    "Search Console",
+    "analitica",
+    "despliegue",
+    "T-010/T-011/T-019"
+  ],
+  "artifacts": {
+    "versioned": ["report.md", "manifest.json"],
+    "not_versioned": []
+  }
+}

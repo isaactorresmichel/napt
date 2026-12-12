@@ -114,7 +114,70 @@
 
 ---
 
+## Redirects aplicados
+
+Tabla de lo aplicado en B (local, 2026-12-11). Es la fuente que consume el
+criterio 2 de [`tasks/012`](../tasks/012-redirects-y-seo.md): cada fila debe
+responder `301` con **un salto** y destino `200`.
+
+| from | to | tipo | fecha |
+|---|---|---|---|
+| `/es/` | `/es/inicio/` | 301 | 2026-12-11 |
+| `/sitemap.xml` | `/sitemap_index.xml` | 301 | 2026-12-11 |
+| `/wp-login.php` | `/wp/wp-login.php` | 301 | 2026-12-11 |
+| `/app/wp-login.php` | `/wp/wp-login.php` | 301 | 2026-12-11 |
+
+Mecanismo por fila:
+
+- `/es/` → `/es/inicio/`: Polylang (front page estática por idioma). No se sirve
+  `/es/` con `200` en ningún entorno.
+- `/sitemap.xml` → `/sitemap_index.xml`: Rank Math (`class-router.php`).
+- `/wp-login.php` y `/app/wp-login.php` → `/wp/wp-login.php`: NGINX
+  (`docker/nginx/default.conf`), porque A servía el login bajo `/app/` y B
+  (Bedrock) lo sirve bajo `/wp/`.
+
+### No aplicado (bloqueado)
+
+- **`/services/` ↔ `/shop/`:** sin redirect. El mapeo lo decide
+  [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) (Ola 3) y esta sección no
+  puede reflejarlo antes. `/services/`, `/es/servicios/` y `/shop/` responden
+  `200` por ahora.
+- **`?p=ID` y `?page_id=ID`:** sin redirect. Los `ID` de A no existen en B (los
+  posts se recrearon), así que un mapeo por ID apuntaría a contenido ajeno;
+  p. ej. `/?p=15` en B resuelve a la página ES `mi-cuenta`. Queda pendiente de
+  decisión (¿mapa de IDs de T-007 o 301 a la home?).
+
+---
+
+## Reglas comodín (aplicadas, fuera de la tabla)
+
+Se aplican en NGINX pero **no** se listan en `## Redirects aplicados` porque el
+destino depende del path de origen y su verificación fila a fila no aplica:
+
+| from | to | tipo | mecanismo |
+|---|---|---|---|
+| `/content/*` (wp-content de A) | `/app/*` (wp-content de B) | 301 | NGINX |
+| `/app/wp-admin/*` (core de A) | `/wp/wp-admin/*` (core de B) | 301 | NGINX |
+
+No hay redirect de assets con destino `200` hoy: los uploads migrados viven en
+`/app/uploads/2026/12/` y los de A en `/content/uploads/2017/02/`, así que el
+mapeo es de path y el archivo puede no existir.
+
+---
+
+## Scripts heredados bloqueados
+
+| from | tipo | mecanismo |
+|---|---|---|
+| `/dev/password_reset.php` | 404 | NGINX (`location ^~ /dev/`) |
+| `/info.php` | 404 | NGINX (`location = /info.php`) |
+| `/xmlrpc.php` | 404 | NGINX (`location = /xmlrpc.php`) |
+| `/app/xmlrpc.php` | 404 | NGINX (`location = /app/xmlrpc.php`) |
+
+---
+
 ## Estrategia de redirects
+
 
 ### 1. Cambios de dominio
 
