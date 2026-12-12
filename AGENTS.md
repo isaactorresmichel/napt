@@ -54,7 +54,9 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 - Plugins, versiones, actualizaciones → `docs/anexos/plugins-descargados.md`, `docs/13-actualizaciones-mensuales.md`.
 - Orquestación y hilos → `docs/14-orquestacion.md`.
 
-**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*` y `tasks/done/**`.
+**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/done/**` y `tasks/deferred/**`.
+
+**Tareas diferidas (`tasks/deferred/**`):** no se revisan ni se releen salvo que el usuario las priorice explícitamente. Agrupan tareas no prioritarias o bloqueadas por dependencias externas.
 
 **Tareas archivadas:** `tasks/done/**` no se revisa ni se relee. Solo se consulta al cerrar una tarea relacionada o en una auditoría explícita; no se reabre sin decisión del usuario.
 

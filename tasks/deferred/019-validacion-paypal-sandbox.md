@@ -4,7 +4,7 @@
 - **Prioridad:** alta
 - **Depende de:** T-011 (tienda y 33 productos)
 - **Dependencias:** credenciales de PayPal sandbox (pendientes)
-- **Documentos:** [`tasks/011`](011-migracion-ola-3-tienda.md), [`docs/04-seguridad-hallazgos.md`](../docs/04-seguridad-hallazgos.md), [`docs/10-staging-y-despliegue.md`](../docs/10-staging-y-despliegue.md), [`docs/anexos/secretos-y-rotacion.md`](../docs/anexos/secretos-y-rotacion.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
+- **Documentos:** [`T-011`](../011-migracion-ola-3-tienda.md), [`docs/04-seguridad-hallazgos.md`](../../docs/04-seguridad-hallazgos.md), [`docs/10-staging-y-despliegue.md`](../../docs/10-staging-y-despliegue.md), [`docs/anexos/secretos-y-rotacion.md`](../../docs/anexos/secretos-y-rotacion.md), [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)
 
 ## Contexto
 
@@ -68,7 +68,7 @@ aparece en el panel **live** de PayPal (0 cargos reales, 0 pedidos live).
   en el admin de B, guardadas en
   `docs/qa/evidencia/T-019/<YYYY-MM-DD>-local-paypal-sandbox/`.
 - Se versionan solo `report.md` y `manifest.json`; las capturas quedan fuera de
-  Git (ver [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)) y no
+  Git (ver [`docs/qa/evidencia/README.md`](../../docs/qa/evidencia/README.md)) y no
   muestran credenciales, tokens ni PII.
 
 - [ ] Captura del panel sandbox sin credenciales ni PII.

@@ -161,7 +161,10 @@ prioridad, dependencias y evidencia (ver [`tasks/README.md`](tasks/README.md)).
 |---|---|---|
 | [T-010](tasks/010-migracion-ola-2-corporativas.md) | Migración ola 2: corporativas | 🔄 in_progress |
 | [T-011](tasks/011-migracion-ola-3-tienda.md) | Migración ola 3: tienda 33 productos | ⏳ pending |
-| [T-019](tasks/019-validacion-paypal-sandbox.md) | Validación de pago con PayPal sandbox | ⏳ pending |
+
+Las tareas **diferidas** (no prioritarias o bloqueadas por dependencias externas)
+están en [`tasks/deferred/`](tasks/deferred/README.md): T-019 (PayPal sandbox) y
+T-020 (texto legal de Terms). No se retoman sin decisión del usuario.
 
 Las tareas cerradas están en [`tasks/done/`](tasks/done/README.md).
 
