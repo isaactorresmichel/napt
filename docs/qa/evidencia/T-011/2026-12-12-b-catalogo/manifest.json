@@ -1,0 +1,59 @@
+{
+  "task": "T-011",
+  "date": "2026-12-12",
+  "environment": "local",
+  "url": "http://napt-next.localhost:8090",
+  "versions": {
+    "workspace": "93108d7",
+    "naptNext": "d0bbf37",
+    "wooArchiveCommits": ["08715c6", "c32e82d"]
+  },
+  "inventoryA": {
+    "products": 33,
+    "productsEn": 17,
+    "productsEs": 16,
+    "productsWithImage": 33,
+    "variants": 0,
+    "categories": 10,
+    "attachments": 29,
+    "enWithoutEs": "group-nutrition-and-education-speaking"
+  },
+  "catalogB": {
+    "products": 34,
+    "productsEn": 17,
+    "productsEs": 17,
+    "sinEs": 0,
+    "productRoutes200": 34,
+    "categories": 10,
+    "attachments": 31,
+    "pricedProductsMatched": 22,
+    "priceDiff": "empty",
+    "assistedTranslation": {
+      "id": 151,
+      "slug": "charlas-de-nutricion-y-educacion-para-grupos",
+      "status": "assisted_pending_editorial",
+      "source": "A:256"
+    }
+  },
+  "services": {
+    "shopPageId": 26,
+    "servicesStatus": 200,
+    "serviciosEsStatus": 200,
+    "shopStatus": 200,
+    "categoryCountsEn": ["6", "3", "3", "5"],
+    "categoryCountsEs": ["6", "3", "3", "5"],
+    "paypalBadges": 4,
+    "elementorWidgets": 0,
+    "sidebarOrder": ["widget_nav_menu", "widget_product_categories", "widget_shopping_cart"]
+  },
+  "acceptance": {
+    "AC1": {"status": "fail", "expected": 33, "actual": 34},
+    "AC2": {"status": "pass", "sinEs": 0},
+    "AC3": {"status": "fail", "reason": "5 productos ES sin fila _price en A + traduccion asistida 151; 22 precios con valor identicos"},
+    "AC6_5": {"status": "pass", "counts": ["6", "3", "3", "5"]},
+    "AC6_6": {"status": "pass-with-selector-mismatch", "entries": 5},
+    "AC6_7": {"status": "pass-with-selector-mismatch", "order": ["Menu", "Services", "Cart"]},
+    "AC6_8": {"status": "pending", "reason": "contacto literal en footer.php"}
+  },
+  "blocker": "33 vs 34: AC1/AC3 vs AC2; requiere decision de alcance"
+}

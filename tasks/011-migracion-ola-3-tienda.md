@@ -1,6 +1,6 @@
 # T-011 — Migración ola 3: tienda y 33 productos
 
-- **Estado:** ⏳ pending
+- **Estado:** 🚧 en progreso (fases 1–4 verificadas; bloqueo 33 vs 34)
 - **Prioridad:** media
 - **Depende de:** T-007
 - **Dependencias:** validación de pago en [T-019](019-validacion-paypal-sandbox.md)
@@ -233,10 +233,49 @@ y desviaciones registradas en `docs/12`. `/es/tienda/` es excepción aprobada de
 - [ ] 40/40 capturadas en 1440/1024/768/390.
 - [ ] Δ ≤ ±2 px fuera de desviaciones registradas.
 
+## Progreso
+
+### 2026-12-12 — Fase 1 (inventario de A): completada
+
+- A: **33 productos publicados** (17 EN + 16 ES), 33/33 con imagen destacada,
+  0 variables; 22 con precio y 11 sin precio (6 `_price` vacío + 5 sin fila).
+- Categorías: 10 términos (4 EN + `Uncategorized` y 4 ES + `Sin categoría`);
+  4/4 con imagen y descripción por idioma. 29 adjuntos.
+- **1 EN sin traducción ES en A:** `group-nutrition-and-education-speaking` (256).
+
+### 2026-12-12 — Fases 2–3 (categorías y productos en B): verificadas, decisión pendiente
+
+- Catálogo creado en B el **2026-12-09** (commits `napt-next` `08715c6` y
+  `c32e82d`; la migración de contenido no está versionada).
+- B: **34 productos** (17 EN + 17 ES); `sin_es=0`; 34/34 rutas `200`; 10
+  categorías; 34/34 con imagen; precios de los 22 productos con precio
+  **idénticos a A**.
+- El ES `charlas-de-nutricion-y-educacion-para-grupos` (151) es una traducción
+  asistida de 256, marcada `_napt_translation_status=assisted_pending_editorial`.
+- **Bloqueo:** AC1 exige 33 y AC3 un `diff` vacío; AC2 exige `sin_es=0`. A tiene
+  33 pero su 256 no tiene ES. Con 34 se cumple AC2 y fallan AC1/AC3 (+1 fila);
+  con 33 (réplica de A) pasa AC1 y AC2 falla en 1 producto. Requiere decisión.
+
+### 2026-12-12 — Fase 4 (`/services/` como archivo): verificada
+
+- `woocommerce_shop_page_id = 26`; `/services/` y `/es/servicios/` `200`;
+  `/shop/` `200` (página 6, sin redirect).
+- 4 categorías con conteos 6/3/3/5 (EN), 4 badges PayPal, sidebar
+  Menu → Services → Cart con 5 entradas (incluida `uncategorized`), 0
+  `elementor-widget-` en el cuerpo.
+- `/es/servicios/` muestra 6/3/3/5 (A: 6/3/3/4 por la traducción asistida).
+- AC6.6/6.7: el `sed` del AC busca `<aside class="sidebar"`; B renderiza
+  `<aside class="napt-woo__sidebar sidebar">`. La estructura y el orden son
+  correctos; el selector debe ajustarse.
+
+### Pendiente para cerrar T-011
+
+- Decisión 33/34 y ajuste de AC2/AC3 (el comando de AC3 devuelve 28 filas en A).
+- Plantillas shop/producto/carrito/checkout/cuenta y QA 1:1 (AC7).
+- AC6.8: mover saludo/contacto/firma de `footer.php` a configuración.
+- `/es/tienda/` `200` (AC5) y bucle de 56 URLs de T-012.
+
 ## Evidencia
 
-(pendiente)
-
-Ruta según [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md):
-`docs/qa/evidencia/T-011/<YYYY-MM-DD>-local-<slug>/` — se versionan `report.md`
-y `manifest.json`; capturas, diffs y traces quedan fuera de Git.
+[`docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md`](../docs/qa/evidencia/T-011/2026-12-12-b-catalogo/report.md)
+(con `manifest.json`). No se versionan capturas, diffs ni traces.

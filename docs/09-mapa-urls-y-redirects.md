@@ -66,16 +66,17 @@
 > responde `404`; la URL real es `/es/product/una-persona/` y es la que usa el
 > baseline de A (ver [`tasks/009`](../tasks/done/009-baseline-visual.md)).
 
-> **Discrepancia `/services/` vs `/shop/` (pendiente, Ola 3):** en A la opción
+> **`/services/` ↔ `/shop/` (resuelto en Ola 3, 2026-12-12):** en A la opción
 > `woocommerce_shop_page_id` apunta a la **página 30 “Services”**
 > (`/services/`), que se renderiza como **archivo de categorías de producto** de
 > WooCommerce (4 filas alternadas, badge PayPal y sidebar), no como landing con
 > contenido propio. La página 126 “Shop” (`/shop/`) existe y responde `200`,
-> pero con la plantilla de página y **sin contenido** (solo el H1). Este mapa
-> lista ambas páginas por separado; **el mapeo final `/services/` ↔ `/shop/` no
-> se decide aquí**: queda pendiente para la Ola 3, cuando se definan la página
-> de tienda y las URLs canónicas en B. No crear redirects entre ambas hasta esa
-> decisión (ver [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md)).
+> pero con la plantilla de página y **sin contenido** (solo el H1). B replica el
+> mapeo: `woocommerce_shop_page_id = 26` (Services, `/services/`), 27 es su
+> traducción ES (`/es/servicios/`, `200`) y 6 (`/shop/`) queda como página
+> separada `200` sin contenido. **No hay redirect entre `/services/` y
+> `/shop/`.** `/es/tienda/` (equivalente de la 480 de A) sigue pendiente en
+> [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md).
 
 > **Singles de vídeo (B) — 404 intencional.** El CPT `videos` no tiene single
 > público en A, así que `/videos/<slug>/` y `/es/videos-es/<slug>/` responden
@@ -138,10 +139,6 @@ Mecanismo por fila:
 
 ### No aplicado (bloqueado)
 
-- **`/services/` ↔ `/shop/`:** sin redirect. El mapeo lo decide
-  [`tasks/011`](../tasks/011-migracion-ola-3-tienda.md) (Ola 3) y esta sección no
-  puede reflejarlo antes. `/services/`, `/es/servicios/` y `/shop/` responden
-  `200` por ahora.
 - **`?p=ID` y `?page_id=ID`:** **no soportado, sin redirect.** Los `ID` de A no
   existen en B (los posts se recrearon), así que un mapeo por ID apuntaría a
   contenido ajeno; p. ej. `/?p=15` en B resuelve a la página ES `mi-cuenta`.
