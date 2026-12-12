@@ -313,7 +313,7 @@ autoplay detenido y `document.fonts.ready` esperado antes de medir.
 | ID | Región | Hallazgo / Δ | Clasificación | Estado |
 |---|---|---|---|---|
 | AJ-01 | Galería | 768: A parte 1 33.33 %/255.98 px vs B 100 %/768 px (tiles 127.98/127.98/255.98 vs 384/384/768); 390/360 sin delta (100 %/350 px). | Aceptada como desviación | ✅ aceptada (2026-12-11) |
-| AJ-02 | Tipografía blocks 1–4, CTA y footer | **Resuelto 2026-12-11:** `body` y `h1–h6` de B declaran `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, la pila de A (A declara literalmente `"Myriad Pro Regular"` primero). Sin `@font-face` ni archivos de fuente; se mantiene el enqueue de Open Sans + PT Sans. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales; footer 15 px/400/21.4286 px igual. | Resuelto | ✅ resuelto (2026-12-11) |
+| AJ-02 | Tipografía blocks 1–4, CTA y footer | **Resuelto 2026-12-11:** `body` y `h1–h6` de B declaran `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`, la pila de A (A declara literalmente `"Myriad Pro Regular"` primero). Sin `@font-face` ni archivos de fuente; se mantiene el enqueue de Open Sans + PT Sans. Tamaño 15 px, peso 600 y `line-height` 31.5 px iguales; footer 15 px/400/21.4286 px igual. | Resuelto | ✅ resuelto (2026-12-11) |
 | AJ-03 | CTA | `line-height` A 18.5714 px vs B 15.6 px (13 px/300 iguales). Selector `.napt-services-cta .elementor-button`. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
 | AJ-04 | Wrapping | Block 4: mismo número de líneas que A en los 10 casos EN/ES × viewport (tabla abajo); antes B tenía +1 línea en 6 casos. Sin recorte ni texto oculto; 0 overflow. | Resuelto | ✅ resuelto (2026-12-11) |
 | AJ-05 | Blocks 2–4 ES | Relativo al borde inferior del hero: −1.5 px en 1440/1024/768; en 390/360 hasta **−3.5 / −5.5 px**. | Aceptada como desviación | ✅ aceptada (2026-12-11) |
@@ -344,7 +344,7 @@ sustituidos por esta medición homogénea A/B.
 
 #### Nota sobre la pila tipográfica (AJ-02)
 
-- B declara `"Myriad Pro", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`
+- B declara `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`
   en `body` y `h1–h6`, **sin** `@font-face` ni archivos de fuente.
 - A declara literalmente `"Myriad Pro Regular"` como primera familia. Ninguno de
   los dos sirve Myriad: si el visitante tiene Myriad instalada, el navegador
@@ -352,9 +352,13 @@ sustituidos por esta medición homogénea A/B.
   depende de las fuentes instaladas en cada máquina y no es estable entre
   equipos.
 - El kit de Elementor (`post-4`, tipografías `primary/secondary/text/accent`)
-  sigue en `Open Sans`: cambiarlo por DB a `"Myriad Pro"` emitiría
-  `font-family: "Myriad Pro", Sans-serif` (sin fallback Open Sans) y rompería la
-  paridad en máquinas sin Myriad. **Pendiente de decisión**, no aplicado.
+  se alineó el 2026-12-11 a la misma pila: `typography_font_family` pasó de
+  `Open Sans` a `"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`
+  en las 4 tipografías globales, sin tocar tamaño, peso, color ni interlineado.
+  Elementor envuelve el valor en comillas (`font-family:""Myriad Pro Regular", …`),
+  por lo que esa declaración del kit es inválida y los widgets caen en la pila de
+  `body` del tema, que es idéntica. Verificado: widget Elementor, botón y
+  `.ls-wp-container` computan la pila completa; sin cambios de layout.
 
 ### Pendientes funcionales y de verificación (AJ-07 a AJ-10)
 
