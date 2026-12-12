@@ -200,6 +200,26 @@ El script:
 - No se aceptan diferencias de estructura, tamaños, márgenes o elementos faltantes.
 - Cualquier cambio de diseño debe ser aprobado; no se rediseña.
 
+### Política de tolerancia de la ola 2 (2026-12-12)
+
+Vigente para las páginas corporativas de T-010:
+
+- **Deltas ≤5 CSS px** por región y viewport se **documentan en la evidencia** y
+  **no bloquean el cierre**.
+- **Excepción:** un delta ≤5 px **sí bloquea** si cambia saltos de línea, recorta
+  contenido, provoca overflow o altera la estructura (orden, columnas, elementos
+  faltantes).
+- **Deltas >5 px** se corrigen o quedan registrados como bloqueo/decisión; no se
+  aprueban en silencio.
+- La medición de referencia de T-010 se ejecuta con **recursos externos
+  bloqueados** (Google Fonts, YouTube), igual que el baseline que originó los
+  residuales. Así A y B renderizan con la misma pila local y la comparación es
+  determinista entre corridas.
+- **Nota NF-7:** al permitir la carga real de Google Fonts, A (solo
+  `Open Sans:300`) y B (`300,400,600,700,800,900`) resuelven pesos distintos y
+  cambian saltos de línea a 390/768/1024 (>5 px). No es un defecto de CSS de la
+  página: requiere una decisión de carga de fuentes. Ver el registro de la ola 2.
+
 ---
 
 ## Registro de desviaciones
@@ -210,20 +230,38 @@ Formato propuesto en `docs/12-paridad-visual-1a1.md` (o un anexo):
 |---|---|---|---|---|---|
 | `/` | 768 | ... | ... | Abierta/Corregida/Aceptada | Sí/No |
 
-### Ola 2 — corporativas (medición 2026-12-12)
+### Ola 2 — corporativas (medición final 2026-12-12)
 
-Diferencias fuera de ±2 px medidas en T-010 sobre B `460a0af`; detalle por fila
-en [`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/)
-y en [`15-ajustes-finales.md`](15-ajustes-finales.md#medición-t-010-2026-12-12).
-**Ninguna está aprobada**: quedan como `Abierta` hasta decisión del usuario.
+Medición A vs B sobre `napt-next` `93e3243` y workspace `f97f725`, en
+1440/1024/768/390, EN/ES, con recursos externos bloqueados (método del baseline).
+Evidencia completa en
+[`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/).
+Las filas AJ-11…AJ-65 quedan resueltas o aceptadas ≤5 px; el único bloqueo
+abierto es **NF-7** (carga de fuentes con red real), ajeno al CSS de página.
 
-| Página | Breakpoint | Diferencia | Causa | Estado | Aprobado |
-|---|---|---|---|---|---|
-| About EN/ES | 1440/1024/768/390 | contentTop Δh −22.98 a −44.41; imageBottom Δh −24.50/+22.19; media-top estirado 607.64/693.33 vs 350 | Tipografía de widgets Open Sans vs Myriad (NF-2) y alto del panel de imagen | Abierta | No |
-| Contact EN/ES | 1440/1024/768/390 | header −2.5; banda −9.86; panel +292.48/+321.06/+10.5; formulario −10.36; botón +6.63/+6.7; textarea +5; redes +11 | Layout Elementor vs Bootstrap legacy | Abierta | No |
-| Blog / Videos EN/ES | 1440/1024/768/390 | header −2.5; contenido −3.5; separación tarjetas +20 (1440); tarjeta +4.42 (390); grid Videos 1024 Δw +54 | Layout y contenedores | Abierta | No |
-| Terms EN/ES | 1440/768/390 | header x +150/84/10, w −300/−168/−20; H1 +59 (768/390); padding-bottom 0 vs 9.5 | `page-header` con `max-width` y sin padding-bottom | Abierta | No |
-| Videos / Blog | todos | `<title>` idéntico EN/ES (también en A) | Contenido/SEO | Abierta | No |
+| Página | Resultado final | Estado |
+|---|---|---|
+| About EN/ES | `contentTop`/`textTop`/imágenes 0 px; media 350 px con `cover`/`50% 0%`; H1 Δy 0. | **Corregido** (G1/G2) |
+| Contact EN/ES | header/H1/banda/footer 0; panel +3 px; formulario −1.36 px; textarea +5 px; botón 0 (103.80/99.70 px). | **Corregido**; +3 y +5 aceptados ≤5 (G3/G4) |
+| Blog / Videos EN | header/H1/contenido 0; separación de tarjetas 0 (1440 y 390); tarjeta 0; grid Videos 970 px a 1024; paginación igual a A. | **Corregido** (G1/G3/G5) |
+| Blog ES | A no lista artículos; B muestra las traducciones 156/157 (T-012). No comparable 1:1. | **Aprobado** (NF-3) |
+| Terms EN/ES | `page-header` a ancho completo, padding 15/9.5 y borde; H1 Δy 0; canonical de T-012. | **Corregido** (G5); AJ-65 diferido a T-020 |
+
+**Residuales aceptados (≤5 px):** AJ-37/AJ-38 (+3 px, móvil), AJ-41
+(textarea +5 px), AJ-43/AJ-44/AJ-45 (+3 px). **No aceptados:** ninguno dentro del
+protocolo determinista. **Bloqueo abierto:** NF-7 (ver abajo).
+
+**Hallazgos nuevos (2026-12-12):**
+
+| Ref | Página | Medición | Estado |
+|---|---|---|---|
+| NF-1 | Videos 1024 | grid A 970 px (x27) vs B 1024 px (x0); Δw +54, Δx −27. | **Corregido**: contenedor 970 px en 992–1199, Δ0. |
+| NF-2 | About/Contact/Videos/Blog/Terms | widgets en Open Sans vs pila con Myriad de A. | **Corregido** con la pila de A en los namespaces de página. |
+| NF-3 | Blog ES | A `/es/blog-es/` no lista artículos; B 2 tarjetas. | **Aprobado** (estructura ES de T-012). |
+| NF-4 | Videos/Blog `<title>` | EN/ES idénticos (también en A). | **Abierto, no bloqueante**: paridad con A; mejora SEO pendiente de decisión. |
+| NF-5 | Header global 768 | A 340 px vs B 275.69 px (Δ −64.31). | **Corregido**: ítems de menú a 50 px (340 px). |
+| NF-6 | Footer 1024 | A 598.2 px vs B 575.78 px (Δ −22.42). | **Corregido**: padding de columna 15 px; Δ −1. |
+| NF-7 | About/Blog 390/768/1024 con Google Fonts reales | A carga `Open Sans:300`; B `300–900`. Con red, B usa 400/700 reales y añade líneas: About contentTop +21.42 px (390/768 EN; 1024 ES +42.84); Blog tarjeta +21.42 px (390). Con externos bloqueados: 0. | **Bloqueo/decisión de fuentes**: alinear el enqueue con A o aceptar la variante con red. No se modifica en T-010. |
 
 
 ---

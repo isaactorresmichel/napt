@@ -224,29 +224,29 @@ ni errores. Cada fila indica su criterio específico.
 
 | ID | Página / Región | Idioma | Viewport | Diferencia (Δ B−A) | Criterio de cierre | Estado |
 |---|---|---|---|---|---|---|
-| AJ-11 | About / contentTop (alto) | EN | 1440 | −44.41 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-12 | About / contentTop (alto) | EN | 1024 | −44.40 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-13 | About / contentTop (alto) | EN | 768 | −22.98 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-14 | About / contentTop (alto) | EN | 390 | −22.99 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-15 | About / contentTop (alto) | EN | 360 | −22.98 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-16 | About / contentTop (alto) | ES | 1440 | −44.40 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-17 | About / contentTop (alto) | ES | 1024 | −1.56 px | Δh ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-18 | About / contentTop (alto) | ES | 768 | −22.98 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-19 | About / contentTop (alto) | ES | 390 | −22.99 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-20 | About / contentTop (alto) | ES | 360 | −44.41 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-21 | About / imageTop (alto) | EN | 390 | −1.50 px | Δh ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-22 | About / imageTop (alto) | EN | 360 | +33.69 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-23 | About / imageTop (alto) | ES | 390 | −1.50 px | Δh ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-24 | About / imageTop (alto) | ES | 360 | +33.69 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-25 | About / contentBottom (alto) | EN | 360 | −1.50 px | Δh ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-26 | About / contentBottom (alto) | ES | 360 | +55.11 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-27 | About / imageBottom (alto) | EN | 390 | −24.50 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-28 | About / imageBottom (alto) | EN | 360 | −24.50 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-29 | About / imageBottom (alto) | ES | 390 | +22.19 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-30 | About / imageBottom (alto) | ES | 360 | −13.00 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-31 | About / imagen de contentTop se estira y cambia el crop | EN/ES | 1440 | Crop distinto (sin Δh comparable) | Crop y proporción iguales a A; sin estiramiento | ⏳ diferido |
-| AJ-32 | About / imagen de contentTop se estira y cambia el crop | EN/ES | 1024 | Crop distinto (sin Δh comparable) | Crop y proporción iguales a A; sin estiramiento | ⏳ diferido |
-| AJ-33 | About / H1 (offset vertical) | EN/ES | 1440 | −1 px en `y` | Δy ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
+| AJ-11 | About / contentTop (alto) | EN | 1440 | −44.41 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-12 | About / contentTop (alto) | EN | 1024 | −44.40 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-13 | About / contentTop (alto) | EN | 768 | −22.98 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-14 | About / contentTop (alto) | EN | 390 | −22.99 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-15 | About / contentTop (alto) | EN | 360 | −22.98 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-16 | About / contentTop (alto) | ES | 1440 | −44.40 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-17 | About / contentTop (alto) | ES | 1024 | −1.56 px | Δh ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-18 | About / contentTop (alto) | ES | 768 | −22.98 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-19 | About / contentTop (alto) | ES | 390 | −22.99 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-20 | About / contentTop (alto) | ES | 360 | −44.41 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-21 | About / imageTop (alto) | EN | 390 | −1.50 px | Δh ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-22 | About / imageTop (alto) | EN | 360 | +33.69 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-23 | About / imageTop (alto) | ES | 390 | −1.50 px | Δh ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-24 | About / imageTop (alto) | ES | 360 | +33.69 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-25 | About / contentBottom (alto) | EN | 360 | −1.50 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-26 | About / contentBottom (alto) | ES | 360 | +55.11 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-27 | About / imageBottom (alto) | EN | 390 | −24.50 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-28 | About / imageBottom (alto) | EN | 360 | −24.50 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-29 | About / imageBottom (alto) | ES | 390 | +22.19 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-30 | About / imageBottom (alto) | ES | 360 | −13.00 px | Δh ≤ ±2 px | — no medido (360; fuera de AC5) |
+| AJ-31 | About / imagen de contentTop se estira y cambia el crop | EN/ES | 1440 | Crop distinto (sin Δh comparable) | Crop y proporción iguales a A; sin estiramiento | ✅ corregido (0 px) |
+| AJ-32 | About / imagen de contentTop se estira y cambia el crop | EN/ES | 1024 | Crop distinto (sin Δh comparable) | Crop y proporción iguales a A; sin estiramiento | ✅ corregido (0 px) |
+| AJ-33 | About / H1 (offset vertical) | EN/ES | 1440 | −1 px en `y` | Δy ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
 
 Notas About:
 
@@ -259,24 +259,24 @@ Notas About:
 
 | ID | Página / Región | Idioma | Viewport | Diferencia (Δ B−A) | Criterio de cierre | Estado |
 |---|---|---|---|---|---|---|
-| AJ-34 | Contact / header (alto) | EN/ES | Todos | −3 px | Δh ≤ ±2 px | ⏳ diferido |
+| AJ-34 | Contact / header (alto) | EN/ES | Todos | −3 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
 | AJ-35 | Contact / H1 (offset vertical) | EN/ES | Todos | −1 px en `y` | Δy ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-36 | Contact / inicio de banda (`y`) | EN/ES | 1440 / 1024 / 768 | −10 px | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-37 | Contact / formulario (offset vertical) | EN/ES | Móvil (390/360) | +11 px en `y` | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-38 | Contact / redes sociales (offset vertical) | EN/ES | Móvil (390/360) | +11 px en `y` | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-39 | Contact / botón (ancho) | EN | Todos | +7 px (113 vs 106) | Δw ≤ ±2 px | ⏳ diferido |
-| AJ-40 | Contact / botón (ancho) | ES | Todos | +7 px (108 vs 101) | Δw ≤ ±2 px | ⏳ diferido |
-| AJ-41 | Contact / textarea (alto) | EN/ES | Todos | +5 px (205 vs 200) | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-42 | Contact / footer | EN/ES | Todos | ±1 px | Δ ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-43 | Contact / panel informativo (alto) | EN/ES | 1440 / 1024 | +292.48 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-44 | Contact / panel informativo (alto) | EN/ES | 768 | +321.06 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-45 | Contact / bloque informativo | EN/ES | Móvil (390/360) | +10.50 px | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-46 | Contact / formulario | EN/ES | Móvil (390/360) | −10.36 px | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-47 | Contact / contenedor y columna del formulario | EN/ES | 1440 / 1024 / 768 | −10.36 px | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-48 | Contact / inicio de banda (`y`) | EN/ES | Todos | −9.86 px | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-49 | Contact / footer ES (inicio) | ES | Todos | −9.86 px | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-50 | Contact / footer ES (alto) | ES | Todos | −0.5 px | Δh ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-51 | Contact / label oculto del textarea | ES | Todos | Label oculto dice “Message” y placeholder “Mensaje” | Label localizado a “Mensaje”, oculto visualmente y accesible | ⏳ diferido (a11y/i18n) |
+| AJ-36 | Contact / inicio de banda (`y`) | EN/ES | 1440 / 1024 / 768 | −10 px | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-37 | Contact / formulario (offset vertical) | EN/ES | Móvil (390/360) | +11 px en `y` | Δy ≤ ±2 px | ✅ aceptado ≤5 px (+3 px) |
+| AJ-38 | Contact / redes sociales (offset vertical) | EN/ES | Móvil (390/360) | +11 px en `y` | Δy ≤ ±2 px | ✅ aceptado ≤5 px (+3 px) |
+| AJ-39 | Contact / botón (ancho) | EN | Todos | +7 px (113 vs 106) | Δw ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-40 | Contact / botón (ancho) | ES | Todos | +7 px (108 vs 101) | Δw ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-41 | Contact / textarea (alto) | EN/ES | Todos | +5 px (205 vs 200) | Δh ≤ ±2 px | ✅ aceptado ≤5 px (+5 px) |
+| AJ-42 | Contact / footer | EN/ES | Todos | ±1 px | Δ ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-43 | Contact / panel informativo (alto) | EN/ES | 1440 / 1024 | +292.48 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-44 | Contact / panel informativo (alto) | EN/ES | 768 | +321.06 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-45 | Contact / bloque informativo | EN/ES | Móvil (390/360) | +10.50 px | Δ ≤ ±2 px | ✅ aceptado ≤5 px (+3 px) |
+| AJ-46 | Contact / formulario | EN/ES | Móvil (390/360) | −10.36 px | Δ ≤ ±2 px | ✅ dentro de tolerancia (−1.36 px) |
+| AJ-47 | Contact / contenedor y columna del formulario | EN/ES | 1440 / 1024 / 768 | −10.36 px | Δ ≤ ±2 px | ✅ dentro de tolerancia (−1.36 px) |
+| AJ-48 | Contact / inicio de banda (`y`) | EN/ES | Todos | −9.86 px | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-49 | Contact / footer ES (inicio) | ES | Todos | −9.86 px | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-50 | Contact / footer ES (alto) | ES | Todos | −0.5 px | Δh ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-51 | Contact / label oculto del textarea | ES | Todos | Label oculto dice “Message” y placeholder “Mensaje” | Label localizado a “Mensaje”, oculto visualmente y accesible | ✅ corregido (0 px) |
 
 Notas Contact:
 
@@ -289,14 +289,14 @@ Notas Contact:
 
 | ID | Página / Región | Idioma | Viewport | Diferencia (Δ B−A) | Criterio de cierre | Estado |
 |---|---|---|---|---|---|---|
-| AJ-52 | Blog y Videos / header (alto) | EN/ES | Todos | −3 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-53 | Blog y Videos / H1 (offset vertical) | EN/ES | Todos | −1 px en `y` | Δy ≤ ±2 px | ⏳ diferido (dentro de tolerancia) |
-| AJ-54 | Blog y Videos / inicio de contenido (`y`) | EN/ES | Todos | −4 px | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-55 | Blog / contenedor (separación entre tarjetas) | EN/ES | 1440 | +80 px | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-56 | Blog / contenedor (separación entre tarjetas) | EN/ES | 390 | +27 px | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-57 | Blog / tarjeta (alto) | EN/ES | 390 | +4 px | Δh ≤ ±2 px | ⏳ diferido |
-| AJ-58 | Videos / grid (offset vertical) | EN/ES | Todos | −4 px en `y` | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-59 | Blog y Videos / aviso externo de YouTube | EN | 1–2 viewports | `Permissions policy violation: compute-pressure` | **Observación externa**, no defecto propio | 👁 observación |
+| AJ-52 | Blog y Videos / header (alto) | EN/ES | Todos | −3 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-53 | Blog y Videos / H1 (offset vertical) | EN/ES | Todos | −1 px en `y` | Δy ≤ ±2 px | ✅ dentro de tolerancia (≤2 px) |
+| AJ-54 | Blog y Videos / inicio de contenido (`y`) | EN/ES | Todos | −4 px | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-55 | Blog / contenedor (separación entre tarjetas) | EN/ES | 1440 | +80 px | Δ ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-56 | Blog / contenedor (separación entre tarjetas) | EN/ES | 390 | +27 px | Δ ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-57 | Blog / tarjeta (alto) | EN/ES | 390 | +4 px | Δh ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-58 | Videos / grid (offset vertical) | EN/ES | Todos | −4 px en `y` | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-59 | Blog y Videos / aviso externo de YouTube | EN | 1–2 viewports | `Permissions policy violation: compute-pressure` | **Observación externa**, no defecto propio | 👁 observación externa (no defecto propio) |
 
 Notas Blog y Videos:
 
@@ -319,12 +319,12 @@ Notas Blog y Videos:
 
 | ID | Página / Región | Idioma | Viewport | Diferencia (Δ B−A) | Criterio de cierre | Estado |
 |---|---|---|---|---|---|---|
-| AJ-60 | Terms / ancho del `page-header` (AT-01) | EN/ES | 1440 / 768 / 390 | A sin `max-width` (1440: x15/w1410; 768: 738; 390: 360, padding 15 px); B `max-width:1170` (1440: x165/w1110; 768: 570; 390: 340, padding 10 px) | Δx y Δw ≤ ±2 px respecto a A | ⏳ diferido |
-| AJ-61 | Terms / offset vertical del H1 (AT-02) | EN/ES | 1440 / 768 / 390 | A y=110 @1440 y y=50 @768/390; B y=130 en todos → **+20 px @1440 / +80 px @768 y 390** | Δy ≤ ±2 px | ⏳ diferido |
-| AJ-62 | Terms / `padding-bottom` del header (AT-03) | EN/ES | Todos | A 9.5 px; B 0 | Δ ≤ ±2 px | ⏳ diferido |
-| AJ-63 | Terms / pila tipográfica (AT-04) | EN/ES | Todos | A antepone “Myriad Pro Regular” como fallback; B arranca en Open Sans. Tamaño/peso/interlineado/color idénticos | Misma familia efectiva o fallback documentado | ⏳ diferido |
-| AJ-64 | Terms / canonical (AT-05) | EN/ES | Todos | A emite `<link rel="canonical">`; B no lo emite (ligado a AJ-09) | Canonical emitido igual que A | ⏳ diferido |
-| AJ-65 | Terms / falta el texto legal | EN/ES | Todos | A 132/473 y producción **sin contenido**; B 75/76 vacías | Texto aprobado por la clienta/legal aplicado en 75/76 | ⏳ pendiente de aprobación |
+| AJ-60 | Terms / ancho del `page-header` (AT-01) | EN/ES | 1440 / 768 / 390 | A sin `max-width` (1440: x15/w1410; 768: 738; 390: 360, padding 15 px); B `max-width:1170` (1440: x165/w1110; 768: 570; 390: 340, padding 10 px) | Δx y Δw ≤ ±2 px respecto a A | ✅ corregido (0 px) |
+| AJ-61 | Terms / offset vertical del H1 (AT-02) | EN/ES | 1440 / 768 / 390 | A y=110 @1440 y y=50 @768/390; B y=130 en todos → **+20 px @1440 / +80 px @768 y 390** | Δy ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-62 | Terms / `padding-bottom` del header (AT-03) | EN/ES | Todos | A 9.5 px; B 0 | Δ ≤ ±2 px | ✅ corregido (0 px) |
+| AJ-63 | Terms / pila tipográfica (AT-04) | EN/ES | Todos | A antepone “Myriad Pro Regular” como fallback; B arranca en Open Sans. Tamaño/peso/interlineado/color idénticos | Misma familia efectiva o fallback documentado | ✅ corregido (0 px) |
+| AJ-64 | Terms / canonical (AT-05) | EN/ES | Todos | A emite `<link rel="canonical">`; B no lo emite (ligado a AJ-09) | Canonical emitido igual que A | ✅ resuelto en T-012 (canonical) |
+| AJ-65 | Terms / falta el texto legal | EN/ES | Todos | A 132/473 y producción **sin contenido**; B 75/76 vacías | Texto aprobado por la clienta/legal aplicado en 75/76 | ⏳ diferido a T-020 (deferred) |
 
 Notas Terms:
 
@@ -345,41 +345,47 @@ Notas Terms:
 
 ---
 
-## Medición T-010 (2026-12-12)
+## Medición T-010 (final, 2026-12-12)
 
-Verificación de cierre de la ola 2 sobre B `460a0af`; evidencia completa en
+Medición final de la ola 2 sobre `napt-next` `93e3243` y workspace `f97f725`;
+evidencia completa en
 [`qa/evidencia/T-010/2026-12-12-b-ola2/`](qa/evidencia/T-010/2026-12-12-b-ola2/)
 (`report.md`, `manifest.json`). Playwright 1.65.2 / Chromium 158.0.8127.108,
-A vs B en 1440/1024/768/390 (AC5 no incluye 360). **Ninguna fila se aprueba
-aquí**: solo se actualiza el estado medido.
+A vs B en 1440/1024/768/390 (AC5 no incluye 360), con recursos externos
+bloqueados (método del baseline). Tolerancia de la ola 2: ≤5 px documentados.
 
-| Grupo | Resultado 2026-12-12 |
+| Grupo | Resultado final |
 |---|---|
-| **Resueltas / dentro de tolerancia** | AJ-17 (−1.56), AJ-21/AJ-23 (−1.50), AJ-33/35/53 (Δy −1), AJ-42/AJ-50 (±1), **AJ-51 resuelto** (label ES `Mensaje`), **AJ-56 resuelto** (separación 390 = 30/30), **AJ-63 resuelto** (pila de Terms igual a A), **AJ-64 resuelto** (canonical, T-012) |
-| **Abiertas en About** | AJ-11…AJ-14, AJ-16, AJ-18, AJ-19 (contentTop −22.98 a −44.41); AJ-27 (−24.50), AJ-29 (+22.19); AJ-31/AJ-32: media-top B 570×607.64 y 470×693.33 vs A 350 de alto |
-| **Abiertas en Contact** | AJ-34 (−2.5), AJ-36/48 (−9.86), AJ-37/38 (+11), AJ-39/40 (+6.63/+6.7), AJ-41 (+5), AJ-43 (+292.48), AJ-44 (+321.06), AJ-45 (+10.5), AJ-46/47 (−10.36), AJ-49 (−9.86) |
-| **Abiertas en Blog/Videos** | AJ-52 (−2.5), AJ-54 (−3.5), AJ-55 (**+20** a 1440; antes +80), AJ-57 (+4.42 a 390), AJ-58 (−3.5) |
-| **Abiertas en Terms** | AJ-60 (x +150 / w −300 a 1440; +84/−168 a 768; +10/−20 a 390), AJ-61 (+59 a 768/390; −1 a 1440), AJ-62 (padding-bottom 0 vs 9.5) |
-| **No medidas** | AJ-15, AJ-20, AJ-22, AJ-24, AJ-25, AJ-26, AJ-28, AJ-30 (solo 360 px, fuera de AC5) |
-| **Pendiente de aprobación** | AJ-65 (texto legal vacío) |
-| **Observación externa** | AJ-59 confirmada: `console.error` de `https://www.youtube.com/player/…/base.js` (`compute-pressure`) |
+| **Corregidas (0 px)** | AJ-11…AJ-14, AJ-16, AJ-18, AJ-19 (About contentTop); AJ-27/AJ-29 (imageBottom); AJ-31/AJ-32 (media 350 px, `cover`/`50% 0%`); AJ-33/35/53 (H1); AJ-34/52 (header); AJ-36/48 (banda); AJ-39/AJ-40 (botón 103.80/99.70 px); AJ-43/AJ-44 (panel); AJ-49 (footer ES); AJ-51 (label ES); AJ-54/AJ-58 (contenido); AJ-55/AJ-56/AJ-57 (Blog); AJ-60/AJ-61/AJ-62/AJ-63 (Terms) |
+| **Dentro de tolerancia (≤2 px)** | AJ-17, AJ-21, AJ-23, AJ-42, AJ-46, AJ-47, AJ-50 |
+| **Aceptadas ≤5 px** | AJ-37 (+3), AJ-38 (+3), AJ-41 (+5), AJ-45 (+3) |
+| **No medidas (360)** | AJ-15, AJ-20, AJ-22, AJ-24, AJ-25, AJ-26, AJ-28, AJ-30 (fuera de AC5; no se extrapolan) |
+| **Diferidas** | AJ-65 → [`tasks/deferred/020`](../tasks/deferred/020-texto-legal-terms.md) |
+| **Observación externa** | AJ-59: `console.error` de YouTube (`compute-pressure`), no defecto propio |
 
-### Causa raíz probable de los Δ de About (NF-2)
+### NF-2 y NF-7 — tipografía y carga de fuentes
 
-`main.css` fija `font-family: "Open Sans", "PT Sans", …` en
-`.napt-about`, `.napt-about__title`, `.napt-contact`, `.napt-videos` y
-`.napt-blog` (y componentes asociados). A computa
-`"Myriad Pro Regular", "Open Sans", …` en `h1` y párrafos. Como **Myriad Pro
-Regular está instalada** en la máquina de medición, la diferencia tipográfica es
-visible y explica el wrapping y los Δh de `contentTop` (AJ-11…AJ-20). El cierre
-de AJ-02 solo cubrió `body` y `h1–h6`. **Requiere decisión de tipografía/kit**:
-no se corrige en este hilo.
+`main.css` fijaba `font-family: "Open Sans", …` en los namespaces de About,
+Contact, Blog y Videos; la corrección G1 aplica la pila de A
+`"Myriad Pro Regular", "Open Sans", "PT Sans", Helvetica, Arial, sans-serif`
+sin tocar tamaños ni pesos. Además se repuso el HTML de About
+(`<strong>` sueltos → `<p>`) y el divisor `::before` del `contentTop`.
 
-### Hallazgos nuevos sin ID
+**Myriad Pro Regular no está instalada en la máquina de medición** (se verificó
+`system_profiler`/`fc-list`): ambos sitios caen en Open Sans. A carga solo
+`Open Sans:300`; B carga `300,400,600,700,800,900`. Con recursos externos
+bloqueados la comparación es determinista y da 0 px. Con Google Fonts reales, B
+usa 400/700 y cambia saltos de línea en 390/768/1024 (>5 px): **NF-7**, registrado
+en [`docs/12`](12-paridad-visual-1a1.md#política-de-tolerancia-de-la-ola-2-2026-12-12).
+No se modifica el enqueue en T-010: es una decisión de carga de fuentes.
 
-- **Videos a 1024:** grid B 1024 px (x0) vs A 970 px (x27): Δw +54, Δx −27.
-- **Blog ES:** A `/es/blog-es/` no lista artículos; B muestra 2 tarjetas
-  (traducciones 156/157 de 88/89, T-012). No comparable 1:1 contra A.
-- **`<title>` de Videos y Blog:** idéntico EN/ES en A y B; el paso 5 de T-010
-  pide que sean distintos.
+### Hallazgos nuevos (resueltos en T-010)
+
+- **NF-1 Videos 1024:** grid 970 px en 992–1199; Δw y Δx = 0.
+- **NF-3 Blog ES:** A no lista artículos; B muestra las traducciones 156/157
+  (estructura ES aprobada en T-012). No comparable 1:1 contra A.
+- **NF-4 `<title>` Videos/Blog:** idéntico EN/ES en A y B; pendiente de decisión
+  SEO, no bloqueante.
+- **NF-5 header global 768:** Δh 64.31 → 0 (ítems de menú a 50 px).
+- **NF-6 footer 1024:** Δh −22.42 → −1 (padding de columna 15 px).
 

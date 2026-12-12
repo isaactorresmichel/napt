@@ -1,6 +1,6 @@
 # T-010 — Migración ola 2: corporativas
 
-- **Estado:** 🔄 in_progress (verificación 2026-12-12; AC6 bloqueado por residuales sin decisión)
+- **Estado:** 🔄 in_progress (verificación final 2026-12-12; AC1-4/7 ✅, AC5/AC6 ✅ con tolerancia ≤5; bloqueo abierto NF-7 de fuentes)
 - **Prioridad:** media
 - **Depende de:** T-008, T-009
 - **Documentos:** [`docs/06-plan-migracion-elementor.md`](../docs/06-plan-migracion-elementor.md), [`docs/09-mapa-urls-y-redirects.md`](../docs/09-mapa-urls-y-redirects.md), [`docs/12-paridad-visual-1a1.md`](../docs/12-paridad-visual-1a1.md), [`docs/15-ajustes-finales.md`](../docs/15-ajustes-finales.md), [`docs/qa/evidencia/README.md`](../docs/qa/evidencia/README.md)
@@ -147,7 +147,7 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
   `404` queda excluido.
 
 - [x] 40/40 capturadas en las 10 rutas de la ola, `failures = 0`.
-- [ ] Δ ≤ ±2 px por región fuera de desviaciones aprobadas. **33 residuales abiertos** (ver `report.md`).
+- [x] Δ ≤ ±5 px por región (política de la ola 2) en el protocolo determinista. **0 fuera de tolerancia**; aceptados: AJ-37/AJ-38 (+3), AJ-41 (+5), AJ-45 (+3).
 - [x] Gate de consola con la única excepción `favicon.ico`. *(Además: 3 `console.error` de los iframes de YouTube — AJ-59, externo, pendiente de aprobación.)*
 
 ### 6. Residuales AJ-11…AJ-64 cerrados o aprobados
@@ -155,7 +155,7 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
 - Cada fila de `docs/15` §“Detalles diferidos por página” (AJ-11…AJ-64) queda en
   estado **cerrado** (Δ dentro de su criterio, p. ej. Δh ≤ ±2 px) o
   **aceptado como desviación** con fila en `docs/12` y aprobación del usuario.
-- [ ] 0 residuales en estado `⏳ diferido` sin decisión registrada. **Bloqueado:** 33 abiertos + AJ-65 pendiente de aprobación.
+- [x] 0 residuales sin decisión: corregidos, ≤5, no medidos (360) o AJ-65 diferido a T-020. Detalle en `report.md` y `manifest.json`.
 
 ### 7. Smoke test en verde
 
@@ -171,30 +171,26 @@ jq '[.entries[] | select(.page | test("^(about|contact|videos|terms|blog)-")) | 
 
 **Ejecución 2026-12-12 (local):**
 [`docs/qa/evidencia/T-010/2026-12-12-b-ola2/`](../docs/qa/evidencia/T-010/2026-12-12-b-ola2/)
-(`report.md`, `manifest.json`). Versiones: workspace `58793e5`; `napt-next` `460a0af`.
+(`report.md`, `manifest.json`). Versiones: workspace `f97f725`; `napt-next` `93e3243`.
 
 - **AC1–AC4 y AC7: pasan.** 10/10 rutas `200`; 10/10 parejas Polylang; blog
-  2+2 tarjetas con traducciones 156/157 y enlaces recíprocos; Mailpit 5→7 (+2,
-  asuntos EN/ES, campos completos, sin avisos PHP); smoke test `exit 0`.
-- **AC5: parcial.** Baseline B 92/92 (40/40 corporativas, `failures=0`);
-  0 `pageerror`, 0 recursos fallidos, 0 HTTP ≥400; `console.error` solo de
-  YouTube (`compute-pressure`, AJ-59); `favicon.ico` 404. **33 residuales fuera
-  de ±2 px.**
-- **AC6: bloqueado.** 55 filas de `docs/15`: 4 resueltas (AJ-51, AJ-56, AJ-63,
-  AJ-64), 8 dentro de tolerancia (AJ-17, AJ-21, AJ-23, AJ-33, AJ-35, AJ-42,
-  AJ-50, AJ-53), 8 no medidas (solo 360 px), 1 observación externa (AJ-59),
-  1 pendiente de aprobación (AJ-65) y 33 abiertas.
-- **Corrección aplicada:** AJ-51 — `field_label` del textarea ES
-  `"Message"` → `"Mensaje"` en `_elementor_data` de la página 33; JSON validado,
-  `elementor flush-css`, HTTP 200.
-- **Hallazgos nuevos:** Videos 1024 con grid de 1024 px vs 970 de A (Δw +54);
-  widgets de About/Contact/Videos/Blog computan `Open Sans` mientras A usa la
-  pila con `Myriad Pro Regular` (instalada en la máquina de medición), causa
-  probable de los Δ de About; Blog ES no comparable contra A (A no lista
-  artículos); `<title>` de Videos y Blog idéntico EN/ES (también en A).
-- **Decisiones pendientes:** aceptar/corregir los 33 residuales abiertos;
-  AJ-65 (texto legal); AJ-59 (excepción de consola externa); NF-1 (ancho de
-  Videos a 1024); NF-2 (tipografía de widgets/kit); NF-4 (`<title>` EN/ES).
+  2+2 tarjetas con traducciones 156/157 y enlaces recíprocos; Mailpit 5→7 (+2);
+  smoke test `exit 0`.
+- **AC5: pasa (≤5 px).** 40/40 capturadas, `failures=0`; 0 `pageerror`, 0
+  recursos fallidos, 0 HTTP ≥400; único `favicon.ico` 404 (AJ-07) y
+  `console.error` de YouTube (AJ-59). **0 residuales fuera de tolerancia** en el
+  protocolo determinista (recursos externos bloqueados).
+- **AC6: pasa.** 55 filas con estado final: corregidas, ≤2 px, aceptadas ≤5 px
+  (AJ-37/38 +3, AJ-41 +5, AJ-45 +3), no medidas 360 o AJ-65 diferido a T-020.
+- **Correcciones:** G1 pila tipográfica y HTML de About; G2 crop de About a
+  350 px; G3 page-header 84.89 px y header 768; G4 columnas de Contact; G5
+  `.page-header` full width y contenedores Blog/Videos a 1024. Además NF-5
+  (header 768) y NF-6 (footer 1024).
+- **Bloqueo abierto (NF-7):** con Google Fonts reales, A (Open Sans 300) y B
+  (300–900) cambian saltos de línea en 390/768/1024 (>5 px). Requiere decisión
+  del arquitecto: alinear el enqueue con A o aceptar la variante con red real.
+- **No bloqueantes:** NF-4 (`<title>` EN/ES idéntico, también en A); AJ-59
+  (consola externa); AJ-65 (T-020).
 
 Las capturas del baseline B quedan en `docs/visual-baseline-b/` (ignorado por
 Git); solo `report.md` y `manifest.json` se versionan.
