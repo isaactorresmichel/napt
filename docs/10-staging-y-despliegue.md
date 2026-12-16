@@ -2,6 +2,8 @@
 
 **Estado:** fase posterior. Este documento define las decisiones que habrá que tomar, no el diseño final.
 
+> **Nota (2026-12-16):** B (`napt-next`) está archivado (`docs/adr/009-archivo-b.md`); el proyecto principal es C (`napt-progressive`, ver `docs/19-plan-c.html`). Las menciones a B se actualizan a C o se conservan como históricas.
+
 ---
 
 ## Entornos
@@ -9,7 +11,7 @@
 | Entorno | Propósito | Datos | Acceso |
 |---|---|---|---|
 | Local A | Referencia legacy | Dump completo | Solo dev |
-| Local B | Desarrollo | Vacío / sintético | Solo dev |
+| Local C (Plan C) | Desarrollo | Vacío / sintético | Solo dev |
 | Staging | Validación con clienta | Copia sanitizada | Basic auth + noindex |
 | Producción | Sitio público | Datos reales | Público |
 
@@ -20,7 +22,7 @@
 Sin bind mounts: se despliegan **imágenes** construidas desde el repo, no el código del host.
 
 ```text
-Git (napt-next)
+Git (napt-progressive)
   → CI: composer install + build de imágenes
   → Registro de imágenes (tag por commit)
   → Staging (docker compose con imágenes)
@@ -36,7 +38,7 @@ Git (napt-next)
 
 ## Opciones de hosting
 
-1. **VPS con Docker Compose** (mismo stack que B).
+1. **VPS con Docker Compose** (mismo stack que C).
    - Control total, costo predecible.
    - Requiere administración de servidor, SSL, backups y monitoreo.
 2. **Hosting WordPress administrado** (Kinsta, WP Engine, SiteGround, etc.).
@@ -44,7 +46,7 @@ Git (napt-next)
 3. **Plataforma tipo Railway/Render/Fly.io**.
    - Cómodo para staging; revisar persistencia de uploads y correo.
 
-**Decisión pendiente.** Si se elige VPS, el compose de B se reutiliza con `config/environments/production.php`.
+**Decisión pendiente.** Si se elige VPS, el compose de C se reutiliza con `config/environments/production.php`.
 
 ---
 
@@ -103,7 +105,7 @@ no cuenta como rollback disponible.
 
 ## Staging
 
-- Clonar producción/B con dump **sanitizado**.
+- Clonar producción/C con dump **sanitizado**.
 - `noindex, nofollow`, basic auth, HTTPS.
 - Correo desviado a Mailpit o a una cuenta de prueba (no enviar a clientes).
 - Pagos en sandbox.
@@ -116,7 +118,7 @@ no cuenta como rollback disponible.
 1. Bajar TTL del DNS 24–48 h antes.
 2. Congelar contenido en legacy (aviso a la clienta).
 3. Exportar BD final y sanitizar para staging.
-4. Desplegar B en producción.
+4. Desplegar C en producción.
 5. Importar contenido definitivo (solo editorial).
 6. Configurar redirects 301, incluida la regla **`/es/` → `301` a `/es/inicio/`**
    (ver [`09-mapa-urls-y-redirects.md`](09-mapa-urls-y-redirects.md)).
@@ -132,11 +134,11 @@ no cuenta como rollback disponible.
 ## Rollback
 
 **Decisión cerrada: A no se expone públicamente en ninguna fase.** No hay
-ventana de “legacy público sin indexar”. El rollback se ejecuta sobre B
+ventana de “legacy público sin indexar”. El rollback se ejecuta sobre C
 desplegado, con la prueba de restauración previa como condición.
 
 1. **DNS:** revertir el cambio de DNS al valor anterior documentado si el fallo
-   es de resolución o TLS; si el DNS aún no apunta a B, no se toca.
+   es de resolución o TLS; si el DNS aún no apunta a C, no se toca.
 2. **Dump:** restaurar el último dump verificado (SHA-256 registrado) y
    regenerar salts si el incidente lo requiere.
 3. **Imágenes:** redesplegar el tag de imagen del último estado saludable y
@@ -145,8 +147,8 @@ desplegado, con la prueba de restauración previa como condición.
    abrir la tarea de corrección y repetir la prueba de restauración si el fallo
    fue de datos.
 
-> Si B no se recupera dentro de la ventana acordada, se mantiene la última imagen
-> estable de B. A sigue aislado: exponerlo exigiría antes cerrar el backdoor de
+> Si C no se recupera dentro de la ventana acordada, se mantiene la última imagen
+> estable de C. A sigue aislado: exponerlo exigiría antes cerrar el backdoor de
 > reseteo y `phpinfo()` (ver [`04-seguridad-hallazgos.md`](04-seguridad-hallazgos.md)).
 
 ---

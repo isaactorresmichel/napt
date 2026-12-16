@@ -1,14 +1,18 @@
 # NAPT Workspace — Migración de nutritionandpersonaltraining.com
 
-Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna. La ruta B (Bedrock + Elementor Pro + tema hijo) está congelada; el foco activo es el **Plan C** (Bedrock + GeneratePress free + tema hijo + Gutenberg).
+Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna. La ruta B (Bedrock + Elementor Pro + tema hijo) está **archivada**; el proyecto principal y foco activo es el **Plan C** (Bedrock + GeneratePress free + tema hijo + Gutenberg).
 
-> **Estado (2026-12-13):** legacy congelado en A y A levantado en local (93 tablas,
-> baseline 92/92). **B queda congelado y su ambiente local detenido desde el
-> 2026-12-13** (contenedores retirados, volúmenes e imágenes conservados).
-> **C es el foco activo:** GeneratePress free + tema hijo + Gutenberg sobre VPS de
-> 2 GB multitenant. Seguimiento único en
+> **Estado (2026-12-16):** legacy congelado en A y A levantado en local (93 tablas,
+> baseline 92/92). **B fue archivado el 2026-12-16** tras respaldo verificado y
+> prueba de restauración: contenedores, volúmenes e imágenes retirados; código en
+> `archived/napt-next/` (ignorado por git) y backup fuera del repo en
+> `$HOME/Desktop/napt-archive/backups/napt-next/20261216-113954/`. Decisión en
+> [`docs/adr/009-archivo-b.md`](docs/adr/009-archivo-b.md).
+> **C es el proyecto principal:** GeneratePress free + tema hijo + Gutenberg sobre
+> VPS de 2 GB multitenant. Seguimiento único en
 > [`docs/19-plan-c.html`](docs/19-plan-c.html); tareas abiertas en
-> [`tasks/`](tasks/README.md).
+> [`tasks/`](tasks/README.md). `docs/12-paridad-visual-1a1.md` sigue vigente para
+> los criterios 1:1 (A↔C); `docs/qa/**` y `tasks/done/**` se mantienen históricos.
 >
 > **Restricción de desarrollo:** sin bind mounts del código. El código se hornea en imágenes Docker; solo la BD y los uploads usan volúmenes nombrados. Ver [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md).
 
@@ -28,15 +32,16 @@ napt-workspace/
 │   ├── *.zip                 # 10 premium de GPL Club
 │   └── free/*.zip            # 10 free de WordPress.org
 ├── napt-legacy/              # A: respaldo heredado congelado (repo git propio)
-├── napt-next/                # B: sitio nuevo Bedrock + Elementor Pro
-└── napt-progressive/         # C: Plan C (Bedrock + GeneratePress free + tema hijo)
+├── archived/                 # Archivo local, IGNORADO por git (docs/scripts/skills y B)
+│   └── napt-next/            # B: archivado 2026-12-16 (repo git propio)
+└── napt-progressive/         # C: proyecto principal (Bedrock + GeneratePress free + tema hijo)
 ```
 
 | Directorio | Rol | Estado |
 |---|---|---|
 | `napt-legacy` (**A**) | Respaldo heredado: código 2019, dump 2026, uploads, Docker local. Solo lectura. | ✅ Congelado |
-| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🧊 Congelado / detenido (2026-12-13) |
-| `napt-progressive` (**C**) | Plan C: Bedrock + GeneratePress free + tema hijo + Gutenberg, para VPS de 2 GB. | 🚧 Foco activo (local) |
+| `archived/napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. Archivado fuera de git. | 🗄️ Archivado (2026-12-16) |
+| `napt-progressive` (**C**) | Plan C: Bedrock + GeneratePress free + tema hijo + Gutenberg, para VPS de 2 GB. | 🚧 Proyecto principal / activo |
 
 ---
 
@@ -88,26 +93,26 @@ Detalle en [`docs/00-resumen-ejecutivo.md`](docs/00-resumen-ejecutivo.md) y [`do
 | Entorno | Web | Adminer | MariaDB | Mailpit | Host local |
 |---|---:|---:|---:|---:|---|
 | A legacy | `8080` | `8081` | `3307` | — | `napt-legacy.localhost` |
-| B next (detenido) | `8090` | `8091` | `3308` | `8025`/`1025` | `napt-next.localhost` |
+| B next (archivado) | — | — | — | — | — |
 | C progressive | `8100` | `8101` | `3309` | `8026`/`1026` | `napt-progressive.localhost` |
 
-B está **congelado y detenido desde 2026-12-13**: `docker compose down` sin `-v`,
-contenedores retirados y volúmenes `napt-next_napt_next_db` / `napt-next_napt_next_uploads`
-e imágenes conservados. No se rearma salvo decisión explícita.
+B fue **archivado el 2026-12-16** (ADR-009): contenedores, volúmenes
+`napt-next_napt_next_db` / `napt-next_napt_next_uploads` e imágenes retirados tras
+backup verificado y prueba de restauración. El código queda en `archived/napt-next/`
+(ignorado por git); no se rearma salvo decisión explícita.
 
 Sin montajes del código:
 
 - A: código legacy copiado a las imágenes `php-fpm` y `nginx`.
-- B: código Bedrock copiado a las imágenes; `vendor` y `web/wp` se generan en build.
 - C: código Bedrock copiado a las imágenes; GeneratePress free y plugins vía Composer/WPackagist en build.
-- Volúmenes nombrados solo para `mariadb` y, en B y C, `uploads`.
+- B (histórico, archivado): código Bedrock copiado a las imágenes; `vendor` y `web/wp` se generan en build.
+- Volúmenes nombrados solo para `mariadb` y, en C, `uploads`.
 - Cambios de código requieren rebuild: `docker compose build && docker compose up -d`.
 
 Arranque con los scripts del workspace (no tocan el código de A):
 
 ```bash
 ./scripts/env-a-up.sh             # A: build + up + verificación HTTP
-./scripts/env-b-up.sh             # B: build + up + verificación HTTP
 ./scripts/env-progressive.sh up   # C: up sin build + verificación HTTP
 ./scripts/env-progressive.sh status|smoke|down
 ```
@@ -115,14 +120,15 @@ Arranque con los scripts del workspace (no tocan el código de A):
 Flags (`--no-build`, `--rebuild`, `--down`, `--url`, `--help`) y variables en
 [`scripts/README.md`](scripts/README.md). El Plan C usa subcomandos
 (`up [--build]`, `down`, `status`, `smoke`, `url`, `help`): `up` no construye
-salvo `--build` y `down` nunca usa `-v`. Skills de OpenCode: `napt-env-a`,
-`napt-env-b`, `napt-env-progressive` y `napt-plan-c`.
+salvo `--build` y `down` nunca usa `-v`. Skills de OpenCode activas: `napt-env-a`,
+`napt-env-progressive` y `napt-plan-c` (`napt-env-b` archivada en
+`archived/skills/`; `env-b-up.sh` en `archived/scripts/`).
 
 Runbooks:
 
 - [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md)
-- [`docs/08-entorno-b-next.md`](docs/08-entorno-b-next.md)
 - [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md)
+- B (histórico): `archived/docs/08-entorno-b-next.md` (fuera de git)
 
 ---
 
@@ -147,16 +153,13 @@ Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignor
 | [`docs/03-base-de-datos.md`](docs/03-base-de-datos.md) | Modelo de datos y conteos |
 | [`docs/04-seguridad-hallazgos.md`](docs/04-seguridad-hallazgos.md) | Auditoría y acciones |
 | [`docs/05-contenido-y-multimedia.md`](docs/05-contenido-y-multimedia.md) | Inventario editorial |
-| [`docs/06-plan-migracion-elementor.md`](docs/06-plan-migracion-elementor.md) | Migración a Elementor Pro |
 | [`docs/07-entorno-a-legacy.md`](docs/07-entorno-a-legacy.md) | Runbook A |
-| [`docs/08-entorno-b-next.md`](docs/08-entorno-b-next.md) | Runbook B |
 | [`docs/09-mapa-urls-y-redirects.md`](docs/09-mapa-urls-y-redirects.md) | URLs EN/ES y redirects |
 | [`docs/10-staging-y-despliegue.md`](docs/10-staging-y-despliegue.md) | Staging y deploy |
 | [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md) | Arquitectura Docker |
-| [`docs/12-paridad-visual-1a1.md`](docs/12-paridad-visual-1a1.md) | Baseline y pruebas 1:1 |
+| [`docs/12-paridad-visual-1a1.md`](docs/12-paridad-visual-1a1.md) | Criterios 1:1 vigentes (A↔C); referencias a B históricas |
 | [`docs/13-actualizaciones-mensuales.md`](docs/13-actualizaciones-mensuales.md) | Mantenimiento mensual |
 | [`docs/14-orquestacion.md`](docs/14-orquestacion.md) | Perfiles y protocolo de orquestación |
-| [`docs/15-ajustes-finales.md`](docs/15-ajustes-finales.md) | Residuales diferidos de la fase de ajustes |
 | [`docs/16-propuesta-terms.md`](docs/16-propuesta-terms.md) | Borrador de Términos y Condiciones (datos redactados) |
 | [`docs/19-plan-c.html`](docs/19-plan-c.html) | Plan C — seguimiento y documentación única |
 | [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | 93 tablas y filas |
@@ -164,7 +167,10 @@ Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignor
 | [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md) | Versiones y hashes |
 | [`docs/anexos/secretos-y-rotacion.md`](docs/anexos/secretos-y-rotacion.md) | Secretos y rotación |
 
-ADR en [`docs/adr/`](docs/adr/).
+ADR en [`docs/adr/`](docs/adr/). Docs, scripts y skill de B (`06`, `08`, `15`,
+`env-b-up.sh`, `visual-qa-woo.mjs`, `wp-migrate-woo-catalog.php`, `napt-env-b`)
+quedan archivados en `archived/` (fuera de git); ver
+[`docs/adr/009-archivo-b.md`](docs/adr/009-archivo-b.md).
 
 ---
 
@@ -186,11 +192,11 @@ Las tareas cerradas están en [`tasks/done/`](tasks/done/README.md).
 ## Reglas rápidas
 
 1. **A no se edita.** Es la referencia histórica.
-2. **B es la fuente de verdad** del sitio nuevo.
-3. **Nunca** commitear `plugins/`, dumps, `.env`, salts, license keys ni PII.
+2. **C (`napt-progressive`) es el proyecto principal** y fuente de verdad. B está archivado en `archived/napt-next/` (fuera de git).
+3. **Nunca** commitear `plugins/`, dumps, `.env`, salts, license keys, PII ni `archived/`.
 4. **Nunca** desplegar `public/dev/password_reset.php` ni `info.php`.
 5. **Sin bind mounts** del código; rebuild de imágenes para cambios.
-6. **1:1 visual**: baseline y comparación en 1440/1024/768/390; desviaciones documentadas.
+6. **1:1 visual**: baseline y comparación en 1440/1024/768/390; desviaciones documentadas (`docs/12` vigente para A↔C).
 7. Actualizaciones mensuales en staging, con backup y rollback.
 
 Ver [`AGENTS.md`](AGENTS.md).

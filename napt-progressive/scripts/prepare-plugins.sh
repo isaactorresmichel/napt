@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Prepara los plugins que no vienen de Composer (patrón de napt-next):
+# Prepara los plugins que no vienen de Composer (patrón de napt-next, archivado):
 #   - LayerSlider 9.0.2            ../plugins/layerslider.zip
 #   - Polylang Pro 3.9.2           ../plugins/polylang-pro.zip
 #   - Polylang for WooCommerce 2.3 ../plugins/polylang-wc.zip

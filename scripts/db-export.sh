@@ -4,7 +4,7 @@
 #
 # Uso:
 #   ./scripts/db-export.sh legacy
-#   ./scripts/db-export.sh next
+#   ./scripts/db-export.sh next   # B archivado: apunta a archived/napt-next
 #
 # Variables opcionales:
 #   DB_NAME        nombre de la base
@@ -35,7 +35,8 @@ case "$ENV" in
     OUT_DIR="$PROJECT_DIR/db/dumps"
     ;;
   next)
-    PROJECT_DIR="$ROOT_DIR/napt-next"
+    # B archivado 2026-12-16 (ADR-009); requiere rearmar el entorno si se usa.
+    PROJECT_DIR="$ROOT_DIR/archived/napt-next"
     COMPOSE_FILE="$PROJECT_DIR/docker-compose.yml"
     SERVICE="mariadb"
     DB_NAME="${DB_NAME:-napt_next}"

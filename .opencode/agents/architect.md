@@ -47,7 +47,7 @@ Puedes leer el repositorio, docs, tareas y código; puedes investigar en web si 
 ## Restricciones del proyecto
 
 - **A (`napt-legacy`) es inmutable**: solo lectura.
-- **B (`napt-next`) es la fuente de verdad**.
+- **C (`napt-progressive`) es el proyecto principal y fuente de verdad** (seguimiento en `docs/19-plan-c.html`). B (`napt-next`) quedó archivado en `archived/napt-next/` el 2026-12-16 (ADR-009); las referencias a Elementor/tema hijo de B son históricas.
 - **Sin bind mounts**: el código se hornea en imágenes; cambios requieren rebuild.
 - **1:1 visual**: no rediseñar; reutilizar SCSS/markup/imágenes del legacy.
 - **Header/footer/global en tema hijo**, no Elementor Theme Builder.

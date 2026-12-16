@@ -44,7 +44,7 @@
 - **UpdraftPlus**: el ZIP incluye addons premium; algunas funciones pueden pedir product key.
 - **WP Mail SMTP Pro**: standalone; soporta **Resend** (también en la versión free).
 - **Complianz**: instalar la versión free actual (7.5.9). El paquete del club está archivado en 6.1.3.1 y no se usa.
-- **Hello Elementor**: tema base; el tema hijo propio se versiona en `napt-next/web/app/themes/hello-elementor-napt`.
+- **Hello Elementor**: tema base; el tema hijo propio de B (archivado 2026-12-16) está en `archived/napt-next/web/app/themes/hello-elementor-napt`.
 - **WP Mail SMTP Lite 4.10.5**: standalone; elegido en F3 (C-12) para C (`napt-progressive`), configurado por constantes `WPMS_*` desde entorno (credenciales solo en `.env.production`). Clave `wp-mail-smtp`; no convive con Pro.
 - **Dynamic Featured Image 3.7.0**: retirado en F3 (D-70/S-01). WordPress.org lo cerró el 2024-09-02 por **security issue**; C migró las 4 imágenes de About EN/ES a featured image nativa (`_thumbnail_id` + `_napt_featured_images` de `napt-core`). El ZIP permanece en `plugins/free/` solo como referencia histórica y **no** se instala en C.
 

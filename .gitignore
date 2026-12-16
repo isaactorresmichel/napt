@@ -49,6 +49,8 @@ docs/qa/evidencia/**
 # Repos anidados (cada uno tiene su propio .git)
 /napt-legacy/
 /napt-next/
+# Archivo de proyectos/docs/scripts retirados (incluye B archivado)
+/archived/
 
 # Temporales
 .tmp/

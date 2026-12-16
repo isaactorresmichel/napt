@@ -1,8 +1,10 @@
 # 13 — Actualizaciones mensuales
 
-> **B pausado (2026-12-13).** Mientras B esté congelado no se actualizan sus
-> plugins ni su tema. Las actualizaciones del foco activo (C: GeneratePress free +
-> plugins GPL Club) siguen su propio plan en [`19-plan-c.html`](19-plan-c.html).
+> **B archivado (2026-12-16).** B (`napt-next`) quedó archivado y su ambiente
+> retirado (`docs/adr/009-archivo-b.md`); no se actualizan sus plugins ni su tema.
+> Las actualizaciones del proyecto principal (C: GeneratePress free + plugins GPL
+> Club) siguen su propio plan en [`19-plan-c.html`](19-plan-c.html). Las secciones
+> específicas de B se conservan como referencia histórica.
 
 ## Política
 
@@ -36,7 +38,7 @@ Usamos **GPL Plugins Club** con actualizaciones **manuales mensuales**. No hay a
 
 ### 2. Staging
 
-- [ ] Reemplazar ZIPs en `plugins/` / `napt-next/web/app/plugins`.
+- [ ] Reemplazar ZIPs en `plugins/` (C los inyecta en build; B archivado usaba `archived/napt-next/web/app/plugins`).
 - [ ] `make build && make up`.
 - [ ] Regenerar WP Rocket con `make rocket-init`.
 - [ ] Ejecutar migraciones de BD si aplica.

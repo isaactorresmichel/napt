@@ -4,7 +4,7 @@
 #
 # Uso:
 #   ./scripts/db-import.sh legacy <ruta-al-dump.sql>
-#   ./scripts/db-import.sh next   <ruta-al-dump.sql>
+#   ./scripts/db-import.sh next   <ruta-al-dump.sql>   # B archivado: archived/napt-next
 #
 # Variables opcionales:
 #   DB_NAME        nombre de la base (default: wordpress_napt / napt_next)
@@ -35,7 +35,8 @@ case "$ENV" in
     DB_ROOT_PASS="${DB_ROOT_PASS:-root}"
     ;;
   next)
-    PROJECT_DIR="$ROOT_DIR/napt-next"
+    # B archivado 2026-12-16 (ADR-009); requiere rearmar el entorno si se usa.
+    PROJECT_DIR="$ROOT_DIR/archived/napt-next"
     COMPOSE_FILE="$PROJECT_DIR/docker-compose.yml"
     SERVICE="mariadb"
     DB_NAME="${DB_NAME:-napt_next}"

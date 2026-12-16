@@ -5,54 +5,26 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 | Script | Uso | Notas |
 |---|---|---|
 | `env-a-up.sh` | `./scripts/env-a-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta A (build + up), espera ≤120 s y reporta HTTP; `--down` conserva la BD |
-| `env-b-up.sh` | `./scripts/env-b-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta B (build + up), espera ≤120 s y reporta HTTP; exige `.env` sin leerlo |
-| `env-progressive.sh` | `./scripts/env-progressive.sh <up [--build]\|down\|status\|smoke\|url\|help>` | Plan C: `up` sin build por defecto; `down` sin `-v`; `status` solo lectura (HTTP, servicios y binds); `smoke` delega en `smoke-test.sh`; nunca toca A |
-| `db-import.sh` | `./scripts/db-import.sh legacy <dump.sql>` · `./scripts/db-import.sh next <dump.sql>` | Pide confirmación; verifica tablas; usa `mariadb` si no hay `mysql` |
-| `db-export.sh` | `./scripts/db-export.sh legacy` · `./scripts/db-export.sh next` | Genera dump con fecha y SHA-256; usa `mariadb-dump` si no hay `mysqldump` |
-| `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
+| `env-b-up.sh` (archivado) | `archived/scripts/env-b-up.sh ...` | B archivado/retirado 2026-12-16 (ADR-009); conservado en `archived/scripts/` (fuera de git), no operativo |
+| `env-progressive.sh` | `./scripts/env-progressive.sh <up [--build]\|down\|status\|smoke\|url\|help>` | Plan C (proyecto principal): `up` sin build por defecto; `down` sin `-v`; `status` solo lectura (HTTP, servicios y binds); `smoke` delega en `smoke-test.sh`; nunca toca A |
+| `db-import.sh` | `./scripts/db-import.sh legacy <dump.sql>` · `./scripts/db-import.sh next <dump.sql>` | Pide confirmación; verifica tablas; usa `mariadb` si no hay `mysql`; `next` (B archivado) apunta a `archived/napt-next` |
+| `db-export.sh` | `./scripts/db-export.sh legacy` · `./scripts/db-export.sh next` | Genera dump con fecha y SHA-256; usa `mariadb-dump` si no hay `mysqldump`; `next` (B archivado) apunta a `archived/napt-next` |
+| `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next` (B archivado), WP-CLI corre como `www-data` |
 | `smoke-test.sh` | `./scripts/smoke-test.sh http://napt-legacy.localhost:8080` | Valida HTML, `<title>`, avisos, redirects EN/ES y admin |
 | `visual-baseline.mjs` | `node scripts/visual-baseline.mjs <url> docs/visual-baseline` | Screenshots 4 breakpoints + `manifest.json`; controla estado de checkout/cuenta |
-| `visual-qa-woo.mjs` | `node scripts/visual-qa-woo.mjs <urlA> <urlB> <dir-salida> [dir-capturas]` | QA 1:1 de las 5 plantillas Woo (shop, producto, carrito, checkout, cuenta) EN/ES × 4 breakpoints; mide geometría A vs B y genera `manifest.json` |
 | `text-parity.mjs` | `node scripts/text-parity.mjs` | C-10-02: diff textual A↔C de 96 vistas por secciones (`header`/`main`/`footer`); emite `content/qa/text-parity/{report.md,manifest.json}` |
 | `visual-parity.mjs` | `node scripts/visual-parity.mjs [--classify-only]` | C-10-03: captura A y C de 96 vistas y compara con pixelmatch+pngjs; emite `content/qa/visual-third-pass/{manifest.json,deviations.md}` y capturas |
-| `wp-migrate-woo-catalog.php` | `wp eval-file scripts/wp-migrate-woo-catalog.php <inventario.json>` dentro de B | Migra categorías y productos EN/ES de A; idempotente por slug; no toca A |
 
-### `visual-qa-woo.mjs`
-
-- 40 capturas de B (5 plantillas × EN/ES × 1440/1024/768/390) y 36 de A
-  (`shop-es` no existe en A; B `/es/tienda/` se compara con `/shop/`).
-- `cart`/`checkout` añaden al carrito el producto `137` en A y `121` en B
-  (`NAPT_CART_ID_A`/`NAPT_CART_ID_B` los sobrescriben; no son comparables entre
-  sitios). Una primera carga consume el aviso "added to your cart" antes de
-  capturar.
-- Mide regiones equivalentes (`#main-header`, `.page-header`, `main`, sidebar,
-  tablas, formularios, footer) y calcula Δx/Δy/Δw/Δh contra A; la tolerancia es
-  **5 CSS px**. `main` se mide por su caja de contenido (A usa margen y B
-  padding en el wrapper).
-- Registra errores de consola/página por entrada (`consoleErrors`) y
-  desbordamiento horizontal. Exit `1` solo si alguna captura de B falla.
-- Capturas fuera de Git: se escriben en el directorio de artefactos indicado.
-
-### `wp-migrate-woo-catalog.php`
-
-- Se ejecuta **solo en B** con WP-CLI (`wp eval-file`), como `www-data`:
-  `docker compose exec -T -u www-data php-fpm wp --path=/var/www/html/web/wp eval-file <ruta> <inventario.json>`.
-- El inventario JSON (productos, categorías y pares EN/ES de A) no se versiona:
-  se genera en la fase de inventario y se pasa como argumento, por
-  `NAPT_WOO_INVENTORY` o en `/tmp/napt-products.json`.
-- Crea/actualiza las páginas del mapeo (`26` Services = shop page, `27`
-  Servicios ES, `6` Shop), las categorías y los productos; enlaza traducciones y
-  marca el ES asistido 151 como `assisted_pending_editorial`.
-- No contiene credenciales ni PII. Los IDs de página y el mapa de adjuntos
-  corresponden al estado del 2026-12-12; revisarlos antes de reutilizarlo en otra
-  BD.
+> Los scripts de B `visual-qa-woo.mjs` (QA 1:1 T-011) y `wp-migrate-woo-catalog.php`
+> (migración Woo A→B) quedaron archivados en `archived/scripts/` (fuera de git);
+> no los usa C.
 
 ### `smoke-test.sh`
 
 - `/` `200`, HTML ≥ 5 KiB (`MIN_BYTES`), `<title>` y sin avisos PHP.
 - `/es/` `301` a `/es/inicio/` en A y en B (regla única; nunca `200`).
 - `/es/inicio/` `200` con HTML válido.
-- `/app/wp-admin/` `302` al login y `/app/wp-login.php` `200` (B usa `/wp/...`).
+- `/app/wp-admin/` `302` al login y `/app/wp-login.php` `200` (Bedrock/C usa `/wp/...`).
 - `/wp-json/` y `/feed/` `200` sin exigir `<title>`.
 - Falla (exit 1) si el HTML contiene `Deprecated`, `Notice`, `Warning`,
   `Fatal error` o `Cannot modify header information`.
@@ -139,12 +111,14 @@ Requiere `npm install` y `npx playwright install chromium`.
 
 - Docker Desktop corriendo.
 - `curl`, `shasum` (macOS).
-- Los entornos A/B creados según los runbooks.
+- Los entornos A y C creados según los runbooks (B archivado).
 
 ## Seguridad
 
 - Los scripts que exportan o importan pueden manejar PII. No subir los dumps a git.
-- Los dumps de B van a `napt-next/db/dumps/`, ignorado por git; los de A a
+- Los dumps de B archivado están en `archived/napt-next/db/dumps/` (ignorado por
+  git; el respaldo verificado vive fuera del repo en
+  `$HOME/Desktop/napt-archive/backups/napt-next/`); los de A a
   `napt-legacy/db/dumps/`, también ignorado.
 - `db-sanitize.sh` no garantiza anonimato total; revisar manualmente antes de compartir.
 - No ejecutar `db-sanitize.sh` sobre la base original de A sin haber hecho un backup.

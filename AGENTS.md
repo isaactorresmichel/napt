@@ -48,13 +48,13 @@ Contexto mínimo para toda tarea (3 pasos):
 Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 
 - Tema, SCSS, header/footer, 1:1 → `docs/12-paridad-visual-1a1.md` (+ `docs/05`, `docs/09` si hay URLs).
-- Docker, compose, rebuild → `docs/11-docker-sin-bind-mounts.md` (+ `docs/07` o `docs/08` del entorno).
+- Docker, compose, rebuild → `docs/11-docker-sin-bind-mounts.md` (+ `docs/07` de A; runbook B archivado en `archived/docs/08-entorno-b-next.md`).
 - BD, dump, migración de datos → `docs/03-base-de-datos.md`.
 - Seguridad, staging, despliegue → `docs/04-seguridad-hallazgos.md`, `docs/anexos/secretos-y-rotacion.md`, `docs/10-staging-y-despliegue.md`.
 - Plugins, versiones, actualizaciones → `docs/anexos/plugins-descargados.md`, `docs/13-actualizaciones-mensuales.md`.
 - Orquestación y hilos → `docs/14-orquestacion.md`.
 
-**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/06`, `docs/15`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/done/**` y `tasks/deferred/**`.
+**Se puede saltar por defecto:** `docs/00`, `docs/01`, `docs/02`, `docs/16`, `docs/adr/*`, `docs/anexos/esquema-bd.md`, `docs/anexos/matriz-plugins.md`, `docs/qa/*`, `tasks/done/**`, `tasks/deferred/**` y `archived/**` (no versionado; incluye `docs/06` y `docs/15` históricos).
 
 **Tareas diferidas (`tasks/deferred/**`):** no se revisan ni se releen salvo que el usuario las priorice explícitamente. Agrupan tareas no prioritarias o bloqueadas por dependencias externas.
 
@@ -65,14 +65,22 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 ## Contexto
 
 - **Sitio:** nutritionandpersonaltraining.com
-- **Objetivo:** migrar un WordPress heredado (2019) a **Bedrock + Elementor Pro + tema hijo**, con diseño **1:1** y contenido EN/ES.
+- **Objetivo:** migrar un WordPress heredado (2019) al **Plan C** (Bedrock + GeneratePress free + tema hijo + Gutenberg), con diseño **1:1** y contenido EN/ES.
 - **Workspace:** `napt-workspace/`
   - `napt-legacy/` (**A**): respaldo heredado congelado. **Solo lectura.**
-  - `napt-next/` (**B**): nuevo sitio. **Fuente de verdad.**
+  - `napt-progressive/` (**C**): proyecto principal y activo (Plan C). **Fuente de verdad.** Seguimiento en `docs/19-plan-c.html`.
+  - `archived/napt-next/` (**B**): archivado el 2026-12-16 (`docs/adr/009-archivo-b.md`). Ignorado por git. **No se edita ni se reactiva sin decisión explícita.**
   - `plugins/`: ZIPs premium/free. **Ignorado por git.**
   - `docs/`, `tasks/`, `scripts/`: documentación, tareas y utilidades.
 
 ## Stack aprobado
+
+### Plan C (vigente)
+
+- Ver `docs/19-plan-c.html`: Bedrock + GeneratePress free + tema hijo + Gutenberg sobre VPS de 2 GB multitenant; PHP 8.4 + MariaDB 11.4 LTS; sin bind mounts; plugins GPL Club.
+- Criterios 1:1 vigentes (A↔C): `docs/12-paridad-visual-1a1.md`. `docs/qa/**` y `tasks/done/**` se mantienen históricos.
+
+### B — histórico (archivado 2026-12-16)
 
 - Bedrock + WordPress última estable.
 - PHP 8.4 + MariaDB 11.4 LTS.
@@ -93,7 +101,7 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 ## Reglas no negociables
 
 1. **A es inmutable.** No actualizar plugins, no editar contenido, no cambiar configuración, no importar datos nuevos. Solo se consulta para referencia/exportación.
-2. **B es donde se construye.** Todo cambio de código, tema, plugins y contenido va en B.
+2. **C es donde se construye.** Todo cambio de código, tema, plugins y contenido del sitio nuevo va en C. B (`archived/napt-next`) está archivado y no se modifica sin decisión explícita.
 3. **Sin bind mounts del código.** El código se hornea en imágenes Docker. Solo BD/uploads usan volúmenes nombrados. Cambios de código = rebuild.
 4. **1:1 visual.** No rediseñar. Reutilizar SCSS, markup, imágenes, colores y tipografías del tema legacy. Cualquier desviación se documenta en `docs/12-paridad-visual-1a1.md`.
 5. **Header/footer/global en tema hijo**, no en Elementor Theme Builder. Elementor Pro se usa para contenido de páginas y formularios.
@@ -104,16 +112,17 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
    - Dumps `.sql`, `.env`, `wp-salts.php`, credenciales o tokens.
    - PII de clientes.
    - Copias de `public/dev/password_reset.php` o `info.php`.
+   - `archived/` (ignorado por git).
 9. **Nunca ejecutar** `git push`, deploy, migración de producción ni cambios DNS sin autorización.
-10. **No copiar el dump legacy** a B/staging/producción sin sanitizar y rotar credenciales.
+10. **No copiar el dump legacy** a C/staging/producción sin sanitizar y rotar credenciales.
 11. **Actualizaciones mensuales**, primero en staging, con backup y rollback.
 12. **Wordfence Premium** requiere license key; sin key funciona como free. No asumir features premium.
 
 ## Flujo de trabajo
 
 1. Leer `README.md`, `docs/` y la tarea en `tasks/`.
-2. Verificar git y no mezclar cambios de A y B.
-3. Implementar en B (o scripts/docs) con cambios pequeños y verificables.
+2. Verificar git y no mezclar cambios de A y C.
+3. Implementar en C (o scripts/docs) con cambios pequeños y verificables.
 4. Rebuild de imágenes si cambió código.
 5. Ejecutar smoke test y, si aplica, comparación visual 1:1.
 6. Actualizar tarea, docs y changelog de versiones.
@@ -139,13 +148,16 @@ docker compose -f .docker/docker-compose.local.yml build
 docker compose -f .docker/docker-compose.local.yml up -d
 ```
 
-### B — next
+### C — progressive (proyecto principal)
 
 ```bash
-cd napt-next
-docker compose build
-docker compose up -d
+./scripts/env-progressive.sh up --build
+./scripts/env-progressive.sh status
 ```
+
+### B — next (archivado 2026-12-16)
+
+Código en `archived/napt-next/` (ignorado por git); volúmenes e imágenes retirados. Backup y prueba de restauración en `$HOME/Desktop/napt-archive/backups/napt-next/20261216-113954/`. No se rearma sin decisión explícita.
 
 ### Rebuild tras cambio de código
 

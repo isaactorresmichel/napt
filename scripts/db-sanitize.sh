@@ -9,6 +9,7 @@
 #
 # Uso:
 #   ./scripts/db-sanitize.sh <legacy|next> <nueva-url>
+#   (next = B archivado: apunta a archived/napt-next)
 #
 # Ejemplo:
 #   ./scripts/db-sanitize.sh legacy https://staging.example.com
@@ -40,7 +41,8 @@ case "$ENV" in
     WP_PATH="/var/www/html/public/app"
     ;;
   next)
-    PROJECT_DIR="$ROOT_DIR/napt-next"
+    # B archivado 2026-12-16 (ADR-009); requiere rearmar el entorno si se usa.
+    PROJECT_DIR="$ROOT_DIR/archived/napt-next"
     COMPOSE_FILE="$PROJECT_DIR/docker-compose.yml"
     DB_NAME="${DB_NAME:-napt_next}"
     DB_ROOT_PASS="${DB_ROOT_PASS:-root}"

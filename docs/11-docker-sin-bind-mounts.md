@@ -1,13 +1,15 @@
 # 11 — Docker sin bind mounts
 
+> **Nota (2026-12-16):** B (`napt-next`) está archivado (`docs/adr/009-archivo-b.md`); código en `archived/napt-next/` (fuera de git) y volúmenes `napt_next_db` / `napt_next_uploads` retirados. El proyecto principal es C (`napt-progressive`, ver `docs/19-plan-c.html`). Las secciones de B se conservan como referencia histórica.
+
 ## Decisión
 
 **No se monta el código desde el host.** En macOS, los bind mounts (`.:/app`) son lentos y afectan especialmente a WordPress/Elementor (muchos archivos pequeños). El código se **hornea en las imágenes** durante el build.
 
 Solo se usan **volúmenes nombrados** para datos que deben persistir:
 
-- MariaDB (`napt_legacy_db`, `napt_next_db`).
-- Uploads de B (`napt_next_uploads`).
+- MariaDB (`napt_legacy_db`; `napt_next_db` histórico, retirado).
+- Uploads de C (`napt_progressive_dev_uploads`; `napt_next_uploads` histórico, retirado).
 - Opcional: datos de Mailpit.
 
 ---
@@ -28,10 +30,10 @@ db/dumps/*.sql ──stdin─▶  importación manual
 - El dump se importa con `mysql < dump.sql` desde el host; no se monta.
 - `.dockerignore` excluye `config/.env`, `config/password.php`, `public/dev`, `public/info.php` y logs operativos.
 
-### B — next
+### B — next (histórico, archivado 2026-12-16)
 
 ```text
-napt-next/  ──build──▶  builder (Composer) ──▶ php-fpm (PHP 8.4) /var/www/html
+archived/napt-next/  ──build──▶  builder (Composer) ──▶ php-fpm (PHP 8.4) /var/www/html
                                           └─▶ nginx (alpine)    /var/www/html/web
 mariadb:11.4  ──────▶  volumen napt_next_db
 uploads       ──────▶  volumen napt_next_uploads
@@ -63,9 +65,10 @@ Como el contenido se edita en WordPress/Elementor (BD), el hot reload de código
 ### Cambio de tema/plugin/código
 
 ```bash
-cd napt-next
-make build
-make up
+# C (vigente)
+./scripts/env-progressive.sh up --build
+
+# B (histórico, archivado): cd archived/napt-next && make build && make up
 ```
 
 ### Cambio de contenido (Elementor/WooCommerce)
@@ -97,8 +100,8 @@ No se actualiza `composer.lock` sin tarea y sin rebuild de validación.
 | Volumen | Contenido | Borrar con |
 |---|---|---|
 | `napt_legacy_db` | BD legacy | `down -v` |
-| `napt_next_db` | BD nueva | `down -v` |
-| `napt_next_uploads` | Medios de B | `down -v` |
+| `napt_next_db` | BD de B (histórico; retirado 2026-12-16) | — |
+| `napt_next_uploads` | Medios de B (histórico; retirado 2026-12-16) | — |
 
 Los uploads de A viven en la imagen (referencia de solo lectura). Si A necesita escribir, se pierde al reconstruir; es aceptable.
 

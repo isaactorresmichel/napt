@@ -473,7 +473,7 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
         <ol>
           <li>Verificar topología: <code>git -C napt-progressive rev-parse --show-toplevel</code>, <code>git status --short --ignored</code>, <code>git ls-files</code> filtrado, <code>git check-ignore -v</code> de <code>.env</code>, <code>.env.paypal-sandbox</code>, <code>.local-admin</code>, ZIPs y plugins.</li>
           <li>Escanear secretos con gitleaks/trufflehog con reporte redactado (sin valores).</li>
-          <li>Excluir del índice e historial: plugins/ZIPs, dumps, <code>.env</code>, <code>.local-admin</code>, <code>auth.json</code>, PDFs, backups, capturas QA con PII (<code>content/qa/ui-es-final</code>, <code>visual-first-pass</code>, <code>visual-second-pass</code>), <code>napt-legacy/</code> y <code>napt-next/</code>.</li>
+          <li>Excluir del índice e historial: plugins/ZIPs, dumps, <code>.env</code>, <code>.local-admin</code>, <code>auth.json</code>, PDFs, backups, capturas QA con PII (<code>content/qa/ui-es-final</code>, <code>visual-first-pass</code>, <code>visual-second-pass</code>), <code>napt-legacy/</code>, <code>/archived/</code> (incluye <code>archived/napt-next/</code>).</li>
           <li>Auditar el historial git por capturas QA con PII ya commiteadas y documentar resultado; si hay secretos o PII en historial: repo limpio u orphan solo con autorización.</li>
           <li>Repo GitHub privado <code>https://github.com/isaactorresmichel/napt</code> con ramas <strong><code>main</code> + <code>develop</code></strong> aplicadas (push a <code>develop</code>; <code>main</code> protegida e intacta) y tags <code>prod-&lt;sha&gt;</code> para releases.</li>
           <li>Reproducibilidad del build (decisión v1.2): ZIPs premium viven en <code>plugins/</code> fuera de git; build solo en estación autorizada con manifiesto/hashes; fijar digests de imágenes base (<code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>); validar <code>composer.lock</code>.</li>
@@ -720,7 +720,7 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
         <tbody>
           <tr>
             <td><strong>Repo / publicación</strong></td>
-            <td><code>.gitignore</code> raíz ignora <code>.env*</code>, <code>*.sql</code>, <code>*.zip</code>, <code>/plugins/</code>, <code>napt-legacy/</code>, <code>napt-next/</code> y capturas <code>visual-third-pass</code>; <code>napt-progressive/.gitignore</code> ignora <code>.local-admin</code>, <code>.env.*</code>, ZIPs y <code>vendor</code>.</td>
+            <td><code>.gitignore</code> raíz ignora <code>.env*</code>, <code>*.sql</code>, <code>*.zip</code>, <code>/plugins/</code>, <code>napt-legacy/</code>, <code>/archived/</code> (incluye <code>archived/napt-next/</code>) y capturas <code>visual-third-pass</code>; <code>napt-progressive/.gitignore</code> ignora <code>.local-admin</code>, <code>.env.*</code>, ZIPs y <code>vendor</code>.</td>
             <td><span class="badge b-ok">Ejecutado F1 (2026-12-16)</span> Repo privado <code>https://github.com/isaactorresmichel/napt</code> con ramas <code>main</code> (<code>a474a16</code>, intacta) y <code>develop</code> (<code>95e56e1</code>); push a <code>develop</code> ejecutado sin force; capturas QA con PII excluidas del repo.</td>
           </tr>
           <tr>

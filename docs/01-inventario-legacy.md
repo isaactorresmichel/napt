@@ -33,7 +33,8 @@ napt-workspace/
 │       ├── woocommerce.zip
 │       └── ...               # 10 free
 ├── napt-legacy/              # A (repo git propio, congelado)
-└── napt-next/                # B (Bedrock, scaffolding)
+├── napt-progressive/         # C (Plan C, proyecto principal)
+└── archived/napt-next/       # B (Bedrock, archivado 2026-12-16; fuera de git)
 ```
 
 La carpeta `plugins/` está en `.gitignore`: contiene ZIPs premium/free y no debe versionarse. El manifiesto con versiones y hashes está en [`anexos/plugins-descargados.md`](anexos/plugins-descargados.md).

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Smoke test para un entorno local (A legacy o B Bedrock).
+# Smoke test para un entorno local (A legacy o Bedrock/C; B archivado).
 #
 # Valida algo más que el status: tamaño de HTML, <title>, avisos PHP en el
 # cuerpo y redirects de idioma/admin. Falla si aparece HTML de avisos
@@ -8,7 +8,7 @@
 #
 # Uso:
 #   ./scripts/smoke-test.sh http://napt-legacy.localhost:8080
-#   ./scripts/smoke-test.sh http://napt-next.localhost:8090
+#   ./scripts/smoke-test.sh http://napt-progressive.localhost:8100
 #
 # Variables opcionales:
 #   MIN_BYTES   mínimo de HTML para páginas (default 5120 = 5 KiB)
@@ -133,7 +133,7 @@ echo
 
 echo "· Páginas"
 check_page "/" "200" "Home EN"
-# Regla única en A y B: /es/ nunca sirve 200, redirige con 301 a /es/inicio/.
+# Regla única en A y C: /es/ nunca sirve 200, redirige con 301 a /es/inicio/.
 # body=any: el 301 de nginx (return) lleva HTML de ~169 B, no 0 B; en A lo
 # produce PHP. Se valida status + Location y se descartan avisos PHP.
 check_redirect "/es/" "301" "/es/inicio/" "Home ES (alias)" "any"

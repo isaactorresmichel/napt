@@ -37,10 +37,11 @@ Implementas lo que el orquestador te encarga, siguiendo el plan del arquitecto y
 
 - Workspace: `/Users/isaactorresmichel/Desktop/napt-workspace`
 - **A (`napt-legacy`)**: respaldo congelado. **Solo lectura. No editar.**
-- **B (`napt-next`)**: sitio nuevo Bedrock + Elementor Pro + tema hijo. Aquí se implementa.
+- **C (`napt-progressive`)**: proyecto principal y activo (Plan C: Bedrock + GeneratePress free + tema hijo + Gutenberg). Aquí se implementa. Seguimiento en `docs/19-plan-c.html`.
+- **B (`archived/napt-next`)**: archivado el 2026-12-16 (ADR-009); ignorado por git. No editar ni reactivar sin decisión explícita.
 - Docker **sin bind mounts**: código en imágenes; rebuild tras cambios.
-- **1:1 visual**; no rediseñar.
-- Plugins/temas en `plugins/` y `napt-next/web/app/plugins` (ignorados por git).
+- **1:1 visual**; no rediseñar (`docs/12` vigente para A↔C).
+- Plugins/temas en `plugins/` y `napt-progressive/web/app/plugins` (ignorados por git).
 - Docs en `docs/`, tareas en `tasks/`.
 
 ## Consultas y decisiones
@@ -95,11 +96,9 @@ Implementas lo que el orquestador te encarga, siguiendo el plan del arquitecto y
 ## Comandos canónicos
 
 ```bash
-cd napt-workspace/napt-next
-make build
-make up
-make logs
-make wp ARGS="plugin list"
+./scripts/env-progressive.sh up --build   # C: proyecto principal
+./scripts/env-progressive.sh status
+./scripts/env-progressive.sh smoke
 
 cd napt-workspace/napt-legacy
 docker compose -f .docker/docker-compose.local.yml build

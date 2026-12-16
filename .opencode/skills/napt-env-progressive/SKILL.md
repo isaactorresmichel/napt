@@ -15,7 +15,7 @@ por `scripts/env-progressive.sh`; esta skill **no añade lógica propia**.
 - Comprobar servicios, HTTP y publicación de puertos antes de un smoke.
 - Ejecutar el smoke estándar del workspace sobre el Plan C.
 
-No usarla para A (`napt-legacy`) ni B (`napt-next`); tienen sus propias skills.
+No usarla para A (`napt-legacy`), que tiene su propia skill `napt-env-a`. B (`archived/napt-next`) está archivado y su entorno retirado (ADR-009).
 
 ## Prerequisitos
 

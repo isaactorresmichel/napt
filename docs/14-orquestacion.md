@@ -73,7 +73,7 @@ delegado.
 - Deniega subagentes.
 - Deniega editar `napt-legacy/**`, `plugins/**`, `.env`, `*.sql`, `*.zip`.
 - Excepción aprobada: puede editar `napt-legacy/.docker/**` (capa Docker local).
-- Implementa en B y ejecuta pruebas.
+- Implementa en C (`napt-progressive`) y ejecuta pruebas; B (`archived/napt-next`) está archivado.
 
 ### QA reviewer
 
@@ -172,7 +172,7 @@ Usuario
 6. No lanzar dos hilos de developer que modifiquen los mismos archivos.
 7. No autorizar push, deploy, DNS ni producción.
 8. No compartir secretos, dumps, PII ni license keys.
-9. A es inmutable; B es la fuente de verdad.
+9. A es inmutable; C es el proyecto principal y fuente de verdad (B archivado en `archived/napt-next/`, ver ADR-009).
 10. Sin bind mounts; rebuild de imágenes para cambios de código.
 11. 1:1 visual; desviaciones documentadas.
 12. **Confirmación obligatoria:** el orquestador no despacha cambios sin presentar alcance y recibir confirmación explícita del usuario. Los hilos de solo lectura/análisis/QA no la requieren, pero se detienen si derivan en cambios.
@@ -186,17 +186,17 @@ El `subagent` devuelve un `sessionID`. Para continuar la misma conversación con
 
 ---
 
-## Estado actual (2026-12-11)
+## Estado actual (2026-12-16)
 
 - **A** levantado sin bind mounts: 93 tablas importadas y baseline visual
   aceptado (92/92, 2026-12-08) con el override local de force SSL.
-- **B** instalado: WordPress 7.1.5, tema hijo, Elementor Pro, Polylang EN/ES y
-  WooCommerce configurados; páginas base y Home piloto construidos. Los
-  residuales AJ-02/AJ-04/AJ-05 quedan pendientes de decisión en la fase de
-  ajustes de [`15-ajustes-finales.md`](15-ajustes-finales.md), con AJ-01/AJ-03
-  aceptadas como desviación.
-- **Arranque**: `./scripts/env-a-up.sh` y `./scripts/env-b-up.sh`, con skills
-  `napt-env-a` / `napt-env-b` disponibles.
+- **B archivado (2026-12-16):** código en `archived/napt-next/` (ignorado por
+  git); contenedores, volúmenes e imágenes retirados tras backup verificado y
+  prueba de restauración (`docs/adr/009-archivo-b.md`). Residuales AJ quedan como
+  referencia histórica en `archived/docs/15-ajustes-finales.md`.
+- **C es el proyecto principal:** seguimiento en [`19-plan-c.html`](19-plan-c.html).
+- **Arranque**: `./scripts/env-a-up.sh` y `./scripts/env-progressive.sh`, con
+  skills `napt-env-a` y `napt-env-progressive` activas (`napt-env-b` archivada).
 - **Despliegue**: fuera de alcance; el staging se documenta en
   [`10-staging-y-despliegue.md`](10-staging-y-despliegue.md) como referencia
   operativa, sin tarea asignada.

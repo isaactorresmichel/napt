@@ -1,5 +1,9 @@
 # 12 — Paridad visual 1:1
 
+> **Vigente para los criterios 1:1 A↔C (2026-12-16).** Las mediciones y
+> referencias históricas a B (`napt-next`) se conservan como registro; B está
+> archivado en `archived/napt-next/` (ver `docs/adr/009-archivo-b.md`).
+
 ## Definición
 
 **1:1 = paridad visual**, no HTML idéntico. El sitio nuevo debe verse igual que el legacy en:

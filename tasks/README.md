@@ -4,7 +4,7 @@ Registro operativo del workspace. Cada tarea es un archivo Markdown con contexto
 
 > **Plan C:** el seguimiento de etapas, tareas y deferred se lleva en [`../docs/19-plan-c.html`](../docs/19-plan-c.html).
 
-> **B congelado (2026-12-13):** no abrir tareas nuevas de B. Su ambiente local está detenido; volúmenes e imágenes se conservan. El trabajo activo es C.
+> **B archivado (2026-12-16):** no abrir tareas nuevas de B. Código en `archived/napt-next/` (fuera de git), backup verificado fuera del repo y contenedores/volúmenes/imágenes retirados (`docs/adr/009-archivo-b.md`). El proyecto principal es C.
 
 ## Estados
 
