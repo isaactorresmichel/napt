@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Reporte local — Descripciones aprobadas + integración de 12 fotos RV (2026-12)</title>
+<meta name="description" content="Reporte local QA: descripciones aprobadas (Parte A) e integración de 12 fotos RV (Parte B) en napt-progressive; preparación, tabla foto→ubicación→URL, verificación y alcance. Documento HTML autocontenido.">
+<style>
+  :root {
+    --bg: #2b3035;
+    --panel: #212529;
+    --surface: #2b3035;
+    --surface-2: #343a40;
+    --ink: #dee2e6;
+    --emphasis: #ffffff;
+    --muted: #adb5bd;
+    --line: #495057;
+    --accent: #6ea8fe;
+    --accent-ink: #9ec5fe;
+    --accent-soft: rgba(13,110,253,.16);
+    --ok-bg: rgba(25,135,84,.22); --ok-ink: #8ee0b8; --ok-line: rgba(25,135,84,.4);
+    --warn-bg: rgba(255,193,7,.20); --warn-ink: #ffd968; --warn-line: rgba(255,193,7,.4);
+    --bad-bg: rgba(220,53,69,.24); --bad-ink: #ff9aa4; --bad-line: rgba(220,53,69,.4);
+    --info-bg: rgba(13,202,240,.20); --info-ink: #8fe3f5; --info-line: rgba(13,202,240,.35);
+    --code-bg: #10161d; --code-ink: #e6edf3;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-ink); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); color: var(--code-ink); padding: .1em .35em; border-radius: 4px; font-size: .87em; word-break: break-word; }
+  pre {
+    background: var(--code-bg); color: var(--code-ink); padding: 1rem;
+    border: 1px solid #343a40; border-radius: var(--radius);
+    overflow-x: auto; font-size: .8rem; line-height: 1.45; margin: .75rem 0;
+  }
+  pre code { background: transparent; padding: 0; color: inherit; word-break: normal; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; color: var(--emphasis); }
+  h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); color: var(--emphasis); }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; color: var(--emphasis); }
+  h4 { font-size: .95rem; margin: .9rem 0 .4rem; color: var(--emphasis); }
+  p { margin: .5rem 0; }
+  ul, ol { margin: .4rem 0 .6rem; padding-left: 1.35rem; }
+  li { margin-bottom: .3rem; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem 3rem; }
+  header.top {
+    background: var(--panel);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 1.6rem 0 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  header.top .wrap { padding-bottom: 0; }
+  header.top h1 { color: var(--emphasis); }
+  header.top .sub { color: var(--muted); margin: 0 0 .6rem; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85rem; color: #ced4da; margin-bottom: .9rem; overflow-wrap: anywhere; }
+  .meta strong { color: var(--emphasis); }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin: 0 0 1.1rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 0; margin: 0 0 .4rem; padding: 0; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: inline-block; padding: .2rem .55rem; background: var(--accent-soft); color: var(--accent-ink); border-radius: 6px; font-size: .82rem; font-weight: 500; }
+  nav.toc a:hover { background: rgba(13,110,253,.28); color: var(--emphasis); text-decoration: none; }
+  section.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.2rem; margin-bottom: 1.1rem;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .6rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 620px; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--surface-2); font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: #ced4da; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td code { word-break: break-word; }
+  table.photos { min-width: 1400px; }
+  table.photos td { font-size: .82rem; }
+  table.num td:first-child, table.num th:first-child { text-align: right; white-space: nowrap; }
+  table.num td:nth-child(3), table.num th:nth-child(3) { text-align: right; }
+  .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .b-info { background: var(--info-bg); color: var(--info-ink); }
+  .callout { border-left: 4px solid var(--accent); background: rgba(13,110,253,.12); color: var(--ink); padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; font-size: .9rem; }
+  .callout strong { color: var(--emphasis); }
+  .callout.warn { border-color: var(--warn-line); background: rgba(255,193,7,.12); color: var(--warn-ink); }
+  .callout.warn strong { color: var(--warn-ink); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: .7rem 0 .2rem; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem .8rem; min-width: 0; }
+  .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .kpi .value { font-size: 1.15rem; font-weight: 700; color: var(--emphasis); line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+  details.gallery { border: 1px solid var(--line); border-radius: 8px; margin: .7rem 0; background: var(--panel); }
+  details.gallery > summary { cursor: pointer; padding: .65rem .85rem; font-weight: 600; background: var(--surface-2); color: var(--ink); border-radius: 8px; }
+  details.gallery > .body { padding: .75rem .85rem .9rem; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .65rem; }
+  .shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .4rem; min-width: 0; }
+  .shots a { display: block; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+  .shots figcaption { margin-top: .35rem; font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1rem 0 2rem; }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.3rem; }
+    section.card { padding: .9rem .85rem; }
+    th, td { padding: .45rem .45rem; }
+    .shots { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+  @media print {
+    :root { color-scheme: light; }
+    html, body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+    header.top { background: #fff !important; color: #000 !important; padding: .5rem 0 !important; border-bottom: 2px solid #000 !important; }
+    header.top h1, header.top .sub, .meta, .meta strong { color: #000 !important; }
+    section.card { border-color: #999; background: #fff; }
+    nav.toc, details.gallery { display: none !important; }
+    .table-wrap { overflow: visible; border-color: #999; background: #fff !important; }
+    table { min-width: 0; font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Reporte local — Descripciones aprobadas + integración de 12 fotos RV (2026-12)</h1>
+    <p class="sub">Parte A (descripciones aprobadas) y Parte B (fotos RV) en el entorno local de <code>napt-progressive</code>, con tabla final foto → ubicación → URL y resultados de verificación.</p>
+    <div class="meta">
+      <span><strong>Fecha:</strong> 2026-12-16</span>
+      <span><strong>Entorno:</strong> local C (<code>http://napt-progressive.localhost:8100</code>)</span>
+      <span><strong>Rama:</strong> <code>develop</code> (sin commit/push)</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc" aria-label="Secciones">
+    <h2>Contenido</h2>
+    <ul>
+      <li><a href="#parte-a">1. Parte A — Descripciones aprobadas</a></li>
+      <li><a href="#parte-b">2. Parte B — Fotos RV en local</a></li>
+      <li><a href="#verificacion">3. Verificación</a></li>
+      <li><a href="#alcance">4. Alcance y estado</a></li>
+      <li><a href="#capturas">Capturas (52 PNG)</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="parte-a">
+    <h2>1. Parte A — Descripciones aprobadas</h2>
+    <ul>
+      <li>Script idempotente: <code>napt-progressive/scripts/apply-approved-descriptions-2026-12.php</code>.</li>
+      <li>Localiza por slug+idioma, exige ID esperado (167–172) y actualiza <strong>solo <code>post_content</code></strong> vía SQL directo (sin hooks de guardado, para no disparar sincronización de metadatos/precios de Polylang-WooCommerce).</li>
+      <li>Formato guardado: 2 párrafos <code>&lt;p&gt;…&lt;/p&gt;</code> con el texto aprobado exacto (sin tocar precios ni otros campos).</li>
+      <li><strong>#187 <code>metabolic-consultation</code> (EN) permanece vacío</strong> y muestra «Enquire for more information and price».</li>
+      <li>Evidencia: <code>content/qa/descriptions-2026-12/apply-local.txt</code>, <code>apply-local-rerun.txt</code>, <code>state-local.json</code>, <code>verify-local.txt</code>.</li>
+    </ul>
+    <div class="table-wrap">
+      <table class="num">
+        <thead>
+          <tr><th>ID</th><th>Slug / idioma</th><th>Precio verificado</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>167</td><td><code>monthly-online-strength-training</code> (en)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>168</td><td><code>entrenamiento-mensual-de-fuerza</code> (es)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>169</td><td><code>swimming-coaching-1-session</code> (en)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>170</td><td><code>sesion-personalizada-de-natacion</code> (es)</td><td>55</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>171</td><td><code>one-on-one-swimming-coaching-10-sessions</code> (en)</td><td>420</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>172</td><td><code>sesion-personalizada-de-natacion-10-sesiones</code> (es)</td><td>450</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>187</td><td><code>metabolic-consultation</code> (en)</td><td>—</td><td>OK vacío, sin descripción</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Nota:</strong> la primera ejecución con <code>wp_update_post</code> disparó el sync de Polylang-WooCommerce y sobrescribió temporalmente los precios ES de #170 ($55→$50) y #172 ($450→$420). Se restauraron a <strong>$55</strong> y <strong>$450</strong> (postmeta + lookup table, verificado por <code>wc_get_product</code>) y el script se cambió a actualización SQL directa; la reejecución ya no altera precios.
+    </div>
+  </section>
+
+  <section class="card" id="parte-b">
+    <h2>2. Parte B — Fotos RV en local</h2>
+
+    <h3>Preparación (copias; originales de <code>Downloads/rvphotos</code> intactos)</h3>
+    <ul>
+      <li>Copias optimizadas en <code>napt-progressive/content/media/2026/12/</code> (12 JPG).</li>
+      <li>Todas en <strong>sRGB IEC61966-2.1</strong>, sin EXIF/GPS (verificado por marcadores JPEG), orientación corregida (RV-11: orientación EXIF 6 → vertical 1200×1600), JPEG ~80–85.</li>
+      <li>Bajas resoluciones usadas solo en slots pequeños/derivadas (RV-01 744×992, RV-05 480×848, RV-08 512×587; sin ampliar a hero).</li>
+      <li>Registradas en la biblioteca local de medios: attachments <strong>#190–#201</strong>, con alt text y derivadas WooCommerce generadas; copias instaladas en el volumen <code>uploads</code> 2026/12 (sin bind mounts).</li>
+      <li>Script idempotente: <code>napt-progressive/scripts/apply-photos-2026-12.sh</code> + <code>.php</code>; evidencia <code>apply-local.txt</code> y <code>apply-local-rerun.txt</code> (12/12, rerun sin duplicados).</li>
+    </ul>
+
+    <h3>Tabla final foto → ubicación → URL local</h3>
+    <p>Base local: <code>http://napt-progressive.localhost:8100</code>. Archivo directo: <code>/app/uploads/2026/12/&lt;slug&gt;.jpg</code> (derivadas <code>-300x300</code> / <code>-450x450</code> en grid).</p>
+    <div class="table-wrap">
+      <table class="photos">
+        <thead>
+          <tr>
+            <th scope="col">Foto (RV-xx / archivo original)</th>
+            <th scope="col">Archivo final (slug)</th>
+            <th scope="col">Dónde se usó (servicio/página EN/ES, card/ficha/galería, producto/categoría ID, selector)</th>
+            <th scope="col">Orientación/encuadre</th>
+            <th scope="col">Reemplaza a / nueva</th>
+            <th scope="col">URL local de revisión</th>
+            <th scope="col">Verificado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>RV-01 / <code>8ED67162-C7DD-4C0D-9CEA-514E735F2BA7.jpeg</code></td>
+            <td><code>carla-multisport-running-event.jpg</code></td>
+            <td>Ficha EN #184 <code>monthly-fee-multisport-coaching-paired-with-strength-training</code> (<code>div.woocommerce-product-gallery img.wp-post-image</code>); grid categoría <code>multisport-coaching</code> EN (<code>li.product a[href*="/monthly-fee-multisport-coaching-paired-with-strength-training/"] img</code>). Sin ES (D-02)</td>
+            <td>Vertical 744×992 (baja res); ficha contain natural; grid cover (derivada 300/450)</td>
+            <td>Nueva (#190; thumb previo 0)</td>
+            <td><code>/product/monthly-fee-multisport-coaching-paired-with-strength-training/</code> · <code>/product-category/multisport-coaching/</code></td>
+            <td><span class="badge b-ok">Sí</span> (8 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-02 / <code>att.eaHfEgDRXpYUumB3E5pEh60KWl00z0Dl3m8OpzkgA4s.jpeg</code></td>
+            <td><code>carla-running-road-blue-kit.jpg</code></td>
+            <td>Fichas EN #20 <code>monthly-fee-for-more-than-1-race-program-all-online</code> y ES #35 <code>programa-mensual-running</code>; thumbnail categorías running EN #17 y coaching-de-running ES #69; grid y cards de Services EN/ES (<code>li.product-category … img</code>)</td>
+            <td>Horizontal 1280×1149; ficha contain natural; grid/services cover (derivada 300/450)</td>
+            <td>Reemplaza <code>final-running.jpg</code> (#59) en #20/#35 y términos #17/#69 (#191)</td>
+            <td><code>/product/monthly-fee-for-more-than-1-race-program-all-online/</code> · <code>/es/product/programa-mensual-running/</code> · <code>/product-category/running/</code> · <code>/services/</code></td>
+            <td><span class="badge b-ok">Sí</span> (24 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-03 / <code>IMG_1006.jpeg</code></td>
+            <td><code>open-water-swimmer-exiting-lake.jpg</code></td>
+            <td>Fichas EN #171 <code>one-on-one-swimming-coaching-10-sessions</code> (10 sesiones) y ES #172 <code>sesion-personalizada-de-natacion-10-sesiones</code>; grid categoría personal-training EN/ES (<code>li.product … img</code>)</td>
+            <td>Vertical 1067×1600; ficha contain natural; grid cover (derivada 300/450)</td>
+            <td>Nueva (#192; thumb previo 0)</td>
+            <td><code>/product/one-on-one-swimming-coaching-10-sessions/</code> · <code>/es/product/sesion-personalizada-de-natacion-10-sesiones/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-04 / <code>IMG_1021.jpeg</code></td>
+            <td><code>women-running-group-park.jpg</code></td>
+            <td>Fichas EN #176 <code>monthly-fee-running-coaching-complete-bundle-running-strength-nutrition</code> y ES #177 <code>programa-mensual-paquete-completo-running</code>; grid running EN/ES</td>
+            <td>Horizontal 1280×853; ficha contain natural; grid cover (derivada 300/450)</td>
+            <td>Nueva (#193)</td>
+            <td><code>/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/</code> · <code>/es/product/programa-mensual-paquete-completo-running/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-05 / <code>IMG_1026.jpeg</code></td>
+            <td><code>trail-runner-snowy-forest.jpg</code></td>
+            <td>Fichas EN #178 <code>running-analysis-55-minutes</code> y ES #179 <code>analisis-de-tecnica-de-carrera-55-minutos</code>; grid running EN/ES</td>
+            <td>Vertical 480×848 (baja res; solo slots pequeños/ficha); contain/cover</td>
+            <td>Nueva (#194)</td>
+            <td><code>/product/running-analysis-55-minutes/</code> · <code>/es/product/analisis-de-tecnica-de-carrera-55-minutos/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-06 / <code>IMG_3126.jpeg</code></td>
+            <td><code>runners-sunrise-grass-field.jpg</code></td>
+            <td>Ficha EN #175 <code>monthly-fee-running-coaching-paired-with-strength-training</code> (EN-only); grid running EN</td>
+            <td>Vertical 712×1280; ficha contain natural; grid cover</td>
+            <td>Nueva (#195)</td>
+            <td><code>/product/monthly-fee-running-coaching-paired-with-strength-training/</code> · <code>/product-category/running/</code></td>
+            <td><span class="badge b-ok">Sí</span> (8 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-07 / <code>IMG_4399.jpeg</code></td>
+            <td><code>runner-blue-track.jpg</code></td>
+            <td>Fichas EN #173 <code>monthly-fee-running-coaching-paired-with-nutrition</code> y ES #174 <code>programa-mensual-running-acompanado-de-nutricion</code>; grid running EN/ES</td>
+            <td>Vertical 986×1600; ficha contain natural; grid cover</td>
+            <td>Nueva (#196)</td>
+            <td><code>/product/monthly-fee-running-coaching-paired-with-nutrition/</code> · <code>/es/product/programa-mensual-running-acompanado-de-nutricion/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-08 / <code>Multisports.jpeg</code></td>
+            <td><code>swimmer-wetsuit-open-water.jpg</code></td>
+            <td>Thumbnail categoría <code>multisport-coaching</code> EN #80 y <code>coaching-de-multisport</code> ES #82; cards en Services EN/ES (<code>li.product-category a[href*="…multisport…"] img</code>)</td>
+            <td>Vertical 512×587 (baja res; solo card 300/450, sin hero); cover</td>
+            <td>Nueva (#197; thumb previo 0)</td>
+            <td><code>/services/</code> · <code>/es/servicios/</code></td>
+            <td><span class="badge b-ok">Sí</span> (8 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-09 / <code>Running team canada.JPG</code></td>
+            <td><code>carla-team-canada-bridge.jpg</code></td>
+            <td>Fichas EN #180 <code>monthly-fee-multisport-coaching</code> y ES #181 <code>programa-mensual-multisport</code>; grid multisport EN/ES</td>
+            <td>Horizontal 1280×852; ficha contain natural; grid cover</td>
+            <td>Nueva (#198)</td>
+            <td><code>/product/monthly-fee-multisport-coaching/</code> · <code>/es/product/programa-mensual-multisport/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-10 / <code>running team canada2.jpeg</code></td>
+            <td><code>carla-team-canada-bridge-portrait.jpg</code></td>
+            <td>Fichas EN #185 <code>monthly-fee-multisport-coaching-complete-bundle</code> y ES #186 <code>programa-mensual-paquete-completo-multisport</code>; grid multisport EN/ES</td>
+            <td>Vertical 1067×1600; ficha contain natural; grid cover</td>
+            <td>Nueva (#199)</td>
+            <td><code>/product/monthly-fee-multisport-coaching-complete-bundle/</code> · <code>/es/product/programa-mensual-paquete-completo-multisport/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-11 / <code>Swimming photo.jpeg</code></td>
+            <td><code>indoor-swimming-pool-lanes.jpg</code></td>
+            <td>Fichas EN #169 <code>swimming-coaching-1-session</code> y ES #170 <code>sesion-personalizada-de-natacion</code>; grid categoría personal-training EN/ES</td>
+            <td>Vertical 1200×1600 (EXIF rotado corregido; GPS eliminado); ficha contain natural; grid cover</td>
+            <td>Nueva (#200)</td>
+            <td><code>/product/swimming-coaching-1-session/</code> · <code>/es/product/sesion-personalizada-de-natacion/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+          <tr>
+            <td>RV-12 / <code>team canada 2.jpeg</code></td>
+            <td><code>carla-team-canada-waterfront.jpg</code></td>
+            <td>Fichas EN #182 <code>monthly-fee-multisport-coaching-paired-with-nutrition</code> y ES #183 <code>programa-mensual-multisport-acompanado-de-nutricion</code>; grid multisport EN/ES</td>
+            <td>Horizontal 1280×853; ficha contain natural; grid cover</td>
+            <td>Nueva (#201)</td>
+            <td><code>/product/monthly-fee-multisport-coaching-paired-with-nutrition/</code> · <code>/es/product/programa-mensual-multisport-acompanado-de-nutricion/</code></td>
+            <td><span class="badge b-ok">Sí</span> (16 checks, 4 anchos)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <strong>Nota:</strong> #167/#168 (fuerza) quedan sin imagen destacada (thumb 0, placeholder WooCommerce en Personal training), igual que antes; el mapeo aprobado no incluye foto de fuerza y las 12 fotos ya están asignadas. No se tocó Personal training (P-050) ni se hicieron cambios de CSS/tema: la ficha usa proporción natural (contain) y el grid usa derivadas cuadradas con recorte centrado (cover), sin deformación.
+    </div>
+  </section>
+
+  <section class="card" id="verificacion">
+    <h2>3. Verificación</h2>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Smoke</div><div class="value">rc=0</div></div>
+      <div class="kpi"><div class="label">Comprobaciones</div><div class="value">112 (0 fallos nuevos)</div></div>
+      <div class="kpi"><div class="label">Fotos verificadas</div><div class="value">12/12</div></div>
+      <div class="kpi"><div class="label">Capturas</div><div class="value">52 PNG</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Comprobación</th><th>Resultado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>./scripts/env-progressive.sh smoke</code></td>
+            <td>rc=0, HTTP 200 home EN/ES, admin, API, feed (<code>smoke-local.txt</code>)</td>
+          </tr>
+          <tr>
+            <td><code>node napt-progressive/scripts/verify-photos-2026-12.mjs</code></td>
+            <td><strong>112 comprobaciones (28 páginas × 1440/1024/768/390), 0 fallos nuevos, 12/12 fotos verificadas, 52 capturas</strong> (<code>verify-local.txt</code>, <code>verify-report.json</code>)</td>
+          </tr>
+          <tr>
+            <td>Descripciones (Parte A)</td>
+            <td>6/6 textos exactos en BD y renderizados; #187 vacío; precios verificados (<code>content/qa/descriptions-2026-12/verify-local.txt</code>)</td>
+          </tr>
+          <tr>
+            <td>Errores JS/pageerror</td>
+            <td>0 <code>pageerror</code> en 112 checks; 0 errores de consola en Services/categorías</td>
+          </tr>
+          <tr>
+            <td>Condiciones preexistentes (no relacionadas con fotos)</td>
+            <td>106 registros: <strong>80</strong> por fallo del token sandbox PayPal <code>?wc-ajax=ppc-sdk-v6-client-token</code> (500/503 + log PPCP en las 20 fichas × 4 anchos) y <strong>26</strong> por overflow horizontal de <strong>2px</strong> a 390 en fichas/categorías (zoomImg / botón add-to-cart). Evidencia de que son previos: la ficha no tocada <code>/product/personal-training-one-on-one-1-session/</code> a 390 también da <code>overflow=2</code> y PayPal 503; <code>/</code>, <code>/services/</code> y categorías a 1440 dan overflow 0</td>
+          </tr>
+          <tr>
+            <td>Capturas locales</td>
+            <td><code>napt-progressive/content/qa/photos-2026-12/*.png</code> (52: 1440 full de las 28 páginas + 1024/768/390 de services EN/ES, categorías running/multisport EN/ES y fichas swimming 1/10 EN)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="alcance">
+    <h2>4. Alcance y estado</h2>
+    <ul>
+      <li><strong>Sin commit ni push.</strong> Cambios locales sin versionar (pendientes de revisión): scripts nuevos, <code>content/media/2026/12/</code> y <code>content/qa/</code>.</li>
+      <li><strong>No se tocó:</strong> A (<code>git -C napt-legacy status --porcelain</code> vacío), <code>archived/</code>, droplet/preview, DNS/Cloudflare, <code>main</code>; <code>Downloads/rvphotos</code> originales intactos; sin bind mounts ni cambios de compose.</li>
+      <li>Archivos nuevos locales: <code>napt-progressive/scripts/apply-approved-descriptions-2026-12.php</code>, <code>apply-photos-2026-12.php</code>, <code>apply-photos-2026-12.sh</code>, <code>verify-photos-2026-12.mjs</code>; <code>napt-progressive/content/media/2026/12/*.jpg</code> (12); <code>content/qa/photos-2026-12/**</code> y <code>content/qa/descriptions-2026-12/**</code>.</li>
+      <li>Siguiente paso sugerido: revisión visual del usuario en las URLs de la tabla y, tras su aprobación, decidir commit y posible limpieza de condición PayPal sandbox/overflow 2px (fuera de este alcance).</li>
+    </ul>
+  </section>
+
+  <section class="card" id="capturas">
+    <h2>Capturas locales (52 PNG)</h2>
+    <p>Las capturas están en esta misma carpeta (<code>napt-progressive/content/qa/photos-2026-12/</code>). Enlaces relativos; se abren en tamaño completo.</p>
+    <details class="gallery">
+      <summary>Ver galería (52 capturas)</summary>
+      <div class="body">
+        <div class="shots">
+          <figure><a href="category-multisport-en-1024.png"><img src="category-multisport-en-1024.png" loading="lazy" width="1024" height="768" alt="Categoría multisport EN a 1024px"></a><figcaption>category-multisport-en-1024.png</figcaption></figure>
+          <figure><a href="category-multisport-en-1440.png"><img src="category-multisport-en-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría multisport EN a 1440px"></a><figcaption>category-multisport-en-1440.png</figcaption></figure>
+          <figure><a href="category-multisport-en-390.png"><img src="category-multisport-en-390.png" loading="lazy" width="390" height="292" alt="Categoría multisport EN a 390px"></a><figcaption>category-multisport-en-390.png</figcaption></figure>
+          <figure><a href="category-multisport-en-768.png"><img src="category-multisport-en-768.png" loading="lazy" width="768" height="576" alt="Categoría multisport EN a 768px"></a><figcaption>category-multisport-en-768.png</figcaption></figure>
+          <figure><a href="category-multisport-es-1024.png"><img src="category-multisport-es-1024.png" loading="lazy" width="1024" height="768" alt="Categoría multisport ES a 1024px"></a><figcaption>category-multisport-es-1024.png</figcaption></figure>
+          <figure><a href="category-multisport-es-1440.png"><img src="category-multisport-es-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría multisport ES a 1440px"></a><figcaption>category-multisport-es-1440.png</figcaption></figure>
+          <figure><a href="category-multisport-es-390.png"><img src="category-multisport-es-390.png" loading="lazy" width="390" height="292" alt="Categoría multisport ES a 390px"></a><figcaption>category-multisport-es-390.png</figcaption></figure>
+          <figure><a href="category-multisport-es-768.png"><img src="category-multisport-es-768.png" loading="lazy" width="768" height="576" alt="Categoría multisport ES a 768px"></a><figcaption>category-multisport-es-768.png</figcaption></figure>
+          <figure><a href="category-personal-training-en-1440.png"><img src="category-personal-training-en-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría personal training EN a 1440px"></a><figcaption>category-personal-training-en-1440.png</figcaption></figure>
+          <figure><a href="category-personal-training-es-1440.png"><img src="category-personal-training-es-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría personal training ES a 1440px"></a><figcaption>category-personal-training-es-1440.png</figcaption></figure>
+          <figure><a href="category-running-en-1024.png"><img src="category-running-en-1024.png" loading="lazy" width="1024" height="768" alt="Categoría running EN a 1024px"></a><figcaption>category-running-en-1024.png</figcaption></figure>
+          <figure><a href="category-running-en-1440.png"><img src="category-running-en-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría running EN a 1440px"></a><figcaption>category-running-en-1440.png</figcaption></figure>
+          <figure><a href="category-running-en-390.png"><img src="category-running-en-390.png" loading="lazy" width="390" height="292" alt="Categoría running EN a 390px"></a><figcaption>category-running-en-390.png</figcaption></figure>
+          <figure><a href="category-running-en-768.png"><img src="category-running-en-768.png" loading="lazy" width="768" height="576" alt="Categoría running EN a 768px"></a><figcaption>category-running-en-768.png</figcaption></figure>
+          <figure><a href="category-running-es-1024.png"><img src="category-running-es-1024.png" loading="lazy" width="1024" height="768" alt="Categoría running ES a 1024px"></a><figcaption>category-running-es-1024.png</figcaption></figure>
+          <figure><a href="category-running-es-1440.png"><img src="category-running-es-1440.png" loading="lazy" width="1440" height="1080" alt="Categoría running ES a 1440px"></a><figcaption>category-running-es-1440.png</figcaption></figure>
+          <figure><a href="category-running-es-390.png"><img src="category-running-es-390.png" loading="lazy" width="390" height="292" alt="Categoría running ES a 390px"></a><figcaption>category-running-es-390.png</figcaption></figure>
+          <figure><a href="category-running-es-768.png"><img src="category-running-es-768.png" loading="lazy" width="768" height="576" alt="Categoría running ES a 768px"></a><figcaption>category-running-es-768.png</figcaption></figure>
+          <figure><a href="product-multisport-base-en-1440.png"><img src="product-multisport-base-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport base EN a 1440px"></a><figcaption>product-multisport-base-en-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-base-es-1440.png"><img src="product-multisport-base-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport base ES a 1440px"></a><figcaption>product-multisport-base-es-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-complete-en-1440.png"><img src="product-multisport-complete-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport complete EN a 1440px"></a><figcaption>product-multisport-complete-en-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-complete-es-1440.png"><img src="product-multisport-complete-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport complete ES a 1440px"></a><figcaption>product-multisport-complete-es-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-nutrition-en-1440.png"><img src="product-multisport-nutrition-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport nutrition EN a 1440px"></a><figcaption>product-multisport-nutrition-en-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-nutrition-es-1440.png"><img src="product-multisport-nutrition-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport nutrition ES a 1440px"></a><figcaption>product-multisport-nutrition-es-1440.png</figcaption></figure>
+          <figure><a href="product-multisport-strength-en-1440.png"><img src="product-multisport-strength-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto multisport strength EN a 1440px"></a><figcaption>product-multisport-strength-en-1440.png</figcaption></figure>
+          <figure><a href="product-running-analysis-en-1440.png"><img src="product-running-analysis-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running analysis EN a 1440px"></a><figcaption>product-running-analysis-en-1440.png</figcaption></figure>
+          <figure><a href="product-running-analysis-es-1440.png"><img src="product-running-analysis-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running analysis ES a 1440px"></a><figcaption>product-running-analysis-es-1440.png</figcaption></figure>
+          <figure><a href="product-running-base-en-1440.png"><img src="product-running-base-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running base EN a 1440px"></a><figcaption>product-running-base-en-1440.png</figcaption></figure>
+          <figure><a href="product-running-base-es-1440.png"><img src="product-running-base-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running base ES a 1440px"></a><figcaption>product-running-base-es-1440.png</figcaption></figure>
+          <figure><a href="product-running-complete-en-1440.png"><img src="product-running-complete-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running complete EN a 1440px"></a><figcaption>product-running-complete-en-1440.png</figcaption></figure>
+          <figure><a href="product-running-complete-es-1440.png"><img src="product-running-complete-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running complete ES a 1440px"></a><figcaption>product-running-complete-es-1440.png</figcaption></figure>
+          <figure><a href="product-running-nutrition-en-1440.png"><img src="product-running-nutrition-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running nutrition EN a 1440px"></a><figcaption>product-running-nutrition-en-1440.png</figcaption></figure>
+          <figure><a href="product-running-nutrition-es-1440.png"><img src="product-running-nutrition-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running nutrition ES a 1440px"></a><figcaption>product-running-nutrition-es-1440.png</figcaption></figure>
+          <figure><a href="product-running-strength-en-1440.png"><img src="product-running-strength-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto running strength EN a 1440px"></a><figcaption>product-running-strength-en-1440.png</figcaption></figure>
+          <figure><a href="product-swimming-1-en-1024.png"><img src="product-swimming-1-en-1024.png" loading="lazy" width="1024" height="768" alt="Ficha producto swimming 1 sesión EN a 1024px"></a><figcaption>product-swimming-1-en-1024.png</figcaption></figure>
+          <figure><a href="product-swimming-1-en-1440.png"><img src="product-swimming-1-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto swimming 1 sesión EN a 1440px"></a><figcaption>product-swimming-1-en-1440.png</figcaption></figure>
+          <figure><a href="product-swimming-1-en-390.png"><img src="product-swimming-1-en-390.png" loading="lazy" width="390" height="292" alt="Ficha producto swimming 1 sesión EN a 390px"></a><figcaption>product-swimming-1-en-390.png</figcaption></figure>
+          <figure><a href="product-swimming-1-en-768.png"><img src="product-swimming-1-en-768.png" loading="lazy" width="768" height="576" alt="Ficha producto swimming 1 sesión EN a 768px"></a><figcaption>product-swimming-1-en-768.png</figcaption></figure>
+          <figure><a href="product-swimming-1-es-1440.png"><img src="product-swimming-1-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto swimming 1 sesión ES a 1440px"></a><figcaption>product-swimming-1-es-1440.png</figcaption></figure>
+          <figure><a href="product-swimming-10-en-1024.png"><img src="product-swimming-10-en-1024.png" loading="lazy" width="1024" height="768" alt="Ficha producto swimming 10 sesiones EN a 1024px"></a><figcaption>product-swimming-10-en-1024.png</figcaption></figure>
+          <figure><a href="product-swimming-10-en-1440.png"><img src="product-swimming-10-en-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto swimming 10 sesiones EN a 1440px"></a><figcaption>product-swimming-10-en-1440.png</figcaption></figure>
+          <figure><a href="product-swimming-10-en-390.png"><img src="product-swimming-10-en-390.png" loading="lazy" width="390" height="292" alt="Ficha producto swimming 10 sesiones EN a 390px"></a><figcaption>product-swimming-10-en-390.png</figcaption></figure>
+          <figure><a href="product-swimming-10-en-768.png"><img src="product-swimming-10-en-768.png" loading="lazy" width="768" height="576" alt="Ficha producto swimming 10 sesiones EN a 768px"></a><figcaption>product-swimming-10-en-768.png</figcaption></figure>
+          <figure><a href="product-swimming-10-es-1440.png"><img src="product-swimming-10-es-1440.png" loading="lazy" width="1440" height="1080" alt="Ficha producto swimming 10 sesiones ES a 1440px"></a><figcaption>product-swimming-10-es-1440.png</figcaption></figure>
+          <figure><a href="services-en-1024.png"><img src="services-en-1024.png" loading="lazy" width="1024" height="768" alt="Página Services EN a 1024px"></a><figcaption>services-en-1024.png</figcaption></figure>
+          <figure><a href="services-en-1440.png"><img src="services-en-1440.png" loading="lazy" width="1440" height="1080" alt="Página Services EN a 1440px"></a><figcaption>services-en-1440.png</figcaption></figure>
+          <figure><a href="services-en-390.png"><img src="services-en-390.png" loading="lazy" width="390" height="292" alt="Página Services EN a 390px"></a><figcaption>services-en-390.png</figcaption></figure>
+          <figure><a href="services-en-768.png"><img src="services-en-768.png" loading="lazy" width="768" height="576" alt="Página Services EN a 768px"></a><figcaption>services-en-768.png</figcaption></figure>
+          <figure><a href="services-es-1024.png"><img src="services-es-1024.png" loading="lazy" width="1024" height="768" alt="Página Servicios ES a 1024px"></a><figcaption>services-es-1024.png</figcaption></figure>
+          <figure><a href="services-es-1440.png"><img src="services-es-1440.png" loading="lazy" width="1440" height="1080" alt="Página Servicios ES a 1440px"></a><figcaption>services-es-1440.png</figcaption></figure>
+          <figure><a href="services-es-390.png"><img src="services-es-390.png" loading="lazy" width="390" height="292" alt="Página Servicios ES a 390px"></a><figcaption>services-es-390.png</figcaption></figure>
+          <figure><a href="services-es-768.png"><img src="services-es-768.png" loading="lazy" width="768" height="576" alt="Página Servicios ES a 768px"></a><figcaption>services-es-768.png</figcaption></figure>
+        </div>
+      </div>
+    </details>
+    <p>Otra evidencia en esta carpeta: <code>apply-local.txt</code>, <code>apply-local-rerun.txt</code>, <code>baseline-before.tsv</code>, <code>baseline-after.tsv</code>, <code>smoke-local.txt</code>, <code>verify-local.txt</code>, <code>verify-report.json</code>.</p>
+  </section>
+
+</main>
+
+<footer>
+  Reporte QA local — <code>napt-progressive</code> · 2026-12-16 · HTML autocontenido (sin recursos externos)
+</footer>
+</body>
+</html>

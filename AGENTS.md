@@ -137,6 +137,7 @@ Obligatorio según tipo de tarea (lee únicamente lo que aplique):
 - **Composer:** versiones fijadas en `composer.lock`; no actualizar sin tarea y prueba.
 - **Docker:** imágenes con versión fija (no `latest`), healthchecks y volúmenes nombrados.
 - **Plugins:** versiones fijadas en `docs/anexos/plugins-descargados.md`; actualización mensual.
+- **Reportes en HTML:** los reportes de QA/verificación y los entregables de análisis se generan en HTML autocontenido (CSS inline, sin recursos externos, tema dark coherente con los documentos del proyecto); no se crean reportes nuevos en `.md`. Al tocar un reporte `.md` existente, convertirlo a HTML y retirar el `.md`.
 
 ## Comandos canónicos
 
