@@ -12,7 +12,7 @@ name: crayon-napt-prod
 #   · crayon-napt-mariadb: MARIADB_ROOT_PASSWORD, MARIADB_DATABASE,
 #     MARIADB_USER, MARIADB_PASSWORD (solo inicialización de MariaDB; no
 #     recibe salts, WPMS_* ni DOMAIN).
-#   · crayon-napt-php: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST (fijo mariadb),
+#   · crayon-napt-php: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST (fijo crayon-napt-mariadb),
 #     WP_ENV, WP_HOME, WP_SITEURL, WP_ENVIRONMENT_TYPE, DISABLE_WP_CRON, las 8
 #     salts (AUTH_KEY..NONCE_SALT), WPMS_* opcionales y PAYPAL_* opcionales.
 #   · crayon-napt-nginx: DOMAIN, WWW_DOMAIN, HSTS_MAX_AGE, PREVIEW_PROTECT
@@ -69,7 +69,7 @@ services:
       DB_NAME: ${DB_NAME:?Define DB_NAME en .env.production}
       DB_USER: ${DB_USER:?Define DB_USER en .env.production}
       DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env.production}
-      DB_HOST: mariadb
+      DB_HOST: crayon-napt-mariadb
       WP_ENV: ${WP_ENV:?Define WP_ENV en .env.production}
       WP_HOME: ${WP_HOME:?Define WP_HOME en .env.production}
       WP_SITEURL: ${WP_SITEURL:?Define WP_SITEURL en .env.production}
