@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NAPT_CHILD_VERSION', '0.1.0');
+define('NAPT_CHILD_VERSION', '0.2.0');
 define('NAPT_LEGACY_ASSETS_VERSION', '1.0.0');
 
 /**
@@ -236,3 +236,100 @@ add_filter('body_class', function ($classes) {
 
     return $classes;
 });
+
+/**
+ * D-04/D-09: aviso bilingüe de moneda visible solo donde hay precio visible.
+ */
+function napt_currency_notice_text()
+{
+    $lang = function_exists('pll_current_language') ? pll_current_language() : '';
+
+    if ($lang === 'es') {
+        return 'Precios en USD';
+    }
+
+    if ($lang === '' && strpos(get_locale(), 'es') === 0) {
+        return 'Precios en USD';
+    }
+
+    return 'Prices are in USD';
+}
+
+function napt_currency_notice_html()
+{
+    return '<p class="napt-usd-notice">' . esc_html(napt_currency_notice_text()) . '</p>';
+}
+
+function napt_product_has_visible_price($product)
+{
+    if (!$product instanceof WC_Product) {
+        return false;
+    }
+
+    if (get_post_meta($product->get_id(), '_napt_enquire_text', true) !== '') {
+        return false;
+    }
+
+    $price = $product->get_price();
+
+    return $price !== '' && $price !== null;
+}
+
+add_action('woocommerce_before_shop_loop', function () {
+    if (!function_exists('is_shop') || (!is_shop() && !is_product_taxonomy())) {
+        return;
+    }
+
+    // Services/Shop en modo solo subcategorías: no hay precios visibles.
+    if (function_exists('woocommerce_get_loop_display_mode') && woocommerce_get_loop_display_mode() === 'subcategories') {
+        return;
+    }
+
+    global $wp_query;
+
+    if (empty($wp_query->posts)) {
+        return;
+    }
+
+    foreach ($wp_query->posts as $post) {
+        $post_id = is_object($post) && isset($post->ID) ? $post->ID : (int) $post;
+        if (napt_product_has_visible_price(wc_get_product($post_id))) {
+            echo napt_currency_notice_html();
+            return;
+        }
+    }
+}, 16);
+
+add_action('woocommerce_single_product_summary', function () {
+    global $product;
+
+    if (napt_product_has_visible_price($product)) {
+        echo napt_currency_notice_html();
+    }
+}, 15);
+
+add_action('woocommerce_before_cart', function () {
+    if (function_exists('WC') && WC()->cart && !WC()->cart->is_empty()) {
+        echo napt_currency_notice_html();
+    }
+}, 15);
+
+add_action('woocommerce_before_checkout_form', function ($checkout = null) {
+    if (function_exists('WC') && WC()->cart && !WC()->cart->is_empty()) {
+        echo napt_currency_notice_html();
+    }
+}, 15);
+
+/**
+ * F-07/D-06: servicios sin precio muestran «Enquire for more information and price».
+ */
+add_filter('woocommerce_get_price_html', function ($price_html, $product) {
+    if ($product instanceof WC_Product) {
+        $enquire = get_post_meta($product->get_id(), '_napt_enquire_text', true);
+        if ($enquire !== '') {
+            return '<span class="napt-enquire-text">' . esc_html($enquire) . '</span>';
+        }
+    }
+
+    return $price_html;
+}, 20, 2);

@@ -3,7 +3,7 @@ Theme Name: NAPT Child
 Theme URI: https://nutritionandpersonaltraining.com
 Description: Tema hijo de GeneratePress para NAPT (Plan C). Header, footer y estilos globales viven aquí; el contenido se edita con Gutenberg.
 Author: NAPT
-Version: 0.1.0
+Version: 0.2.0
 Template: generatepress
 Text Domain: napt-child
 Requires at least: 6.0
@@ -53,4 +53,19 @@ header#main-header div.wrapper ul.language-container li span.pll-switcher-label 
 
 header#main-header div.wrapper ul.language-container li .pll-switcher-flag + .pll-switcher-label {
   display: none;
+}
+
+/* D-04/D-09: aviso bilingüe de moneda (solo donde hay precio visible). */
+.napt-usd-notice {
+  margin: 0 0 1rem;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+
+.summary .napt-usd-notice {
+  margin: 0 0 .75rem;
+}
+
+.napt-enquire-text {
+  font-weight: 600;
 }

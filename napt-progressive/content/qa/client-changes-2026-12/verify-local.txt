@@ -1,0 +1,104 @@
+OK   Home EN Swimming one on one coaching
+OK   Home EN Online educational courses
+OK   Home EN P-006 corregido (and/you)
+OK   Home ES Cursos educativos (online)
+OK   Home ES P-148 D-14
+OK   Home ES Cursos educativos sin enlace (D-15)
+OK   Home EN/ES sin aviso USD
+OK   About EN 15 años bio
+OK   About EN Brief Athletic Resume + logros
+OK   About EN UESCA + 15 años
+OK   About ES Quién soy + D-14 femenino
+OK   About ES Logros + Campeona
+OK   About ES sin UESCA + certificación 15 años
+OK   Running EN descripción final P-072/D-07
+OK   Running ES descripción final P-208
+OK   Personal ES descripción P-187
+OK   Multisport EN descripción P-108 D-14
+OK   Multisport ES descripción P-226
+OK   Categoría /product-category/personal-training/ contiene Monthly online strength training
+OK   Categoría /product-category/personal-training/ contiene Swimming coaching: 1 session
+OK   Categoría /product-category/personal-training/ contiene One on one swimming coaching (10 sessions)
+OK   Categoría /product-category/personal-training/ contiene 420.00
+OK   Categoría /product-category/personal-training/ contiene 350.00
+OK   Categoría /product-category/personal-training/ contiene 38.00
+OK   Categoría /product-category/personal-training/ contiene 50.00
+OK   Categoría /product-category/running/ contiene Monthly fee running coaching
+OK   Categoría /product-category/running/ contiene Monthly fee running coaching paired with nutrition
+OK   Categoría /product-category/running/ contiene Monthly fee running coaching paired with strength training
+OK   Categoría /product-category/running/ contiene Monthly fee running coaching complete bundle (running, strength &amp; nutrition)
+OK   Categoría /product-category/running/ contiene Running analysis (55 minutes)
+OK   Categoría /product-category/running/ contiene 55.00
+OK   Categoría /product-category/running/ contiene 90.00
+OK   Categoría /product-category/running/ contiene 130.00
+OK   Categoría /product-category/running/ contiene 60.00
+OK   Categoría /product-category/nutrition-coaching/ contiene Metabolic consultation
+OK   Categoría /product-category/nutrition-coaching/ contiene Enquire for more information and price
+OK   Categoría /product-category/nutrition-coaching/ contiene Basic nutrition coaching
+OK   Categoría /product-category/nutrition-coaching/ contiene Sports nutrition coaching
+OK   Categoría /es/product-category/entrenamiento-personal/ contiene Entrenamiento mensual de fuerza
+OK   Categoría /es/product-category/entrenamiento-personal/ contiene Sesión personalizada de natación
+OK   Categoría /es/product-category/entrenamiento-personal/ contiene Sesión personalizada de natación-10 sesiones
+OK   Categoría /es/product-category/entrenamiento-personal/ contiene 55.00
+OK   Categoría /es/product-category/entrenamiento-personal/ contiene 450.00
+OK   Categoría /es/product-category/coaching-de-running/ contiene Programa mensual
+OK   Categoría /es/product-category/coaching-de-running/ contiene Programa mensual acompañado de nutrición
+OK   Categoría /es/product-category/coaching-de-running/ contiene Programa mensual paquete completo (entrenamiento, ejercicios fuerza específicos y nutrición)
+OK   Categoría /es/product-category/coaching-de-running/ contiene Análisis de técnica de carrera (55 minutos)
+OK   Categoría /es/product-category/coaching-de-running/ contiene 55.00
+OK   Categoría /es/product-category/coaching-de-running/ contiene 90.00
+OK   Categoría /es/product-category/coaching-de-running/ contiene 130.00
+OK   Categoría /es/product-category/coaching-de-running/ contiene 60.00
+OK   Categoría /es/product-category/consulta-de-nutricion/ contiene Consulta metabólica (optimización)
+OK   Categoría /es/product-category/consulta-de-nutricion/ contiene Consulta exprés de nutrición
+OK   Categoría /es/product-category/consulta-de-nutricion/ contiene 50.00
+OK   Categoría /es/product-category/consulta-de-nutricion/ contiene 40.00
+OK   Categoría /product-category/multisport-coaching/ contiene Monthly fee multisport coaching
+OK   Categoría /product-category/multisport-coaching/ contiene Monthly fee multisport coaching paired with nutrition
+OK   Categoría /product-category/multisport-coaching/ contiene Monthly fee multisport coaching paired with strength training
+OK   Categoría /product-category/multisport-coaching/ contiene Monthly fee multisport coaching complete bundle
+OK   Categoría /product-category/multisport-coaching/ contiene 60.00
+OK   Categoría /product-category/multisport-coaching/ contiene 95.00
+OK   Categoría /product-category/multisport-coaching/ contiene 135.00
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene Programa mensual
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene Programa mensual acompañado de nutrición
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene Programa mensual paquete completo (carrera, ejercicios fuerza específicos y nutrición)
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene 60.00
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene 95.00
+OK   Categoría /es/product-category/coaching-de-multisport/ contiene 135.00
+OK   0 rastros de servicios retirados en categorías
+OK   Aviso EN en /product-category/personal-training/
+OK   Aviso EN en /product-category/running/
+OK   Aviso EN en /product-category/nutrition-coaching/
+OK   Aviso EN en /product-category/multisport-coaching/
+OK   Aviso ES en /es/product-category/entrenamiento-personal/
+OK   Aviso ES en /es/product-category/coaching-de-running/
+OK   Aviso ES en /es/product-category/consulta-de-nutricion/
+OK   Aviso ES en /es/product-category/coaching-de-multisport/
+OK   Sin aviso EN en other-services
+OK   Sin aviso ES en otros-servicios
+OK   Sin aviso en Services EN/ES (solo categorías)
+OK   Producto EN con precio: aviso USD
+OK   Producto ES con precio: aviso USD
+OK   Metabolic consultation EN: Enquire sin aviso USD
+OK   Metabólica ES: $50 con aviso USD
+OK   Servicio sin precio (Other services) sin aviso USD
+OK   Running EN + nutrition incluye lista
+OK   Running EN + strength incluye lista
+OK   Multisport EN + strength sin renglón Includes (D-13)
+OK   Running analysis EN texto
+OK   Análisis ES texto
+OK   Metabólica ES descripción y duración
+OK   Exprés ES descripción
+OK   Running EN producto sin última parte
+OK   Running ES producto sin última parte
+OK   URL retirada 404 /product/running-inperson-1-race/ :: 404
+OK   URL retirada 404 /product/online-1-race/ :: 404
+OK   URL retirada 404 /product/personal-training-online-training-6-weeks/ :: 404
+OK   URL retirada 404 /product/online-training-8-weeks/ :: 404
+OK   URL retirada 404 /es/product/en-persona-1-carrera/ :: 404
+OK   URL retirada 404 /es/product/enlinea-1-carrera/ :: 404
+OK   URL retirada 404 /es/product/en-linea-6-semanas/ :: 404
+OK   URL retirada 404 /es/product/programa-enlinea-8-semanas/ :: 404
+
+RESULTADO: 102/102 OK, 0 fail
