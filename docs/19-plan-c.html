@@ -111,10 +111,10 @@
       <div>
         <h1 class="h3 mb-1">Plan C — seguimiento y documentación única</h1>
         <p class="text-secondary mb-1">NAPT · Deploy ligero para VPS de 2&nbsp;GB multitenant · GeneratePress free + child theme + Gutenberg</p>
-        <p class="small text-secondary mb-0">Versión <span id="meta-version">1</span> · <span id="meta-updated">2026-12-16</span> · Fuente única del Plan C · <a href="../README.md">README del workspace</a> · <a href="../tasks/README.md">tareas</a></p>
+        <p class="small text-secondary mb-0">Versión <span id="meta-version">1.1</span> · <span id="meta-updated">2026-12-16</span> · Fuente única del Plan C · <a href="../README.md">README del workspace</a> · <a href="../tasks/README.md">tareas</a></p>
       </div>
       <div class="text-md-end no-print">
-        <span class="badge text-bg-primary">Plan C v1</span>
+        <span class="badge text-bg-primary">Plan C v1.1</span>
         <span class="badge text-bg-light border">Sin backend</span>
         <span class="badge text-bg-warning border dirty-badge" id="dirty-badge">Cambios locales sin exportar</span>
         <div class="d-flex flex-wrap justify-content-md-end gap-2 mt-2">
@@ -163,6 +163,26 @@
     <!-- ================= RESUMEN ================= -->
     <section class="tab-pane fade show active" id="pane-resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0">
       <h2 class="h4">Resumen del Plan C</h2>
+
+      <div class="card border-primary mb-4" id="resumen-estado-actual">
+        <div class="card-body">
+          <h3 class="h6">Estado actual (2026-12-16)</h3>
+          <div class="row g-3 small">
+            <div class="col-md-6">
+              <p class="mb-1"><strong>Preview live:</strong> preview live en <code>https://preview.nutritionandpersonaltraining.com</code> con TLS Let's Encrypt hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code> (basic auth, noindex, robots Disallow; flip a <code>0</code> en F9). Repo privado GitHub: <code>main</code> <code>a474a16</code> · <code>develop</code> <code>95e56e1</code>. Contadores: 110 tareas (75 Hecho, 4 En curso, 1 Parcial, 1 Bloqueado, 20 Pendiente, 9 Diferido; 68%); deferred 84 (67 abiertos).</p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-1"><strong>Últimas fases:</strong> F1 repo privado (<code>main</code>+<code>develop</code>, push <code>develop</code>); F2 droplet aprovisionado (Ubuntu 24.04, <code>isaac</code> solo llave, UFW 22/80/443, swap, fail2ban, Docker 29.10.2/compose 5.8.1); F3 config prod (compose <code>crayon-napt-prod</code>, nginx D-79/D-09-04, TLS bootstrap, WP Mail SMTP Lite 4.10.5, DFI→featured nativa, <code>deploy-prod.sh</code>); F4 build amd64 <code>prod-33044f2f4614</code>; F5 <code>.env.production</code> + D-82 preview; F6 datos (33 productos, 0 pedidos, 0 clientes, uploads 203/201), deploy y TLS; F7 verificación completa, G-03 cerrado y <code>deploy-prod.sh</code> persistido.</p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-1"><strong>Siguiente paso:</strong> F8 (<code>previous_tag</code>, ensayo de rollback en staging local, backups y alertas DigitalOcean) → F9 (cutover final manual del usuario en Cloudflare, certificado apex+www, <code>PREVIEW_PROTECT=0</code>, verificación post y aislamiento legacy).</p>
+            </div>
+            <div class="col-md-6">
+              <p class="mb-0"><strong>Bloqueos y decisiones abiertas:</strong> G-02 (D-47/AUD-01), G-04 (E2E sandbox bloqueado en preview por auth/IPN), autorización de DNS/cutover y revocación legacy; diferidos Resend/G-05, PayPal live/G-01, legal (D-05/D-14/D-09), tenant 2 y D-85; C-07-07/D-44 y V-06/D-14 abiertos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <p class="mb-4">
         El Plan C sustituye la ruta Elementor por un deploy ligero pensado para un VPS de <strong>2&nbsp;GB de RAM</strong> que aloja
         <strong>varias instalaciones WordPress independientes</strong> (multitenant de host, no WordPress Multisite). NAPT es el primer
@@ -229,7 +249,7 @@
             <h3 class="h6">Alcance cerrado</h3>
             <ul class="small mb-0">
               <li>17 etapas (C-00 a C-16) y 110 tareas con entregable, criterio y dependencia.</li>
-              <li>72 hallazgos diferidos (D-01 a D-78; D-74 integrado en D-14; D-32/D-34–D-36/D-39 integrados en D-17/D-21/D-25/D-05) con fase, criterio y target propios.</li>
+              <li>84 hallazgos diferidos (D-01 a D-85, AUD-03 y G-C04-01..04; D-74 integrado en D-14; D-32/D-34–D-36/D-39 integrados en D-17/D-21/D-25/D-05) con fase, criterio y target propios.</li>
               <li>Presupuesto de 2&nbsp;GB documentado por componente y límite de contenedor.</li>
               <li>Backups diarios y monitorización delegados en DigitalOcean (fuera de alcance).</li>
               <li>Sin bind mounts, sin Redis, sin CDN, sin monitorización local y sin backups propios.</li>
@@ -650,13 +670,13 @@
 </div>
 
 <footer class="container pb-4">
-  <p class="small text-secondary mb-0">NAPT · Plan C v1 · 2026-12-13 · Documento autónomo, sin backend. Bootstrap 5.3.3 por CDN con SRI. Datos en JSON embebido (<code>#napt-plan-data</code>) renderizados en el navegador; marcas locales en <code>localStorage</code>: <code>napt-plan-c-v1</code>.</p>
+  <p class="small text-secondary mb-0">NAPT · Plan C v1.1 · 2026-12-16 · Documento autónomo, sin backend. Bootstrap 5.3.3 por CDN con SRI. Datos en JSON embebido (<code>#napt-plan-data</code>) renderizados en el navegador; marcas locales en <code>localStorage</code>: <code>napt-plan-c-v1</code>.</p>
 </footer>
 
 <script type="application/json" id="napt-plan-data">
 {
  "meta": {
-  "version": "1",
+  "version": "1.1",
   "updated": "2026-12-16",
   "objective": "Plan C de NAPT: deploy ligero para VPS de 2 GB multitenant. Fuente única de etapas, tareas, deferred, documentación, actualizaciones y changelog.",
   "statusUpdated": "2026-12-16"
@@ -802,7 +822,7 @@
    "id": "C-05",
    "title": "Plantillas",
    "order": 5,
-   "intro": "<p class=\"small text-secondary\">Plantillas del tema hijo para las páginas y archivos del legacy.<\/p>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>Evidencia (2026-12-13):<\/strong> portadas <code>front-page.php<\/code>, <code>template-frontpage.php<\/code>,\n  <code>template-aboutus.php<\/code>, <code>template-contacto.php<\/code>, <code>template-videos.php<\/code>,\n  <code>page.php<\/code>, <code>single.php<\/code>, <code>index.php<\/code>, <code>search.php<\/code>, <code>404.php<\/code>,\n  <code>woocommerce.php<\/code> (guardado sin Woo) y parciales <code>templates\/*<\/code> (page-header, content, entry-meta,\n  content-single, content-search, comments, footer-video). <code>home 200<\/code>, <code>?page_id=2 200<\/code>,\n  <code>?p=1 200<\/code>, <code>?p=999999 404<\/code>, <code>?s=WordPress 200<\/code>. Las plantillas con contenido o\n  plugin pendiente quedan En curso: 01 (portada estática + LayerSlider C-08-06), 02 (página About), 03 (Contact +\n  Ninja Forms C-08-05), 05 (página Terms); 04 bloqueada por WooCommerce (C-07).\n<\/div>\n<div class=\"alert alert-info py-2 px-3 small mt-2 mb-3\">\n  <strong>Extracción por secciones y QA read-only (2026-12-13):<\/strong> 7 páginas \/ 26 secciones; el HTML de cada\n  sección es subcadena exacta de A; 31\/31 imágenes responden 200; 0 PII de clientes. QA de productos y medios:\n  33\/33 productos, 33\/33 thumbnails, 29\/29 medios, alt vacío en los 29 y 0 rutas incorrectas. El port a plantillas\n  queda pendiente (C-05-01\/02\/03\/05\/07 en curso; 04 bloqueada por WooCommerce).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Bug en curso (2026-12-13):<\/strong> <code>front-page.php<\/code> usa <code>href=\"\/services\"<\/code>\n  también en <code>\/es\/inicio\/<\/code>; developer 3 lo está corrigiendo. No se registra como Deferred ni se\n  modifica desde este hilo.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>Cierre C-05 (2026-12-14):<\/strong> 7\/7 (100%) con C-05-05 interpretada como plantilla.\n  <ul class=\"mb-0 mt-1\">\n    <li>C-05-04 desbloqueada: <code>\/services\/<\/code> y <code>\/es\/servicios\/<\/code> 200 con 4 categorías, 4 thumbnail\/content\/paypal y sidebar Shop\/Tienda; D-37 cerrado.<\/li>\n    <li>Terms (C-05-05): plantilla cerrada; el cuerpo legal vacío sigue en D-05 y V-07.<\/li>\n    <li>About (C-05-02): nota D-70 (Dynamic Featured Image solo en producción).<\/li>\n    <li>Contact (C-05-03): nota V-15 (labels\/botón y estilo de Contact). No se marca bloqueada.<\/li>\n  <\/ul>\n<\/div>",
+   "intro": "<p class=\"small text-secondary\">Plantillas del tema hijo para las páginas y archivos del legacy.<\/p>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>Evidencia (2026-12-13):<\/strong> portadas <code>front-page.php<\/code>, <code>template-frontpage.php<\/code>,\n  <code>template-aboutus.php<\/code>, <code>template-contacto.php<\/code>, <code>template-videos.php<\/code>,\n  <code>page.php<\/code>, <code>single.php<\/code>, <code>index.php<\/code>, <code>search.php<\/code>, <code>404.php<\/code>,\n  <code>woocommerce.php<\/code> (guardado sin Woo) y parciales <code>templates\/*<\/code> (page-header, content, entry-meta,\n  content-single, content-search, comments, footer-video). <code>home 200<\/code>, <code>?page_id=2 200<\/code>,\n  <code>?p=1 200<\/code>, <code>?p=999999 404<\/code>, <code>?s=WordPress 200<\/code>. Las plantillas con contenido o\n  plugin pendiente quedan En curso: 01 (portada estática + LayerSlider C-08-06), 02 (página About), 03 (Contact +\n  Ninja Forms C-08-05), 05 (página Terms); 04 bloqueada por WooCommerce (C-07).\n<\/div>\n<div class=\"alert alert-info py-2 px-3 small mt-2 mb-3\">\n  <strong>Extracción por secciones y QA read-only (2026-12-13):<\/strong> 7 páginas \/ 26 secciones; el HTML de cada\n  sección es subcadena exacta de A; 31\/31 imágenes responden 200; 0 PII de clientes. QA de productos y medios:\n  33\/33 productos, 33\/33 thumbnails, 29\/29 medios, alt vacío en los 29 y 0 rutas incorrectas. El port a plantillas\n  queda pendiente (C-05-01\/02\/03\/05\/07 en curso; 04 bloqueada por WooCommerce).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Bug en curso (2026-12-13):<\/strong> <code>front-page.php<\/code> usa <code>href=\"\/services\"<\/code>\n  también en <code>\/es\/inicio\/<\/code>; developer 3 lo está corrigiendo. No se registra como Deferred ni se\n  modifica desde este hilo.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>Cierre C-05 (2026-12-14):<\/strong> 7\/7 (100%) con C-05-05 interpretada como plantilla.\n  <ul class=\"mb-0 mt-1\">\n    <li>C-05-04 desbloqueada: <code>\/services\/<\/code> y <code>\/es\/servicios\/<\/code> 200 con 4 categorías, 4 thumbnail\/content\/paypal y sidebar Shop\/Tienda; D-37 cerrado.<\/li>\n    <li>Terms (C-05-05): plantilla cerrada; el cuerpo legal vacío sigue en D-05 y V-07.<\/li>\n    <li>About (C-05-02): D-70 resuelto en F3 (DFI retirado; featured image nativa 74\/84).<\/li>\n    <li>Contact (C-05-03): nota V-15 (labels\/botón y estilo de Contact). No se marca bloqueada.<\/li>\n  <\/ul>\n<\/div>",
    "tasks": [
     {
      "id": "C-05-01",
@@ -825,7 +845,7 @@
      "status": "Hecho",
      "owner": "",
      "phase": "",
-     "evidence": "Página About con contenido de A; nota D-70 (DFI solo en producción, no bloquea local).",
+     "evidence": "Página About con contenido de A; D-70 resuelto en F3 (DFI retirado, featured image nativa 74\/84).",
      "extra": {}
     },
     {
@@ -1262,12 +1282,12 @@
    "id": "C-12",
    "title": "Producción",
    "order": 12,
-   "intro": "<p class=\"small text-secondary\">Deploy en VPS de 2 GB: NGINX edge, PHP-FPM con pools, MariaDB por sitio y capacidad para 4 tenants.<\/p>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Checklist de producción (actualizado 2026-12-16):<\/strong> 43 tareas (18 pendientes, 4 en curso, 21 Hecho), 5 gates (G-03 cerrado 2026-12-16) y 8 deferred en\n  <code>content\/qa\/deploy-checklist.md|json<\/code>; preview desplegado en el droplet con D-82 (<code>PREVIEW_PROTECT=1<\/code>). Cubre build <code>prod-&lt;sha&gt;<\/code>,\n  <code>.env.production<\/code>, TLS, PHP-FPM\/MariaDB en 2 GB, swap, UFW\/fail2ban, sin backups ni monitorización local\n  (DO), smoke y rollback por tag. Bloqueantes de publish: G-01 PayPal (D-06 + buyer sandbox D-48), G-02 sitemap (AUD-01 + D-47),\n  G-04 checkout E2E (D-48); G-03 shop mapping (D-23) cerrado en preview el 2026-12-16; G-05 es gate de plan, no bloqueante.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F4–F6 completadas (2026-12-16):<\/strong> commit\/push en <code>develop<\/code>; imágenes\n  <code>crayon-napt-php\/nginx:prod-33044f2f4614<\/code> amd64 construidas y transferidas; contenedores\n  <code>crayon-napt-{mariadb,php,nginx}<\/code> healthy; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600)\n  con secretos fuera de git; D-82 preview con <code>PREVIEW_PROTECT=1<\/code> (basic auth + noindex + robots\n  <code>Disallow: \/<\/code>, exentos <code>\/nginx-health<\/code> y ACME; secretos de preview solo en el droplet) y\n  smoke con <code>SMOKE_AUTH_NETRC<\/code> (<code>--netrc-file<\/code>), 401 sin credenciales en 6 rutas; BD\n  importada y dump borrado (SHA-256 <code>a64f860397a6…<\/code>): 33 productos, 0 pedidos\/clientes, Polylang EN\/ES,\n  12 plugins activos; uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; TLS HTTP-01\n  Let's Encrypt válido para preview hasta 2027-03-16, 80→443 301, HSTS inactivo; smoke verde (rc=0). F7 en\n  verificación: G-03 cerrado (2026-12-16); gates G-02\/G-04 abiertos; F8\/F9 pendientes.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F3 completada (2026-12-16):<\/strong> <code>docker-compose.prod.yml<\/code> con proyecto\n  <code>crayon-napt-prod<\/code>, imágenes <code>crayon-napt-php\/nginx:${IMAGE_TAG}<\/code> sin <code>build:<\/code> ni\n  <code>latest<\/code>, sin bind mounts de código, solo nginx publica 80\/443, healthchecks, <code>mem_limit<\/code>\n  900\/450\/64M, volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code> y <code>env_file<\/code> <code>required:true<\/code>.\n  Nginx prod con reglas D-79\/D-09-04, bloqueos, headers, rate-limit de login, TLS bootstrap HTTP-01 y\n  <code>docker-entrypoint-prod.sh<\/code>; PHP\/WP prod con <code>opcache.validate_timestamps=0<\/code>,\n  <code>WP_CACHE=false<\/code>, <code>DISABLE_WP_CRON=true<\/code>, packs de idioma vía <code>fetch-languages.sh<\/code>,\n  sin <code>DISALLOW_INDEXING<\/code>; <strong>WP Mail SMTP Lite 4.10.5<\/strong> (ZIP en <code>plugins\/free\/<\/code>,\n  SHA-256 <code>5c8b2b07…<\/code>, guard en Dockerfile\/<code>prepare-plugins.sh<\/code> y <code>WPMS_*<\/code> desde env);\n  <strong>DFI D-70<\/strong> migrado a featured image nativa (páginas 74\/84) y retirado de la imagen;\n  <code>scripts\/deploy-prod.sh<\/code> reescrito (tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto, rollback).\n  Verificación: <code>env-progressive up --build<\/code> + smoke OK, About EN\/ES 1:1 (diffPixels 0), compose config\n  build:0\/bind:0\/latest:0, <code>nginx -t<\/code> OK, imagen prod sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/\n  <code>password_reset<\/code>\/DFI y código read-only con solo uploads escribible. Siguen pendientes F4–F9\n  (build amd64 y transferencia, secretos reales, BD\/staging, gates, backups, TLS real y DNS\/cutover).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Esqueleto preparado (2026-12-14, sin desplegar):<\/strong> creados <code>production.php<\/code> (errores off,\n  <code>DISALLOW_FILE_MODS<\/code>, <code>WP_CACHE<\/code>, sin debug ni <code>DISALLOW_INDEXING<\/code>),\n  <code>docker-compose.prod.yml<\/code> (MariaDB 11.4\/PHP-FPM 8.4\/NGINX 1.27, 80\/443, volúmenes\n  <code>napt_progressive_prod_*<\/code>, <code>mem_limit<\/code> 900M\/450M\/64M, healthchecks, sin Adminer\/Mailpit),\n  <code>.env.production.example<\/code>, <code>docker\/mariadb\/my.cnf<\/code>, pool PHP-FPM\n  <code>ondemand\/max_children=3<\/code>, plantilla TLS\/Certbot con <code>__DOMAIN__<\/code> y\n  <code>scripts\/deploy-prod.sh<\/code> (build\/tag <code>prod-&lt;sha&gt;<\/code>, save\/load, smoke, rollback).\n  <code>docker compose -f docker-compose.prod.yml config<\/code> y <code>php -l<\/code> OK; nada desplegado.\n<\/div>",
+   "intro": "<p class=\"small text-secondary\">Deploy en VPS de 2 GB: NGINX edge, PHP-FPM con pools, MariaDB por sitio y capacidad para 4 tenants.<\/p>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Checklist de producción (actualizado 2026-12-16):<\/strong> 43 tareas (18 pendientes, 4 en curso, 21 Hecho), 5 gates (G-03 cerrado 2026-12-16) y 8 deferred en\n  <code>content\/qa\/deploy-checklist.md|json<\/code>; preview live en <code>https:\/\/preview.nutritionandpersonaltraining.com<\/code> con TLS Let's Encrypt hasta 2027-03-16 y D-82 (<code>PREVIEW_PROTECT=1<\/code>). Cubre build <code>prod-&lt;sha&gt;<\/code>,\n  <code>.env.production<\/code>, TLS, PHP-FPM\/MariaDB en 2 GB, swap, UFW\/fail2ban, sin backups ni monitorización local\n  (DO), smoke y rollback por tag. Bloqueantes de publish: G-01 PayPal (D-06 + buyer sandbox D-48), G-02 sitemap (AUD-01 + D-47),\n  G-04 checkout E2E (D-48); G-03 shop mapping (D-23) cerrado en preview el 2026-12-16; G-05 es gate de plan, no bloqueante.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F1–F7 ejecutadas\/verificadas (2026-12-16):<\/strong> repo privado GitHub con <code>main<\/code> <code>a474a16<\/code> \/ <code>develop<\/code> <code>95e56e1<\/code> (F1, push a <code>develop<\/code>; <code>main<\/code> intacta); droplet aprovisionado (F2: Ubuntu 24.04, usuario <code>isaac<\/code> solo llave, UFW 22\/80\/443, swap, fail2ban, Docker 29.10.2\/compose 5.8.1); imágenes\n  <code>crayon-napt-php\/nginx:prod-33044f2f4614<\/code> amd64 construidas y transferidas (F4); contenedores\n  <code>crayon-napt-{mariadb,php,nginx}<\/code> healthy; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600)\n  con secretos fuera de git (F5); D-82 preview con <code>PREVIEW_PROTECT=1<\/code> (basic auth + noindex + robots\n  <code>Disallow: \/<\/code>, exentos <code>\/nginx-health<\/code> y ACME; secretos de preview solo en el droplet) y\n  smoke con <code>SMOKE_AUTH_NETRC<\/code> (<code>--netrc-file<\/code>), 401 sin credenciales en 6 rutas; BD\n  importada y borrada (F6, SHA-256 <code>a64f860397a6…<\/code>): 33 productos, 0 pedidos\/clientes, Polylang EN\/ES,\n  12 plugins activos; uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; preview live en\n  <code>https:\/\/preview.nutritionandpersonaltraining.com<\/code> con TLS HTTP-01 Let's Encrypt válido hasta 2027-03-16,\n  80→443 301, HSTS inactivo; smoke verde (rc=0). F7 verificación completa: G-03 cerrado (2026-12-16);\n  <code>deploy-prod.sh<\/code> persistido en <code>\/srv\/crayon\/napt\/compose\/deploy-prod.sh<\/code> (750) y smoke\n  ejecutado desde el droplet (rc=0); gates G-02\/G-04 abiertos; F8\/F9 pendientes.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F3 completada (2026-12-16):<\/strong> <code>docker-compose.prod.yml<\/code> con proyecto\n  <code>crayon-napt-prod<\/code>, imágenes <code>crayon-napt-php\/nginx:${IMAGE_TAG}<\/code> sin <code>build:<\/code> ni\n  <code>latest<\/code>, sin bind mounts de código, solo nginx publica 80\/443, healthchecks, <code>mem_limit<\/code>\n  900\/450\/64M, volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code> y <code>env_file<\/code> <code>required:true<\/code>.\n  Nginx prod con reglas D-79\/D-09-04, bloqueos, headers, rate-limit de login, TLS bootstrap HTTP-01 y\n  <code>docker-entrypoint-prod.sh<\/code>; PHP\/WP prod con <code>opcache.validate_timestamps=0<\/code>,\n  <code>WP_CACHE=false<\/code>, <code>DISABLE_WP_CRON=true<\/code>, packs de idioma vía <code>fetch-languages.sh<\/code>,\n  sin <code>DISALLOW_INDEXING<\/code>; <strong>WP Mail SMTP Lite 4.10.5<\/strong> (ZIP en <code>plugins\/free\/<\/code>,\n  SHA-256 <code>5c8b2b07…<\/code>, guard en Dockerfile\/<code>prepare-plugins.sh<\/code> y <code>WPMS_*<\/code> desde env);\n  <strong>DFI D-70<\/strong> migrado a featured image nativa (páginas 74\/84) y retirado de la imagen;\n  <code>scripts\/deploy-prod.sh<\/code> reescrito (tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto, rollback).\n  Verificación: <code>env-progressive up --build<\/code> + smoke OK, About EN\/ES 1:1 (diffPixels 0), compose config\n  build:0\/bind:0\/latest:0, <code>nginx -t<\/code> OK, imagen prod sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/\n  <code>password_reset<\/code>\/DFI y código read-only con solo uploads escribible. F4–F7 completadas\/verificadas;\n  pendientes F8–F9 (backups\/rollback, DNS\/cutover y post-cutover).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Esqueleto preparado (2026-12-14, sin desplegar):<\/strong> creados <code>production.php<\/code> (errores off,\n  <code>DISALLOW_FILE_MODS<\/code>, <code>WP_CACHE<\/code>, sin debug ni <code>DISALLOW_INDEXING<\/code>),\n  <code>docker-compose.prod.yml<\/code> (MariaDB 11.4\/PHP-FPM 8.4\/NGINX 1.27, 80\/443, volúmenes\n  <code>napt_progressive_prod_*<\/code>, <code>mem_limit<\/code> 900M\/450M\/64M, healthchecks, sin Adminer\/Mailpit),\n  <code>.env.production.example<\/code>, <code>docker\/mariadb\/my.cnf<\/code>, pool PHP-FPM\n  <code>ondemand\/max_children=3<\/code>, plantilla TLS\/Certbot con <code>__DOMAIN__<\/code> y\n  <code>scripts\/deploy-prod.sh<\/code> (build\/tag <code>prod-&lt;sha&gt;<\/code>, save\/load, smoke, rollback).\n  <code>docker compose -f docker-compose.prod.yml config<\/code> y <code>php -l<\/code> OK; nada desplegado.\n<\/div>",
    "tasks": [
     {
      "id": "C-12-01",
      "title": "Docker de producción",
-     "deliverable": "Imágenes con tag semver",
+     "deliverable": "Imágenes con tag prod-<sha>",
      "criteria": "Tag inmutable por release",
      "depends": "C-10-05",
      "status": "Hecho",
@@ -1309,7 +1329,7 @@
      "status": "En curso",
      "owner": "",
      "phase": "",
-     "evidence": "F3 + F5\/F6\/F7 (2026-12-16): <code>deploy-prod.sh<\/code> sin build, tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto con <code>--resolve<\/code> y rama D-82 (<code>SMOKE_AUTH_NETRC<\/code>, 401 sin credenciales, noindex\/robots), rollback sin <code>down -v<\/code>; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600, dueño isaac) cargado con <code>--env-file<\/code>; dump <code>c-preview-2026-12-16.sql<\/code> importado y borrado (SHA-256 <code>a64f860397a69fd7a13db6345a09e027049b509e757af8eb7207c87d46470aad<\/code>); preview con 33 productos, 0 pedidos, 0 clientes, Polylang EN\/ES, 12 plugins activos, uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; bugs de upstream nginx y DB_HOST corregidos; smoke verde (rc=0). F7 (2026-12-16): <code>deploy-prod.sh<\/code> persistido en <code>\/srv\/crayon\/napt\/compose\/deploy-prod.sh<\/code> (750, dueño isaac; default <code>COMPOSE_FILE<\/code> al mismo directorio) y smoke ejecutado desde el droplet con rc=0. Pendiente cutover final F9 y nota de release\/rollback F8.",
+     "evidence": "F3 + F5\/F6\/F7 (2026-12-16): <code>deploy-prod.sh<\/code> sin build, tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto con <code>--resolve<\/code> y rama D-82 (<code>SMOKE_AUTH_NETRC<\/code>, 401 sin credenciales, noindex\/robots), rollback sin <code>down -v<\/code>; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600, dueño isaac) cargado con <code>--env-file<\/code>; dump <code>c-preview-2026-12-16.sql<\/code> importado y borrado (SHA-256 <code>a64f860397a69fd7a13db6345a09e027049b509e757af8eb7207c87d46470aad<\/code>); preview con 33 productos, 0 pedidos, 0 clientes, Polylang EN\/ES, 12 plugins activos, uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; bugs de upstream nginx y DB_HOST corregidos; smoke verde (rc=0). F7 verificación completa (2026-12-16): preview live en <code>https:\/\/preview.nutritionandpersonaltraining.com<\/code> (<code>PREVIEW_PROTECT=1<\/code>, TLS Let's Encrypt hasta 2027-03-16); repo <code>main<\/code> <code>a474a16<\/code> \/ <code>develop<\/code> <code>95e56e1<\/code>; <code>deploy-prod.sh<\/code> persistido en <code>\/srv\/crayon\/napt\/compose\/deploy-prod.sh<\/code> (750, dueño isaac; default <code>COMPOSE_FILE<\/code> al mismo directorio) y smoke ejecutado desde el droplet con rc=0. Pendiente cutover final F9 y nota de release\/rollback F8.",
      "extra": {}
     },
     {
@@ -1321,7 +1341,7 @@
      "status": "En curso",
      "owner": "",
      "phase": "",
-     "evidence": "F6\/F7 (2026-12-16): smoke de preview protegido verde (rc=0); 401 + <code>WWW-Authenticate: Basic<\/code> sin credenciales en 6 rutas de contenido; <code>X-Robots-Tag: noindex, nofollow<\/code> y <code>\/robots.txt<\/code> con <code>Disallow: \/<\/code>; funcionalidad EN\/ES verificada en preview (home, 7 páginas ES, páginas EN, shop\/cart\/checkout\/account EN\/ES, 33 productos, GST, login 200, 404, sitemap). G-03 cerrado formalmente el 2026-12-16 (D-23 Hecho): <code>woocommerce_shop_page_id=75<\/code> (Services), <code>woocommerce_terms_page_id=82<\/code>; <code>\/services\/<\/code> y <code>\/es\/servicios\/<\/code> archivo de producto (<code>post-type-archive-product<\/code>); checkout EN\/ES enlaza terms; <code>\/es\/tienda\/<\/code> 404 (AUD-03\/D-21 diferido). Pendiente: compra sandbox E2E no ejecutada en preview por auth\/IPN (bloqueada por D-82), cierre formal de G-02\/G-04 y QA final en producción; G-05 y G-01 live diferidos.",
+     "evidence": "F6\/F7 verificación completa (2026-12-16), preview live en <code>https:\/\/preview.nutritionandpersonaltraining.com<\/code> con TLS Let's Encrypt hasta 2027-03-16 y <code>PREVIEW_PROTECT=1<\/code>: smoke de preview protegido verde (rc=0); 401 + <code>WWW-Authenticate: Basic<\/code> sin credenciales en 6 rutas de contenido; <code>X-Robots-Tag: noindex, nofollow<\/code> y <code>\/robots.txt<\/code> con <code>Disallow: \/<\/code>; funcionalidad EN\/ES verificada en preview (home, 7 páginas ES, páginas EN, shop\/cart\/checkout\/account EN\/ES, 33 productos, GST, login 200, 404, sitemap). G-03 cerrado formalmente el 2026-12-16 (D-23 Hecho): <code>woocommerce_shop_page_id=75<\/code> (Services), <code>woocommerce_terms_page_id=82<\/code>; <code>\/services\/<\/code> y <code>\/es\/servicios\/<\/code> archivo de producto (<code>post-type-archive-product<\/code>); checkout EN\/ES enlaza terms; <code>\/es\/tienda\/<\/code> 404 (AUD-03\/D-21 diferido). Pendiente: compra sandbox E2E no ejecutada en preview por auth\/IPN (bloqueada por D-82), cierre formal de G-02\/G-04 y QA final en producción; G-05 y G-01 live diferidos.",
      "extra": {}
     },
     {
@@ -1698,14 +1718,14 @@
     },
     {
      "id": "V-11",
-     "title": "About con 4 imágenes DFI 3.7.0 (Hecho local; producción diferida por D-70, no publicable)",
+     "title": "About con 4 imágenes (featured image nativa; D-70 Hecho)",
      "deliverable": "",
      "criteria": "",
      "depends": "",
      "status": "Hecho",
      "owner": "Developer 4",
      "phase": "C-08",
-     "evidence": "",
+     "evidence": "DFI retirado en F3 (2026-12-16); páginas 74\/84 usan featured image nativa; About EN\/ES 1:1 verificado (diffPixels 0). D-70 cerrado.",
      "extra": {
       "severity": "<span class=\"badge text-bg-light border\">Alta<\/span>",
       "classification": "Falta de datos",
@@ -2656,10 +2676,10 @@
    "origin": "C-09",
    "finding": "Sitemap local: <code>\/sitemap.xml<\/code> 301 → <code>\/wp-sitemap.xml<\/code> 404 por <code>DISALLOW_INDEXING=true<\/code> de Bedrock; con Rank Math, <code>\/sitemap_index.xml<\/code> responde 200",
    "phase": "C-09",
-   "evidence": "Rank Math free 1.0.284 + Pro 3.0.126 con módulo sitemap on; <code>\/sitemap_index.xml<\/code> 200 local; <code>\/robots.txt<\/code> 200 con <code>Sitemap:<\/code>",
+   "evidence": "Rank Math free 1.0.284 + Pro 3.0.126 con módulo sitemap on; <code>\/sitemap_index.xml<\/code> 200 local; <code>\/robots.txt<\/code> 200 con <code>Sitemap:<\/code>. En preview (2026-12-16) <code>\/sitemap_index.xml<\/code> 200 y <code>\/wp-sitemap.xml<\/code> 301; validación en producción final pendiente (G-02 abierto, AUD-01)",
    "criteria": "Validar 200 de sitemap y robots en producción (C-12)",
    "owner": "Developer",
-   "status": "Hecho",
+   "status": "Diferido",
    "target": "C-12-05"
   },
   {
@@ -2909,10 +2929,10 @@
    "origin": "C-16",
    "finding": "Dynamic Featured Image 3.7.0 fue cerrado por WordPress.org el 2024-09-02 por un problema de seguridad; última versión probada hasta WP 5.6",
    "phase": "C-16",
-   "evidence": "V-11 local con DFI",
-   "criteria": "No llevar a producción hasta revisión, fork mantenido o alternativa; no bloquea paridad local, sí seguridad de publish",
+   "evidence": "Retirado en F3 (2026-12-16): DFI migrado a featured image nativa (páginas 74\/84) y eliminado de la imagen prod; About EN\/ES 1:1 verificado en F3 (diffPixels 0, S-01 verde). D-70 cerrado.",
+   "criteria": "Resuelto en F3: DFI retirado de la imagen; producción con featured image nativa",
    "owner": "Cliente + developer",
-   "status": "Diferido",
+   "status": "Hecho",
    "target": "C-12-05"
   },
   {
@@ -3031,7 +3051,7 @@
    "origin": "C-10",
    "finding": "Auth de staging\/producción fuera del alcance de C-10-07: el criterio «auth» se traslada a C-12 (checklist de seguridad).",
    "phase": "C-10",
-   "evidence": "Decisión 2026-12-14: C-10-07 cierra con headers de seguridad en <code>default.conf<\/code>; auth básica\/restringida queda en la checklist de producción C-12.",
+   "evidence": "Decisión 2026-12-14: C-10-07 cierra con headers de seguridad en <code>default.conf<\/code>; auth básica\/restringida queda en la checklist de producción C-12.. Implementado en preview en F5\/F6 (2026-12-16): <code>PREVIEW_PROTECT=1<\/code> (basic auth + <code>X-Robots-Tag: noindex, nofollow<\/code> + <code>\/robots.txt<\/code> con <code>Disallow: \/<\/code>, exentos <code>\/nginx-health<\/code> y ACME; secretos de preview solo en el droplet, fuera de git), con flip a <code>0<\/code> en F9.",
    "criteria": "Auth definida y verificada en la checklist de C-12 antes de publicar",
    "owner": "Developer",
    "status": "Diferido",
@@ -3605,6 +3625,30 @@
    "date": "2026-12-16",
    "change": "Cierre G-03: D-23 Hecho (<code>woocommerce_shop_page_id=75<\/code> Services, <code>woocommerce_terms_page_id=82<\/code>; <code>\/services\/<\/code> y <code>\/es\/servicios\/<\/code> archivo de producto, checkout EN\/ES enlaza terms, <code>\/es\/tienda\/<\/code> 404 = AUD-03\/D-21 diferido); <code>deploy-prod.sh<\/code> persistido en <code>\/srv\/crayon\/napt\/compose\/deploy-prod.sh<\/code> (750) y smoke ejecutado desde el droplet (rc=0)",
    "task": "C-12-05, D-23, G-03",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F1: repositorio privado de GitHub <code>https:\/\/github.com\/isaactorresmichel\/napt<\/code> con ramas <code>main<\/code> + <code>develop<\/code>; push a <code>develop<\/code> (<code>95e56e1<\/code>) y <code>main<\/code> intacta (<code>a474a16<\/code>)",
+   "task": "C-12-01",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F2: droplet aprovisionado (Ubuntu 24.04, usuario <code>isaac<\/code> solo llave\/root sin login, UFW 22\/80\/443, swap 2 GB, fail2ban, Docker 29.10.2 \/ compose 5.8.1, backups diarios DigitalOcean)",
+   "task": "C-12-03",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F7: verificación completa de gates; G-03 cerrado (2026-12-16; S-01\/S-02\/S-08 verdes, S-03\/04\/05\/07 parciales, S-06 en F8, S-09\/S-10 post-cutover); <code>deploy-prod.sh<\/code> persistido en <code>\/srv\/crayon\/napt\/compose\/deploy-prod.sh<\/code> (750) y smoke desde el droplet (rc=0); G-02\/G-04 abiertos; F8\/F9 pendientes",
+   "task": "C-12-05, G-03",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "Preview live en <code>https:\/\/preview.nutritionandpersonaltraining.com<\/code> con TLS Let's Encrypt válido hasta 2027-03-16 y <code>PREVIEW_PROTECT=1<\/code> (usuario <code>preview<\/code>; credenciales fuera de git)",
+   "task": "C-12-04, C-12-05",
    "author": "developer"
   }
  ]

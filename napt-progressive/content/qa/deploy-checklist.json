@@ -146,7 +146,7 @@
           "expect": "SHA de 12 caracteres; los 4 plugins no-Composer presentes; composer.lock sin cambios pendientes.",
           "rollback": "Ninguno: solo lectura/verificación.",
           "note": "Los ZIPs viven en ../plugins (fuera del contexto) y no se hornean.",
-          "evidence": "F4 (2026-12-16): árbol limpio en develop ef987b75ae9a; manifiesto de plugins (.napt-plugins.txt) presente y composer.lock validado; build prod ejecutado en estación autorizada."
+          "evidence": "F4 (2026-12-16): árbol limpio en develop 95e56e1 (repo privado GitHub; main a474a16 intacta); manifiesto de plugins (.napt-plugins.txt) presente y composer.lock validado; build prod ejecutado en estación autorizada."
         },
         {
           "status": "done",
@@ -645,7 +645,7 @@
           "expect": "home/siteurl = https://{{DOMAIN}} (/wp); plugins activos esperados: LayerSlider, napt-core, ninja-forms, polylang-pro, polylang-wc, woocommerce.",
           "rollback": "Re-desplegar el tag anterior.",
           "note": "home/siteurl se leen de env (WP_HOME/WP_SITEURL); la BD puede conservar valores locales y se ignoran.",
-          "evidence": "F7 (2026-12-16): home https://preview.nutritionandpersonaltraining.com, siteurl .../wp; 12 plugins activos; Polylang EN/ES; admin_email redactado (dominio crayon.com.mx); 0 opciones/posts/postmeta con localhost."
+          "evidence": "F7 (2026-12-16): preview live en https://preview.nutritionandpersonaltraining.com con TLS Let's Encrypt hasta 2027-03-16 y PREVIEW_PROTECT=1; home .../ y siteurl .../wp; 12 plugins activos; Polylang EN/ES; admin_email redactado (dominio crayon.com.mx); 0 opciones/posts/postmeta con localhost."
         },
         {
           "status": "done",
