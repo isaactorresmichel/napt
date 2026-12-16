@@ -145,12 +145,14 @@ COPY --from=builder /app/web /var/www/html/web
 COPY docker/nginx/napt-locations.conf /etc/nginx/napt/locations.conf
 COPY docker/nginx/prod-http.conf /etc/nginx/napt-templates/prod-http.conf
 COPY docker/nginx/prod-https.conf /etc/nginx/napt-templates/prod-https.conf
+COPY docker/nginx/robots-index.conf /etc/nginx/napt-templates/robots-index.conf
+COPY docker/nginx/robots-preview.conf /etc/nginx/napt-templates/robots-preview.conf
 COPY docker/nginx/docker-entrypoint-prod.sh /usr/local/bin/napt-nginx-entrypoint.sh
 
 RUN chmod -R a+rX /var/www/html/web \
     && chmod +x /usr/local/bin/napt-nginx-entrypoint.sh \
     && rm -f /etc/nginx/conf.d/default.conf \
-    && mkdir -p /etc/nginx/napt-templates /var/www/certbot
+    && mkdir -p /etc/nginx/napt-templates /etc/nginx/auth /var/www/certbot
 
 EXPOSE 80 443
 ENTRYPOINT ["/usr/local/bin/napt-nginx-entrypoint.sh"]

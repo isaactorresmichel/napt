@@ -10,16 +10,28 @@
 # En segundo plano vigila la emisión/renovación (volumen crayon-napt-certs) y
 # recarga nginx cuando cambia el modo o el certificado.
 #
+# D-82 (protección de preview): con PREVIEW_PROTECT=1 escribe los snippets de
+# basic auth (`preview-auth.conf`) y `X-Robots-Tag: noindex, nofollow`
+# (`preview-headers.conf`), y activa `robots.conf` con Disallow total. Con
+# cualquier otro valor (ausente/0) los snippets quedan vacíos y robots.txt
+# sigue servido por WordPress. El htpasswd se monta en
+# /etc/nginx/auth/htpasswd (nunca va en la imagen).
+#
 set -eu
 
 DOMAIN="${DOMAIN:?DOMAIN es obligatorio (viene de .env.production via --env-file)}"
 WWW_DOMAIN="${WWW_DOMAIN:-}"
 HSTS_MAX_AGE="${HSTS_MAX_AGE:-}"
+PREVIEW_PROTECT="${PREVIEW_PROTECT:-0}"
 
 CERT="/etc/letsencrypt/live/${DOMAIN}/fullchain.pem"
 KEY="/etc/letsencrypt/live/${DOMAIN}/privkey.pem"
 TEMPLATE_DIR="/etc/nginx/napt-templates"
 ACTIVE="/etc/nginx/conf.d/default.conf"
+PREVIEW_AUTH="/etc/nginx/napt/preview-auth.conf"
+PREVIEW_HEADERS="/etc/nginx/napt/preview-headers.conf"
+ROBOTS_CONF="/etc/nginx/napt/robots.conf"
+HTPASSWD_PATH="/etc/nginx/auth/htpasswd"
 
 if [ -n "$WWW_DOMAIN" ]; then
   SERVER_NAMES="${DOMAIN} ${WWW_DOMAIN}"
@@ -27,7 +39,32 @@ else
   SERVER_NAMES="${DOMAIN}"
 fi
 
-mkdir -p /var/www/certbot /etc/nginx/conf.d
+mkdir -p /var/www/certbot /etc/nginx/conf.d /etc/nginx/napt
+
+configure_preview() {
+  if [ "$PREVIEW_PROTECT" = "1" ]; then
+    {
+      echo "# D-82: proteccion de preview activa (PREVIEW_PROTECT=1)."
+      echo 'auth_basic "NAPT Preview";'
+      echo "auth_basic_user_file ${HTPASSWD_PATH};"
+    } > "$PREVIEW_AUTH"
+    {
+      echo "# D-82: proteccion de preview activa (PREVIEW_PROTECT=1)."
+      echo 'add_header X-Robots-Tag "noindex, nofollow" always;'
+    } > "$PREVIEW_HEADERS"
+    cp "${TEMPLATE_DIR}/robots-preview.conf" "$ROBOTS_CONF"
+    if [ ! -r "$HTPASSWD_PATH" ]; then
+      echo "[napt-nginx] PREVIEW_PROTECT=1 pero falta htpasswd en ${HTPASSWD_PATH}" >&2
+      exit 1
+    fi
+    echo "[napt-nginx] proteccion de preview activa (basic auth + noindex)"
+  else
+    echo "# D-82: proteccion de preview inactiva." > "$PREVIEW_AUTH"
+    echo "# D-82: proteccion de preview inactiva." > "$PREVIEW_HEADERS"
+    cp "${TEMPLATE_DIR}/robots-index.conf" "$ROBOTS_CONF"
+    echo "[napt-nginx] proteccion de preview inactiva"
+  fi
+}
 
 cert_present() {
   [ -s "$CERT" ] && [ -s "$KEY" ]
@@ -55,6 +92,8 @@ render() {
     "$tpl" > "$tmp"
   mv "$tmp" "$ACTIVE"
 }
+
+configure_preview
 
 if cert_present; then
   MODE="https"

@@ -15,7 +15,10 @@ name: crayon-napt-prod
 #   · crayon-napt-php: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST (fijo mariadb),
 #     WP_ENV, WP_HOME, WP_SITEURL, WP_ENVIRONMENT_TYPE, DISABLE_WP_CRON, las 8
 #     salts (AUTH_KEY..NONCE_SALT), WPMS_* opcionales y PAYPAL_* opcionales.
-#   · crayon-napt-nginx: DOMAIN, WWW_DOMAIN, HSTS_MAX_AGE.
+#   · crayon-napt-nginx: DOMAIN, WWW_DOMAIN, HSTS_MAX_AGE, PREVIEW_PROTECT
+#     (D-82: 1 solo en preview → basic auth + noindex; 0/ausente en prod final).
+#     Monta en solo lectura el htpasswd de secretos (/srv/crayon/napt/secrets)
+#     para basic auth cuando PREVIEW_PROTECT=1; nunca se hornea en la imagen.
 #   · crayon-napt-certbot: DOMAIN, ADMIN_EMAIL.
 # - Solo nginx publica 80/443; php/mariadb viven en red interna (`backend`).
 #   php también se conecta a `edge` solo para salida a Internet (SMTP/APIs),
@@ -128,6 +131,7 @@ services:
       DOMAIN: ${DOMAIN:?Define DOMAIN en .env.production y usa --env-file}
       WWW_DOMAIN: ${WWW_DOMAIN:-}
       HSTS_MAX_AGE: ${HSTS_MAX_AGE:-}
+      PREVIEW_PROTECT: ${PREVIEW_PROTECT:-0}
     ports:
       - "80:80"
       - "443:443"
@@ -135,6 +139,10 @@ services:
       - crayon-napt-uploads:/var/www/html/web/app/uploads:ro
       - crayon-napt-certs:/etc/letsencrypt:ro
       - crayon-napt-acme:/var/www/certbot:ro
+      # D-82: secreto de basic auth para preview (archivo, solo lectura; no es
+      # código ni se hornea en la imagen). En producción final, con
+      # PREVIEW_PROTECT=0, nginx no lo usa.
+      - /srv/crayon/napt/secrets/htpasswd:/etc/nginx/auth/htpasswd:ro
     depends_on:
       crayon-napt-php:
         condition: service_healthy
