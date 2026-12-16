@@ -220,6 +220,15 @@ function napt_cc_upsert_product($spec)
 
     if ($is_new) {
         pll_set_post_language($id, $spec['lang']);
+        // Reasignar categoría tras fijar el idioma: evita que Polylang/Woo
+        // traduzca el término al idioma por defecto durante el primer save.
+        if (!empty($spec['category_slug'])) {
+            $term_id = napt_cc_find_term($spec['category_slug'], $spec['lang']);
+            if ($term_id) {
+                $product->set_category_ids([$term_id]);
+                $product->save();
+            }
+        }
     }
 
     if (array_key_exists('enquire_text', $spec) && $spec['enquire_text'] !== '') {
