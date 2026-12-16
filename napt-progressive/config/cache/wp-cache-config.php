@@ -24,6 +24,11 @@ $cache_enabled = true;
 $super_cache_enabled = true;
 $wp_cache_mod_rewrite = 0; // 0 = Simple (PHP sirve los archivos de caché).
 $wp_super_cache_late_init = 0;
+// Permalinks de C terminan en "/": sin esto WP Super Cache no sirve los
+// archivos supercache de URLs con barra final (salvo la portada). WPSC lo
+// fija a 1 en admin-ui cuando el permalink acaba en "/".
+$wp_cache_slash_check = 1;
+$wp_cache_home_path = '/';
 
 // --- Directorio de caché: volumen nombrado, único destino escribible ---
 $cache_path = WP_CONTENT_DIR . '/cache/';
