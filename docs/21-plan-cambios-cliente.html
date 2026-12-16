@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="dark" />
 <title>Plan de cambios del sitio — documento cliente 2026</title>
-<meta name="description" content="Transcripción literal del documento del cliente (254 párrafos), fragmentos con acciones, dudas a confirmar y fotografías aplazadas. Borrador para revisión." />
+<meta name="description" content="Transcripción literal del documento del cliente (254 párrafos), fragmentos con acciones, dudas y decisiones registradas (15 resueltas, 0 abiertas), fragmento postergado P-141/P-142 y fotografías aplazadas. Navegación por pestañas." />
 <style>
   :root {
     color-scheme: dark;
     --bg: #161a1f;
     --surface: #212529;
     --surface-2: #2b3035;
+    --panel: #1b2026;
     --ink: #e6edf3;
     --muted: #adb5bd;
     --line: #495057;
@@ -144,6 +145,15 @@
   .est-bloqueado { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
   .est-aplazado { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
   .est-open { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: .12rem .55rem; border: 1px solid var(--bad-line); white-space: nowrap; }
+  .est-resuelta { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: .12rem .55rem; border: 1px solid var(--ok-line); white-space: nowrap; }
+  .est-postergado { background: var(--surface-2); color: #ced4da; border-color: var(--line); display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: .12rem .55rem; border: 1px solid var(--line); white-space: nowrap; }
+  .card.doubt.resuelta { border-left: 4px solid #2f9e5f; }
+  .card.doubt.abierta { border-left: 4px solid #b0434f; }
+  .card.frag.postergado { border-left: 4px solid #6c757d; }
+  .decision { background: #14261c; border-left: 3px solid #2f9e5f; border-radius: 6px; padding: .45rem .65rem; margin: .5rem 0; font-size: .9rem; }
+  .decision strong { color: #8ee0b8; }
+  .doubt.abierta .decision { background: #2b1a1e; border-left-color: #b0434f; }
+  .doubt.abierta .decision strong { color: #ff9aa4; }
   .badge.base { background: #343a40; color: #dee2e6; border-color: #495057; }
   .badge.new { background: #2e2340; color: #d6b3ff; border-color: #5b3f85; }
   .frag-head, .doubt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
@@ -168,6 +178,32 @@
   }
   .notes-box .ph { color: #8b949e; font-style: italic; margin: .1rem 0; }
   footer.foot { color: var(--muted); font-size: .8rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+  /* Navegación por pestañas (mismo enfoque que docs/20, tema dark) */
+  .tabs-nav { margin: 1rem 0 0; }
+  .tablist {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: .2rem;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+    border-bottom: 1px solid var(--line);
+  }
+  .tablist li { margin: 0; flex: 0 0 auto; }
+  .tab-btn {
+    appearance: none; background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0;
+    padding: .55rem .85rem; font: inherit; font-size: .84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { color: #f1f5f9; background: rgba(255,255,255,.04); }
+  .tab-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tab-btn[aria-selected="true"] {
+    color: #f1f5f9; background: var(--panel); border-color: var(--line);
+    margin-bottom: -1px; position: relative; z-index: 1;
+  }
+  .tab-panel {
+    background: var(--panel); border: 1px solid var(--line); border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 1.1rem 1.2rem 1.25rem; margin-bottom: 1.25rem;
+  }
+  .tab-panel:focus-visible { outline-offset: 2px; }
   @media (max-width: 720px) {
     body { font-size: 14px; }
     h1 { font-size: 1.4rem; }
@@ -191,7 +227,10 @@
       --code-bg: #fff; --red-ink: #a11b2b;
     }
     body, header.top, .card, .stat, .banner, nav.toc, .chk-inline, .transcript, .frag-text, .notes-box, th, tbody tr:nth-child(even) td { background: #fff !important; color: #000 !important; }
-    .badge, .chip, .est-open { background: #fff !important; color: #000 !important; border: 1px solid #6c757d !important; }
+    .badge, .chip, .est-open, .est-resuelta, .est-postergado { background: #fff !important; color: #000 !important; border: 1px solid #6c757d !important; }
+    .tabs-nav, .tablist { display: none !important; }
+    .tab-panel, .tab-panel[hidden] { display: block !important; background: #fff !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 1rem !important; }
+    .decision { background: #fff !important; color: #000 !important; border-left: 2px solid #6c757d !important; }
     .hl { background: var(--hl-bg) !important; color: var(--hl-ink) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     a { color: #000; }
     a[href]::after { content: " (" attr(href) ")"; font-size: 9px; }
@@ -202,57 +241,80 @@
 <header class="top">
   <div class="inner">
     <h1>Plan de cambios del sitio — documento cliente 2026</h1>
-    <p class="lead">Transcripción literal del documento del cliente, fragmentada con acciones necesarias, dudas a confirmar y tema de fotografías aplazado.</p>
+    <p class="lead">Transcripción literal del documento del cliente, fragmentada con acciones necesarias, dudas y decisiones registradas (15 resueltas, 0 abiertas), fragmento postergado P-141–P-142 y fotografías aplazadas. Navegación por pestañas.</p>
     <div class="chips">
-      <span class="chip">Versión: borrador para revisión</span>
+      <span class="chip">Versión: revisión 2 — tabs y decisiones (2026-12-16)</span>
       <span class="chip">Fecha: 2026-12-16</span>
-      <span class="chip warn">Estado: Pendiente de revisión y confirmación</span>
+      <span class="chip warn">Estado: revisado — decisiones registradas 2026-12-16 (15/15 dudas resueltas); pendiente de aprobación para implementar</span>
       <span class="chip ok">Moneda del sitio ya en USD (EN/ES)</span>
-      <span class="chip">Fotografías: se harán al final</span>
+      <span class="chip">Fotografías: fuera hasta nuevo aviso (D-03)</span>
+    </div>
+    <div class="banner">
+      <strong>Cambios en esta revisión (2026-12-16):</strong> documento convertido a navegación por pestañas (Resumen · Transcripción · Fragmentos · Dudas · Fotografías · Postergado · Checklist · Verificación); nuevo fragmento <a href="#f-15">F-15</a> en la pestaña <a href="#postergado">Postergado</a> con P-141–P-142 (cursos online y links, no cuentan como pendientes); 15 dudas resueltas por el usuario registradas en <a href="#dudas">Dudas</a> (D-01–D-15; 0 abiertas). Estado: revisado, no aprobado para implementar.
     </div>
     <div class="banner ok">
-      <strong>Moneda:</strong> el sitio ya usa <code>woocommerce_currency=USD</code> para todo el sitio y ambos idiomas (Polylang EN/ES, sin plugin multicurrency; símbolo <code>$</code>; JSON-LD y PayPal en USD). El documento confirma que los precios se quedan en USD; no solicita cambio de moneda. Solo queda decidir si se publica el aviso visible «PRICES ARE IN USD» (ver D-04 y D-09).
+      <strong>Moneda:</strong> el sitio ya usa <code>woocommerce_currency=USD</code> para todo el sitio y ambos idiomas (Polylang EN/ES, sin plugin multicurrency; símbolo <code>$</code>; JSON-LD y PayPal en USD). El documento confirma que los precios se quedan en USD; no solicita cambio de moneda. Decidido (D-04 y D-09, 2026-12-16): se publica un aviso bilingüe EN «Prices are in USD» / ES «Precios en USD» solo donde haya precio visible (no junto a servicios sin precio «Enquire»).
     </div>
     <div class="banner warn">
-      <strong>Fotografías:</strong> el documento solo pide 2 imágenes en natación EN y anota que las fotos están bien; el cambio de 12 fotografías proviene de un mensaje del cliente (31/10/2026) fuera del documento y queda <strong>aplazado al final</strong> (ver <a href="#fotos">Fotografías (aplazadas)</a> y <a href="#d-03">D-03</a>).
+      <strong>Fotografías:</strong> el documento solo pide 2 imágenes en natación EN y anota que las fotos están bien; el cambio de 12 fotografías proviene de un mensaje del cliente (31/10/2026) fuera del documento y queda <strong>aplazado al final</strong> (ver <a href="#fotos">Fotografías (aplazadas)</a> y <a href="#d-03">D-03</a>). <strong>Decisión 2026-12-16 (D-03):</strong> fotografías fuera hasta nuevo aviso; se revisarán cuando el cliente entregue lista/material (sin acción ahora).
     </div>
   </div>
 </header>
 
 <div class="wrap">
 <nav class="toc" aria-label="Índice">
-  <h2>Índice</h2>
+  <h2>Índice (pestañas)</h2>
   <ol>
-    <li><a href="#resumen">Resumen ejecutivo</a></li>
-    <li><a href="#transcripcion">Transcripción completa literal (P-001 – P-254)</a></li>
-    <li><a href="#fragmentos">Fragmentos y acciones necesarias (F-01 – F-14)</a></li>
-    <li><a href="#dudas">Dudas a confirmar (D-01 – D-15)</a></li>
-    <li><a href="#fotos">Fotografías (aplazadas)</a></li>
-    <li><a href="#checklist">Checklist final de revisión</a></li>
-    <li><a href="#verificacion">Verificación del documento</a></li>
+    <li><a href="#resumen">1. Resumen ejecutivo</a></li>
+    <li><a href="#transcripcion">2. Transcripción completa literal (P-001 – P-254)</a></li>
+    <li><a href="#fragmentos">3. Fragmentos y acciones necesarias (F-01 – F-14; F-15 postergado)</a></li>
+    <li><a href="#dudas">4. Dudas y decisiones (D-01 – D-15: 15 resueltas · 0 abiertas)</a></li>
+    <li><a href="#fotos">5. Fotografías (aplazadas)</a></li>
+    <li><a href="#postergado">6. Postergado — Cursos online y links (P-141, P-142) · F-15</a></li>
+    <li><a href="#checklist">7. Checklist final de revisión</a></li>
+    <li><a href="#verificacion">8. Verificación del documento</a></li>
   </ol>
   <details>
     <summary>Accesos directos a fragmentos</summary>
-    <p><a href="#f-01">F-01</a> · <a href="#f-02">F-02</a> · <a href="#f-03">F-03</a> · <a href="#f-04">F-04</a> · <a href="#f-05">F-05</a> · <a href="#f-06">F-06</a> · <a href="#f-07">F-07</a> · <a href="#f-08">F-08</a> · <a href="#f-09">F-09</a> · <a href="#f-10">F-10</a> · <a href="#f-11">F-11</a> · <a href="#f-12">F-12</a> · <a href="#f-13">F-13</a> · <a href="#f-14">F-14</a></p>
+    <p><a href="#f-01">F-01</a> · <a href="#f-02">F-02</a> · <a href="#f-03">F-03</a> · <a href="#f-04">F-04</a> · <a href="#f-05">F-05</a> · <a href="#f-06">F-06</a> · <a href="#f-07">F-07</a> · <a href="#f-08">F-08</a> · <a href="#f-09">F-09</a> · <a href="#f-10">F-10</a> · <a href="#f-11">F-11</a> · <a href="#f-12">F-12</a> · <a href="#f-13">F-13</a> · <a href="#f-14">F-14</a> · <a href="#f-15">F-15 (postergado)</a></p>
   </details>
 </nav>
 
+<nav class="tabs-nav" aria-label="Navegación por pestañas del documento">
+  <ul class="tablist" id="cliente-tabs" role="tablist" aria-label="Secciones del plan de cambios del cliente">
+    <li role="presentation"><button type="button" class="tab-btn active" id="tab-resumen" role="tab" aria-controls="pane-resumen" aria-selected="true" tabindex="0">Resumen</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-transcripcion" role="tab" aria-controls="pane-transcripcion" aria-selected="false" tabindex="-1">Transcripción</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-fragmentos" role="tab" aria-controls="pane-fragmentos" aria-selected="false" tabindex="-1">Fragmentos</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-dudas" role="tab" aria-controls="pane-dudas" aria-selected="false" tabindex="-1">Dudas</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-fotos" role="tab" aria-controls="pane-fotos" aria-selected="false" tabindex="-1">Fotografías</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-postergado" role="tab" aria-controls="pane-postergado" aria-selected="false" tabindex="-1">Postergado</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-checklist" role="tab" aria-controls="pane-checklist" aria-selected="false" tabindex="-1">Checklist</button></li>
+    <li role="presentation"><button type="button" class="tab-btn" id="tab-verificacion" role="tab" aria-controls="pane-verificacion" aria-selected="false" tabindex="-1">Verificación</button></li>
+  </ul>
+</nav>
+
+<section class="tab-panel is-active" id="pane-resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0">
 <section id="resumen">
 <h2>1. Resumen ejecutivo</h2>
 
   <div class="grid-stats">
     <div class="stat"><span class="num">254</span><span class="lbl">párrafos del documento (190 con texto, 63 vacíos, 1 con espacio)</span></div>
-    <div class="stat"><span class="num">14</span><span class="lbl">fragmentos: 13 temáticos (F-01–F-13) + 1 transversal de fotografías (F-14, aplazado)</span></div>
-    <div class="stat"><span class="num">60</span><span class="lbl">acciones concretas listadas en los fragmentos</span></div>
-    <div class="stat"><span class="num">15</span><span class="lbl">dudas a confirmar (6 nuevas detectadas al transcribir)</span></div>
+    <div class="stat"><span class="num">15</span><span class="lbl">fragmentos: 13 activos (F-01–F-13) + 1 transversal de fotografías (F-14, aplazado) + 1 postergado (F-15, P-141–P-142)</span></div>
+    <div class="stat"><span class="num">60</span><span class="lbl">acciones concretas listadas (2 postergadas en F-15: cursos y links)</span></div>
+    <div class="stat"><span class="num">15</span><span class="lbl">dudas: 15 resueltas (usuario, 2026-12-16) · 0 abiertas</span></div>
+    <div class="stat"><span class="num">1</span><span class="lbl">fragmento postergado (F-15, P-141–P-142; no cuenta como pendiente)</span></div>
     <div class="stat"><span class="num">33</span><span class="lbl">productos publicados (EN/ES) en el catálogo actual de referencia</span></div>
   </div>
-  <p>El documento del cliente pide <strong>cambios de textos, servicios y precios</strong> en Home EN/ES, About EN/ES y los servicios de entrenamiento personal, running, multisport, nutrición y consulta nutricional. Incluye altas de servicios nuevos (entrenamiento online de fuerza, natación, análisis de running, consulta metabólica, consulta exprés, cursos online), bajas (programas online de 6/8 semanas y plan de 1 carrera) y cambios de precios.</p>
-  <p><strong>Lo que no cambia:</strong> la moneda ya está configurada en USD para todo el sitio y ambos idiomas; el documento pide que los precios se queden en USD y sugiere, de forma opcional, mostrar «PRICES ARE IN USD». Tampoco hay imágenes embebidas: solo 2 referencias de imagen en natación EN y la nota «las fotos están bien». El cambio de <strong>12 fotografías</strong> es externo al documento (mensaje del cliente, 31/10/2026) y se hará <strong>al final</strong>.</p>
-  <p><strong>Pendiente de confirmar:</strong> 15 dudas (9 base y 6 nuevas): diferencias de precio de natación EN/ES, variantes de fuerza solo EN, lista de 12 fotografías, aviso de USD, montos sin <code>$</code>, alcance por idioma y contenido/links de cursos, nota de P-072, coherencia con el catálogo actual, y nuevas observaciones de paridad EN/ES, plantilla y erratas.</p>
-  <p class="muted">Este documento es solo de revisión y confirmación: no modifica el sitio, productos, precios, base de datos, tema, compose, droplet ni el archivo .docx original.</p>
+  <p>El documento del cliente pide <strong>cambios de textos, servicios y precios</strong> en Home EN/ES, About EN/ES y los servicios de entrenamiento personal, running, multisport, nutrición y consulta nutricional. Incluye altas de servicios nuevos (entrenamiento online de fuerza, natación, análisis de running, consulta metabólica, consulta exprés), bajas (programas online de 6/8 semanas y plan de 1 carrera) y cambios de precios; los cursos online (P-141–P-142) quedan postergados en el fragmento F-15 (no cuentan como pendientes).</p>
+  <p><strong>Lo que no cambia:</strong> la moneda ya está configurada en USD para todo el sitio y ambos idiomas; el documento pide que los precios se queden en USD y se decide publicar el aviso bilingüe «Prices are in USD» / «Precios en USD» solo donde haya precio visible (D-04, D-09). Tampoco hay imágenes embebidas: solo 2 referencias de imagen en natación EN y la nota «las fotos están bien». El cambio de <strong>12 fotografías</strong> es externo al documento (mensaje del cliente, 31/10/2026) y queda <strong>fuera hasta nuevo aviso</strong> (D-03).</p>
+  <p><strong>Dudas y decisiones (2026-12-16):</strong> 15 dudas: <strong>15 resueltas</strong> por el usuario (D-01–D-15) y <strong>0 abiertas</strong>. Resueltas: natación EN/ES (D-01), variantes de fuerza solo EN (D-02), fotografías fuera hasta nuevo aviso (D-03), aviso bilingüe de USD solo donde haya precio visible (D-04, D-09), montos «per person» (D-05), consulta metabólica independiente ES/EN y cursos postergados (D-06), texto final de P-072 (D-07), actualización de catálogo en USD (D-08), criterio de resaltados/notas rojas (D-10), fuerza ES online (D-11), ES sin añadidos de paridad (D-12), literal del documento (D-13), correcciones concretas de erratas/estilo al publicar manteniendo la transcripción intacta (D-14) y «Cursos educativos (online)» en Home ES sin enlace por ahora (D-15).</p>
+  <p><strong>Postergado:</strong> 1 fragmento postergado (F-15, P-141–P-142: cursos online y links), en la pestaña <a href="#postergado">Postergado</a>; no cuenta como pendiente. Fotografías (F-14) siguen aplazadas/fuera hasta nuevo aviso.</p>
+  <p class="muted">Este documento es solo de revisión y confirmación: no modifica el sitio, productos, precios, base de datos, tema, compose, droplet ni el archivo .docx original. Revisado con decisiones registradas el 2026-12-16 (15/15 dudas resueltas); pendiente de aprobación explícita para implementar.</p>
 </section>
 
+</section>
+
+<section class="tab-panel" id="pane-transcripcion" role="tabpanel" aria-labelledby="tab-transcripcion" tabindex="0">
 <section id="transcripcion">
 <h2>2. Transcripción completa, literal y en orden (P-001 – P-254)</h2>
 <p class="lead">Todos los párrafos del documento original en su orden, sin corregir ortografía, mayúsculas, espacios ni signos. Los resaltados amarillos y las anotaciones en rojo del original se muestran con formato visual.</p>
@@ -550,27 +612,31 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
   </div>
 </section>
 
+</section>
+
+<section class="tab-panel" id="pane-fragmentos" role="tabpanel" aria-labelledby="tab-fragmentos" tabindex="0">
 <section id="fragmentos">
 <h2>3. Fragmentos y acciones necesarias</h2>
-<p class="lead">El documento se agrupa en 13 fragmentos temáticos contiguos que cubren P-001–P-254, más F-14 transversal para fotografías (aplazado). Cada fragmento incluye texto literal, acciones concretas, tipo, estado y casilla de revisión.</p>
+<p class="lead">El documento se agrupa en 13 fragmentos activos (F-01–F-13) que cubren P-001–P-254 salvo P-141–P-142, movidos al fragmento postergado F-15 en la pestaña <a href="#postergado">Postergado</a>. F-14 es transversal para fotografías (aplazado). Cada fragmento activo incluye texto literal, acciones concretas, tipo, estado y casilla de revisión; F-15 no tiene casilla pendiente.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Fragmento</th><th>Título</th><th>Párrafos</th><th>Tipo</th><th>Estado</th></tr></thead>
       <tbody>
 <tr><td><a href="#f-01">F-01</a></td><td>Home EN</td><td>P-001 – P-019</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
 <tr><td><a href="#f-02">F-02</a></td><td>About EN</td><td>P-020 – P-042</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
-<tr><td><a href="#f-03">F-03</a></td><td>Services EN — encabezado y nota de moneda</td><td>P-043 – P-046</td><td>aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-04">F-04</a></td><td>Services EN — Personal training</td><td>P-047 – P-069</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-05">F-05</a></td><td>Services EN — Running coaching</td><td>P-070 – P-106</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-06">F-06</a></td><td>Services EN — Multisport coaching</td><td>P-107 – P-136</td><td>texto robusto, cambio precio</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-07">F-07</a></td><td>Services EN — Nutrition coaching y Online courses</td><td>P-137 – P-145</td><td>servicio nuevo, aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-03">F-03</a></td><td>Services EN — encabezado y nota de moneda</td><td>P-043 – P-046</td><td>aclarar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-04">F-04</a></td><td>Services EN — Personal training</td><td>P-047 – P-069</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-05">F-05</a></td><td>Services EN — Running coaching</td><td>P-070 – P-106</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-06">F-06</a></td><td>Services EN — Multisport coaching</td><td>P-107 – P-136</td><td>texto robusto, cambio precio</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-07">F-07</a></td><td>Services EN — Nutrition coaching</td><td>P-137 – P-140 y P-143 – P-145</td><td>servicio nuevo, aclarar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
 <tr><td><a href="#f-08">F-08</a></td><td>Inicio ES</td><td>P-146 – P-162</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
-<tr><td><a href="#f-09">F-09</a></td><td>About ES — Quién soy</td><td>P-163 – P-184</td><td>texto robusto</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-10">F-10</a></td><td>Servicios ES — Entrenamiento personal</td><td>P-185 – P-205</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-11">F-11</a></td><td>Servicios ES — Coaching de running</td><td>P-206 – P-223</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-12">F-12</a></td><td>Servicios ES — Multisport coaching</td><td>P-224 – P-237</td><td>texto robusto, cambio precio</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
-<tr><td><a href="#f-13">F-13</a></td><td>Servicios ES — Consulta de nutrición</td><td>P-238 – P-254</td><td>servicio nuevo, aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-09">F-09</a></td><td>About ES — Quién soy</td><td>P-163 – P-184</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-10">F-10</a></td><td>Servicios ES — Entrenamiento personal</td><td>P-185 – P-205</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-11">F-11</a></td><td>Servicios ES — Coaching de running</td><td>P-206 – P-223</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-12">F-12</a></td><td>Servicios ES — Multisport coaching</td><td>P-224 – P-237</td><td>texto robusto, cambio precio</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-13">F-13</a></td><td>Servicios ES — Consulta de nutrición</td><td>P-238 – P-254</td><td>servicio nuevo, aclarar</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
 <tr><td><a href="#f-14">F-14</a></td><td>Fotografías (aplazado)</td><td>Transversal (P-050, P-067, P-069)</td><td>imagen</td><td><span class="badge est-aplazado">Aplazado-fotos</span></td></tr>
+<tr><td><a href="#f-15">F-15</a></td><td>Postergado — Cursos online y links (P-141, P-142)</td><td>P-141 – P-142</td><td>servicio nuevo, aclarar · postergado</td><td><span class="badge est-aplazado">Postergado (decisión 2026-12-16)</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -660,7 +726,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-03</span> Services EN — encabezado y nota de moneda</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-03" name="chk-f-03" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-043">P-043</a> – <a href="#p-046">P-046</a></span> <span class="muted">(4 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-043">P-043</a> – <a href="#p-046">P-046</a></span> <span class="muted">(4 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-043" data-frag="F-03"><span class="plabel">P-043</span><span class="ptext">SERVICES</span></div>
@@ -671,7 +737,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
       <h4>Acciones necesarias</h4>
       <ul class="actions">
           <li>Confirmar que los precios se mantienen en USD: el sitio ya usa <code>woocommerce_currency=USD</code> para todo el sitio y ambos idiomas (Polylang EN/ES, sin plugin multicurrency). El documento no cambia la moneda.</li>
-          <li>Definir si se publica un aviso visible «PRICES ARE IN USD» y su texto exacto EN/ES, ubicación y alcance (incluidos «Enquire» y cursos).</li>
+          <li>Definir si se publica un aviso visible «PRICES ARE IN USD» y su texto exacto EN/ES, ubicación y alcance (incluidos «Enquire» y cursos). Decidido 2026-12-16 (D-04, D-09): aviso bilingüe EN «Prices are in USD» / ES «Precios en USD», solo donde haya precio visible.</li>
           <li>P-045 es una anotación roja + amarilla del cliente; no es texto publicable.</li>
       </ul>
       <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-04">D-04</a>, <a href="#d-09">D-09</a></p>
@@ -682,7 +748,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-04</span> Services EN — Personal training</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-04" name="chk-f-04" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-047">P-047</a> – <a href="#p-069">P-069</a></span> <span class="muted">(23 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-047">P-047</a> – <a href="#p-069">P-069</a></span> <span class="muted">(23 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-047" data-frag="F-04"><span class="plabel">P-047</span><span class="ptext">Personal training</span></div>
@@ -725,7 +791,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-05</span> Services EN — Running coaching</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-05" name="chk-f-05" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-070">P-070</a> – <a href="#p-106">P-106</a></span> <span class="muted">(37 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-070">P-070</a> – <a href="#p-106">P-106</a></span> <span class="muted">(37 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-070" data-frag="F-05"><span class="plabel">P-070</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
@@ -782,7 +848,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-06</span> Services EN — Multisport coaching</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-06" name="chk-f-06" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-107">P-107</a> – <a href="#p-136">P-136</a></span> <span class="muted">(30 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-107">P-107</a> – <a href="#p-136">P-136</a></span> <span class="muted">(30 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-107" data-frag="F-06"><span class="plabel">P-107</span><span class="ptext">Multisport coaching</span></div>
@@ -818,38 +884,36 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
       </div>
       <h4>Acciones necesarias</h4>
       <ul class="actions">
-          <li>Actualizar la descripción P-108 (revisar posible errata «plan a design a strategy», ver D-14).</li>
+          <li>Actualizar la descripción P-108 corrigiendo la errata al publicar según <a href="#d-14">D-14</a>: «We will plan and design a strategy based on your strengths and weaknesses.» (añadir «and»); la transcripción literal del documento se conserva intacta.</li>
           <li>Actualizar precios: <code>Monthly fee multisport coaching: $60</code> (P-110); <code>paired with nutrition: $95</code> (P-116); <code>paired with strength training: $95</code> (P-124); <code>complete bundle: $135</code> (P-130).</li>
-          <li>Conservar las listas «Includes» P-111–P-115, P-117–P-122 y P-131–P-136; la variante con fuerza (P-124) no trae renglón «Includes:» → confirmar si se añade (D-13).</li>
+          <li>Conservar las listas «Includes» P-111–P-115, P-117–P-122 y P-131–P-136; la variante con fuerza (P-124) no trae renglón «Includes:» → confirmar si se añade (D-13). Decidido 2026-12-16 (D-13): mantener literal el documento; no añadir «Includes:» en P-124.</li>
       </ul>
       <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-02">D-02</a>, <a href="#d-10">D-10</a>, <a href="#d-13">D-13</a>, <a href="#d-14">D-14</a></p>
     </article>
 
     <article class="card frag" id="f-07">
       <div class="frag-head">
-        <h3><span class="fid">F-07</span> Services EN — Nutrition coaching y Online courses</h3>
+        <h3><span class="fid">F-07</span> Services EN — Nutrition coaching</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-07" name="chk-f-07" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-137">P-137</a> – <a href="#p-145">P-145</a></span> <span class="muted">(9 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-137">P-137</a> – <a href="#p-145">P-145</a></span> <span class="muted">(9 párrafos; P-141–P-142 en F-15)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-137" data-frag="F-07"><span class="plabel">P-137</span><span class="ptext">Nutrition coaching</span></div>
 <div class="frag-p" data-p="P-138" data-frag="F-07"><span class="plabel">P-138</span><span class="ptext"><span class="red">TODO se queda igual</span><span class="red"> y agregamos el siguiente servicio</span></span></div>
 <div class="frag-p" data-p="P-139" data-frag="F-07"><span class="plabel">P-139</span><span class="ptext"><span class="hl">Metabolic consultation: Enquire for more information and price</span></span></div>
 <div class="frag-p" data-p="P-140" data-frag="F-07"><span class="plabel">P-140</span><span class="ptext"><span class="red">Y esto también lo agregamos </span></span></div>
-<div class="frag-p" data-p="P-141" data-frag="F-07"><span class="plabel">P-141</span><span class="ptext"><span class="hl">Online </span><span class="hl">courses</span>: $40 (esto solo lo voy a tener en inglés) </span></div>
-<div class="frag-p" data-p="P-142" data-frag="F-07"><span class="plabel">P-142</span><span class="ptext">Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos. </span></div>
 <div class="frag-p" data-p="P-143" data-frag="F-07"><span class="plabel">P-143</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
 <div class="frag-p" data-p="P-144" data-frag="F-07"><span class="plabel">P-144</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
 <div class="frag-p" data-p="P-145" data-frag="F-07"><span class="plabel">P-145</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<p class="muted">P-141 y P-142 se movieron al fragmento <a href="#f-15">F-15</a> en la pestaña <a href="#postergado">Postergado</a> (decisión del usuario 2026-12-16 y <a href="#d-06">D-06</a>). Siguen en la <a href="#transcripcion">transcripción completa</a>.</p>
       </div>
       <h4>Acciones necesarias</h4>
       <ul class="actions">
           <li>Mantener los servicios actuales de Nutrition coaching (nota roja P-138: «TODO se queda igual y agregamos el siguiente servicio»).</li>
           <li>Agregar <code>Metabolic consultation: Enquire for more information and price</code> (P-139), sin precio visible.</li>
-          <li>Agregar <code>Online courses: $40</code> (P-141) solo en inglés, según indica el cliente; P-142 añade que quiere poner cursos y links más adelante.</li>
-          <li>Pendiente recibir contenido, precios por curso y URLs: el documento no incluye links ni descripciones de cursos.</li>
       </ul>
+      <p class="frag-notes"><strong>Remisión:</strong> P-141–P-142 (cursos online y links) se movieron al fragmento <a href="#f-15">F-15</a> en la pestaña <a href="#postergado">Postergado</a> por decisión del usuario 2026-12-16 y <a href="#d-06">D-06</a>; no cuentan como pendientes.</p>
       <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-06">D-06</a>, <a href="#d-09">D-09</a>, <a href="#d-15">D-15</a></p>
     </article>
 
@@ -882,8 +946,8 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
       <h4>Acciones necesarias</h4>
       <ul class="actions">
           <li>Actualizar los textos de Inicio ES: cita (P-147), introducción (P-148), párrafo (P-149), encabezado y lista de servicios (P-151–P-161).</li>
-          <li>Incluir/confirmar en la lista «Cursos educativos (online)» (P-159, resaltado); su alcance en ES depende de D-15.</li>
-          <li>Revisar la redacción literal de P-148 («POR» en mayúscula y concordancia) según D-14.</li>
+          <li>Incluir/confirmar en la lista «Cursos educativos (online)» (P-159, resaltado); su alcance en ES depende de D-15. Decidido 2026-12-16 (D-15): se añade como texto/ítem sin enlace por ahora hasta que existan cursos (postergados).</li>
+          <li>Corregir P-148 al publicar según <a href="#d-14">D-14</a> a: «Nutrition and Personal Training por Carla Rodríguez Dimitrescu. Se especializa en entrenamiento personalizado y eficaz, así como en una alimentación saludable para ayudarte a mejorar tu desempeño.» («por» en minúscula, punto tras el nombre y «así como en una …»); la transcripción literal del documento se conserva intacta.</li>
           <li>Sin cambios de precio ni altas/bajas de servicios con importe en este fragmento.</li>
       </ul>
       <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-10">D-10</a>, <a href="#d-14">D-14</a>, <a href="#d-15">D-15</a></p>
@@ -894,7 +958,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-09</span> About ES — Quién soy</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-09" name="chk-f-09" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-163">P-163</a> – <a href="#p-184">P-184</a></span> <span class="muted">(22 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-163">P-163</a> – <a href="#p-184">P-184</a></span> <span class="muted">(22 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-163" data-frag="F-09"><span class="plabel">P-163</span><span class="ptext">Nutrition &amp; Personal training aborda tanto, el entrenamiento personal como la nutrición saludable. ¡Vamos a pasar al siguiente nivel! Estoy aquí para ayudarte a alcanzar cualquier meta que tengas en mente.</span></div>
@@ -925,7 +989,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
           <li>Actualizar la biografía y encabezados: «Quién soy?» (P-164, resaltado), declaración P-163 y biografía P-165.</li>
           <li>Añadir «Logros más destacados» (P-167, resaltado) con los 6 elementos P-168–P-173.</li>
           <li>Educación y certificaciones: incorporar «Entrenador certificado en atletismo y natación.» (P-180, resaltado) y «Más de 15 años de experiencia en nutrición deportiva y clínica» (P-182, resaltado); conservar P-176–P-179 y P-181.</li>
-          <li>Confirmar paridad EN/ES: años del logro canadiense en P-169 y «(UESCA)» en P-180 (D-12); posibles erratas de género/redacción de P-165/P-172 (D-14).</li>
+          <li>Paridad EN/ES (<a href="#d-12">D-12</a>, decidida 2026-12-16): ES se deja como el documento; no se añaden años en P-169 ni «(UESCA)» en P-180. Erratas/estilo (<a href="#d-14">D-14</a>, decidida 2026-12-16): corregir al publicar P-165 a femenino todas las formas referidas a Carla («nutrióloga deportiva certificada (EUA)», «Licenciada en Nutrición (MEX)» y «atleta competitiva») y P-172 «Campeón nacional (México)-100Km pavimento-2018» → «Campeona nacional (México)-100Km pavimento-2018»; la transcripción literal del documento se conserva intacta.</li>
           <li>Idiomas P-183–P-184: «Español e inglés», sin cambios.</li>
       </ul>
       <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-12">D-12</a>, <a href="#d-14">D-14</a>, <a href="#d-10">D-10</a></p>
@@ -936,7 +1000,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-10</span> Servicios ES — Entrenamiento personal</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-10" name="chk-f-10" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-185">P-185</a> – <a href="#p-205">P-205</a></span> <span class="muted">(21 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-185">P-185</a> – <a href="#p-205">P-205</a></span> <span class="muted">(21 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-185" data-frag="F-10"><span class="plabel">P-185</span><span class="ptext">SERVICIOS</span></div>
@@ -977,7 +1041,7 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
         <h3><span class="fid">F-11</span> Servicios ES — Coaching de running</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-11" name="chk-f-11" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-206">P-206</a> – <a href="#p-223">P-223</a></span> <span class="muted">(18 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-206">P-206</a> – <a href="#p-223">P-223</a></span> <span class="muted">(18 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-206" data-frag="F-11"><span class="plabel">P-206</span><span class="ptext">Coaching de running</span></div>
@@ -1030,7 +1094,7 @@ Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llam
         <h3><span class="fid">F-12</span> Servicios ES — Multisport coaching</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-12" name="chk-f-12" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-224">P-224</a> – <a href="#p-237">P-237</a></span> <span class="muted">(14 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-224">P-224</a> – <a href="#p-237">P-237</a></span> <span class="muted">(14 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-224" data-frag="F-12"><span class="plabel">P-224</span><span class="ptext">Multisport coaching (triatlón, duatlón, acuatlón, etc)</span></div>
@@ -1077,7 +1141,7 @@ Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llam
         <h3><span class="fid">F-13</span> Servicios ES — Consulta de nutrición</h3>
         <label class="chk-inline"><input type="checkbox" id="chk-f-13" name="chk-f-13" /> Revisado / confirmado</label>
       </div>
-      <p class="meta-line"><span class="badge range"><a href="#p-238">P-238</a> – <a href="#p-254">P-254</a></span> <span class="muted">(17 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <p class="meta-line"><span class="badge range"><a href="#p-238">P-238</a> – <a href="#p-254">P-254</a></span> <span class="muted">(17 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
       <h4>Texto literal del fragmento</h4>
       <div class="frag-text">
 <div class="frag-p" data-p="P-238" data-frag="F-13"><span class="plabel">P-238</span><span class="ptext">Consulta de nutrición</span></div>
@@ -1132,136 +1196,157 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
     </article>
 </section>
 
-<section id="dudas">
-<h2>4. Dudas a confirmar</h2>
-<p class="lead">15 dudas abiertas: 9 detectadas en la revisión previa y 6 nuevas al revisar la transcripción completa. Ninguna se resuelve por cuenta propia; requieren confirmación del usuario/cliente.</p>
+</section>
 
-    <article class="card doubt" id="d-01">
+<section class="tab-panel" id="pane-dudas" role="tabpanel" aria-labelledby="tab-dudas" tabindex="0">
+<section id="dudas">
+<h2>4. Dudas y decisiones (D-01 – D-15)</h2>
+<p class="lead">15 dudas: <strong>15 resueltas</strong> (usuario, 2026-12-16) · <strong>0 abiertas</strong>. Cada tarjeta conserva la pregunta original y registra la decisión del usuario; el borde y la etiqueta indican resuelta (verde).</p>
+
+    <article class="card doubt resuelta" id="d-01">
       <div class="doubt-head">
         <h3><span class="did">D-01</span> Natación EN $50/$420 vs ES $55/$450: ¿por idioma o error?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>El documento pide en Personal training EN <code>Swimming coaching: 1 session $50</code> (P-067) y <code>One on one swimming coaching (10 sessions): $420</code> (P-069), mientras en Entrenamiento personal ES pide <code>Sesión personalizada de natación: $55</code> (P-202) y <code>Sesión personalizada de natación-10 sesiones: $450</code> (P-204). ¿La diferencia es intencional por idioma/mercado o es un error? ¿Qué importes se publican en cada idioma?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Intencional por idioma/mercado → EN $50 (1 sesión) / $420 (10 sesiones); ES $55 / $450. Se respetan los importes del documento.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-067">P-067</a>, <a href="#p-069">P-069</a>, <a href="#p-202">P-202</a>, <a href="#p-204">P-204</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
     </article>
-    <article class="card doubt" id="d-02">
+    <article class="card doubt resuelta" id="d-02">
       <div class="doubt-head">
         <h3><span class="did">D-02</span> Variantes «Fuerza» solo en EN: ¿también en ES?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>EN incluye <code>Monthly fee running coaching paired with strength training: $90</code> (P-090) y <code>Monthly fee multisport coaching paired with strength training: $95</code> (P-124). ES no lista esas variantes ni en Running (P-206–P-223) ni en Multisport (P-224–P-237). ¿También se añaden en ES (con qué título y precio) o solo existen en EN?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Las variantes «Fuerza» existen solo en EN (running + strength $90; multisport + strength $95). ES no las lista y no se añaden.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-090">P-090</a>, <a href="#p-124">P-124</a> · Fragmentos: <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
     </article>
-    <article class="card doubt" id="d-03">
+    <article class="card doubt resuelta" id="d-03">
       <div class="doubt-head">
         <h3><span class="did">D-03</span> Las «12 fotografías» no están listadas en el documento</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>El .docx solo contiene 2 referencias de imagen en natación EN (P-067, P-069: «(Agregar Imagen)» / «(Agregar imagen)») y la nota «... y las fotos están bien» (P-050); no hay 12 fotografías ni lista, ni imágenes embebidas (0 imágenes). El dato de 12 fotografías proviene de un mensaje del cliente (31/10/2026), fuera del documento. Se pide al cliente la lista completa: qué 12 fotografías, archivos, página/sección destino, orden y texto alternativo.</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Fotografías fuera hasta nuevo aviso; se revisarán cuando el cliente entregue lista/material (sin acción ahora). Resuelta/aplazada.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-050">P-050</a>, <a href="#p-067">P-067</a>, <a href="#p-069">P-069</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-14">F-14</a></p>
     </article>
-    <article class="card doubt" id="d-04">
+    <article class="card doubt resuelta" id="d-04">
       <div class="doubt-head">
         <h3><span class="did">D-04</span> Aviso «PRICES ARE IN USD»: ¿publicar?, ¿texto y ubicación?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>P-045 dice: «LOS PRECIOS SE QUEDAN EN USD pero podemos poner algo que diga PRICES ARE IN USD». La moneda del sitio ya está en USD para todo el sitio y ambos idiomas (<code>woocommerce_currency=USD</code>, sin plugin multicurrency). ¿Se publica un aviso visible? Si sí: ¿texto exacto en EN y ES («PRICES ARE IN USD» / «PRECIOS EN USD»), ubicación (home, tienda, servicios, ficha de producto, checkout) y formato? ¿O basta con el símbolo <code>$</code> como hasta ahora?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Publicar aviso global bilingüe: EN «Prices are in USD» / ES «Precios en USD» (combinar con D-09).</p>
       <p class="doubt-meta"> · Refs: <a href="#p-045">P-045</a> · Fragmentos: <a href="#f-03">F-03</a></p>
     </article>
-    <article class="card doubt" id="d-05">
+    <article class="card doubt resuelta" id="d-05">
       <div class="doubt-head">
         <h3><span class="did">D-05</span> EN «350 per person» y «38 per person» sin <code>$</code></h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>P-052 (<code>Group Max 2 people (10 sessions): 350 per person</code>) y P-054 (<code>Group max 2 people 1 session: 38 per person</code>) no llevan <code>$</code>, a diferencia del resto de importes. ¿Se asume que son <code>$350</code> y <code>$38</code> USD por persona, equivalentes a los <code>$350</code>/<code>$38</code> de ES (P-191, P-193)?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Sí, «350 per person» y «38 per person» son $350 y $38 USD por persona; se publican con $ en EN.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-052">P-052</a>, <a href="#p-054">P-054</a>, <a href="#p-191">P-191</a>, <a href="#p-193">P-193</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
     </article>
-    <article class="card doubt" id="d-06">
+    <article class="card doubt resuelta" id="d-06">
       <div class="doubt-head">
         <h3><span class="did">D-06</span> Alcance por idioma: consulta metabólica ES-only, cursos EN-only y links pendientes</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>a) Consulta metabólica: ES la agrega a <code>$50</code> (P-242) con nota roja de que solo estará en español para personas en México (P-240); EN pide <code>Metabolic consultation: Enquire for more information and price</code> (P-139) sin precio. ¿Son dos servicios independientes (ES con precio, EN solo consulta) o el mismo? b) <code>Online courses: $40</code> solo estará en inglés (P-141); ¿se crea solo en EN? c) P-142 dice «Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos»: faltan títulos, contenido, precios por curso y URLs. Confirmar si los cursos se dejan fuera hasta recibirlos.</p>
-      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a>, <a href="#p-240">P-240</a>, <a href="#p-242">P-242</a> · Fragmentos: <a href="#f-07">F-07</a>, <a href="#f-13">F-13</a></p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Dos servicios independientes → ES «Consulta metabólica (optimización): $50» solo ES; EN «Metabolic consultation: Enquire for more information and price» sin precio. Los cursos (P-141/P-142) quedan postergados en el fragmento <a href="#f-15">F-15</a> (pestaña <a href="#postergado">Postergado</a>).</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a>, <a href="#p-240">P-240</a>, <a href="#p-242">P-242</a> · Fragmentos: <a href="#f-07">F-07</a>, <a href="#f-13">F-13</a>, <a href="#f-15">F-15</a></p>
     </article>
-    <article class="card doubt" id="d-07">
+    <article class="card doubt resuelta" id="d-07">
       <div class="doubt-head">
         <h3><span class="did">D-07</span> EN P-072 «NOTA: QUITÉ LA ULTIMA PARTE»: ¿cuál es el texto final?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>P-072 contiene la descripción completa de Running y al final la nota «NOTA: QUITÉ LA ULTIMA PARTE», todo resaltado en amarillo. ¿El texto anterior a la nota es la versión final que debe publicarse? ¿Qué parte final exacta se debe quitar respecto del texto actual del sitio?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> El texto resaltado anterior a la nota «NOTA: QUITÉ LA ULTIMA PARTE» (P-072) es la versión final; publicar ese texto sin la nota y retirar la parte final sobrante respecto al texto actual.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-072">P-072</a> · Fragmentos: <a href="#f-05">F-05</a></p>
     </article>
-    <article class="card doubt" id="d-08">
+    <article class="card doubt resuelta" id="d-08">
       <div class="doubt-head">
         <h3><span class="did">D-08</span> Montos no coinciden con el catálogo actual: confirmar actualización de precios, no de moneda</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>Varios importes del documento no coinciden con el catálogo actual (33 productos publicados en EN y ES; ejemplo: 10 sesiones <code>$420</code> frente a <code>$400</code>/<code>$380</code> actuales). Confirmar que todos los cambios son actualización de catálogo/precios y que no implican cambio de moneda (la moneda ya es USD en todo el sitio). ¿Se actualizan productos/variaciones existentes además de los textos?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Actualización de catálogo/precios de productos/variaciones existentes y textos; no es cambio de moneda (USD ya configurado en EN/ES).</p>
       <p class="doubt-meta"> · Refs: <a href="#p-056">P-056</a>, <a href="#p-195">P-195</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-10">F-10</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
     </article>
-    <article class="card doubt" id="d-09">
+    <article class="card doubt resuelta" id="d-09">
       <div class="doubt-head">
         <h3><span class="did">D-09</span> ¿El aviso de USD aplica a servicios «Enquire» y cursos?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge base">base</span></span>
       </div>
       <p>Si se publica el aviso «PRICES ARE IN USD», ¿aplica también a <code>Metabolic consultation: Enquire for more information and price</code> (P-139, sin precio) y a <code>Online courses: $40</code> (P-141, que podría no ser un producto de WooCommerce)? ¿Debe aparecer junto a cada precio/servicio o como aviso global?</p>
-      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a> · Fragmentos: <a href="#f-03">F-03</a>, <a href="#f-07">F-07</a></p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> El aviso bilingüe se muestra SOLO donde haya precio visible (no junto a servicios sin precio «Enquire»). Combinar con D-04.</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a> · Fragmentos: <a href="#f-03">F-03</a>, <a href="#f-07">F-07</a>, <a href="#f-15">F-15</a></p>
     </article>
-    <article class="card doubt" id="d-10">
+    <article class="card doubt resuelta" id="d-10">
       <div class="doubt-head">
         <h3><span class="did">D-10</span> Párrafos sin resaltar: ¿texto vigente de referencia o reemplazo completo?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>El documento copia páginas completas; solo algunos tramos están resaltados en amarillo y varios párrafos llevan notas rojas. ¿Los párrafos sin resaltar son el texto vigente que se conserva como referencia (aplicando solo resaltados y notas), o todo el texto del documento debe sustituir al actual? Confirmar el criterio global para evitar reemplazos no deseados.</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Solo se aplican los tramos resaltados en amarillo y las notas rojas; los párrafos sin resaltar son texto vigente de referencia y no sustituyen el contenido actual.</p>
       <p class="doubt-meta"> · Refs: documento completo · Fragmentos: <a href="#f-01">F-01</a>, <a href="#f-02">F-02</a>, <a href="#f-03">F-03</a>, <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-07">F-07</a>, <a href="#f-08">F-08</a>, <a href="#f-09">F-09</a>, <a href="#f-10">F-10</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a>, <a href="#f-13">F-13</a></p>
     </article>
-    <article class="card doubt" id="d-11">
+    <article class="card doubt resuelta" id="d-11">
       <div class="doubt-head">
         <h3><span class="did">D-11</span> P-199 ES «Entrenamiento mensual de fuerza: $50» no dice «online»</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>En ES, P-199 resalta <code>Entrenamiento mensual de fuerza: $50</code> y no dice «online»; en EN, P-065 pide <code>Monthly online strength training: $50</code>. ¿Es el mismo servicio online en ambos idiomas o en ES es presencial?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> «Entrenamiento mensual de fuerza: $50» ES es el mismo servicio online que EN («Monthly online strength training: $50»); solo faltó la palabra online en ES.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-065">P-065</a>, <a href="#p-199">P-199</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
     </article>
-    <article class="card doubt" id="d-12">
+    <article class="card doubt resuelta" id="d-12">
       <div class="doubt-head">
         <h3><span class="did">D-12</span> Paridad EN/ES en logros y certificaciones: años y «(UESCA)»</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>EN P-025 dice <code>Canadian AG team in multisport disciplines-2023, 2025.</code> y P-036 <code>Certified running and swimming coach (UESCA)</code>. En ES, P-169 omite los años (<code>Miembro del equipo nacional canadiense (grupos de edad) en multisports</code>) y P-180 omite <code>(UESCA)</code> (<code>Entrenador certificado en atletismo y natación.</code>). ¿Se añaden los años y <code>(UESCA)</code> en ES para mantener paridad?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> ES se deja como el documento (no se añaden años ni «(UESCA)»); no se fuerza paridad en ese punto.</p>
       <p class="doubt-meta"> · Refs: <a href="#p-025">P-025</a>, <a href="#p-036">P-036</a>, <a href="#p-169">P-169</a>, <a href="#p-180">P-180</a> · Fragmentos: <a href="#f-02">F-02</a>, <a href="#f-09">F-09</a></p>
     </article>
-    <article class="card doubt" id="d-13">
+    <article class="card doubt resuelta" id="d-13">
       <div class="doubt-head">
         <h3><span class="did">D-13</span> Inconsistencias de plantilla/redacción en listas y paquetes</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>a) En Multisport EN, la variante con fuerza (P-124) no lleva el renglón <code>Includes:</code> que sí tienen las demás (P-111, P-117, P-131). b) P-235 (Multisport ES, paquete completo) dice <code>(carrera, ejercicios fuerza específicos y nutrición)</code> y P-218 (Running ES) dice <code>(entrenamiento, ejercicios fuerza específicos y nutrición)</code>; confirmar los textos finales (parecen copias de Running). ¿Se corrige o se mantiene?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Mantener literal el documento (no añadir «Includes:» en P-124 ni cambiar las descripciones de P-218/P-235).</p>
       <p class="doubt-meta"> · Refs: <a href="#p-124">P-124</a>, <a href="#p-218">P-218</a>, <a href="#p-235">P-235</a> · Fragmentos: <a href="#f-06">F-06</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
     </article>
-    <article class="card doubt" id="d-14">
+    <article class="card doubt resuelta" id="d-14">
       <div class="doubt-head">
         <h3><span class="did">D-14</span> Erratas y estilo del original: ¿corregir al publicar o conservar literal?</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>El documento contiene erratas/estilo: P-108 <code>We will plan a design a strategy...</code>; P-148 <code>Nutrition and Personal training POR Carla Rodríguez Dimitrescu Se especializa...</code> (mayúsculas/concordancia); P-165/P-172 usan «Licenciado»/«Campeón» en masculino para Carla, entre otros. La transcripción de este plan es literal. ¿Al publicar se corrigen ortografía y estilo o se conserva el texto literal del cliente?</p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> Resuelta — se corrigen erratas/estilo al publicar según estos puntos concretos (la transcripción literal del documento se conserva intacta; las correcciones son la decisión de publicación): (1) P-108 (<a href="#f-06">F-06</a>, Services EN — Multisport): «We will plan a design a strategy based on your strengths and weaknesses.» → «We will plan and design a strategy based on your strengths and weaknesses.» (añadir «and»). (2) P-148 (<a href="#f-08">F-08</a>, Inicio ES): corregir a «Nutrition and Personal Training por Carla Rodríguez Dimitrescu. Se especializa en entrenamiento personalizado y eficaz, así como en una alimentación saludable para ayudarte a mejorar tu desempeño.» (minúscula en «por», punto tras el nombre y «así como en una …»). (3) P-165 (<a href="#f-09">F-09</a>, About ES — Quién soy): corregir a femenino todas las formas referidas a Carla: «nutrióloga deportiva certificada (EUA)», «Licenciada en Nutrición (MEX)» y «atleta competitiva». (4) P-172 (<a href="#f-09">F-09</a>, About ES — Logros): «Campeón nacional (México)-100Km pavimento-2018» → «Campeona nacional (México)-100Km pavimento-2018».</p>
       <p class="doubt-meta"> · Refs: <a href="#p-108">P-108</a>, <a href="#p-148">P-148</a>, <a href="#p-165">P-165</a>, <a href="#p-172">P-172</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-08">F-08</a>, <a href="#f-09">F-09</a></p>
     </article>
-    <article class="card doubt" id="d-15">
+    <article class="card doubt resuelta" id="d-15">
       <div class="doubt-head">
         <h3><span class="did">D-15</span> «Cursos educativos (online)» en Home ES frente a cursos solo EN</h3>
-        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+        <span class="doubt-badges"><span class="est-resuelta">Resuelta (usuario, 2026-12-16)</span> <span class="badge new">nueva</span></span>
       </div>
       <p>Home ES resalta <code>Cursos educativos (online)</code> (P-159), pero P-141 dice que los cursos en línea solo estarán en inglés. ¿En ES se muestra el ítem con enlace a los cursos en EN, se oculta hasta tener contenido, o queda como texto sin enlace?</p>
-      <p class="doubt-meta"> · Refs: <a href="#p-159">P-159</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a> · Fragmentos: <a href="#f-08">F-08</a>, <a href="#f-07">F-07</a></p>
+      <p class="decision"><strong>Decisión (usuario, 2026-12-16):</strong> En Home ES (P-159 «Cursos educativos (online)») se añade como texto/ítem sin enlace por ahora hasta que existan cursos (que están postergados).</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-159">P-159</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a> · Fragmentos: <a href="#f-08">F-08</a>, <a href="#f-07">F-07</a>, <a href="#f-15">F-15</a></p>
     </article>
 </section>
 
+</section>
+
+<section class="tab-panel" id="pane-fotos" role="tabpanel" aria-labelledby="tab-fotos" tabindex="0">
 <section id="fotos">
 <h2>5. Fotografías (aplazadas al final)</h2>
 <p class="lead">Sección separada. No ejecutar ahora: el cambio de imágenes y las 12 fotografías quedan para el final, tras recibir lista y archivos.</p>
-  <div class="banner warn"><strong>Estado: Aplazado-fotos.</strong> No ejecutar el cambio de fotografías ahora. El documento solo contiene 2 referencias de imagen en natación EN y la nota de que las fotos actuales de personal training están bien.</div>
+  <div class="banner warn"><strong>Estado: Aplazado-fotos.</strong> No ejecutar el cambio de fotografías ahora. El documento solo contiene 2 referencias de imagen en natación EN y la nota de que las fotos actuales de personal training están bien. <strong>Decisión 2026-12-16 (D-03):</strong> fotografías fuera hasta nuevo aviso; se revisarán cuando el cliente entregue lista/material (sin acción ahora).</div>
   <h3>Lo que pide el documento</h3>
   <div class="table-wrap">
     <table>
@@ -1290,20 +1375,49 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
   </div>
 </section>
 
+</section>
+
+<section class="tab-panel" id="pane-postergado" role="tabpanel" aria-labelledby="tab-postergado" tabindex="0">
+<section id="postergado">
+<h2>6. Postergado — Cursos online y links (P-141, P-142)</h2>
+<p class="lead">Contenido de P-141–P-142 (Services EN — Nutrition coaching), separado del fragmento <a href="#f-07">F-07</a> y movido a esta pestaña por decisión del usuario 2026-12-16 y <a href="#d-06">D-06</a>. No cuenta como pendiente y no tiene casilla de confirmación pendiente. El texto literal sigue en la <a href="#transcripcion">transcripción completa</a> (<a href="#p-141">P-141</a>, <a href="#p-142">P-142</a>).</p>
+  <div class="banner warn"><strong>Estado: Postergado (decisión 2026-12-16).</strong> Cursos online y links fuera de alcance por ahora. No cuenta como pendiente; se retomará cuando el cliente entregue títulos, contenido, precios por curso y URLs.</div>
+  <article class="card frag postergado" id="f-15">
+    <div class="frag-head">
+      <h3><span class="fid">F-15</span> Postergado — Cursos online y links (P-141, P-142)</h3>
+      <span class="badge est-postergado">Postergado</span>
+    </div>
+    <p class="meta-line"><span class="badge range"><a href="#p-141">P-141</a> – <a href="#p-142">P-142</a></span> <span class="muted">(2 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-aplazado">Postergado (decisión 2026-12-16)</span></p>
+    <h4>Texto literal del fragmento</h4>
+    <div class="frag-text">
+<div class="frag-p" data-p="P-141" data-frag="F-15"><span class="plabel">P-141</span><span class="ptext"><span class="hl">Online </span><span class="hl">courses</span>: $40 (esto solo lo voy a tener en inglés) </span></div>
+<div class="frag-p" data-p="P-142" data-frag="F-15"><span class="plabel">P-142</span><span class="ptext">Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos. </span></div>
+    </div>
+    <h4>Acciones derivadas (postergadas)</h4>
+    <ul class="actions">
+      <li><strong>Postergada:</strong> «Online courses: $40 (solo inglés)» (P-141, resaltado en amarillo); solo en inglés y, según D-06, queda postergada junto con los cursos.</li>
+      <li><strong>Postergada:</strong> «Añadir cursos y links» (P-142); faltan títulos, contenido, precios por curso y URLs. Se retomará cuando el cliente los entregue.</li>
+    </ul>
+    <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-06">D-06</a> (resuelta: cursos postergados), <a href="#d-15">D-15</a> (resuelta: en Home ES se añade «Cursos educativos (online)» como texto/ítem sin enlace por ahora). <span class="sep">·</span> <strong>Nota:</strong> F-15 no cuenta como pendiente y no tiene casilla de confirmación; P-141–P-142 se conservan en la transcripción completa.</p>
+  </article>
+</section>
+</section>
+
+<section class="tab-panel" id="pane-checklist" role="tabpanel" aria-labelledby="tab-checklist" tabindex="0">
 <section id="checklist">
 <h2>6. Checklist final de revisión</h2>
-<p class="lead">Marcar manualmente al confirmar. Las casillas son nativas del navegador y no se guardan ni envían.</p>
+<p class="lead">Resumen: 15 dudas resueltas (usuario, 2026-12-16) · 0 abiertas · 1 fragmento postergado (F-15, sin casilla pendiente). Marcar manualmente al confirmar. Las casillas son nativas del navegador y no se guardan ni envían.</p>
   <div class="card">
     <ul class="checklist">
       <li><label><input type="checkbox" id="chk-c1" name="chk-c1" /> Confirmo que la transcripción literal cubre los 254 párrafos (P-001–P-254), en orden y sin faltar ninguno, con resaltados amarillos y anotaciones rojas del original.</label></li>
-      <li><label><input type="checkbox" id="chk-c2" name="chk-c2" /> Revisé todos los fragmentos F-01–F-14 y marqué sus casillas de revisión.</label></li>
-      <li><label><input type="checkbox" id="chk-c3" name="chk-c3" /> Respondí las dudas D-01–D-15 (o indiqué cuáles quedan pendientes).</label></li>
-      <li><label><input type="checkbox" id="chk-c4" name="chk-c4" /> Confirmo que los precios se mantienen en USD en todo el sitio (EN/ES) y decidí si se publica un aviso visible «PRICES ARE IN USD» (D-04, D-09).</label></li>
+      <li><label><input type="checkbox" id="chk-c2" name="chk-c2" /> Revisé los fragmentos activos F-01–F-13 (y F-14 de fotografías) y marqué sus casillas de revisión. F-15 está postergado y no tiene casilla pendiente.</label></li>
+      <li><label><input type="checkbox" id="chk-c3" name="chk-c3" /> Dudas D-01–D-15: 15 decisiones del usuario registradas el 2026-12-16 (D-01–D-15); 0 abiertas.</label></li>
+      <li><label><input type="checkbox" id="chk-c4" name="chk-c4" /> Confirmo que los precios se mantienen en USD en todo el sitio (EN/ES) y que el aviso bilingüe «Prices are in USD» / «Precios en USD» se muestra solo donde haya precio visible (D-04, D-09).</label></li>
       <li><label><input type="checkbox" id="chk-c5" name="chk-c5" /> Confirmo las altas de servicios, bajas y cambios de precios de cada fragmento; ningún servicio del documento quedó fuera.</label></li>
-      <li><label><input type="checkbox" id="chk-c6" name="chk-c6" /> Confirmo los textos EN/ES y si se corrigen erratas/estilo del original o se conserva el texto literal (D-14).</label></li>
-      <li><label><input type="checkbox" id="chk-c7" name="chk-c7" /> Confirmo el alcance por idioma: natación (D-01), variantes de fuerza (D-02), consulta metabólica ES vs EN, cursos online EN y links pendientes (D-06), y curso en Home ES (D-15).</label></li>
-      <li><label><input type="checkbox" id="chk-c8" name="chk-c8" /> Confirmo el criterio sobre párrafos sin resaltar (D-10) y las diferencias de paridad/plantilla detectadas (D-11, D-12, D-13).</label></li>
-      <li><label><input type="checkbox" id="chk-c9" name="chk-c9" /> Confirmo que las fotografías no se ejecutan ahora y quedan aplazadas al final (D-03), o entrego la lista de 12 imágenes.</label></li>
+      <li><label><input type="checkbox" id="chk-c6" name="chk-c6" /> Confirmo las correcciones de erratas/estilo decididas al publicar (D-14: P-108 «and», P-148 «por … así como en una …», P-165 a femenino y P-172 «Campeona nacional»), manteniendo la transcripción literal del documento intacta.</label></li>
+      <li><label><input type="checkbox" id="chk-c7" name="chk-c7" /> Confirmo el alcance por idioma decidido (2026-12-16): natación EN $50/$420 y ES $55/$450 (D-01), variantes de fuerza solo EN (D-02), consulta metabólica ES $50 vs EN «Enquire» sin precio y cursos postergados (D-06), y «Cursos educativos (online)» en Home ES como texto sin enlace (D-15).</label></li>
+      <li><label><input type="checkbox" id="chk-c8" name="chk-c8" /> Confirmo el criterio decidido: solo resaltados amarillos y notas rojas (D-10), «Entrenamiento mensual de fuerza» ES es online (D-11), ES se deja como el documento (D-12) y texto literal sin añadidos (D-13).</label></li>
+      <li><label><input type="checkbox" id="chk-c9" name="chk-c9" /> Confirmo que las fotografías no se ejecutan ahora y quedan fuera hasta nuevo aviso / aplazadas al final (D-03), o entrego la lista de 12 imágenes.</label></li>
       <li><label><input type="checkbox" id="chk-c10" name="chk-c10" /> Confirmo que el .docx original y el sitio (productos, precios, BD, tema, compose, droplet) no se modificaron en esta revisión documental.</label></li>
       <li><label><input type="checkbox" id="chk-c11" name="chk-c11" /> No falta ningún requisito del documento respecto de este plan y autorizo pasar a la implementación cuando corresponda.</label></li>
     </ul>
@@ -1314,6 +1428,9 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
   </div>
 </section>
 
+</section>
+
+<section class="tab-panel" id="pane-verificacion" role="tabpanel" aria-labelledby="tab-verificacion" tabindex="0">
 <section id="verificacion">
 <h2>7. Verificación del documento</h2>
 
@@ -1321,17 +1438,137 @@ NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
     <ul>
       <li><strong>Documento original:</strong> 254 párrafos (190 con texto, 63 vacíos, 1 con solo espacio); 63 párrafos con resaltado amarillo; 12 con texto rojo; 0 tablas; 0 imágenes embebidas.</li>
       <li><strong>Transcripción literal:</strong> 254/254 párrafos (P-001–P-254) en el bloque continuo; comparación del texto normalizado de cada párrafo del XML contra el texto incluido en el HTML: 254 coincidencias, 0 diferencias.</li>
-      <li><strong>Fragmentos:</strong> 254/254 párrafos repetidos dentro de F-01–F-13 (coincidencias, 0 diferencias); F-14 es transversal y no tiene párrafos propios.</li>
-      <li><strong>Estructura HTML:</strong> 0 ids duplicados; 0 anclas internas rotas; etiquetas balanceadas; navegación con índice de anclas; casillas nativas; sin JavaScript obligatorio; sin recursos externos (0 URLs externas, 0 CDN, 0 fuentes externas).</li>
+      <li><strong>Fragmentos:</strong> 254/254 párrafos repetidos dentro de F-01–F-13 y F-15 (coincidencias, 0 diferencias); P-141–P-142 están en F-15 (postergado, P-141–P-142) y ya no en F-07; F-14 es transversal y no tiene párrafos propios.</li>
+      <li><strong>Estructura HTML:</strong> 0 ids duplicados; 0 anclas internas rotas; etiquetas balanceadas; navegación por pestañas accesibles (role tablist/tab/tabpanel, aria-selected, teclado con flechas/Inicio/Fin, apertura por hash) con índice y accesos directos; fallback sin JS muestra todas las secciones; casillas nativas; JavaScript inline solo para las pestañas; sin recursos externos (0 URLs externas, 0 CDN, 0 fuentes externas).</li>
+      <li><strong>Decisiones:</strong> 15 dudas resueltas (usuario, 2026-12-16: D-01–D-15) y 0 abiertas; 1 fragmento postergado (F-15) sin casilla de confirmación pendiente; transcripción completa 254/254 párrafos sin editar (las correcciones de D-14 son decisión de publicación aparte).</li>
       <li><strong>Privacidad:</strong> 0 correos, 0 teléfonos, 0 secretos/tokens; solo nombres públicos presentes en el documento y la referencia «mensaje del cliente (31/10/2026)».</li>
-      <li><strong>Archivos:</strong> solo se creó <code>docs/21-plan-cambios-cliente.html</code>; sin otros cambios en el repositorio; el .docx original no se modificó (lectura en solo lectura). Sin commit ni push.</li>
+      <li><strong>Archivos:</strong> solo se modificó <code>docs/21-plan-cambios-cliente.html</code>; sin otros cambios en el repositorio; el .docx original no se modificó.</li>
     </ul>
   </div>
 </section>
+</section>
 
 <footer class="foot">
-  <p>Plan de cambios del sitio — documento cliente 2026 · Versión borrador para revisión · Fecha 2026-12-16 · Estado: Pendiente de revisión y confirmación · Documento HTML autocontenido, sin recursos externos ni JavaScript.</p>
+  <p>Plan de cambios del sitio — documento cliente 2026 · Versión revisión 2 (tabs y decisiones) · Fecha 2026-12-16 · Estado: revisado — decisiones registradas 2026-12-16 (15/15 dudas resueltas); pendiente de aprobación para implementar · Documento HTML autocontenido, sin recursos externos; JavaScript inline solo para la navegación por pestañas.</p>
 </footer>
 </div>
+<script>
+(function () {
+  var doc = document;
+  var tablist = doc.getElementById('cliente-tabs');
+  if (!tablist) { return; }
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return doc.getElementById(t.getAttribute('aria-controls')); });
+  if (!tabs.length) { return; }
+
+  function panelOf(el) {
+    while (el && el !== doc.body) {
+      if (el.classList && el.classList.contains('tab-panel')) { return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function tabForPanel(panel) {
+    for (var i = 0; i < tabs.length; i++) { if (panels[i] === panel) { return tabs[i]; } }
+    return null;
+  }
+  function activate(tab, updateHash) {
+    var idx = tabs.indexOf(tab);
+    if (idx === -1) { return; }
+    tabs.forEach(function (t, i) {
+      var selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.setAttribute('tabindex', selected ? '0' : '-1');
+      t.classList.toggle('active', selected);
+      var p = panels[i];
+      if (p) {
+        p.classList.toggle('is-active', selected);
+        if (selected) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+      }
+    });
+    if (updateHash && panels[idx] && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + panels[idx].id); } catch (e) {}
+    }
+  }
+  function openDetailsFor(el) {
+    var node = el;
+    while (node && node !== doc.body) {
+      if (node.tagName === 'DETAILS') { node.open = true; }
+      node = node.parentNode;
+    }
+  }
+  function showHash(hash, scroll) {
+    if (!hash || hash.length < 2) { return false; }
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { id = hash.slice(1); }
+    var el = doc.getElementById(id);
+    if (!el) { return false; }
+    var panel = panelOf(el);
+    if (panel) {
+      var tab = tabForPanel(panel);
+      if (tab) { activate(tab, false); }
+    }
+    openDetailsFor(el);
+    if (scroll) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    }
+    return true;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activate(tab, true); });
+  });
+  tablist.addEventListener('keydown', function (e) {
+    var idx = tabs.indexOf(e.target);
+    if (idx === -1) { return; }
+    var next = null;
+    if (e.key === 'ArrowRight') { next = tabs[(idx + 1) % tabs.length]; }
+    else if (e.key === 'ArrowLeft') { next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+    else if (e.key === 'Home') { next = tabs[0]; }
+    else if (e.key === 'End') { next = tabs[tabs.length - 1]; }
+    if (next) { e.preventDefault(); activate(next, true); next.focus(); }
+  });
+
+  doc.addEventListener('click', function (e) {
+    var a = e.target;
+    while (a && a !== doc && a.tagName !== 'A') { a = a.parentNode; }
+    if (!a || a === doc) { return; }
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href.length < 2) { return; }
+    var id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (err) { id = href.slice(1); }
+    if (!doc.getElementById(id)) { return; }
+    e.preventDefault();
+    if (window.history && history.pushState) {
+      try { history.pushState(null, '', '#' + id); } catch (err2) { window.location.hash = id; }
+    } else { window.location.hash = id; }
+    showHash('#' + id, true);
+  });
+  window.addEventListener('hashchange', function () { showHash(window.location.hash, true); });
+
+  var initialHash = window.location.hash;
+  var shown = initialHash ? showHash(initialHash, true) : false;
+  if (!shown || !doc.querySelector('.tab-panel.is-active')) {
+    var initialTab = doc.querySelector('#cliente-tabs [role="tab"][aria-selected="true"]') || tabs[0];
+    activate(initialTab, false);
+  }
+
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = [];
+    var all = doc.querySelectorAll('details:not([open])');
+    for (var i = 0; i < all.length; i++) {
+      all[i].open = true;
+      openedForPrint.push(all[i]);
+    }
+  });
+  window.addEventListener('afterprint', function () {
+    for (var i = 0; i < openedForPrint.length; i++) {
+      try { openedForPrint[i].open = false; } catch (e) {}
+    }
+    openedForPrint = [];
+  });
+})();
+</script>
 </body>
 </html>
