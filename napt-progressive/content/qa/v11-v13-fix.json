@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-14T06:27:59+00:00",
+  "site": "http://napt-progressive.localhost:8100",
+  "source_site": "http://napt-legacy.localhost:8080 (solo lectura)",
+  "changes": [
+    {
+      "task": "V-11",
+      "object": "page",
+      "id": 74,
+      "slug": "about-us",
+      "language": "en",
+      "field": "_thumbnail_id",
+      "old": null,
+      "new": 51,
+      "attachment_file": "2017/02/DSCN2241.jpg",
+      "source": "A page 28 _thumbnail_id=109"
+    },
+    {
+      "task": "V-11",
+      "object": "page",
+      "id": 74,
+      "slug": "about-us",
+      "language": "en",
+      "field": "dfiFeatured",
+      "old": null,
+      "new": [
+        "/2017/02/run-compressed-450x450.jpg,/2017/02/run-compressed.jpg",
+        "/2017/02/IMG_0981-1-450x450.jpg,/2017/02/IMG_0981-1.jpg",
+        "/2017/02/IMG_0049-compressed-450x450.jpg,/2017/02/IMG_0049-compressed.jpg"
+      ],
+      "source": "A page 28 dfiFeatured (serializado idéntico)"
+    },
+    {
+      "task": "V-11",
+      "object": "page",
+      "id": 84,
+      "slug": "nosotros",
+      "language": "es",
+      "field": "_thumbnail_id",
+      "old": null,
+      "new": 51,
+      "attachment_file": "2017/02/DSCN2241.jpg",
+      "source": "A page 460 _thumbnail_id=109"
+    },
+    {
+      "task": "V-11",
+      "object": "page",
+      "id": 84,
+      "slug": "nosotros",
+      "language": "es",
+      "field": "dfiFeatured",
+      "old": null,
+      "new": [
+        "/2017/02/run-compressed-450x450.jpg,/2017/02/run-compressed.jpg",
+        "/2017/02/IMG_0981-1-450x450.jpg,/2017/02/IMG_0981-1.jpg",
+        "/2017/02/IMG_0049-compressed-450x450.jpg,/2017/02/IMG_0049-compressed.jpg"
+      ],
+      "source": "A page 460 dfiFeatured (serializado idéntico)"
+    },
+    {
+      "task": "V-12",
+      "object": "widget",
+      "id": "nav_menu-4",
+      "sidebar": "contact-region",
+      "field": "nav_menu",
+      "old": 2,
+      "new": 20,
+      "menu_name": "Social Networks",
+      "source": "A contact-region usaba widget con nav_menu=2 (Social Networks); C usa menú 20"
+    },
+    {
+      "task": "V-13",
+      "object": "post",
+      "id": 93,
+      "slug": "online-training",
+      "field": "_thumbnail_id",
+      "old": null,
+      "new": 53,
+      "attachment_file": "2017/02/IMG_1164.jpg",
+      "source": "A post 1 _thumbnail_id=111"
+    },
+    {
+      "task": "V-13",
+      "object": "post",
+      "id": 94,
+      "slug": "training-hills-can-be-fun",
+      "field": "_thumbnail_id",
+      "old": null,
+      "new": 50,
+      "attachment_file": "2017/02/20160206_135722.jpg",
+      "source": "A post 95 _thumbnail_id=108"
+    }
+  ],
+  "verification": {
+    "V-11": {
+      "about_en": "200, DSCN2241 presente (1)",
+      "about_es": "200, DSCN2241 presente (1)",
+      "dfi_meta_pages": [
+        74,
+        84
+      ],
+      "dfi_serialized_matches_A": true,
+      "extra_images_visible": false
+    },
+    "V-12": {
+      "contact_en": "200, 3 iconos sociales",
+      "contact_es": "200, 3 iconos sociales",
+      "widget_nav_menu_4": {
+        "nav_menu": 20
+      },
+      "sidebars_contact-region": [
+        "nav_menu-4"
+      ]
+    },
+    "V-13": {
+      "blog_en": "200, IMG_1164 y 20160206_135722 presentes",
+      "blog_es": "200, 0 imágenes (sin posts, igual que A)",
+      "single_online-training": "IMG_1164 presente",
+      "single_training-hills": "20160206_135722 presente"
+    }
+  },
+  "deferred": [
+    {
+      "id": "D-V11-1",
+      "severity": "blocker-visual",
+      "detail": "El plugin Dynamic Featured Image no está instalado (class Dynamic_Featured_Image ausente). El tema solo pinta la featured image; las 3 imágenes DFI guardadas no se muestran hasta instalar/activar el plugin."
+    },
+    {
+      "id": "D-V11-2",
+      "severity": "media",
+      "detail": "Faltan las derivadas 450x450 en C: 2017/02/run-compressed-450x450.jpg, IMG_0981-1-450x450.jpg y IMG_0049-compressed-450x450.jpg (referenciadas como thumb en dfiFeatured). Los originales full sí existen."
+    },
+    {
+      "id": "D-V12-1",
+      "severity": "low",
+      "detail": "sidebar-footer usa nav_menu-3 con nav_menu=2 (menú inexistente en C). Social Networks del footer sigue sin resolver; fuera del alcance de V-12 (contact-region)."
+    },
+    {
+      "id": "D-V12-2",
+      "severity": "low",
+      "detail": "sidebar-primary nav_menu-2 apunta a nav_menu=112 (menú inexistente en C). Fuera del alcance de V-12."
+    },
+    {
+      "id": "D-V13-1",
+      "severity": "info",
+      "detail": "El blog ES no lista posts (los 2 posts son EN, sin traducción), igual que en A; por eso no hay thumbnails en /es/blog-es/."
+    }
+  ],
+  "rules": {
+    "db_only": "Solo BD de C; A solo lectura; sin tema/compose/nginx/HTML/A/B; sin rebuild."
+  }
+}

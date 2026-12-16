@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-14T06:55:00Z",
+  "task": "V-01",
+  "scope": "asignar banderas EN/ES al selector de Polylang con datos de A; sin tocar tema, compose, HTML, A/B ni BD de páginas/productos",
+  "status": "closed_visual_minor_deviation",
+  "source_a": {
+    "site": "napt-legacy (solo lectura)",
+    "en": { "flag_code": "ca", "flag_url": "http://napt-legacy.localhost:8080/content/plugins/polylang/flags/ca.png" },
+    "es": { "flag_code": "mx", "flag_url": "http://napt-legacy.localhost:8080/content/plugins/polylang/flags/mx.png" },
+    "note": "flag_code se guarda en la descripción serializada del término language; flag_url es una URL calculada del plugin legacy y no se reutiliza."
+  },
+  "applied_c": {
+    "commands": [
+      "wp pll language update en --flag=ca",
+      "wp pll language update es --flag=mx"
+    ],
+    "en": { "flag_code": "ca", "flag_url": "http://napt-progressive.localhost:8100/app/plugins/polylang-pro/vendor/wpsyntex/flags/ca.svg", "http_status": 200, "content_type": "image/svg+xml" },
+    "es": { "flag_code": "mx", "flag_url": "http://napt-progressive.localhost:8100/app/plugins/polylang-pro/vendor/wpsyntex/flags/mx.svg", "http_status": 200, "content_type": "image/svg+xml" },
+    "rendering": "Polylang 3.9.2 incrusta SVG data URI; A usaba PNG base64 (misma bandera)."
+  },
+  "frontend": {
+    "selector_present": true,
+    "flags_per_language": 2,
+    "widths": {
+      "1440": { "ul_visible": true, "flags_visible": 2, "ul_box": "46x12", "flag_box": "18x12" },
+      "1024": { "ul_visible": true, "flags_visible": 2, "ul_box": "46x12", "flag_box": "18x12" },
+      "768": { "ul_visible": true, "flags_visible": 2, "ul_box": "23x24", "flag_box": "18x12" },
+      "390": { "ul_visible": true, "flags_visible": 2, "ul_box": "23x24", "flag_box": "18x12" }
+    },
+    "screenshots": "content/qa/v01-flags/header-{en,es}-{1440,1024,768,390}.png",
+    "data_file": "content/qa/v01-flags/flags-check.json"
+  },
+  "parity_a": {
+    "mobile_390": { "a_ul": "26x22", "c_ul": "23x24", "layout": "dos banderas apiladas en ambos" },
+    "desktop_1440": { "a_flag": "16x11", "c_flag": "18x12", "a_ul_width": 52, "c_ul_width": 46, "delta": "≤2 px por bandera; ancho total −6 px" },
+    "assessment": "Desviación menor por default de Polylang 3.9; corregir exige CSS/tema (fuera de alcance), documentada para D-01."
+  },
+  "verdict": "V-01 cerrado visualmente: banderas EN/ES visibles a 1440/1024/768/390.",
+  "deferred": [
+    { "id": "D-01", "item": "Tamaño/gap exacto de bandera 16x11 como A", "owner": "Developer (tema/CSS)", "blocking": false },
+    { "id": "V01-D1", "item": "Bandera ES = mx (México) por A, con locale es_ES", "detail": "Si el cliente quiere bandera de España, es decisión de configuración/contenido.", "owner": "Cliente + developer", "blocking": false }
+  ],
+  "untouched": ["tema PHP/CSS", "compose", "HTML", "napt-legacy", "napt-next", "BD de páginas", "BD de productos"],
+  "changed_db": ["wp_term_taxonomy.description de los términos language en/es (flag_code)"],
+  "notes": [
+    "Sin rebuild ni commit/push.",
+    "Sin PII ni secretos.",
+    "Otro hilo trabaja en el tema en paralelo; V-01 no editó archivos del tema."
+  ]
+}

@@ -1,0 +1,703 @@
+@mixin contact_parallax {
+  align-items: center;
+  background-color: $gray-light;
+  background-position: top center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+  display: flex;
+  justify-content: center;
+  height: 90vh;
+  padding: 30px;
+  position: relative;
+
+  a {
+    color: white;
+    &:hover, &:active, &:focus {
+      color: white;
+    }
+  }
+
+  div.inner {
+    @include container-fixed();
+    align-items: center;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+
+    @media (min-width: $screen-sm-min) {
+      width: $container-sm;
+    }
+
+    @media (min-width: $screen-md-min) {
+      width: $container-md;
+    }
+
+    @media (min-width: $screen-lg-min) {
+      width: $container-lg;
+    }
+
+    @media screen and (max-width: $screen-sm) {
+      max-width: 90%;
+    }
+
+    h1 {
+      color: white;
+      font-size: $font-size-h1 * 1.2;
+      font-weight: 900;
+      text-shadow: 2px 2px 2px $gray-dark;
+    }
+
+    h2 {
+      background: transparentize($brand-danger, 0.3);
+      color: white;
+      font-size: $font-size-h1;
+      font-weight: 900;
+      max-width: 650px;
+      padding: 5px 10px;
+      text-align: center;
+      text-shadow: 2px 2px 2px $gray-dark;
+    }
+  }
+}
+
+body.page,
+body.blog,
+body.single,
+body.search,
+body.blog,
+body.single-post,
+body.error404,
+body.woocommerce,
+body.woocommerce-page {
+  div.main-wrapper {
+    margin-top: 110px;
+
+    @media screen and (max-width: $screen-sm) {
+      margin-top: 50px;
+    }
+
+    main {
+      div.page-header {
+        @include container-fixed();
+        text-align: center;
+
+        @media print {
+          margin-bottom: 0 !important;
+          margin-top: 0 !important;
+        }
+
+        h1 {
+          color: black;
+          font-weight: 200;
+          text-transform: lowercase;
+
+          @media print {
+            margin-bottom: 0 !important;
+            margin-top: 0 !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+body.woocommerce,
+body.woocommerce-page {
+  main {
+    div#page {
+      @include container-fixed();
+    }
+  }
+}
+
+body.search,
+body.error404 {
+  form[role=search] {
+    padding-bottom: 40px;
+    padding-top: 40px;
+    text-align: center;
+  }
+
+  footer {
+    margin-top: 40px;
+  }
+}
+
+body.single-post {
+  div.main-wrapper {
+    main {
+      div.container {
+        article {
+          margin-bottom: 50px;
+          div.featured-image {
+            background-color: $gray-lighter;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 550px;
+            position: relative;
+            width: 100%;
+            &:before {
+              background: url("../images/logo-header.png");
+              background-position: center;
+              background-repeat: no-repeat;
+              background-size: contain;
+              content: '';
+              display: block;
+              filter: grayscale(100%) brightness(400%);
+              height: 80px;
+              left: 50%;
+              position: absolute;
+              top: 50%;
+              transform: translateX(-50%) translateY(-50%);
+              width: 80px;
+            }
+          }
+
+          &.has-post-thumbnail {
+            div.featured-image {
+              &:before {
+                display: none;
+              }
+            }
+          }
+        }
+        section#comments {
+          background: $gray-lighter;
+          margin: 50px 25px 10px;
+          padding: 25px;
+          h2 {
+            margin-top: 0;
+          }
+          form#commentform {
+            input[type=submit] {
+              @extend .btn;
+              @extend .btn-success;
+              @extend .btn-lg;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+body.blog {
+  div.main-wrapper {
+    main {
+      div.container {
+        margin-bottom: 20px;
+        article {
+          display: flex;
+          flex-flow: row nowrap;
+
+          @media screen and (max-width: $screen-sm) {
+            margin-bottom: 30px;
+          }
+
+          time,
+          p.vcard {
+            font-size: $font-size-small;
+          }
+
+          @media screen and (max-width: $screen-sm) {
+            flex-wrap: wrap;
+          }
+
+          &:first-of-type {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 0;
+          }
+
+          div {
+            flex-grow: 0;
+          }
+
+          div.featured-image {
+            background-color: $gray-lighter;
+            height: 280px;
+            position: relative;
+            width: 55%;
+
+            @media screen and (max-width: $screen-sm) {
+              width: 100%;
+              &.top {
+                display: block !important;
+              }
+              &.bottom {
+                display: none !important;
+              }
+            }
+
+            &:before {
+              background: url("../images/logo-header.png");
+              background-position: center;
+              background-repeat: no-repeat;
+              background-size: contain;
+              content: '';
+              display: block;
+              filter: grayscale(100%) brightness(400%);
+              height: 80px;
+              left: 50%;
+              position: absolute;
+              top: 50%;
+              transform: translateX(-50%) translateY(-50%);
+              width: 80px;
+            }
+
+          }
+
+          div.content {
+            padding: 0 25px;
+            width: 45%;
+            @media screen and (max-width: $screen-sm) {
+              width: 100%;
+            }
+          }
+
+          &.odd {
+            div.featured-image {
+              &.bottom {
+                display: none;
+              }
+            }
+          }
+
+          &.even {
+            div.featured-image {
+              &.top {
+                display: none;
+              }
+            }
+          }
+
+          &.has-post-thumbnail {
+            div.featured-image {
+              background-size: cover;
+              background-position: center;
+              background-repeat: no-repeat;
+              &:before {
+                display: none;
+              }
+            }
+          }
+        }
+        nav.posts-navigation {
+          div.nav-links {
+            display: flex;
+            flex-flow: row nowrap;
+            padding: 20px 15px;
+            div {
+              width: 50%;
+              a {
+                @extend .btn;
+                @extend .btn-success;
+                @extend .btn-lg;
+              }
+              &.nav-next {
+                text-align: right;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+body.page-template-template-aboutus {
+  div.main-wrapper {
+    main {
+      section[id^=content-] {
+        @include container-fixed();
+        background: white;
+        flex-flow: row nowrap;
+        display: flex;
+        height: 100%;
+        padding-bottom: 30px;
+        padding-top: 30px;
+        position: relative;
+
+        @media screen and (max-width: $screen-sm) {
+          flex-wrap: wrap;
+        }
+
+        @media (min-width: $screen-sm-min) {
+          width: $container-sm;
+        }
+
+        @media (min-width: $screen-md-min) {
+          width: $container-md;
+        }
+
+        @media (min-width: $screen-lg-min) {
+          width: $container-lg;
+        }
+
+        &#content-top {
+          .right {
+            &:before {
+              border-top: 3px solid $gray-base;
+              content: '';
+              display: block;
+              margin: 0 0 10px 0;
+              width: 45px;
+            }
+          }
+        }
+
+        div.left,
+        div.right {
+          height: 100%;
+          min-height: 350px;
+          position: relative;
+          width: 50%;
+          @media screen and (max-width: $screen-sm) {
+            width: 100%;
+          }
+        }
+
+        div.left {
+          display: flex;
+          padding: 0 15px 0 0;
+
+          @media screen and (max-width: $screen-sm) {
+            height: auto;
+          }
+
+          div.inner {
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+
+            @media screen and (max-width: $screen-sm) {
+              min-height: 300px;
+            }
+          }
+        }
+
+        div.right {
+          padding: 15px;
+        }
+      }
+      section[id^=image-] {
+        align-items: center;
+        background-color: $gray-light;
+        background-position: top center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        color: white;
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+        position: relative;
+
+        a {
+          color: white;
+          &:hover, &:active, &:focus {
+            color: white;
+          }
+        }
+
+        div.inner {
+          @include container-fixed();
+          align-items: center;
+          display: flex;
+          flex-flow: column nowrap;
+          justify-content: center;
+          min-height: 350px;
+          max-width: 70%;
+          padding: 15px;
+          text-align: center;
+
+          @media (min-width: $screen-sm-min) {
+            width: $container-sm;
+          }
+
+          @media (min-width: $screen-md-min) {
+            width: $container-md;
+          }
+
+          @media (min-width: $screen-lg-min) {
+            width: $container-lg;
+          }
+
+          @media screen and (max-width: $screen-sm) {
+            max-width: 90%;
+          }
+
+          h2 {
+            font-weight: 400;
+          }
+        }
+      }
+    }
+  }
+}
+
+body.page-template-template-contacto {
+  div.main-wrapper {
+    main {
+      div.container {
+        div.left {
+          p {
+            i {
+              display: inline-block;
+              text-align: center;
+              width: 55px;
+            }
+            a {
+              color: black;
+              font-weight: 500;
+              &:hover,
+              &:active,
+              &:focus {
+                color: black;
+              }
+            }
+          }
+          div.menu-social-networks-container {
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 50px;
+            max-width: 85%;
+            ul {
+              align-items: center;
+              display: flex;
+              flex-flow: row nowrap;
+              justify-content: space-between;
+              margin: 0;
+              padding: 0;
+              li {
+                display: block;
+                list-style: none;
+                margin: 0 2px;
+                padding: 0;
+                a {
+                  @include fa-icon;
+                  align-items: center;
+                  background: black;
+                  border-radius: 100%;
+                  color: white;
+                  display: flex;
+                  font-size: 0;
+                  height: 35px;
+                  justify-content: center;
+                  padding: 5px;
+                  width: 35px;
+                  &:before {
+                    font-size: $font-size-large;
+                    color: white;
+                  }
+                  &[href*='facebook.com'] {
+                    @extend .fa-facebook;
+                  }
+                  &[href*='twitter.com'] {
+                    @extend .fa-twitter;
+                  }
+                  &[href*='instagram.com'] {
+                    @extend .fa-instagram;
+                  }
+                  &[href*='linkedin.com'] {
+                    @extend .fa-linkedin;
+                  }
+                  &[href*='pinterest.com'] {
+                    @extend .fa-pinterest;
+                  }
+                  &[href*='vimeo.com'] {
+                    @extend .fa-vimeo;
+                  }
+                  &[href*='snapchat.com'] {
+                    @extend .fa-snapchat;
+                  }
+                  &[href*='youtube.com'] {
+                    @extend .fa-youtube;
+                  }
+                }
+              }
+            }
+          }
+        }
+        div.right {
+          @media screen and (max-width: $screen-sm) {
+            margin-top: 50px;
+          }
+          div.nf-form-cont {
+            .nf-form-title {
+              display: none;
+            }
+            div.nf-form-wrap {
+              div.nf-response-msg {
+                &:empty {
+                  display: none;
+                }
+                @extend .alert;
+                @extend .alert-success;
+              }
+              div.nf-form-layout {
+                div.nf-before-form-content {
+                  margin-bottom: 20px;
+                  text-align: right;
+                }
+                div.nf-form-content {
+                  input[type=text],
+                  input[type=email] {
+                    border: none;
+                    border-bottom: 1px solid $gray-darker;
+                    color: $gray-light;
+                    padding: 10px 5px;
+                  }
+                  textarea {
+                    border: 1px solid $gray-darker;
+                    padding: 10px;
+                  }
+                  input[type=button] {
+                    background: black;
+                    border: none;
+                    border-radius: 25px;
+                    color: white;
+                    font-weight: 700;
+                    padding: 10px 30px;
+                    text-transform: lowercase;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      div.contact-parallax {
+        @include contact_parallax();
+      }
+    }
+  }
+}
+
+body.page-template-template-videos {
+  div.main-wrapper {
+    main {
+      div#videos {
+        display: flex;
+        flex-flow: row wrap;
+        padding: 0;
+        @media screen and (max-width: $screen-sm) {
+          display: block;
+        }
+        div[class^=video-type] {
+          flex-shrink: 0;
+          flex-grow: 1;
+          overflow: hidden;
+          position: relative;
+
+          div.video {
+            @media screen and (max-width: $screen-sm) {
+              height: 40vh !important;
+            }
+          }
+
+          div.title {
+            background: $brand-warning;
+            color: white;
+            font-weight: 900;
+            left: 0;
+            padding: 20px;
+            position: absolute;
+            text-align: left;
+            top: 100%;
+            transition: .3s all ease-in-out;
+            width: 100%;
+
+            h2 {
+              margin: 0;
+
+              @media screen and (max-width: $screen-sm) {
+                font-size: $font-size-base;
+                padding: 8px;
+              }
+            }
+          }
+
+          &:hover {
+            div.title {
+              transform: translateY(-100%);
+            }
+          }
+
+          iframe {
+            height: 100%;
+            position: relative;
+            width: 100%;
+          }
+
+          &.video-type-1 {
+            width: 100%;
+            div.video {
+              height: 60vh;
+              max-height: 480px;
+            }
+          }
+
+          &.video-type-2,
+          &.video-type-3 {
+            @media screen and (max-width: $screen-sm) {
+              width: 100% !important;
+            }
+
+            div.video {
+              height: 40vh;
+              max-height: 360px;
+            }
+          }
+
+          &.video-type-2 {
+            width: 60%;
+          }
+
+          &.video-type-3 {
+            width: 40%;
+          }
+        }
+      }
+
+      div.pagination-container {
+        justify-content: center;
+        nav.posts-navigation {
+          div.nav-links {
+            display: flex;
+            flex-flow: row nowrap;
+            padding: 20px 15px;
+            div {
+              width: 50%;
+              a {
+                @extend .btn;
+                @extend .btn-success;
+                @extend .btn-lg;
+              }
+              &.nav-next {
+                text-align: right;
+              }
+            }
+          }
+        }
+      }
+
+      div.contact-parallax {
+        @include contact_parallax();
+        background-position: center center;
+        margin-top: 40px;
+        max-height: 450px;
+        text-align: center !important;
+        @media screen and (max-width: $screen-sm) {
+          display: none;
+        }
+      }
+    }
+  }
+}

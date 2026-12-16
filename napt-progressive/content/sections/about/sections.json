@@ -1,0 +1,83 @@
+{
+  "page": "about",
+  "title": "About us",
+  "page_id": 28,
+  "language": "en",
+  "url_path": "/about-us/",
+  "template": "template-aboutus.php",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/about-us/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/28.html"
+  },
+  "section_count": 5,
+  "sections": [
+    {
+      "page": "about",
+      "order": 1,
+      "id": "about-header",
+      "selector": ".page-header",
+      "html": "<div class=\"page-header\">\n  <h1>About us</h1>\n</div>",
+      "text": "About us",
+      "images": [],
+      "notes": "Origen: templates/page-header.php (Titles\\title()). H1 de la página About us.",
+      "html_file": "01-about-header.html"
+    },
+    {
+      "page": "about",
+      "order": 2,
+      "id": "about-intro",
+      "selector": "#content-top",
+      "html": "\t\t\t<section id=\"content-top\">\n\t\t\t<div class=\"left\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"inner\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/DSCN2241.jpg')\"></div>\n\t\t\t\t\t\t\t</div>\n\t\t\t<div class=\"right\"><p>Professionally, I have over 10 years of experience in the human nutrition field. I have a Doctorate degree (PhD) in nutrition and metabolism (CAN), I am a certified sports nutrition coach (USA) and a Licenciado in Nutricion (MEX; Nutrition degree 5 years length) as well as a personal trainer specialist (CAN) with numerous specialities. I have worked in hospitals, clinics, and in multiple athletic and fitness centres. Last but not least, I am a competitive athlete. Few in the fitness and nutrition industry can match my education and hands on experience not just professionally but also as an athlete.</p>\n<p><strong>Athletic Resume</strong></p>\n<ul>\n<li>Mexican National Team member- 24hr World Championships 2019</li>\n<li>National Champion (Mexico)-100Km road-2018</li>\n<li>3rd-50km Canadian National Trail Championships-2017</li>\n<li>2nd &#8211; Blackfoot Ultra 50 mile-2015</li>\n<li>2nd &#8211; Blackfoot Ultra 50 mile-2014</li>\n<li>1st &#8211; Blackfoot Ultra 50km-2012</li>\n</ul>\n<p><strong>Education &amp; Certifications</strong></p>\n<ul>\n<li>PhD Nutrition &amp; Metabolism (CAN)</li>\n<li>Licenciado en Nutricion (MEX)</li>\n<li>Certified Sports Nutrition Coach (USA)</li>\n<li>Personal Trainer Specialist with several years of experience and specializations (CAN/USA)</li>\n<li>Certified Anthropometrist and body composition specialist (MEX/CAN)</li>\n<li>Over 10 years of experience in Sports &amp; Clinical Nutrition</li>\n</ul>\n<p><strong>Languages:</strong></p>\n<p>Spanish and English</p>\n</div>\n\t\t</section>",
+      "text": "Professionally, I have over 10 years of experience in the human nutrition field. I have a Doctorate degree (PhD) in nutrition and metabolism (CAN), I am a certified sports nutrition coach (USA) and a Licenciado in Nutricion (MEX; Nutrition degree 5 years length) as well as a personal trainer specialist (CAN) with numerous specialities. I have worked in hospitals, clinics, and in multiple athletic and fitness centres. Last but not least, I am a competitive athlete. Few in the fitness and nutrition industry can match my education and hands on experience not just professionally but also as an athlete. Athletic Resume Mexican National Team member- 24hr World Championships 2019 National Champion (Mexico)-100Km road-2018 3rd-50km Canadian National Trail Championships-2017 2nd – Blackfoot Ultra 50 mile-2015 2nd – Blackfoot Ultra 50 mile-2014 1st – Blackfoot Ultra 50km-2012 Education & Certifications PhD Nutrition & Metabolism (CAN) Licenciado en Nutricion (MEX) Certified Sports Nutrition Coach (USA) Personal Trainer Specialist with several years of experience and specializations (CAN/USA) Certified Anthropometrist and body composition specialist (MEX/CAN) Over 10 years of experience in Sports & Clinical Nutrition Languages: Spanish and English",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/DSCN2241.jpg"
+      ],
+      "notes": "Origen: template-aboutus.php #content-top; primer bloque de content/pages/28.html. Imagen destacada DynamicFeaturedImages: DSCN2241.jpg. Texto biográfico y listas exactos de A.",
+      "html_file": "02-about-intro.html"
+    },
+    {
+      "page": "about",
+      "order": 3,
+      "id": "about-quote",
+      "selector": "#image-top",
+      "html": "\t\t\t\t\t<section id=\"image-top\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed.jpg')\">\n\t\t\t<div class=\"inner\">\n\t\t\t\t<h2><strong>Nutrition and Personal training</strong> by <strong>Carla Rodriguez Dimitrescu</strong> specializes in effective personal training as well as healthy nutrition to help you to perform better.</h2>\n\t\t\t</div>\n\t\t</section>",
+      "text": "Nutrition and Personal training by Carla Rodriguez Dimitrescu specializes in effective personal training as well as healthy nutrition to help you to perform better.",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed.jpg"
+      ],
+      "notes": "Origen: template-aboutus.php #image-top; segundo bloque de content/28.html. Fondo run-compressed.jpg; texto en <h2>.",
+      "html_file": "03-about-quote.html"
+    },
+    {
+      "page": "about",
+      "order": 4,
+      "id": "about-services",
+      "selector": "#content-bottom",
+      "html": "\t\t\t<section id=\"content-bottom\">\n\t\t\t<div class=\"left\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"inner\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0981-1.jpg')\"></div>\n\t\t\t\t\t\t\t</div>\n\t\t\t<div class=\"right\">\n\t\t\t\t<h2>Services available</h2>\n<ul>\n<li>Personal training (one on one, group and online training)</li>\n<li>Running coaching (online and in person)</li>\n<li>Sports nutrition coaching (online option available)</li>\n<li>Nutrition coaching (online option available)</li>\n<li>Nutrition and training bundles</li>\n<li>Corporate Training</li>\n<li>Group Nutrition and education speaking</li>\n<li>Race nutrition support</li>\n</ul>\n\t\t\t</div>\n\t\t</section>",
+      "text": "Services available Personal training (one on one, group and online training) Running coaching (online and in person) Sports nutrition coaching (online option available) Nutrition coaching (online option available) Nutrition and training bundles Corporate Training Group Nutrition and education speaking Race nutrition support",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0981-1.jpg"
+      ],
+      "notes": "Origen: template-aboutus.php #content-bottom; tercer bloque de content/28.html. Fondo IMG_0981-1.jpg; lista \"Services available\".",
+      "html_file": "04-about-services.html"
+    },
+    {
+      "page": "about",
+      "order": 5,
+      "id": "about-tagline",
+      "selector": "#image-bottom",
+      "html": "\t\t\t\t\t<section id=\"image-bottom\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed.jpg')\">\n\t\t\t<div class=\"inner\">\n\t\t\t\t<h2>Nutrition &amp; Personal training addresses both, personal training and healthy nutrition.</h2>\n<h2>Let’s get you to the next level!</h2>\n<h2>I am here to help you to reach whatever goal you have in mind.</h2>\n\t\t\t</div>\n\t\t</section>",
+      "text": "Nutrition & Personal training addresses both, personal training and healthy nutrition. Let’s get you to the next level! I am here to help you to reach whatever goal you have in mind.",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed.jpg"
+      ],
+      "notes": "Origen: template-aboutus.php #image-bottom; cuarto bloque de content/28.html. Fondo IMG_0049-compressed.jpg; tres <h2>.",
+      "html_file": "05-about-tagline.html"
+    }
+  ]
+}

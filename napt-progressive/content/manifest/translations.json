@@ -1,0 +1,1515 @@
+{
+  "generated_at": "2026-12-13",
+  "stage": "C-09",
+  "scope": [
+    "C-09-02 parejas EN/ES",
+    "C-09-03 slugs por idioma"
+  ],
+  "source": {
+    "site": "napt-legacy (A)",
+    "read_only": true,
+    "manifests": [
+      "pages.json",
+      "products.json",
+      "menus.json",
+      "options.json"
+    ],
+    "docs": [
+      "docs/09-mapa-urls-y-redirects.md"
+    ],
+    "note": "Solo lectura de A. No se crean páginas, posts, productos, menús ni traducciones en C; no se escribe en la BD."
+  },
+  "polylang": {
+    "default_lang": "en",
+    "hide_default": true,
+    "languages": [
+      {
+        "slug": "en",
+        "name": "English",
+        "locale": "en_CA",
+        "rtl": false,
+        "flag_code": "ca",
+        "default": true
+      },
+      {
+        "slug": "es",
+        "name": "Español",
+        "locale": "es_MX",
+        "rtl": false,
+        "flag_code": "mx",
+        "default": false
+      }
+    ],
+    "post_types": [
+      "sponsors_image",
+      "product"
+    ],
+    "taxonomies": [
+      "product_cat",
+      "product_tag"
+    ]
+  },
+  "counts": {
+    "pages": 21,
+    "posts": 2,
+    "products": 33,
+    "menus": 5,
+    "total": 61,
+    "with_pair": 56,
+    "without_pair": 5
+  },
+  "items": [
+    {
+      "id": 15,
+      "type": "page",
+      "title": "Home",
+      "language": "en",
+      "slug": "home",
+      "url_path": "/",
+      "status": "publish",
+      "template": "template-frontpage.php",
+      "translation_id": 453,
+      "pair_id": 15,
+      "pair_status": "par",
+      "pair_slug": "inicio",
+      "pair_url_path": "/es/inicio/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 18,
+      "type": "page",
+      "title": "Blog",
+      "language": "en",
+      "slug": "blog",
+      "url_path": "/blog/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 470,
+      "pair_id": 18,
+      "pair_status": "par",
+      "pair_slug": "blog-es",
+      "pair_url_path": "/es/blog-es/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 28,
+      "type": "page",
+      "title": "About us",
+      "language": "en",
+      "slug": "about-us",
+      "url_path": "/about-us/",
+      "status": "publish",
+      "template": "template-aboutus.php",
+      "translation_id": 460,
+      "pair_id": 28,
+      "pair_status": "par",
+      "pair_slug": "nosotros",
+      "pair_url_path": "/es/nosotros/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 30,
+      "type": "page",
+      "title": "Services",
+      "language": "en",
+      "slug": "services",
+      "url_path": "/services/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 475,
+      "pair_id": 30,
+      "pair_status": "par",
+      "pair_slug": "servicios",
+      "pair_url_path": "/es/servicios/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 34,
+      "type": "page",
+      "title": "Videos",
+      "language": "en",
+      "slug": "videos",
+      "url_path": "/videos/",
+      "status": "publish",
+      "template": "template-videos.php",
+      "translation_id": 468,
+      "pair_id": 34,
+      "pair_status": "par",
+      "pair_slug": "videos-es",
+      "pair_url_path": "/es/videos-es/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 36,
+      "type": "page",
+      "title": "Contact",
+      "language": "en",
+      "slug": "contact",
+      "url_path": "/contact/",
+      "status": "publish",
+      "template": "template-contacto.php",
+      "translation_id": 466,
+      "pair_id": 36,
+      "pair_status": "par",
+      "pair_slug": "contacto",
+      "pair_url_path": "/es/contacto/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 126,
+      "type": "page",
+      "title": "Shop",
+      "language": "en",
+      "slug": "shop",
+      "url_path": "/shop/",
+      "status": "publish",
+      "template": null,
+      "translation_id": 480,
+      "pair_id": 126,
+      "pair_status": "sin par",
+      "pair_slug": null,
+      "pair_url_path": null,
+      "docs09_present": true,
+      "note": "Pareja declarada 480 (Tienda ES) en estado draft y sin slug: fuera de las 21 páginas; /es/tienda/ no existe en A (D-21)."
+    },
+    {
+      "id": 127,
+      "type": "page",
+      "title": "Cart",
+      "language": "en",
+      "slug": "cart",
+      "url_path": "/cart/",
+      "status": "publish",
+      "template": null,
+      "translation_id": 477,
+      "pair_id": 127,
+      "pair_status": "par",
+      "pair_slug": "carrito-de-compras",
+      "pair_url_path": "/es/carrito-de-compras/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 128,
+      "type": "page",
+      "title": "Checkout",
+      "language": "en",
+      "slug": "checkout",
+      "url_path": "/checkout/",
+      "status": "publish",
+      "template": null,
+      "translation_id": 478,
+      "pair_id": 128,
+      "pair_status": "par",
+      "pair_slug": "caja",
+      "pair_url_path": "/es/caja/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 129,
+      "type": "page",
+      "title": "My account",
+      "language": "en",
+      "slug": "my-account",
+      "url_path": "/my-account/",
+      "status": "publish",
+      "template": null,
+      "translation_id": 479,
+      "pair_id": 129,
+      "pair_status": "par",
+      "pair_slug": "mi-cuenta",
+      "pair_url_path": "/es/mi-cuenta/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 132,
+      "type": "page",
+      "title": "Terms and conditions",
+      "language": "en",
+      "slug": "terms-and-conditions",
+      "url_path": "/terms-and-conditions/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 473,
+      "pair_id": 132,
+      "pair_status": "par",
+      "pair_slug": "terminos-y-condiciones",
+      "pair_url_path": "/es/terminos-y-condiciones/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 453,
+      "type": "page",
+      "title": "Inicio",
+      "language": "es",
+      "slug": "inicio",
+      "url_path": "/es/inicio/",
+      "status": "publish",
+      "template": "template-frontpage.php",
+      "translation_id": 15,
+      "pair_id": 15,
+      "pair_status": "par",
+      "pair_slug": "home",
+      "pair_url_path": "/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 460,
+      "type": "page",
+      "title": "Acerca de nosotros",
+      "language": "es",
+      "slug": "nosotros",
+      "url_path": "/es/nosotros/",
+      "status": "publish",
+      "template": "template-aboutus.php",
+      "translation_id": 28,
+      "pair_id": 28,
+      "pair_status": "par",
+      "pair_slug": "about-us",
+      "pair_url_path": "/about-us/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 466,
+      "type": "page",
+      "title": "Contacto",
+      "language": "es",
+      "slug": "contacto",
+      "url_path": "/es/contacto/",
+      "status": "publish",
+      "template": "template-contacto.php",
+      "translation_id": 36,
+      "pair_id": 36,
+      "pair_status": "par",
+      "pair_slug": "contact",
+      "pair_url_path": "/contact/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 468,
+      "type": "page",
+      "title": "Videos",
+      "language": "es",
+      "slug": "videos-es",
+      "url_path": "/es/videos-es/",
+      "status": "publish",
+      "template": "template-videos.php",
+      "translation_id": 34,
+      "pair_id": 34,
+      "pair_status": "par",
+      "pair_slug": "videos",
+      "pair_url_path": "/videos/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 470,
+      "type": "page",
+      "title": "Blog",
+      "language": "es",
+      "slug": "blog-es",
+      "url_path": "/es/blog-es/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 18,
+      "pair_id": 18,
+      "pair_status": "par",
+      "pair_slug": "blog",
+      "pair_url_path": "/blog/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 473,
+      "type": "page",
+      "title": "Términos y condiciones",
+      "language": "es",
+      "slug": "terminos-y-condiciones",
+      "url_path": "/es/terminos-y-condiciones/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 132,
+      "pair_id": 132,
+      "pair_status": "par",
+      "pair_slug": "terms-and-conditions",
+      "pair_url_path": "/terms-and-conditions/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 475,
+      "type": "page",
+      "title": "Servicios",
+      "language": "es",
+      "slug": "servicios",
+      "url_path": "/es/servicios/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 30,
+      "pair_id": 30,
+      "pair_status": "par",
+      "pair_slug": "services",
+      "pair_url_path": "/services/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 477,
+      "type": "page",
+      "title": "Carrito de compras",
+      "language": "es",
+      "slug": "carrito-de-compras",
+      "url_path": "/es/carrito-de-compras/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 127,
+      "pair_id": 127,
+      "pair_status": "par",
+      "pair_slug": "cart",
+      "pair_url_path": "/cart/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 478,
+      "type": "page",
+      "title": "Caja",
+      "language": "es",
+      "slug": "caja",
+      "url_path": "/es/caja/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 128,
+      "pair_id": 128,
+      "pair_status": "par",
+      "pair_slug": "checkout",
+      "pair_url_path": "/checkout/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 479,
+      "type": "page",
+      "title": "Mi cuenta",
+      "language": "es",
+      "slug": "mi-cuenta",
+      "url_path": "/es/mi-cuenta/",
+      "status": "publish",
+      "template": "default",
+      "translation_id": 129,
+      "pair_id": 129,
+      "pair_status": "par",
+      "pair_slug": "my-account",
+      "pair_url_path": "/my-account/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 1,
+      "type": "post",
+      "title": "Online Training",
+      "language": "en",
+      "slug": "online-training",
+      "url_path": "/online-training/",
+      "status": "publish",
+      "translation_id": null,
+      "pair_id": 1,
+      "pair_status": "sin par",
+      "pair_slug": null,
+      "pair_url_path": null,
+      "docs09_present": true,
+      "note": "Sin traducción ES en A: no hay post ES que emparejar."
+    },
+    {
+      "id": 95,
+      "type": "post",
+      "title": "Training hills can be fun",
+      "language": "en",
+      "slug": "training-hills-can-be-fun",
+      "url_path": "/training-hills-can-be-fun/",
+      "status": "publish",
+      "translation_id": null,
+      "pair_id": 95,
+      "pair_status": "sin par",
+      "pair_slug": null,
+      "pair_url_path": null,
+      "docs09_present": true,
+      "note": "Sin traducción ES en A: no hay post ES que emparejar."
+    },
+    {
+      "id": 131,
+      "type": "product",
+      "title": "One on One",
+      "language": "en",
+      "slug": "personal-training-one-on-one-10-sessions",
+      "url_path": "/product/personal-training-one-on-one-10-sessions/",
+      "status": "publish",
+      "translation_id": 486,
+      "pair_id": 131,
+      "pair_status": "par",
+      "pair_slug": "una-persona",
+      "pair_url_path": "/es/product/una-persona/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 134,
+      "type": "product",
+      "title": "Group (max 2 people) - 10 Sessions",
+      "language": "en",
+      "slug": "personal-training-group-2-people-10-sessions",
+      "url_path": "/product/personal-training-group-2-people-10-sessions/",
+      "status": "publish",
+      "translation_id": 487,
+      "pair_id": 134,
+      "pair_status": "par",
+      "pair_slug": "grupo-max-2-personas-10-sesiones",
+      "pair_url_path": "/es/product/grupo-max-2-personas-10-sesiones/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 135,
+      "type": "product",
+      "title": "Group (max 2 people) - Single session",
+      "language": "en",
+      "slug": "personal-training-group-2-people-single-session",
+      "url_path": "/product/personal-training-group-2-people-single-session/",
+      "status": "publish",
+      "translation_id": 488,
+      "pair_id": 135,
+      "pair_status": "par",
+      "pair_slug": "grupo-max-2-personas-sesion-unica",
+      "pair_url_path": "/es/product/grupo-max-2-personas-sesion-unica/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 137,
+      "type": "product",
+      "title": "One on One - 1 session",
+      "language": "en",
+      "slug": "personal-training-one-on-one-1-session",
+      "url_path": "/product/personal-training-one-on-one-1-session/",
+      "status": "publish",
+      "translation_id": 489,
+      "pair_id": 137,
+      "pair_status": "par",
+      "pair_slug": "una-persona-1-sesion",
+      "pair_url_path": "/es/product/una-persona-1-sesion/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 138,
+      "type": "product",
+      "title": "In person (1 race program)",
+      "language": "en",
+      "slug": "running-inperson-1-race",
+      "url_path": "/product/running-inperson-1-race/",
+      "status": "publish",
+      "translation_id": 491,
+      "pair_id": 138,
+      "pair_status": "par",
+      "pair_slug": "en-persona-1-carrera",
+      "pair_url_path": "/es/product/en-persona-1-carrera/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 139,
+      "type": "product",
+      "title": "Online training (6 weeks)",
+      "language": "en",
+      "slug": "personal-training-online-training-6-weeks",
+      "url_path": "/product/personal-training-online-training-6-weeks/",
+      "status": "publish",
+      "translation_id": 490,
+      "pair_id": 139,
+      "pair_status": "par",
+      "pair_slug": "en-linea-6-semanas",
+      "pair_url_path": "/es/product/en-linea-6-semanas/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 140,
+      "type": "product",
+      "title": "Online (1 race program)",
+      "language": "en",
+      "slug": "online-1-race",
+      "url_path": "/product/online-1-race/",
+      "status": "publish",
+      "translation_id": 492,
+      "pair_id": 140,
+      "pair_status": "par",
+      "pair_slug": "enlinea-1-carrera",
+      "pair_url_path": "/es/product/enlinea-1-carrera/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 142,
+      "type": "product",
+      "title": "Basic nutrition coaching",
+      "language": "en",
+      "slug": "basic-nutrition-coaching",
+      "url_path": "/product/basic-nutrition-coaching/",
+      "status": "publish",
+      "translation_id": 497,
+      "pair_id": 142,
+      "pair_status": "par",
+      "pair_slug": "consulta-basica-de-nutricion",
+      "pair_url_path": "/es/product/consulta-basica-de-nutricion/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 143,
+      "type": "product",
+      "title": "Sports nutrition coaching",
+      "language": "en",
+      "slug": "sports-nutrition-coaching",
+      "url_path": "/product/sports-nutrition-coaching/",
+      "status": "publish",
+      "translation_id": 498,
+      "pair_id": 143,
+      "pair_status": "par",
+      "pair_slug": "nutricion-deportiva",
+      "pair_url_path": "/es/product/nutricion-deportiva/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 177,
+      "type": "product",
+      "title": "Online 8-week program (options include: off-season, in-season training, core and balance, toning and strength and much more)",
+      "language": "en",
+      "slug": "online-training-8-weeks",
+      "url_path": "/product/online-training-8-weeks/",
+      "status": "publish",
+      "translation_id": 495,
+      "pair_id": 177,
+      "pair_status": "par",
+      "pair_slug": "programa-enlinea-8-semanas",
+      "pair_url_path": "/es/product/programa-enlinea-8-semanas/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 248,
+      "type": "product",
+      "title": "Monthly Fee (for more than 1 race program-all online)",
+      "language": "en",
+      "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+      "url_path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "status": "publish",
+      "translation_id": 496,
+      "pair_id": 248,
+      "pair_status": "par",
+      "pair_slug": "programa-mensual-running",
+      "pair_url_path": "/es/product/programa-mensual-running/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 249,
+      "type": "product",
+      "title": "Montly packages (Available in 3 and 6 months) - Please contact me first for availability",
+      "language": "en",
+      "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+      "url_path": "/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/",
+      "status": "publish",
+      "translation_id": 499,
+      "pair_id": 249,
+      "pair_status": "par",
+      "pair_slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "pair_url_path": "/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 250,
+      "type": "product",
+      "title": "Simple training or nutrition consultation",
+      "language": "en",
+      "slug": "simple-training-or-nutrition-consultation",
+      "url_path": "/product/simple-training-or-nutrition-consultation/",
+      "status": "publish",
+      "translation_id": 506,
+      "pair_id": 250,
+      "pair_status": "par",
+      "pair_slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+      "pair_url_path": "/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 251,
+      "type": "product",
+      "title": "Nutrition & Personal Training bundles",
+      "language": "en",
+      "slug": "nutrition-personal-training-bundles",
+      "url_path": "/product/nutrition-personal-training-bundles/",
+      "status": "publish",
+      "translation_id": 503,
+      "pair_id": 251,
+      "pair_status": "par",
+      "pair_slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+      "pair_url_path": "/es/product/paquetes-de-nutricion-y-entrenamiento-personal/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 254,
+      "type": "product",
+      "title": "Corporate training",
+      "language": "en",
+      "slug": "corporate-training",
+      "url_path": "/product/corporate-training/",
+      "status": "publish",
+      "translation_id": 502,
+      "pair_id": 254,
+      "pair_status": "par",
+      "pair_slug": "educacion-a-grupos-corporativo",
+      "pair_url_path": "/es/product/educacion-a-grupos-corporativo/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 255,
+      "type": "product",
+      "title": "Race nutrition support",
+      "language": "en",
+      "slug": "race-nutrition-support",
+      "url_path": "/product/race-nutrition-support/",
+      "status": "publish",
+      "translation_id": 501,
+      "pair_id": 255,
+      "pair_status": "par",
+      "pair_slug": "apoyo-nutricional-durante-la-competencia",
+      "pair_url_path": "/es/product/apoyo-nutricional-durante-la-competencia/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 256,
+      "type": "product",
+      "title": "Group nutrition and education speaking",
+      "language": "en",
+      "slug": "group-nutrition-and-education-speaking",
+      "url_path": "/product/group-nutrition-and-education-speaking/",
+      "status": "publish",
+      "translation_id": null,
+      "pair_id": 256,
+      "pair_status": "sin par",
+      "pair_slug": null,
+      "pair_url_path": null,
+      "docs09_present": false,
+      "note": "Sin pareja ES y fuera de las tablas de docs/05 y docs/09 (D-18)."
+    },
+    {
+      "id": 486,
+      "type": "product",
+      "title": "Una persona",
+      "language": "es",
+      "slug": "una-persona",
+      "url_path": "/es/product/una-persona/",
+      "status": "publish",
+      "translation_id": 131,
+      "pair_id": 131,
+      "pair_status": "par",
+      "pair_slug": "personal-training-one-on-one-10-sessions",
+      "pair_url_path": "/product/personal-training-one-on-one-10-sessions/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 487,
+      "type": "product",
+      "title": "Grupo (max 2 personas) - 10 Sesiones",
+      "language": "es",
+      "slug": "grupo-max-2-personas-10-sesiones",
+      "url_path": "/es/product/grupo-max-2-personas-10-sesiones/",
+      "status": "publish",
+      "translation_id": 134,
+      "pair_id": 134,
+      "pair_status": "par",
+      "pair_slug": "personal-training-group-2-people-10-sessions",
+      "pair_url_path": "/product/personal-training-group-2-people-10-sessions/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 488,
+      "type": "product",
+      "title": "Grupo (max 2 personas) - Sesión única",
+      "language": "es",
+      "slug": "grupo-max-2-personas-sesion-unica",
+      "url_path": "/es/product/grupo-max-2-personas-sesion-unica/",
+      "status": "publish",
+      "translation_id": 135,
+      "pair_id": 135,
+      "pair_status": "par",
+      "pair_slug": "personal-training-group-2-people-single-session",
+      "pair_url_path": "/product/personal-training-group-2-people-single-session/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 489,
+      "type": "product",
+      "title": "Una persona - 1 sesión",
+      "language": "es",
+      "slug": "una-persona-1-sesion",
+      "url_path": "/es/product/una-persona-1-sesion/",
+      "status": "publish",
+      "translation_id": 137,
+      "pair_id": 137,
+      "pair_status": "par",
+      "pair_slug": "personal-training-one-on-one-1-session",
+      "pair_url_path": "/product/personal-training-one-on-one-1-session/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 490,
+      "type": "product",
+      "title": "En línea (6 semanas)",
+      "language": "es",
+      "slug": "en-linea-6-semanas",
+      "url_path": "/es/product/en-linea-6-semanas/",
+      "status": "publish",
+      "translation_id": 139,
+      "pair_id": 139,
+      "pair_status": "par",
+      "pair_slug": "personal-training-online-training-6-weeks",
+      "pair_url_path": "/product/personal-training-online-training-6-weeks/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 491,
+      "type": "product",
+      "title": "En persona (plan para 1 carrera)",
+      "language": "es",
+      "slug": "en-persona-1-carrera",
+      "url_path": "/es/product/en-persona-1-carrera/",
+      "status": "publish",
+      "translation_id": 138,
+      "pair_id": 138,
+      "pair_status": "par",
+      "pair_slug": "running-inperson-1-race",
+      "pair_url_path": "/product/running-inperson-1-race/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 492,
+      "type": "product",
+      "title": "En línea (plan para 1 carrera)",
+      "language": "es",
+      "slug": "enlinea-1-carrera",
+      "url_path": "/es/product/enlinea-1-carrera/",
+      "status": "publish",
+      "translation_id": 140,
+      "pair_id": 140,
+      "pair_status": "par",
+      "pair_slug": "online-1-race",
+      "pair_url_path": "/product/online-1-race/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 495,
+      "type": "product",
+      "title": "Programa en línea de 8 semanas (las opciones incluyen: off season, in season, entrenamiento de core, balance y equilibrio entre otras opciones)",
+      "language": "es",
+      "slug": "programa-enlinea-8-semanas",
+      "url_path": "/es/product/programa-enlinea-8-semanas/",
+      "status": "publish",
+      "translation_id": 177,
+      "pair_id": 177,
+      "pair_status": "par",
+      "pair_slug": "online-training-8-weeks",
+      "pair_url_path": "/product/online-training-8-weeks/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 496,
+      "type": "product",
+      "title": "Programa mensual (Cuando planeas más de una competencia)",
+      "language": "es",
+      "slug": "programa-mensual-running",
+      "url_path": "/es/product/programa-mensual-running/",
+      "status": "publish",
+      "translation_id": 248,
+      "pair_id": 248,
+      "pair_status": "par",
+      "pair_slug": "monthly-fee-for-more-than-1-race-program-all-online",
+      "pair_url_path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 497,
+      "type": "product",
+      "title": "Consulta básica de nutrición",
+      "language": "es",
+      "slug": "consulta-basica-de-nutricion",
+      "url_path": "/es/product/consulta-basica-de-nutricion/",
+      "status": "publish",
+      "translation_id": 142,
+      "pair_id": 142,
+      "pair_status": "par",
+      "pair_slug": "basic-nutrition-coaching",
+      "pair_url_path": "/product/basic-nutrition-coaching/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 498,
+      "type": "product",
+      "title": "Nutrición deportiva",
+      "language": "es",
+      "slug": "nutricion-deportiva",
+      "url_path": "/es/product/nutricion-deportiva/",
+      "status": "publish",
+      "translation_id": 143,
+      "pair_id": 143,
+      "pair_status": "par",
+      "pair_slug": "sports-nutrition-coaching",
+      "pair_url_path": "/product/sports-nutrition-coaching/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 499,
+      "type": "product",
+      "title": "Paquetes mensuales (disponibles en 3 y 6 meses) - Por favor contáctame primero para confirmar disponibilidad",
+      "language": "es",
+      "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "url_path": "/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/",
+      "status": "publish",
+      "translation_id": 249,
+      "pair_id": 249,
+      "pair_status": "par",
+      "pair_slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+      "pair_url_path": "/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 501,
+      "type": "product",
+      "title": "Apoyo nutricional durante la competencia",
+      "language": "es",
+      "slug": "apoyo-nutricional-durante-la-competencia",
+      "url_path": "/es/product/apoyo-nutricional-durante-la-competencia/",
+      "status": "publish",
+      "translation_id": 255,
+      "pair_id": 255,
+      "pair_status": "par",
+      "pair_slug": "race-nutrition-support",
+      "pair_url_path": "/product/race-nutrition-support/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 502,
+      "type": "product",
+      "title": "Educación a grupos (corporativo)",
+      "language": "es",
+      "slug": "educacion-a-grupos-corporativo",
+      "url_path": "/es/product/educacion-a-grupos-corporativo/",
+      "status": "publish",
+      "translation_id": 254,
+      "pair_id": 254,
+      "pair_status": "par",
+      "pair_slug": "corporate-training",
+      "pair_url_path": "/product/corporate-training/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 503,
+      "type": "product",
+      "title": "Paquetes de nutrición y entrenamiento personal",
+      "language": "es",
+      "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+      "url_path": "/es/product/paquetes-de-nutricion-y-entrenamiento-personal/",
+      "status": "publish",
+      "translation_id": 251,
+      "pair_id": 251,
+      "pair_status": "par",
+      "pair_slug": "nutrition-personal-training-bundles",
+      "pair_url_path": "/product/nutrition-personal-training-bundles/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 506,
+      "type": "product",
+      "title": "Consulta simple de nutrición SIN plan alimenticio",
+      "language": "es",
+      "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+      "url_path": "/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/",
+      "status": "publish",
+      "translation_id": 250,
+      "pair_id": 250,
+      "pair_status": "par",
+      "pair_slug": "simple-training-or-nutrition-consultation",
+      "pair_url_path": "/product/simple-training-or-nutrition-consultation/",
+      "docs09_present": true,
+      "note": null
+    },
+    {
+      "id": 2,
+      "type": "menu",
+      "title": "Social Networks",
+      "language": null,
+      "slug": "social-networks",
+      "item_count": 3,
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-footer",
+          "widget_id": "nav_menu-2",
+          "language": null
+        },
+        {
+          "type": "widget",
+          "sidebar": "contact-region",
+          "widget_id": "nav_menu-3",
+          "language": null
+        }
+      ],
+      "translation_id": null,
+      "pair_id": 2,
+      "pair_status": "sin par",
+      "pair_basis": null,
+      "note": "Sin idioma asignado en A (menú compartido); sin pareja."
+    },
+    {
+      "id": 3,
+      "type": "menu",
+      "title": "Main menu",
+      "language": "en",
+      "slug": "main-menu",
+      "item_count": 6,
+      "locations": [
+        {
+          "type": "theme_location",
+          "location": "primary_navigation",
+          "language": "en"
+        }
+      ],
+      "translation_id": 64,
+      "pair_id": 3,
+      "pair_status": "par",
+      "pair_basis": "explicita: options.polylang.nav_menus.primary_navigation",
+      "note": null
+    },
+    {
+      "id": 23,
+      "type": "menu",
+      "title": "Shop",
+      "language": "en",
+      "slug": "shop",
+      "item_count": 4,
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-primary",
+          "widget_id": "nav_menu-5",
+          "language": "en"
+        }
+      ],
+      "translation_id": 112,
+      "pair_id": 23,
+      "pair_status": "par",
+      "pair_basis": "inferida: misma sidebar-primary (nav_menu-5 EN / nav_menu-6 ES); A no guarda relación de traducción de menús",
+      "note": "Item 150: logout /my-account/customer-logout/ con slash final."
+    },
+    {
+      "id": 64,
+      "type": "menu",
+      "title": "Menu principal",
+      "language": "es",
+      "slug": "menu-principal",
+      "item_count": 6,
+      "locations": [
+        {
+          "type": "theme_location",
+          "location": "primary_navigation",
+          "language": "es"
+        }
+      ],
+      "translation_id": 3,
+      "pair_id": 64,
+      "pair_status": "par",
+      "pair_basis": "explicita: options.polylang.nav_menus.primary_navigation",
+      "note": "Item 435 apunta a /es/services/ (410) y las URLs van sin slash final; se conserva tal cual A (D-25)."
+    },
+    {
+      "id": 112,
+      "type": "menu",
+      "title": "Tienda",
+      "language": "es",
+      "slug": "tienda",
+      "item_count": 4,
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-primary",
+          "widget_id": "nav_menu-6",
+          "language": "es"
+        }
+      ],
+      "translation_id": 23,
+      "pair_id": 112,
+      "pair_status": "par",
+      "pair_basis": "inferida: misma sidebar-primary (nav_menu-5 EN / nav_menu-6 ES); A no guarda relación de traducción de menús",
+      "note": "Item 510: logout /my-account/customer-logout sin prefijo /es/ (D-25)."
+    }
+  ],
+  "pairs": [
+    {
+      "type": "page",
+      "en": {
+        "id": 15,
+        "slug": "home",
+        "url_path": "/"
+      },
+      "es": {
+        "id": 453,
+        "slug": "inicio",
+        "url_path": "/es/inicio/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 18,
+        "slug": "blog",
+        "url_path": "/blog/"
+      },
+      "es": {
+        "id": 470,
+        "slug": "blog-es",
+        "url_path": "/es/blog-es/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 28,
+        "slug": "about-us",
+        "url_path": "/about-us/"
+      },
+      "es": {
+        "id": 460,
+        "slug": "nosotros",
+        "url_path": "/es/nosotros/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 30,
+        "slug": "services",
+        "url_path": "/services/"
+      },
+      "es": {
+        "id": 475,
+        "slug": "servicios",
+        "url_path": "/es/servicios/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 34,
+        "slug": "videos",
+        "url_path": "/videos/"
+      },
+      "es": {
+        "id": 468,
+        "slug": "videos-es",
+        "url_path": "/es/videos-es/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 36,
+        "slug": "contact",
+        "url_path": "/contact/"
+      },
+      "es": {
+        "id": 466,
+        "slug": "contacto",
+        "url_path": "/es/contacto/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 127,
+        "slug": "cart",
+        "url_path": "/cart/"
+      },
+      "es": {
+        "id": 477,
+        "slug": "carrito-de-compras",
+        "url_path": "/es/carrito-de-compras/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 128,
+        "slug": "checkout",
+        "url_path": "/checkout/"
+      },
+      "es": {
+        "id": 478,
+        "slug": "caja",
+        "url_path": "/es/caja/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 129,
+        "slug": "my-account",
+        "url_path": "/my-account/"
+      },
+      "es": {
+        "id": 479,
+        "slug": "mi-cuenta",
+        "url_path": "/es/mi-cuenta/"
+      }
+    },
+    {
+      "type": "page",
+      "en": {
+        "id": 132,
+        "slug": "terms-and-conditions",
+        "url_path": "/terms-and-conditions/"
+      },
+      "es": {
+        "id": 473,
+        "slug": "terminos-y-condiciones",
+        "url_path": "/es/terminos-y-condiciones/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 131,
+        "slug": "personal-training-one-on-one-10-sessions",
+        "url_path": "/product/personal-training-one-on-one-10-sessions/"
+      },
+      "es": {
+        "id": 486,
+        "slug": "una-persona",
+        "url_path": "/es/product/una-persona/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 134,
+        "slug": "personal-training-group-2-people-10-sessions",
+        "url_path": "/product/personal-training-group-2-people-10-sessions/"
+      },
+      "es": {
+        "id": 487,
+        "slug": "grupo-max-2-personas-10-sesiones",
+        "url_path": "/es/product/grupo-max-2-personas-10-sesiones/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 135,
+        "slug": "personal-training-group-2-people-single-session",
+        "url_path": "/product/personal-training-group-2-people-single-session/"
+      },
+      "es": {
+        "id": 488,
+        "slug": "grupo-max-2-personas-sesion-unica",
+        "url_path": "/es/product/grupo-max-2-personas-sesion-unica/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 137,
+        "slug": "personal-training-one-on-one-1-session",
+        "url_path": "/product/personal-training-one-on-one-1-session/"
+      },
+      "es": {
+        "id": 489,
+        "slug": "una-persona-1-sesion",
+        "url_path": "/es/product/una-persona-1-sesion/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 138,
+        "slug": "running-inperson-1-race",
+        "url_path": "/product/running-inperson-1-race/"
+      },
+      "es": {
+        "id": 491,
+        "slug": "en-persona-1-carrera",
+        "url_path": "/es/product/en-persona-1-carrera/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 139,
+        "slug": "personal-training-online-training-6-weeks",
+        "url_path": "/product/personal-training-online-training-6-weeks/"
+      },
+      "es": {
+        "id": 490,
+        "slug": "en-linea-6-semanas",
+        "url_path": "/es/product/en-linea-6-semanas/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 140,
+        "slug": "online-1-race",
+        "url_path": "/product/online-1-race/"
+      },
+      "es": {
+        "id": 492,
+        "slug": "enlinea-1-carrera",
+        "url_path": "/es/product/enlinea-1-carrera/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 142,
+        "slug": "basic-nutrition-coaching",
+        "url_path": "/product/basic-nutrition-coaching/"
+      },
+      "es": {
+        "id": 497,
+        "slug": "consulta-basica-de-nutricion",
+        "url_path": "/es/product/consulta-basica-de-nutricion/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 143,
+        "slug": "sports-nutrition-coaching",
+        "url_path": "/product/sports-nutrition-coaching/"
+      },
+      "es": {
+        "id": 498,
+        "slug": "nutricion-deportiva",
+        "url_path": "/es/product/nutricion-deportiva/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 177,
+        "slug": "online-training-8-weeks",
+        "url_path": "/product/online-training-8-weeks/"
+      },
+      "es": {
+        "id": 495,
+        "slug": "programa-enlinea-8-semanas",
+        "url_path": "/es/product/programa-enlinea-8-semanas/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 248,
+        "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+        "url_path": "/product/monthly-fee-for-more-than-1-race-program-all-online/"
+      },
+      "es": {
+        "id": 496,
+        "slug": "programa-mensual-running",
+        "url_path": "/es/product/programa-mensual-running/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 249,
+        "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+        "url_path": "/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/"
+      },
+      "es": {
+        "id": 499,
+        "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+        "url_path": "/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 250,
+        "slug": "simple-training-or-nutrition-consultation",
+        "url_path": "/product/simple-training-or-nutrition-consultation/"
+      },
+      "es": {
+        "id": 506,
+        "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+        "url_path": "/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 251,
+        "slug": "nutrition-personal-training-bundles",
+        "url_path": "/product/nutrition-personal-training-bundles/"
+      },
+      "es": {
+        "id": 503,
+        "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+        "url_path": "/es/product/paquetes-de-nutricion-y-entrenamiento-personal/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 254,
+        "slug": "corporate-training",
+        "url_path": "/product/corporate-training/"
+      },
+      "es": {
+        "id": 502,
+        "slug": "educacion-a-grupos-corporativo",
+        "url_path": "/es/product/educacion-a-grupos-corporativo/"
+      }
+    },
+    {
+      "type": "product",
+      "en": {
+        "id": 255,
+        "slug": "race-nutrition-support",
+        "url_path": "/product/race-nutrition-support/"
+      },
+      "es": {
+        "id": 501,
+        "slug": "apoyo-nutricional-durante-la-competencia",
+        "url_path": "/es/product/apoyo-nutricional-durante-la-competencia/"
+      }
+    },
+    {
+      "type": "menu",
+      "en": {
+        "id": 3,
+        "slug": "main-menu",
+        "location": "primary_navigation"
+      },
+      "es": {
+        "id": 64,
+        "slug": "menu-principal",
+        "location": "primary_navigation"
+      },
+      "basis": "explicita"
+    },
+    {
+      "type": "menu",
+      "en": {
+        "id": 23,
+        "slug": "shop",
+        "location": "widget sidebar-primary nav_menu-5"
+      },
+      "es": {
+        "id": 112,
+        "slug": "tienda",
+        "location": "widget sidebar-primary nav_menu-6"
+      },
+      "basis": "inferida"
+    }
+  ],
+  "excluded": [
+    {
+      "id": 480,
+      "type": "page",
+      "title": "Tienda",
+      "language": "es",
+      "status": "draft",
+      "slug": "",
+      "url_path": "/es/tienda/",
+      "translation_of": 126,
+      "included_in_counts": false,
+      "reason": "Draft y sin post_name en A: /es/tienda/ y /?page_id=480 responden 404. /es/tienda/ es el objetivo de B (página 158), no una URL publicada de A. D-21."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T-01",
+      "ref": "D-18",
+      "item": "product 256",
+      "detail": "17 EN / 16 ES; el producto 256 no tiene pareja ES."
+    },
+    {
+      "id": "T-02",
+      "ref": "D-21",
+      "item": "page 480",
+      "detail": "Pareja de 126 en draft sin slug; excluida de las 21 y sin URL que conservar."
+    },
+    {
+      "id": "T-03",
+      "ref": "C-09-02",
+      "item": "posts 1 y 95",
+      "detail": "Sin traducción ES en A; 2 posts quedan EN-only."
+    },
+    {
+      "id": "T-04",
+      "ref": "C-09-02",
+      "item": "menu 2",
+      "detail": "Sin idioma asignado (menú compartido); no se le asigna pareja."
+    },
+    {
+      "id": "T-05",
+      "ref": "D-25",
+      "item": "menus 23/112",
+      "detail": "Pareja Shop/Tienda inferida por rol y sidebar; confirmar antes de C-09-02."
+    },
+    {
+      "id": "T-06",
+      "ref": "D-20",
+      "item": "product titles",
+      "detail": "Los títulos crudos de A no coinciden con los descriptivos de docs/05 y docs/09; no se normalizaron."
+    }
+  ],
+  "slug_rules": {
+    "en": "/<slug>/ para páginas; /product/<slug>/ para productos",
+    "es": "/es/<slug>/ para páginas; /es/product/<slug>/ para productos",
+    "home_es": "/es/inicio/ (/es/ 301, nunca 200)",
+    "note": "Slugs tal cual A, sin normalizar; la base /product/ se añade al construir C."
+  }
+}

@@ -1,0 +1,2256 @@
+{
+  "generated_at": "2026-12-14T05:36:00+00:00",
+  "source": {
+    "products_manifest": "content/manifest/products.json",
+    "media_manifest": "content/manifest/media.json",
+    "live_site": "http://napt-progressive.localhost:8100"
+  },
+  "counts": {
+    "expected_total": 33,
+    "expected_en": 17,
+    "expected_es": 16,
+    "live_total": 33,
+    "ok": 14,
+    "diff": 19,
+    "with_image": 33,
+    "without_image": [],
+    "missing_in_live": [],
+    "extra_in_live": [],
+    "slug_match": 33,
+    "price_match": 33,
+    "stock_match": 33,
+    "categories_match": 14,
+    "thumbnail_match": 33
+  },
+  "items": [
+    {
+      "legacy_id": 131,
+      "live_id": 10,
+      "language": "en",
+      "slug": "personal-training-one-on-one-10-sessions",
+      "title": "One on One",
+      "status": "publish",
+      "price": {
+        "expected": "380",
+        "actual": "380"
+      },
+      "regular_price": {
+        "expected": "400",
+        "actual": "400"
+      },
+      "sale_price": {
+        "expected": "380",
+        "actual": "380"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 216,
+        "expected_file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "actual_attachment_id": 70,
+        "actual_file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 134,
+      "live_id": 11,
+      "language": "en",
+      "slug": "personal-training-group-2-people-10-sessions",
+      "title": "Group (max 2 people) - 10 Sessions",
+      "status": "publish",
+      "price": {
+        "expected": "265",
+        "actual": "265"
+      },
+      "regular_price": {
+        "expected": "270",
+        "actual": "270"
+      },
+      "sale_price": {
+        "expected": "265",
+        "actual": "265"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 181,
+        "expected_file": "2017/04/group-2-people-10-session.jpg",
+        "actual_attachment_id": 64,
+        "actual_file": "2017/04/group-2-people-10-session.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/group-2-people-10-session.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/group-2-people-10-session.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 135,
+      "live_id": 12,
+      "language": "en",
+      "slug": "personal-training-group-2-people-single-session",
+      "title": "Group (max 2 people) - Single session",
+      "status": "publish",
+      "price": {
+        "expected": "38",
+        "actual": "38"
+      },
+      "regular_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "sale_price": {
+        "expected": "38",
+        "actual": "38"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 180,
+        "expected_file": "2017/04/group-2-people-1-session-.jpg",
+        "actual_attachment_id": 63,
+        "actual_file": "2017/04/group-2-people-1-session-.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/group-2-people-1-session-.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/group-2-people-1-session-.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 137,
+      "live_id": 13,
+      "language": "en",
+      "slug": "personal-training-one-on-one-1-session",
+      "title": "One on One - 1 session",
+      "status": "publish",
+      "price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "regular_price": {
+        "expected": "55",
+        "actual": "55"
+      },
+      "sale_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 182,
+        "expected_file": "2017/04/one-on-one-session-1-session.jpg",
+        "actual_attachment_id": 65,
+        "actual_file": "2017/04/one-on-one-session-1-session.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/one-on-one-session-1-session.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/one-on-one-session-1-session.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 138,
+      "live_id": 14,
+      "language": "en",
+      "slug": "running-inperson-1-race",
+      "title": "In person (1 race program)",
+      "status": "publish",
+      "price": {
+        "expected": "200",
+        "actual": "200"
+      },
+      "regular_price": {
+        "expected": "250",
+        "actual": "250"
+      },
+      "sale_price": {
+        "expected": "200",
+        "actual": "200"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 184,
+        "expected_file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "actual_attachment_id": 67,
+        "actual_file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 139,
+      "live_id": 15,
+      "language": "en",
+      "slug": "personal-training-online-training-6-weeks",
+      "title": "Online training (6 weeks)",
+      "status": "publish",
+      "price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "regular_price": {
+        "expected": "140",
+        "actual": "140"
+      },
+      "sale_price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 183,
+        "expected_file": "2017/04/online-training-6-weeks.jpg",
+        "actual_attachment_id": 66,
+        "actual_file": "2017/04/online-training-6-weeks.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/online-training-6-weeks.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/online-training-6-weeks.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 140,
+      "live_id": 16,
+      "language": "en",
+      "slug": "online-1-race",
+      "title": "Online (1 race program)",
+      "status": "publish",
+      "price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "regular_price": {
+        "expected": "160",
+        "actual": "160"
+      },
+      "sale_price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 185,
+        "expected_file": "2017/04/running-coaching-online.jpg",
+        "actual_attachment_id": 68,
+        "actual_file": "2017/04/running-coaching-online.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/running-coaching-online.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/running-coaching-online.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 142,
+      "live_id": 17,
+      "language": "en",
+      "slug": "basic-nutrition-coaching",
+      "title": "Basic nutrition coaching",
+      "status": "publish",
+      "price": {
+        "expected": "75",
+        "actual": "75"
+      },
+      "regular_price": {
+        "expected": "80",
+        "actual": "80"
+      },
+      "sale_price": {
+        "expected": "75",
+        "actual": "75"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "nutrition-coaching"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 50,
+        "expected_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "actual_attachment_id": 45,
+        "actual_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/measuring_tape_fruits_hires-small.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 143,
+      "live_id": 18,
+      "language": "en",
+      "slug": "sports-nutrition-coaching",
+      "title": "Sports nutrition coaching",
+      "status": "publish",
+      "price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "regular_price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "sale_price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "nutrition-coaching"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 172,
+        "expected_file": "2017/04/final-nutrition-coaching.jpg",
+        "actual_attachment_id": 56,
+        "actual_file": "2017/04/final-nutrition-coaching.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-nutrition-coaching.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-nutrition-coaching.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 177,
+      "live_id": 19,
+      "language": "en",
+      "slug": "online-training-8-weeks",
+      "title": "Online 8-week program (options include: off-season, in-season training, core and balance, toning and strength and much more)",
+      "status": "publish",
+      "price": {
+        "expected": "60",
+        "actual": "60"
+      },
+      "regular_price": {
+        "expected": "80",
+        "actual": "80"
+      },
+      "sale_price": {
+        "expected": "60",
+        "actual": "60"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "personal-training"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 179,
+        "expected_file": "2017/05/basic-online-training-8-weeks.jpg",
+        "actual_attachment_id": 62,
+        "actual_file": "2017/05/basic-online-training-8-weeks.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/05/basic-online-training-8-weeks.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/05/basic-online-training-8-weeks.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 248,
+      "live_id": 20,
+      "language": "en",
+      "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+      "title": "Monthly Fee (for more than 1 race program-all online)",
+      "status": "publish",
+      "price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "regular_price": {
+        "expected": "50",
+        "actual": "50"
+      },
+      "sale_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 175,
+        "expected_file": "2017/04/final-running.jpg",
+        "actual_attachment_id": 59,
+        "actual_file": "2017/04/final-running.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-running.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-running.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 249,
+      "live_id": 21,
+      "language": "en",
+      "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+      "title": "Montly packages (Available in 3 and 6 months) - Please contact me first for availability",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "nutrition-coaching"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 176,
+        "expected_file": "2017/04/final-sport-nutrition.jpg",
+        "actual_attachment_id": 60,
+        "actual_file": "2017/04/final-sport-nutrition.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-sport-nutrition.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-sport-nutrition.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 250,
+      "live_id": 22,
+      "language": "en",
+      "slug": "simple-training-or-nutrition-consultation",
+      "title": "Simple training or nutrition consultation",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "other-services"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 174,
+        "expected_file": "2017/04/final-personal-training.jpg",
+        "actual_attachment_id": 58,
+        "actual_file": "2017/04/final-personal-training.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-personal-training.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-personal-training.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 251,
+      "live_id": 23,
+      "language": "en",
+      "slug": "nutrition-personal-training-bundles",
+      "title": "Nutrition & Personal Training bundles",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "other-services"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 51,
+        "expected_file": "2017/02/IMG_0049-compressed.jpg",
+        "actual_attachment_id": 46,
+        "actual_file": "2017/02/IMG_0049-compressed.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/IMG_0049-compressed.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/IMG_0049-compressed.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 254,
+      "live_id": 24,
+      "language": "en",
+      "slug": "corporate-training",
+      "title": "Corporate training",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "other-services"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 172,
+        "expected_file": "2017/04/final-nutrition-coaching.jpg",
+        "actual_attachment_id": 56,
+        "actual_file": "2017/04/final-nutrition-coaching.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-nutrition-coaching.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-nutrition-coaching.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 255,
+      "live_id": 25,
+      "language": "en",
+      "slug": "race-nutrition-support",
+      "title": "Race nutrition support",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "other-services"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 110,
+        "expected_file": "2017/02/IMG_0981-1.jpg",
+        "actual_attachment_id": 52,
+        "actual_file": "2017/02/IMG_0981-1.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/IMG_0981-1.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/IMG_0981-1.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 256,
+      "live_id": 26,
+      "language": "en",
+      "slug": "group-nutrition-and-education-speaking",
+      "title": "Group nutrition and education speaking",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "other-services"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": true
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 50,
+        "expected_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "actual_attachment_id": 45,
+        "actual_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/measuring_tape_fruits_hires-small.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+      "image_present": true,
+      "result": "ok",
+      "diffs": []
+    },
+    {
+      "legacy_id": 486,
+      "live_id": 27,
+      "language": "es",
+      "slug": "una-persona",
+      "title": "Una persona",
+      "status": "publish",
+      "price": {
+        "expected": "380",
+        "actual": "380"
+      },
+      "regular_price": {
+        "expected": "400",
+        "actual": "400"
+      },
+      "sale_price": {
+        "expected": "380",
+        "actual": "380"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 216,
+        "expected_file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "actual_attachment_id": 70,
+        "actual_file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 487,
+      "live_id": 28,
+      "language": "es",
+      "slug": "grupo-max-2-personas-10-sesiones",
+      "title": "Grupo (max 2 personas) - 10 Sesiones",
+      "status": "publish",
+      "price": {
+        "expected": "265",
+        "actual": "265"
+      },
+      "regular_price": {
+        "expected": "270",
+        "actual": "270"
+      },
+      "sale_price": {
+        "expected": "265",
+        "actual": "265"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 181,
+        "expected_file": "2017/04/group-2-people-10-session.jpg",
+        "actual_attachment_id": 64,
+        "actual_file": "2017/04/group-2-people-10-session.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/group-2-people-10-session.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/group-2-people-10-session.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 488,
+      "live_id": 29,
+      "language": "es",
+      "slug": "grupo-max-2-personas-sesion-unica",
+      "title": "Grupo (max 2 personas) - Sesión única",
+      "status": "publish",
+      "price": {
+        "expected": "38",
+        "actual": "38"
+      },
+      "regular_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "sale_price": {
+        "expected": "38",
+        "actual": "38"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 180,
+        "expected_file": "2017/04/group-2-people-1-session-.jpg",
+        "actual_attachment_id": 63,
+        "actual_file": "2017/04/group-2-people-1-session-.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/group-2-people-1-session-.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/group-2-people-1-session-.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 489,
+      "live_id": 30,
+      "language": "es",
+      "slug": "una-persona-1-sesion",
+      "title": "Una persona - 1 sesión",
+      "status": "publish",
+      "price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "regular_price": {
+        "expected": "55",
+        "actual": "55"
+      },
+      "sale_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 182,
+        "expected_file": "2017/04/one-on-one-session-1-session.jpg",
+        "actual_attachment_id": 65,
+        "actual_file": "2017/04/one-on-one-session-1-session.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/one-on-one-session-1-session.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/one-on-one-session-1-session.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 490,
+      "live_id": 31,
+      "language": "es",
+      "slug": "en-linea-6-semanas",
+      "title": "En línea (6 semanas)",
+      "status": "publish",
+      "price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "regular_price": {
+        "expected": "140",
+        "actual": "140"
+      },
+      "sale_price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 183,
+        "expected_file": "2017/04/online-training-6-weeks.jpg",
+        "actual_attachment_id": 66,
+        "actual_file": "2017/04/online-training-6-weeks.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/online-training-6-weeks.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/online-training-6-weeks.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 491,
+      "live_id": 32,
+      "language": "es",
+      "slug": "en-persona-1-carrera",
+      "title": "En persona (plan para 1 carrera)",
+      "status": "publish",
+      "price": {
+        "expected": "200",
+        "actual": "200"
+      },
+      "regular_price": {
+        "expected": "250",
+        "actual": "250"
+      },
+      "sale_price": {
+        "expected": "200",
+        "actual": "200"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "coaching-de-running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 184,
+        "expected_file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "actual_attachment_id": 67,
+        "actual_file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "coaching-de-running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 492,
+      "live_id": 33,
+      "language": "es",
+      "slug": "enlinea-1-carrera",
+      "title": "En línea (plan para 1 carrera)",
+      "status": "publish",
+      "price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "regular_price": {
+        "expected": "160",
+        "actual": "160"
+      },
+      "sale_price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "coaching-de-running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 185,
+        "expected_file": "2017/04/running-coaching-online.jpg",
+        "actual_attachment_id": 68,
+        "actual_file": "2017/04/running-coaching-online.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/running-coaching-online.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/running-coaching-online.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "coaching-de-running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 495,
+      "live_id": 34,
+      "language": "es",
+      "slug": "programa-enlinea-8-semanas",
+      "title": "Programa en línea de 8 semanas (las opciones incluyen: off season, in season, entrenamiento de core, balance y equilibrio entre otras opciones)",
+      "status": "publish",
+      "price": {
+        "expected": "60",
+        "actual": "60"
+      },
+      "regular_price": {
+        "expected": "80",
+        "actual": "80"
+      },
+      "sale_price": {
+        "expected": "60",
+        "actual": "60"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "entrenamiento-personal"
+        ],
+        "actual": [
+          "personal-training"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 179,
+        "expected_file": "2017/05/basic-online-training-8-weeks.jpg",
+        "actual_attachment_id": 62,
+        "actual_file": "2017/05/basic-online-training-8-weeks.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/05/basic-online-training-8-weeks.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/05/basic-online-training-8-weeks.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "entrenamiento-personal"
+          ],
+          "actual": [
+            "personal-training"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 496,
+      "live_id": 35,
+      "language": "es",
+      "slug": "programa-mensual-running",
+      "title": "Programa mensual (Cuando planeas más de una competencia)",
+      "status": "publish",
+      "price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "regular_price": {
+        "expected": "50",
+        "actual": "50"
+      },
+      "sale_price": {
+        "expected": "45",
+        "actual": "45"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "coaching-de-running"
+        ],
+        "actual": [
+          "running-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 175,
+        "expected_file": "2017/04/final-running.jpg",
+        "actual_attachment_id": 59,
+        "actual_file": "2017/04/final-running.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-running.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-running.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "coaching-de-running"
+          ],
+          "actual": [
+            "running-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 497,
+      "live_id": 36,
+      "language": "es",
+      "slug": "consulta-basica-de-nutricion",
+      "title": "Consulta básica de nutrición",
+      "status": "publish",
+      "price": {
+        "expected": "75",
+        "actual": "75"
+      },
+      "regular_price": {
+        "expected": "80",
+        "actual": "80"
+      },
+      "sale_price": {
+        "expected": "75",
+        "actual": "75"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "consulta-de-nutricion"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 50,
+        "expected_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "actual_attachment_id": 45,
+        "actual_file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/measuring_tape_fruits_hires-small.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "consulta-de-nutricion"
+          ],
+          "actual": [
+            "nutrition-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 498,
+      "live_id": 37,
+      "language": "es",
+      "slug": "nutricion-deportiva",
+      "title": "Nutrición deportiva",
+      "status": "publish",
+      "price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "regular_price": {
+        "expected": "125",
+        "actual": "125"
+      },
+      "sale_price": {
+        "expected": "120",
+        "actual": "120"
+      },
+      "stock_status": {
+        "expected": "instock",
+        "actual": "instock"
+      },
+      "categories": {
+        "expected": [
+          "consulta-de-nutricion"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 172,
+        "expected_file": "2017/04/final-nutrition-coaching.jpg",
+        "actual_attachment_id": 56,
+        "actual_file": "2017/04/final-nutrition-coaching.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-nutrition-coaching.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-nutrition-coaching.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "consulta-de-nutricion"
+          ],
+          "actual": [
+            "nutrition-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 499,
+      "live_id": 38,
+      "language": "es",
+      "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "title": "Paquetes mensuales (disponibles en 3 y 6 meses) - Por favor contáctame primero para confirmar disponibilidad",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "consulta-de-nutricion"
+        ],
+        "actual": [
+          "nutrition-coaching"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 176,
+        "expected_file": "2017/04/final-sport-nutrition.jpg",
+        "actual_attachment_id": 60,
+        "actual_file": "2017/04/final-sport-nutrition.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-sport-nutrition.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-sport-nutrition.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "consulta-de-nutricion"
+          ],
+          "actual": [
+            "nutrition-coaching"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 501,
+      "live_id": 39,
+      "language": "es",
+      "slug": "apoyo-nutricional-durante-la-competencia",
+      "title": "Apoyo nutricional durante la competencia",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "otros-servicios"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 110,
+        "expected_file": "2017/02/IMG_0981-1.jpg",
+        "actual_attachment_id": 52,
+        "actual_file": "2017/02/IMG_0981-1.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/IMG_0981-1.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/IMG_0981-1.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "otros-servicios"
+          ],
+          "actual": [
+            "other-services"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 502,
+      "live_id": 40,
+      "language": "es",
+      "slug": "educacion-a-grupos-corporativo",
+      "title": "Educación a grupos (corporativo)",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "otros-servicios"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 172,
+        "expected_file": "2017/04/final-nutrition-coaching.jpg",
+        "actual_attachment_id": 56,
+        "actual_file": "2017/04/final-nutrition-coaching.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-nutrition-coaching.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-nutrition-coaching.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "otros-servicios"
+          ],
+          "actual": [
+            "other-services"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 503,
+      "live_id": 41,
+      "language": "es",
+      "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+      "title": "Paquetes de nutrición y entrenamiento personal",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "otros-servicios"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 51,
+        "expected_file": "2017/02/IMG_0049-compressed.jpg",
+        "actual_attachment_id": 46,
+        "actual_file": "2017/02/IMG_0049-compressed.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/02/IMG_0049-compressed.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/02/IMG_0049-compressed.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "otros-servicios"
+          ],
+          "actual": [
+            "other-services"
+          ]
+        }
+      ]
+    },
+    {
+      "legacy_id": 506,
+      "live_id": 42,
+      "language": "es",
+      "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+      "title": "Consulta simple de nutrición SIN plan alimenticio",
+      "status": "publish",
+      "price": {
+        "expected": null,
+        "actual": null
+      },
+      "regular_price": {
+        "expected": null,
+        "actual": null
+      },
+      "sale_price": {
+        "expected": null,
+        "actual": null
+      },
+      "stock_status": {
+        "expected": "outofstock",
+        "actual": "outofstock"
+      },
+      "categories": {
+        "expected": [
+          "otros-servicios"
+        ],
+        "actual": [
+          "other-services"
+        ],
+        "match": false
+      },
+      "thumbnail": {
+        "expected_attachment_legacy_id": 174,
+        "expected_file": "2017/04/final-personal-training.jpg",
+        "actual_attachment_id": 58,
+        "actual_file": "2017/04/final-personal-training.jpg",
+        "alt": "",
+        "file_on_disk": true,
+        "match": true
+      },
+      "attachment_path": "2017/04/final-personal-training.jpg",
+      "attachment_url": "http://napt-progressive.localhost:8100/app/uploads/2017/04/final-personal-training.jpg",
+      "image_present": true,
+      "result": "diff",
+      "diffs": [
+        {
+          "field": "categories",
+          "expected": [
+            "otros-servicios"
+          ],
+          "actual": [
+            "other-services"
+          ]
+        }
+      ]
+    }
+  ],
+  "attachments": [
+    {
+      "live_id": 4,
+      "legacy_id": null,
+      "file": "woocommerce-placeholder.webp",
+      "alt": null,
+      "in_manifest": false,
+      "path_starts_2017": false,
+      "path_matches_manifest": false,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "extra"
+    },
+    {
+      "live_id": 43,
+      "legacy_id": 47,
+      "file": "2017/02/front-1.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 44,
+      "legacy_id": 49,
+      "file": "2017/02/run-compressed.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 45,
+      "legacy_id": 50,
+      "file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        142,
+        256,
+        497
+      ],
+      "used_by_products": [
+        "basic-nutrition-coaching",
+        "consulta-basica-de-nutricion",
+        "group-nutrition-and-education-speaking"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 46,
+      "legacy_id": 51,
+      "file": "2017/02/IMG_0049-compressed.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        251,
+        503
+      ],
+      "used_by_products": [
+        "nutrition-personal-training-bundles",
+        "paquetes-de-nutricion-y-entrenamiento-personal"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 47,
+      "legacy_id": 63,
+      "file": "2017/03/logo-header.png",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 48,
+      "legacy_id": 74,
+      "file": "2017/03/mountains.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 49,
+      "legacy_id": 89,
+      "file": "2017/02/running.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 50,
+      "legacy_id": 108,
+      "file": "2017/02/20160206_135722.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 51,
+      "legacy_id": 109,
+      "file": "2017/02/DSCN2241.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 52,
+      "legacy_id": 110,
+      "file": "2017/02/IMG_0981-1.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        255,
+        501
+      ],
+      "used_by_products": [
+        "apoyo-nutricional-durante-la-competencia",
+        "race-nutrition-support"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 53,
+      "legacy_id": 111,
+      "file": "2017/02/IMG_1164.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 54,
+      "legacy_id": 159,
+      "file": "2017/04/logo-full.png",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 55,
+      "legacy_id": 171,
+      "file": "2017/04/final-challenge-training.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 56,
+      "legacy_id": 172,
+      "file": "2017/04/final-nutrition-coaching.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        143,
+        254,
+        498,
+        502
+      ],
+      "used_by_products": [
+        "corporate-training",
+        "educacion-a-grupos-corporativo",
+        "nutricion-deportiva",
+        "sports-nutrition-coaching"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 57,
+      "legacy_id": 173,
+      "file": "2017/04/final-nutrition-consultation.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 58,
+      "legacy_id": 174,
+      "file": "2017/04/final-personal-training.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        250,
+        506
+      ],
+      "used_by_products": [
+        "consulta-simple-de-nutricion-sin-plan-alimenticio",
+        "simple-training-or-nutrition-consultation"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 59,
+      "legacy_id": 175,
+      "file": "2017/04/final-running.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        248,
+        496
+      ],
+      "used_by_products": [
+        "monthly-fee-for-more-than-1-race-program-all-online",
+        "programa-mensual-running"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 60,
+      "legacy_id": 176,
+      "file": "2017/04/final-sport-nutrition.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        249,
+        499
+      ],
+      "used_by_products": [
+        "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+        "paquetes-mensuales-disponibles-en-3-y-6-meses"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 61,
+      "legacy_id": 178,
+      "file": "2017/05/basic-consultation.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 62,
+      "legacy_id": 179,
+      "file": "2017/05/basic-online-training-8-weeks.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        177,
+        495
+      ],
+      "used_by_products": [
+        "online-training-8-weeks",
+        "programa-enlinea-8-semanas"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 63,
+      "legacy_id": 180,
+      "file": "2017/04/group-2-people-1-session-.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        135,
+        488
+      ],
+      "used_by_products": [
+        "grupo-max-2-personas-sesion-unica",
+        "personal-training-group-2-people-single-session"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 64,
+      "legacy_id": 181,
+      "file": "2017/04/group-2-people-10-session.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        134,
+        487
+      ],
+      "used_by_products": [
+        "grupo-max-2-personas-10-sesiones",
+        "personal-training-group-2-people-10-sessions"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 65,
+      "legacy_id": 182,
+      "file": "2017/04/one-on-one-session-1-session.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        137,
+        489
+      ],
+      "used_by_products": [
+        "personal-training-one-on-one-1-session",
+        "una-persona-1-sesion"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 66,
+      "legacy_id": 183,
+      "file": "2017/04/online-training-6-weeks.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        139,
+        490
+      ],
+      "used_by_products": [
+        "en-linea-6-semanas",
+        "personal-training-online-training-6-weeks"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 67,
+      "legacy_id": 184,
+      "file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        138,
+        491
+      ],
+      "used_by_products": [
+        "en-persona-1-carrera",
+        "running-inperson-1-race"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 68,
+      "legacy_id": 185,
+      "file": "2017/04/running-coaching-online.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        140,
+        492
+      ],
+      "used_by_products": [
+        "enlinea-1-carrera",
+        "online-1-race"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 69,
+      "legacy_id": 186,
+      "file": "2017/04/sports-nutrition.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    },
+    {
+      "live_id": 70,
+      "legacy_id": 216,
+      "file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": true,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [
+        131,
+        486
+      ],
+      "used_by_products": [
+        "personal-training-one-on-one-10-sessions",
+        "una-persona"
+      ],
+      "result": "ok"
+    },
+    {
+      "live_id": 71,
+      "legacy_id": 257,
+      "file": "woocommerce-placeholder.png",
+      "alt": "",
+      "in_manifest": true,
+      "path_starts_2017": false,
+      "path_matches_manifest": true,
+      "file_on_disk": true,
+      "manifest_product_usage": [],
+      "used_by_products": [],
+      "result": "ok"
+    }
+  ]
+}

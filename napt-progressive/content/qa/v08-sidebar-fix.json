@@ -1,0 +1,179 @@
+{
+  "generated_at": "2026-12-14T06:45:53+00:00",
+  "task": "V-08 sidebar activa — paridad 1:1 con A (Shop/Tienda)",
+  "source_A": {
+    "site": "http://napt-legacy.localhost:8080",
+    "sidebar_primary_order": [
+      "nav_menu-5",
+      "nav_menu-6",
+      "woocommerce_product_categories-2",
+      "woocommerce_widget_cart-2",
+      "woocommerce_widget_cart-3"
+    ],
+    "widget_nav_menu": {
+      "5": {
+        "title": "Menu",
+        "nav_menu": 23,
+        "pll_lang": "en",
+        "menu_name": "Shop"
+      },
+      "6": {
+        "title": "Menu",
+        "nav_menu": 112,
+        "pll_lang": "es",
+        "menu_name": "Tienda"
+      }
+    },
+    "aside_links": {
+      "product_en": [
+        "Menu",
+        "My account",
+        "Cart",
+        "Terms and conditions",
+        "Nutrition Coaching",
+        "Other services available",
+        "Personal Training"
+      ],
+      "product_es": [
+        "Menu",
+        "Mi cuenta",
+        "Carrito de compras",
+        "Términos y condiciones",
+        "Coaching de running",
+        "Consulta de nutrición",
+        "Entrenamiento personal"
+      ],
+      "services_en": [
+        "Menu",
+        "My account",
+        "Cart",
+        "Terms and conditions",
+        "Nutrition Coaching",
+        "Other services available",
+        "Personal Training"
+      ],
+      "services_es": "sin <aside> en A"
+    }
+  },
+  "changes": [
+    {
+      "widget": "nav_menu-1",
+      "position": 1,
+      "field": "nav_menu",
+      "old": 21,
+      "new": 22,
+      "settings_after": {
+        "title": "Menu",
+        "nav_menu": 22,
+        "pll_lang": "en"
+      },
+      "menu_name": "Shop",
+      "source_menu_id_A": 23
+    },
+    {
+      "widget": "nav_menu-2",
+      "position": 2,
+      "field": "nav_menu",
+      "old": 23,
+      "new": 24,
+      "settings_after": {
+        "title": "Menu",
+        "nav_menu": 24,
+        "pll_lang": "es"
+      },
+      "menu_name": "Tienda",
+      "source_menu_id_A": 112
+    }
+  ],
+  "settings_final": {
+    "sidebar_primary_order": [
+      "nav_menu-1",
+      "nav_menu-2",
+      "woocommerce_product_categories-1",
+      "woocommerce_widget_cart-1",
+      "woocommerce_widget_cart-2"
+    ],
+    "nav_menu-1": {
+      "title": "Menu",
+      "nav_menu": 22,
+      "pll_lang": "en",
+      "menu": "Shop"
+    },
+    "nav_menu-2": {
+      "title": "Menu",
+      "nav_menu": 24,
+      "pll_lang": "es",
+      "menu": "Tienda"
+    },
+    "others_unchanged": true
+  },
+  "verification": {
+    "product_en": {
+      "url": "/product/personal-training-one-on-one-10-sessions/",
+      "code": 200,
+      "aside": true,
+      "links": [
+        "Menu",
+        "My account",
+        "Cart",
+        "Terms and conditions",
+        "Nutrition Coaching",
+        "Other services available",
+        "Personal Training"
+      ],
+      "matches_A": true
+    },
+    "product_es": {
+      "url": "/es/product/una-persona/",
+      "code": 200,
+      "aside": true,
+      "links": [
+        "Menu",
+        "Mi cuenta",
+        "Carrito de compras",
+        "Términos y condiciones",
+        "Coaching de running",
+        "Consulta de nutrición",
+        "Entrenamiento personal"
+      ],
+      "matches_A": true
+    },
+    "services_en": {
+      "url": "/services/",
+      "code": 200,
+      "aside": true,
+      "links": [
+        "Menu",
+        "My account",
+        "Cart",
+        "Terms and conditions",
+        "Nutrition Coaching",
+        "Other services available",
+        "Personal Training"
+      ],
+      "matches_A": true
+    },
+    "services_es": {
+      "url": "/es/servicios/",
+      "code": 200,
+      "aside": true,
+      "links": [
+        "Menu",
+        "Mi cuenta",
+        "Carrito de compras",
+        "Términos y condiciones",
+        "Coaching de running",
+        "Consulta de nutrición",
+        "Entrenamiento personal"
+      ],
+      "matches_A": "A no imprime aside en /es/servicios/; C sí (sidebar activa V-08)"
+    }
+  },
+  "notes": [
+    "Título \"Menu\", orden y resto de widgets sin cambios.",
+    "Sin rebuild, sin tema/compose/HTML; A solo lectura.",
+    "Divergencia menor: A no imprime <aside> en /es/servicios/; C sí lo imprime con Tienda (objetivo V-08: sidebar activa).",
+    "El ítem ES \"Servicios\" del menú 23 apunta a /es/services/ (301 a /services/), issue preexistente fuera de V-08."
+  ],
+  "v08_closed": true
+}

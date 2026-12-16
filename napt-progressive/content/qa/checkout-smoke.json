@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-13",
+  "scope": "Smoke local C-07-08: cart, checkout, my-account, ficha de producto, pedido de prueba HPOS, order-received y email a Mailpit",
+  "status": "in_progress",
+  "percent_c0708": 60,
+  "environment": {
+    "site": "napt-progressive",
+    "url": "http://napt-progressive.localhost:8100",
+    "woocommerce": "11.3.1",
+    "php": "8.4.28",
+    "hpos": {
+      "enabled": true,
+      "compatibility_mode": false,
+      "unsynced_orders": 0
+    },
+    "mailpit": "http://localhost:8026"
+  },
+  "preconditions": {
+    "woocommerce_coming_soon": "no",
+    "woocommerce_store_pages_only": "yes",
+    "woocommerce_shop_page_id": 5,
+    "woocommerce_terms_page_id": null,
+    "note": "F-01 ya cerrado; no se cambiaron opciones en este smoke."
+  },
+  "cart_simulation": {
+    "method": "curl con cookie jar + ?add-to-cart=10",
+    "product": {
+      "id": 10,
+      "name": "One on One",
+      "slug": "personal-training-one-on-one-10-sessions",
+      "price": "380",
+      "currency": "USD",
+      "stock_status": "instock",
+      "virtual": true
+    },
+    "product_created_for_test": false,
+    "cart_contains_product": true,
+    "payment_methods_available": 0,
+    "checkout_payment_notice": "Sorry, it seems that there are no available payment methods. Please contact us if you require assistance or wish to make alternate arrangements.",
+    "checkout_post_possible": false
+  },
+  "http": {
+    "with_cart": {
+      "/cart/": {
+        "status": 200,
+        "redirect": null,
+        "markers": [
+          "woocommerce-cart-form",
+          "One on One",
+          "380"
+        ]
+      },
+      "/checkout/": {
+        "status": 200,
+        "redirect": null,
+        "markers": [
+          "woocommerce-checkout",
+          "One on One",
+          "no available payment methods"
+        ]
+      },
+      "/my-account/": {
+        "status": 200,
+        "redirect": null
+      },
+      "/product/personal-training-one-on-one-10-sessions/": {
+        "status": 200,
+        "redirect": null,
+        "markers": [
+          "product_title",
+          "single_add_to_cart_button"
+        ]
+      }
+    },
+    "without_cart_after_cleanup": {
+      "/cart/": {
+        "status": 200,
+        "redirect": null
+      },
+      "/checkout/": {
+        "status": 302,
+        "redirect": "http://napt-progressive.localhost:8100/cart/"
+      },
+      "/my-account/": {
+        "status": 200,
+        "redirect": null
+      }
+    },
+    "order_received": {
+      "status": 200,
+      "path": "/checkout/order-received/137/",
+      "key_persisted_in_report": false,
+      "markers": [
+        "Thank you",
+        "order has been received",
+        "Order number",
+        "137",
+        "woocommerce-order"
+      ]
+    }
+  },
+  "test_order": {
+    "id": 137,
+    "created_via": "wp eval + wc_create_order (no checkout HTTP, sin pasarela)",
+    "status": "pending",
+    "status_stored": "wc-pending",
+    "type": "shop_order",
+    "total": "399.00",
+    "currency": "USD",
+    "billing_data": "ficticio (QA Smoke / qa-smoke@example.test); sin PII real",
+    "hpos": {
+      "stored_in_wc_orders": true,
+      "row_after_creation": {
+        "id": 137,
+        "status": "wc-pending",
+        "type": "shop_order",
+        "total_amount": "399.00000000",
+        "currency": "USD"
+      },
+      "legacy_shop_order_posts_before_and_after": 0
+    },
+    "order_received_checked": true
+  },
+  "email": {
+    "triggered_by": "WC_Email_New_Order",
+    "transport": "hook runtime phpmailer_init -> SMTP mailpit:1025; sin configuración persistente",
+    "mailpit_before": 0,
+    "mailpit_after": 1,
+    "subject": "[Nutrition and Personal Training]: You've got a new order: #137",
+    "to": "admin local",
+    "reply_to": "qa-smoke@example.test (ficticio)",
+    "mailpit_after_cleanup": 0
+  },
+  "cleanup": {
+    "order_deleted": true,
+    "order_delete_method": "wc_get_order(137)->delete(true)",
+    "qa_session_deleted": true,
+    "qa_cookie_file_deleted": true,
+    "mailpit_messages_deleted": true,
+    "test_product_deleted": false,
+    "test_product_note": "No se creó producto de prueba; se usó el producto existente 10 y no se modificó.",
+    "counts_after": {
+      "wp_wc_orders": 0,
+      "wp_wc_orders_meta": 0,
+      "wp_wc_order_addresses": 0,
+      "wp_wc_order_stats": 0,
+      "wp_wc_order_product_lookup": 0,
+      "wp_wc_order_coupon_lookup": 0,
+      "wp_wc_order_tax_lookup": 0,
+      "wp_wc_order_operational_data": 0,
+      "wp_posts_shop_order": 0,
+      "wp_comments_order_notes": 0,
+      "wp_woocommerce_sessions": 1,
+      "products_published": 33,
+      "mailpit_messages": 0
+    }
+  },
+  "blockers": [
+    "No hay pasarela de pago disponible en C; /checkout/ muestra 'no available payment methods' y no se puede enviar el checkout real.",
+    "El pedido 137 se creó por WP-CLI, no por POST de checkout; valida HPOS, order-received y email, pero no el flujo de pago.",
+    "C-07-08 queda En curso hasta configurar/decidir pasarela local y ejecutar una compra desde el checkout."
+  ],
+  "verification": {
+    "checkout_stops_302_with_cart": true,
+    "order_created_and_deleted": true,
+    "orders_at_end": 0,
+    "fatal_errors": false,
+    "a_b_unchanged": true
+  }
+}

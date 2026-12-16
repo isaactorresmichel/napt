@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-12-13",
+  "stage": "C-09",
+  "scope": "Preparacion de datos para C-09-02 (parejas), C-09-03 (slugs) y C-09-04 (redirects). Sin cambios en BD, tema, compose ni HTML.",
+  "deliverables": [
+    {"file": "translations.json", "content": "61 objetos (21 paginas, 2 posts, 33 productos, 5 menus) con idioma, slug, pareja y estado"},
+    {"file": "redirects-audit.json", "content": "21 reglas + 4 no_redirect clasificadas, 6 conflictos y 16 chequeos pendientes"},
+    {"file": "summary.json", "content": "Conteos, cobertura, validacion y faltantes para Deferred"}
+  ],
+  "counts": {
+    "translations": {
+      "objects_total": 61,
+      "pages": 21,
+      "posts": 2,
+      "products": 33,
+      "menus": 5,
+      "with_pair": 56,
+      "without_pair": 5,
+      "pairs_total": 28,
+      "pairs_pages": 10,
+      "pairs_posts": 0,
+      "pairs_products": 16,
+      "pairs_menus": 2,
+      "excluded_objects": 1
+    },
+    "redirects": {
+      "rule_rows": 21,
+      "documented_rows_including_no_redirect": 25,
+      "applied": 4,
+      "wildcards": 2,
+      "gone_410": 1,
+      "blocked_404": 4,
+      "non_editorial": 10,
+      "no_redirect": 4,
+      "conflicts": 6,
+      "pending_checks": 16
+    }
+  },
+  "coverage": {
+    "pages": {"expected": 21, "covered": 21, "source": "pages.json (11 EN + 10 ES)"},
+    "posts": {"expected": 2, "covered": 2, "source": "pages.json (2 EN)"},
+    "products": {"expected": 33, "covered": 33, "source": "products.json (17 EN + 16 ES)", "documented_in_docs09": 32},
+    "menus": {"expected": 5, "covered": 5, "source": "menus.json"},
+    "docs09_map": {"page_rows": 22, "page_rows_published": 21, "product_rows": 32, "note": "Los 21+33 cubiertos salen del manifiesto de A; docs/09 omite el producto 256 y la pagina 480 es draft."}
+  },
+  "status_checks": [
+    {"check": "21 paginas cubiertas", "result": "pass"},
+    {"check": "2 posts cubiertos", "result": "pass"},
+    {"check": "33 productos cubiertos", "result": "pass"},
+    {"check": "5 menus cubiertos", "result": "pass"},
+    {"check": "producto 256 marcado sin pareja", "result": "pass"},
+    {"check": "pagina 480 marcada draft y excluida de las 21", "result": "pass"},
+    {"check": "conflicto /sitemap.xml marcado (AUD-01)", "result": "pass"},
+    {"check": "conflicto /es/services/ marcado (AUD-02)", "result": "pass"},
+    {"check": "conflicto logout sin /es/ marcado (AUD-04)", "result": "pass"},
+    {"check": "JSON validos", "result": "pass"}
+  ],
+  "missing_for_deferred": [
+    {"id": "M-01", "deferred": "D-18", "item": "product 256", "missing": "Pareja ES y ficha en docs/05 y docs/09", "owner": "Cliente + developer", "target": "C-07-04 / C-09-02", "blocking": false},
+    {"id": "M-02", "deferred": "D-21", "item": "page 480", "missing": "Pagina ES draft sin slug; /es/tienda/ no tiene URL legacy que conservar", "owner": "Developer", "target": "C-09-04", "blocking": false},
+    {"id": "M-03", "deferred": "D-21", "item": "/sitemap.xml", "missing": "Decidir entre 'mantener' y 301 a /sitemap_index.xml (docs/09 lineas 127 y 143)", "owner": "Developer (via arquitecto)", "target": "C-09-06", "blocking": true},
+    {"id": "M-04", "deferred": "D-25", "item": "menu 64 / item 435", "missing": "Item 'Servicios' apunta a /es/services/ (410); decidir redirect del item o excepcion de la regla", "owner": "Developer (via arquitecto)", "target": "C-09-04", "blocking": true},
+    {"id": "M-05", "deferred": "D-25", "item": "menu 112 / item 510", "missing": "Logout /my-account/customer-logout sin prefijo /es/; decidir ruta", "owner": "Developer (via arquitecto)", "target": "C-09-04 / C-10-06", "blocking": true},
+    {"id": "M-06", "deferred": null, "item": "posts 1 y 95", "missing": "Sin traduccion ES en A; quedan EN-only salvo que el cliente aporte textos", "owner": "Cliente + developer", "target": "C-09-02", "blocking": false},
+    {"id": "M-07", "deferred": null, "item": "menu 2 (Social Networks)", "missing": "Sin idioma asignado en A; no se le asigna pareja", "owner": "Developer", "target": "C-09-02", "blocking": false},
+    {"id": "M-08", "deferred": "D-25", "item": "menus 23 y 112", "missing": "Pareja Shop/Tienda inferida por sidebar y rol; A no guarda relacion de traduccion de menus", "owner": "Developer", "target": "C-09-02", "blocking": false},
+    {"id": "M-09", "deferred": null, "item": "docs/05 linea 112", "missing": "docs/05 lista 5 menus con 'Contact' y 'Footer'; en A son sidebars (contact-region y sidebar-footer) y el quinto menu es Shop. Corregir documentacion", "owner": "Developer", "target": "docs/05", "blocking": false},
+    {"id": "M-10", "deferred": "D-25", "item": "menus 64 y 112", "missing": "URLs sin slash final frente a permalinks con slash; riesgo de 1 hop. No se normaliza en A", "owner": "Developer", "target": "C-09-04", "blocking": false},
+    {"id": "M-11", "deferred": "D-20", "item": "titulos de producto", "missing": "Titulos crudos de A no coinciden con docs/05 ni docs/09; no se normalizaron en translations.json", "owner": "Cliente + developer", "target": "C-07-04 / C-09-02", "blocking": false}
+  ],
+  "decisions_requested": [
+    "AUD-01 /sitemap.xml: mantener vs 301 (M-03).",
+    "AUD-02 /es/services/: regla 410 vs item de menu 435 (M-04).",
+    "AUD-04 y AUD-05: logout sin /es/ y slash final en menus ES (M-05, M-10)."
+  ],
+  "untouched": [
+    "napt-legacy (A) sin cambios",
+    "napt-next (B) sin cambios",
+    "napt-progressive: solo content/manifest/{translations,redirects-audit,summary}.json",
+    "docs/19-plan-c.html, tema, compose y BD de C sin cambios"
+  ],
+  "next_step": "Enviar M-03, M-04 y M-05 al arquitecto antes de C-09-04; el resto puede ejecutarse en C-09-02/C-09-03 con los datos de translations.json."
+}

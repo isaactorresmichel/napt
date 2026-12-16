@@ -1,0 +1,1358 @@
+{
+  "generated_at": "2026-12-14T05:50:04.170Z",
+  "scope": "C-08-01 / C-08-04: páginas, posts, menús, widgets y opciones contra A (solo lectura)",
+  "source": {
+    "reference": [
+      "content/manifest/pages.json",
+      "content/manifest/menus.json",
+      "content/manifest/options.json"
+    ],
+    "live": "WordPress de napt-progressive (SQL SELECT y wp CLI de lectura)",
+    "read_only": true,
+    "note": "No se ejecutó wp post update, import ni instalación de plugins. Polylang Pro 3.9.2 y Polylang for WooCommerce 2.3 estaban activos durante la lectura (C-09 en curso en paralelo); los datos de menús/idioma pueden cambiar."
+  },
+  "counts": {
+    "pages": {
+      "expected": 21,
+      "legacy_matched": 21,
+      "live_total": 24,
+      "live_publish": 22,
+      "live_draft": 2,
+      "extra_not_in_manifest": 3,
+      "sha_match": 21,
+      "slug_match": 21,
+      "status_match": 21,
+      "template_match": 21,
+      "language_match": 21
+    },
+    "posts": {
+      "expected": 2,
+      "legacy_matched": 2,
+      "live_total": 3,
+      "extra_not_in_manifest": 1,
+      "sha_match": 2,
+      "slug_match": 2,
+      "status_match": 2,
+      "template_match": 2,
+      "language_match": 2
+    },
+    "menus": {
+      "expected": 5,
+      "live": 5,
+      "items_expected": 23,
+      "items_live": 23,
+      "items_match": 5,
+      "with_language_live": 0
+    },
+    "widgets": {
+      "sidebars_expected": 3,
+      "sidebars_live": 3,
+      "widgets_expected": 7,
+      "widgets_live": 7,
+      "widgets_match": 7
+    },
+    "options": {
+      "checked": 15,
+      "match": 13,
+      "mismatch": 2
+    },
+    "discrepancies": 6
+  },
+  "pages": [
+    {
+      "legacy_id": 15,
+      "live_id": 72,
+      "type": "page",
+      "slug_a": "home",
+      "slug_live": "home",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-frontpage.php",
+      "template_live": "template-frontpage.php",
+      "template_match": true,
+      "sha_a": "2d3406d2e2be5867e269f639ca0be8ecfe42d9ae4c4b9d93b9ee9b57a06f7223",
+      "sha_live": "2d3406d2e2be5867e269f639ca0be8ecfe42d9ae4c4b9d93b9ee9b57a06f7223",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "453",
+      "legacy_translation_live": "453",
+      "legacy_translation_match": true,
+      "title_a": "Home",
+      "title_live": "Home",
+      "url_path": "/"
+    },
+    {
+      "legacy_id": 18,
+      "live_id": 73,
+      "type": "page",
+      "slug_a": "blog",
+      "slug_live": "blog",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "470",
+      "legacy_translation_live": "470",
+      "legacy_translation_match": true,
+      "title_a": "Blog",
+      "title_live": "Blog",
+      "url_path": "/blog/"
+    },
+    {
+      "legacy_id": 28,
+      "live_id": 74,
+      "type": "page",
+      "slug_a": "about-us",
+      "slug_live": "about-us",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-aboutus.php",
+      "template_live": "template-aboutus.php",
+      "template_match": true,
+      "sha_a": "2e6f329053ea1e2a44f6a5a8db45551e1341ff026435b4dfdd067ca364d38289",
+      "sha_live": "2e6f329053ea1e2a44f6a5a8db45551e1341ff026435b4dfdd067ca364d38289",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "460",
+      "legacy_translation_live": "460",
+      "legacy_translation_match": true,
+      "title_a": "About us",
+      "title_live": "About us",
+      "url_path": "/about-us/"
+    },
+    {
+      "legacy_id": 30,
+      "live_id": 75,
+      "type": "page",
+      "slug_a": "services",
+      "slug_live": "services",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "475",
+      "legacy_translation_live": "475",
+      "legacy_translation_match": true,
+      "title_a": "Services",
+      "title_live": "Services",
+      "url_path": "/services/"
+    },
+    {
+      "legacy_id": 34,
+      "live_id": 76,
+      "type": "page",
+      "slug_a": "videos",
+      "slug_live": "videos",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-videos.php",
+      "template_live": "template-videos.php",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "468",
+      "legacy_translation_live": "468",
+      "legacy_translation_match": true,
+      "title_a": "Videos",
+      "title_live": "Videos",
+      "url_path": "/videos/"
+    },
+    {
+      "legacy_id": 36,
+      "live_id": 77,
+      "type": "page",
+      "slug_a": "contact",
+      "slug_live": "contact",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-contacto.php",
+      "template_live": "template-contacto.php",
+      "template_match": true,
+      "sha_a": "9de46616aa2bce464be3f532445368c7377117a3c50eb57636f6fc9930a94579",
+      "sha_live": "9de46616aa2bce464be3f532445368c7377117a3c50eb57636f6fc9930a94579",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "466",
+      "legacy_translation_live": "466",
+      "legacy_translation_match": true,
+      "title_a": "Contact",
+      "title_live": "Contact",
+      "url_path": "/contact/"
+    },
+    {
+      "legacy_id": 126,
+      "live_id": 5,
+      "type": "page",
+      "slug_a": "shop",
+      "slug_live": "shop",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "480",
+      "legacy_translation_live": "480",
+      "legacy_translation_match": true,
+      "title_a": "Shop",
+      "title_live": "Shop",
+      "url_path": "/shop/"
+    },
+    {
+      "legacy_id": 127,
+      "live_id": 6,
+      "type": "page",
+      "slug_a": "cart",
+      "slug_live": "cart",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "ce74c47bb8f4e1fae43e7af8f06154427d468c3b999264a66ef2410a8c266464",
+      "sha_live": "ce74c47bb8f4e1fae43e7af8f06154427d468c3b999264a66ef2410a8c266464",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "477",
+      "legacy_translation_live": "477",
+      "legacy_translation_match": true,
+      "title_a": "Cart",
+      "title_live": "Cart",
+      "url_path": "/cart/"
+    },
+    {
+      "legacy_id": 128,
+      "live_id": 7,
+      "type": "page",
+      "slug_a": "checkout",
+      "slug_live": "checkout",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "12183af529c31d1919bba52398eb3fc62cc1fa3aab4f857e29df5243ca73ddd7",
+      "sha_live": "12183af529c31d1919bba52398eb3fc62cc1fa3aab4f857e29df5243ca73ddd7",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "478",
+      "legacy_translation_live": "478",
+      "legacy_translation_match": true,
+      "title_a": "Checkout",
+      "title_live": "Checkout",
+      "url_path": "/checkout/"
+    },
+    {
+      "legacy_id": 129,
+      "live_id": 8,
+      "type": "page",
+      "slug_a": "my-account",
+      "slug_live": "my-account",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "0c846e85bd9bd3925320fc92c24a6cae9e2a860616209cb93311eed72f5ca56a",
+      "sha_live": "0c846e85bd9bd3925320fc92c24a6cae9e2a860616209cb93311eed72f5ca56a",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "479",
+      "legacy_translation_live": "479",
+      "legacy_translation_match": true,
+      "title_a": "My account",
+      "title_live": "My account",
+      "url_path": "/my-account/"
+    },
+    {
+      "legacy_id": 132,
+      "live_id": 82,
+      "type": "page",
+      "slug_a": "terms-and-conditions",
+      "slug_live": "terms-and-conditions",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": "473",
+      "legacy_translation_live": "473",
+      "legacy_translation_match": true,
+      "title_a": "Terms and conditions",
+      "title_live": "Terms and conditions",
+      "url_path": "/terms-and-conditions/"
+    },
+    {
+      "legacy_id": 453,
+      "live_id": 83,
+      "type": "page",
+      "slug_a": "inicio",
+      "slug_live": "inicio",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-frontpage.php",
+      "template_live": "template-frontpage.php",
+      "template_match": true,
+      "sha_a": "f732c8d433d8e8ef621ce5c4ba0fac7453c7133e6c8c9bca5a75eb7c48ef7889",
+      "sha_live": "f732c8d433d8e8ef621ce5c4ba0fac7453c7133e6c8c9bca5a75eb7c48ef7889",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "15",
+      "legacy_translation_live": "15",
+      "legacy_translation_match": true,
+      "title_a": "Inicio",
+      "title_live": "Inicio",
+      "url_path": "/es/inicio/"
+    },
+    {
+      "legacy_id": 460,
+      "live_id": 84,
+      "type": "page",
+      "slug_a": "nosotros",
+      "slug_live": "nosotros",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-aboutus.php",
+      "template_live": "template-aboutus.php",
+      "template_match": true,
+      "sha_a": "df906d16c063237269f5d06ee454453cd84342b8fa0b0b5abefa773fd2dcc484",
+      "sha_live": "df906d16c063237269f5d06ee454453cd84342b8fa0b0b5abefa773fd2dcc484",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "28",
+      "legacy_translation_live": "28",
+      "legacy_translation_match": true,
+      "title_a": "Acerca de nosotros",
+      "title_live": "Acerca de nosotros",
+      "url_path": "/es/nosotros/"
+    },
+    {
+      "legacy_id": 466,
+      "live_id": 85,
+      "type": "page",
+      "slug_a": "contacto",
+      "slug_live": "contacto",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-contacto.php",
+      "template_live": "template-contacto.php",
+      "template_match": true,
+      "sha_a": "9de46616aa2bce464be3f532445368c7377117a3c50eb57636f6fc9930a94579",
+      "sha_live": "9de46616aa2bce464be3f532445368c7377117a3c50eb57636f6fc9930a94579",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "36",
+      "legacy_translation_live": "36",
+      "legacy_translation_match": true,
+      "title_a": "Contacto",
+      "title_live": "Contacto",
+      "url_path": "/es/contacto/"
+    },
+    {
+      "legacy_id": 468,
+      "live_id": 86,
+      "type": "page",
+      "slug_a": "videos-es",
+      "slug_live": "videos-es",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "template-videos.php",
+      "template_live": "template-videos.php",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "34",
+      "legacy_translation_live": "34",
+      "legacy_translation_match": true,
+      "title_a": "Videos",
+      "title_live": "Videos",
+      "url_path": "/es/videos-es/"
+    },
+    {
+      "legacy_id": 470,
+      "live_id": 87,
+      "type": "page",
+      "slug_a": "blog-es",
+      "slug_live": "blog-es",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "18",
+      "legacy_translation_live": "18",
+      "legacy_translation_match": true,
+      "title_a": "Blog",
+      "title_live": "Blog",
+      "url_path": "/es/blog-es/"
+    },
+    {
+      "legacy_id": 473,
+      "live_id": 88,
+      "type": "page",
+      "slug_a": "terminos-y-condiciones",
+      "slug_live": "terminos-y-condiciones",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "132",
+      "legacy_translation_live": "132",
+      "legacy_translation_match": true,
+      "title_a": "Términos y condiciones",
+      "title_live": "Términos y condiciones",
+      "url_path": "/es/terminos-y-condiciones/"
+    },
+    {
+      "legacy_id": 475,
+      "live_id": 89,
+      "type": "page",
+      "slug_a": "servicios",
+      "slug_live": "servicios",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_live": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "30",
+      "legacy_translation_live": "30",
+      "legacy_translation_match": true,
+      "title_a": "Servicios",
+      "title_live": "Servicios",
+      "url_path": "/es/servicios/"
+    },
+    {
+      "legacy_id": 477,
+      "live_id": 90,
+      "type": "page",
+      "slug_a": "carrito-de-compras",
+      "slug_live": "carrito-de-compras",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "ce74c47bb8f4e1fae43e7af8f06154427d468c3b999264a66ef2410a8c266464",
+      "sha_live": "ce74c47bb8f4e1fae43e7af8f06154427d468c3b999264a66ef2410a8c266464",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "127",
+      "legacy_translation_live": "127",
+      "legacy_translation_match": true,
+      "title_a": "Carrito de compras",
+      "title_live": "Carrito de compras",
+      "url_path": "/es/carrito-de-compras/"
+    },
+    {
+      "legacy_id": 478,
+      "live_id": 91,
+      "type": "page",
+      "slug_a": "caja",
+      "slug_live": "caja",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "12183af529c31d1919bba52398eb3fc62cc1fa3aab4f857e29df5243ca73ddd7",
+      "sha_live": "12183af529c31d1919bba52398eb3fc62cc1fa3aab4f857e29df5243ca73ddd7",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "128",
+      "legacy_translation_live": "128",
+      "legacy_translation_match": true,
+      "title_a": "Caja",
+      "title_live": "Caja",
+      "url_path": "/es/caja/"
+    },
+    {
+      "legacy_id": 479,
+      "live_id": 92,
+      "type": "page",
+      "slug_a": "mi-cuenta",
+      "slug_live": "mi-cuenta",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "default",
+      "template_live": "default",
+      "template_match": true,
+      "sha_a": "0c846e85bd9bd3925320fc92c24a6cae9e2a860616209cb93311eed72f5ca56a",
+      "sha_live": "0c846e85bd9bd3925320fc92c24a6cae9e2a860616209cb93311eed72f5ca56a",
+      "sha_match": true,
+      "language_a": "es",
+      "language_live": "es",
+      "language_match": true,
+      "legacy_translation_a": "129",
+      "legacy_translation_live": "129",
+      "legacy_translation_match": true,
+      "title_a": "Mi cuenta",
+      "title_live": "Mi cuenta",
+      "url_path": "/es/mi-cuenta/"
+    }
+  ],
+  "posts": [
+    {
+      "legacy_id": 1,
+      "live_id": 93,
+      "type": "post",
+      "slug_a": "online-training",
+      "slug_live": "online-training",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "d82c6f20efbb5d1a62fc4e24a8b28e643975daa7eee54287e2018e73b6670291",
+      "sha_live": "d82c6f20efbb5d1a62fc4e24a8b28e643975daa7eee54287e2018e73b6670291",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": null,
+      "legacy_translation_live": null,
+      "legacy_translation_match": true,
+      "title_a": "Online Training",
+      "title_live": "Online Training",
+      "url_path": "/online-training/"
+    },
+    {
+      "legacy_id": 95,
+      "live_id": 94,
+      "type": "post",
+      "slug_a": "training-hills-can-be-fun",
+      "slug_live": "training-hills-can-be-fun",
+      "slug_match": true,
+      "status_a": "publish",
+      "status_live": "publish",
+      "status_match": true,
+      "template_a": "(none)",
+      "template_live": "(none)",
+      "template_match": true,
+      "sha_a": "a08a61a2c3ca9e0ac4c8d6ee90fcea11458cbd153910a64a2343bb813faa5bf3",
+      "sha_live": "a08a61a2c3ca9e0ac4c8d6ee90fcea11458cbd153910a64a2343bb813faa5bf3",
+      "sha_match": true,
+      "language_a": "en",
+      "language_live": "en",
+      "language_match": true,
+      "legacy_translation_a": null,
+      "legacy_translation_live": null,
+      "legacy_translation_match": true,
+      "title_a": "Training hills can be fun",
+      "title_live": "Training hills can be fun",
+      "url_path": "/training-hills-can-be-fun/"
+    }
+  ],
+  "menus": [
+    {
+      "legacy_menu_id": 2,
+      "live_menu_id": 20,
+      "name": "Social Networks",
+      "slug": "social-networks",
+      "language_a": null,
+      "language_live": "sin idioma",
+      "language_match": true,
+      "item_count_a": 3,
+      "item_count_live": 3,
+      "items_match": true,
+      "locations_live": [
+        "social_navigation",
+        "social_navigation___es"
+      ],
+      "items": [
+        {
+          "position": 1,
+          "label": "Facebook",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 114,
+          "url": "https://www.facebook.com/carla.dimitrescu",
+          "parent": 0
+        },
+        {
+          "position": 2,
+          "label": "Twitter",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 115,
+          "url": "https://twitter.com/carla.dimitrescu",
+          "parent": 0
+        },
+        {
+          "position": 3,
+          "label": "Youtube",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 116,
+          "url": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+          "parent": 0
+        }
+      ]
+    },
+    {
+      "legacy_menu_id": 3,
+      "live_menu_id": 21,
+      "name": "Main menu",
+      "slug": "main-menu",
+      "language_a": "en",
+      "language_live": "sin idioma",
+      "language_match": false,
+      "item_count_a": 6,
+      "item_count_live": 6,
+      "items_match": true,
+      "locations_live": [
+        "primary_navigation"
+      ],
+      "items": [
+        {
+          "position": 1,
+          "label": "Home",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 117,
+          "url": "/",
+          "parent": 0
+        },
+        {
+          "position": 2,
+          "label": "About us",
+          "type": "post_type",
+          "object_a": 28,
+          "object_live": 74,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 3,
+          "label": "Services",
+          "type": "post_type",
+          "object_a": 30,
+          "object_live": 75,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 4,
+          "label": "Blog",
+          "type": "post_type",
+          "object_a": 18,
+          "object_live": 73,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 5,
+          "label": "Videos",
+          "type": "post_type",
+          "object_a": 34,
+          "object_live": 76,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 6,
+          "label": "Contact",
+          "type": "post_type",
+          "object_a": 36,
+          "object_live": 77,
+          "url": null,
+          "parent": 0
+        }
+      ]
+    },
+    {
+      "legacy_menu_id": 23,
+      "live_menu_id": 22,
+      "name": "Shop",
+      "slug": "shop",
+      "language_a": "en",
+      "language_live": "sin idioma",
+      "language_match": false,
+      "item_count_a": 4,
+      "item_count_live": 4,
+      "items_match": true,
+      "locations_live": [],
+      "items": [
+        {
+          "position": 1,
+          "label": "My account",
+          "type": "post_type",
+          "object_a": 129,
+          "object_live": 8,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 2,
+          "label": "Cart",
+          "type": "post_type",
+          "object_a": 127,
+          "object_live": 6,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 3,
+          "label": "Terms and conditions",
+          "type": "post_type",
+          "object_a": 132,
+          "object_live": 82,
+          "url": null,
+          "parent": 0
+        },
+        {
+          "position": 4,
+          "label": "Logout",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 126,
+          "url": "/my-account/customer-logout/",
+          "parent": 0
+        }
+      ]
+    },
+    {
+      "legacy_menu_id": 64,
+      "live_menu_id": 23,
+      "name": "Menu principal",
+      "slug": "menu-principal",
+      "language_a": "es",
+      "language_live": "sin idioma",
+      "language_match": false,
+      "item_count_a": 6,
+      "item_count_live": 6,
+      "items_match": true,
+      "locations_live": [
+        "primary_navigation___es"
+      ],
+      "items": [
+        {
+          "position": 1,
+          "label": "Inicio",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 127,
+          "url": "/es/inicio",
+          "parent": 0
+        },
+        {
+          "position": 2,
+          "label": "Acerca de nosotros",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 128,
+          "url": "/es/nosotros",
+          "parent": 0
+        },
+        {
+          "position": 3,
+          "label": "Servicios",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 129,
+          "url": "/es/services/",
+          "parent": 0
+        },
+        {
+          "position": 4,
+          "label": "Blog",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 130,
+          "url": "/es/blog-es",
+          "parent": 0
+        },
+        {
+          "position": 5,
+          "label": "Videos",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 131,
+          "url": "/es/videos-es",
+          "parent": 0
+        },
+        {
+          "position": 6,
+          "label": "Contacto",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 132,
+          "url": "/es/contacto",
+          "parent": 0
+        }
+      ]
+    },
+    {
+      "legacy_menu_id": 112,
+      "live_menu_id": 24,
+      "name": "Tienda",
+      "slug": "tienda",
+      "language_a": "es",
+      "language_live": "sin idioma",
+      "language_match": false,
+      "item_count_a": 4,
+      "item_count_live": 4,
+      "items_match": true,
+      "locations_live": [],
+      "items": [
+        {
+          "position": 1,
+          "label": "Mi cuenta",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 133,
+          "url": "/es/mi-cuenta/",
+          "parent": 0
+        },
+        {
+          "position": 2,
+          "label": "Carrito de compras",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 134,
+          "url": "/es/carrito-de-compras/",
+          "parent": 0
+        },
+        {
+          "position": 3,
+          "label": "Términos y condiciones",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 135,
+          "url": "/es/terminos-y-condiciones",
+          "parent": 0
+        },
+        {
+          "position": 4,
+          "label": "Cerrar sesión",
+          "type": "custom",
+          "object_a": null,
+          "object_live": 136,
+          "url": "/my-account/customer-logout",
+          "parent": 0
+        }
+      ]
+    }
+  ],
+  "sidebars": [
+    {
+      "id": "sidebar-primary",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id_live": "nav_menu-1",
+          "type": "nav_menu",
+          "settings": {
+            "title": "Menu",
+            "nav_menu": 23,
+            "pll_lang": "en"
+          },
+          "widget_id_a": "nav_menu-5",
+          "match": true
+        },
+        {
+          "position": 2,
+          "widget_id_live": "nav_menu-2",
+          "type": "nav_menu",
+          "settings": {
+            "title": "Menu",
+            "nav_menu": 112,
+            "pll_lang": "es"
+          },
+          "widget_id_a": "nav_menu-6",
+          "match": true
+        },
+        {
+          "position": 3,
+          "widget_id_live": "woocommerce_product_categories-1",
+          "type": "woocommerce_product_categories",
+          "settings": {
+            "title": "Services",
+            "orderby": "name",
+            "dropdown": 0,
+            "count": 0,
+            "hierarchical": 1,
+            "show_children_only": 0,
+            "hide_empty": 0,
+            "max_depth": ""
+          },
+          "widget_id_a": "woocommerce_product_categories-2",
+          "match": true
+        },
+        {
+          "position": 4,
+          "widget_id_live": "woocommerce_widget_cart-1",
+          "type": "woocommerce_widget_cart",
+          "settings": {
+            "title": "Cart",
+            "hide_if_empty": 0,
+            "pll_lang": "en"
+          },
+          "widget_id_a": "woocommerce_widget_cart-2",
+          "match": true
+        },
+        {
+          "position": 5,
+          "widget_id_live": "woocommerce_widget_cart-2",
+          "type": "woocommerce_widget_cart",
+          "settings": {
+            "title": "Carrito",
+            "hide_if_empty": 0,
+            "pll_lang": "es"
+          },
+          "widget_id_a": "woocommerce_widget_cart-3",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "sidebar-footer",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id_live": "nav_menu-3",
+          "type": "nav_menu",
+          "settings": {
+            "nav_menu": 2
+          },
+          "widget_id_a": "nav_menu-2",
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "contact-region",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id_live": "nav_menu-4",
+          "type": "nav_menu",
+          "settings": {
+            "nav_menu": 2
+          },
+          "widget_id_a": "nav_menu-3",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "key": "show_on_front",
+      "a": "page",
+      "live": "page",
+      "match": true
+    },
+    {
+      "key": "page_on_front",
+      "a": 15,
+      "live": 72,
+      "match": true,
+      "note": "ID legacy 15 → live 72"
+    },
+    {
+      "key": "page_for_posts",
+      "a": 18,
+      "live": 73,
+      "match": true,
+      "note": "ID legacy 18 → live 73"
+    },
+    {
+      "key": "permalink_structure",
+      "a": "/%postname%/",
+      "live": "/%postname%/",
+      "match": true
+    },
+    {
+      "key": "WPLANG",
+      "a": "en_CA",
+      "live": "en_CA",
+      "match": true
+    },
+    {
+      "key": "blog_public",
+      "a": true,
+      "live": 1,
+      "match": true,
+      "note": "Valor en BD 1 (=A). Efectivo 0 por mu-plugin bedrock-disallow-indexing (noindex de staging)."
+    },
+    {
+      "key": "woocommerce_shop_page_id",
+      "a": 30,
+      "live": 5,
+      "match": false,
+      "note": "A: página 30 Services (/services/) como shop archive; C: página 5 Shop (/shop/, legacy 126). La página 75 (legacy 30, Services) existe."
+    },
+    {
+      "key": "woocommerce_terms_page_id",
+      "a": 132,
+      "live": "",
+      "match": false,
+      "note": "A: 132 (terms-and-conditions); C vacío. La página 82 (legacy 132) existe."
+    },
+    {
+      "key": "woocommerce_cart_page_id",
+      "a": 127,
+      "live": 6,
+      "match": true,
+      "note": "ID legacy 127 → live 6"
+    },
+    {
+      "key": "woocommerce_checkout_page_id",
+      "a": 128,
+      "live": 7,
+      "match": true,
+      "note": "ID legacy 128 → live 7"
+    },
+    {
+      "key": "woocommerce_myaccount_page_id",
+      "a": 129,
+      "live": 8,
+      "match": true,
+      "note": "ID legacy 129 → live 8"
+    },
+    {
+      "key": "woocommerce_currency",
+      "a": "USD",
+      "live": "USD",
+      "match": true
+    },
+    {
+      "key": "woocommerce_currency_pos",
+      "a": "left",
+      "live": "left",
+      "match": true
+    },
+    {
+      "key": "woocommerce_calc_taxes",
+      "a": true,
+      "live": "yes",
+      "match": true
+    },
+    {
+      "key": "woocommerce_enable_guest_checkout",
+      "a": true,
+      "live": "yes",
+      "match": true
+    }
+  ],
+  "preexisting": [
+    {
+      "id": 1,
+      "type": "post",
+      "title": "Hello world!",
+      "status": "publish",
+      "origin": "WordPress default",
+      "comments": 1,
+      "in_manifest": false,
+      "action": "Reportar en Deferred; no eliminar sin decisión"
+    },
+    {
+      "id": 2,
+      "type": "page",
+      "title": "Sample Page",
+      "status": "publish",
+      "origin": "WordPress default",
+      "comments": 0,
+      "in_manifest": false,
+      "action": "Reportar en Deferred; no eliminar sin decisión"
+    },
+    {
+      "id": 3,
+      "type": "page",
+      "title": "Privacy Policy",
+      "status": "draft",
+      "origin": "WordPress default",
+      "comments": 0,
+      "in_manifest": false,
+      "action": "Conservar como plantilla de privacidad; contenido sin redactar"
+    },
+    {
+      "id": 9,
+      "type": "page",
+      "title": "Refund and Returns Policy",
+      "status": "draft",
+      "origin": "WooCommerce default",
+      "comments": 0,
+      "in_manifest": false,
+      "action": "Reportar en Deferred; no publicada"
+    }
+  ],
+  "woo_defaults": {
+    "pages": [
+      {
+        "live_id": 5,
+        "slug": "shop",
+        "legacy_id": 126,
+        "note": "Página default de Woo reutilizada; slug y SHA idénticos a A"
+      },
+      {
+        "live_id": 6,
+        "slug": "cart",
+        "legacy_id": 127,
+        "note": "Página default de Woo reutilizada; SHA idéntico a A"
+      },
+      {
+        "live_id": 7,
+        "slug": "checkout",
+        "legacy_id": 128,
+        "note": "Página default de Woo reutilizada; SHA idéntico a A"
+      },
+      {
+        "live_id": 8,
+        "slug": "my-account",
+        "legacy_id": 129,
+        "note": "Página default de Woo reutilizada; SHA idéntico a A"
+      },
+      {
+        "live_id": 9,
+        "slug": "refund_returns",
+        "legacy_id": null,
+        "status": "draft",
+        "note": "Refund and Returns Policy default de Woo, draft"
+      }
+    ],
+    "placeholder_image": {
+      "live_id": 4,
+      "file": "2026/12/woocommerce-placeholder.webp",
+      "note": "Placeholder default de Woo; extra frente al manifest (ver auditoría de medios)"
+    },
+    "categories": [
+      {
+        "taxonomy": "category",
+        "term_id": 1,
+        "slug": "uncategorized",
+        "count": 3,
+        "note": "Default WP; usada por Hello world! y los 2 posts legacy"
+      },
+      {
+        "taxonomy": "category",
+        "term_id": 30,
+        "slug": "uncategorized-es",
+        "count": 0,
+        "note": "Traducción ES creada por Polylang; sin uso"
+      },
+      {
+        "taxonomy": "product_cat",
+        "term_id": 15,
+        "slug": "uncategorized",
+        "count": 0,
+        "note": "Default Woo; sin uso"
+      },
+      {
+        "taxonomy": "product_cat",
+        "term_id": 34,
+        "slug": "uncategorized-es",
+        "count": 0,
+        "note": "Default/traducción Polylang; sin uso"
+      }
+    ],
+    "comment": {
+      "comment_id": 1,
+      "post_id": 1,
+      "approved": true,
+      "type": "comment",
+      "note": "Comentario default de WordPress en Hello world!; no se reprodujo su autor ni correo"
+    }
+  },
+  "discrepancies": [
+    {
+      "id": "PM-01",
+      "area": "options",
+      "severity": "media",
+      "item": "woocommerce_shop_page_id",
+      "detail": "A apunta a la página 30 Services (/services/); C apunta a la página 5 Shop (/shop/, legacy 126). En A /services/ se renderiza como archivo de producto; en C el archivo cae en /shop/.",
+      "impact": "Paridad de plantilla y de URLs de tienda; afecta C-08-01 y el mapa de docs/09.",
+      "action": "Deferred; no se corrige en esta auditoría."
+    },
+    {
+      "id": "PM-02",
+      "area": "options",
+      "severity": "media",
+      "item": "woocommerce_terms_page_id",
+      "detail": "A: 132 (terms-and-conditions). C: vacío, aunque la página 82 (legacy 132) existe y está publicada.",
+      "impact": "Woo no enlaza términos en checkout.",
+      "action": "Deferred; no se corrige."
+    },
+    {
+      "id": "PM-03",
+      "area": "content",
+      "severity": "alta",
+      "item": "Contenido preexistente WordPress/Woo",
+      "detail": "Hello world! (post, publish, 1 comentario), Sample Page (page, publish), Privacy Policy (draft) y Refund and Returns Policy (draft) no existen en A.",
+      "impact": "Ruido en sitemap/búsqueda y contenido ajeno al legacy si se publican.",
+      "action": "Deferred; sin borrar ni despublicar desde esta auditoría."
+    },
+    {
+      "id": "PM-04",
+      "area": "menus",
+      "severity": "media",
+      "item": "Idioma de menús",
+      "detail": "Los 5 menús de C no tienen idioma asignado (sin término language), mientras A tiene en/es en 3, 23, 64 y 112. Los widgets nav_menu-1/2 y de carrito sí llevan pll_lang.",
+      "impact": "C-08-04 \"iguales a A en ambos idiomas\" no puede cerrarse hasta C-09-02.",
+      "action": "Deferred a C-09-02; no se asigna idioma desde aquí."
+    },
+    {
+      "id": "PM-05",
+      "area": "menus",
+      "severity": "baja",
+      "item": "Ubicaciones de menú",
+      "detail": "A solo registra primary_navigation (EN=3, ES=64) y publica Shop/Tienda/Social por widgets. C añade social_navigation y asigna el menú 20 ahí (y en social_navigation___es); el menú ES 23 queda en primary_navigation___es.",
+      "impact": "Diferencia de registro de locations frente a A; revisar en C-09-02.",
+      "action": "Deferred; sin cambios."
+    },
+    {
+      "id": "PM-06",
+      "area": "menus",
+      "severity": "info",
+      "item": "post_title vacío en items post_type",
+      "detail": "Los items de menú de tipo post_type tienen post_title vacío en BD; WordPress resuelve la etiqueta del objeto al renderizar. Las etiquetas resueltas coinciden con A (23/23).",
+      "impact": "Ninguno funcional; solo apariencia en la tabla.",
+      "action": "Sin acción."
+    },
+    {
+      "id": "PM-07",
+      "area": "widgets",
+      "severity": "info",
+      "item": "IDs de instancia renumerados",
+      "detail": "Los 7 widgets conservan posición, tipo y settings, pero cambian de ID (nav_menu-5→1, nav_menu-6→2, categories-2→1, cart-2/3→1/2, footer nav_menu-2→3, contact nav_menu-3→4).",
+      "impact": "Ninguno; los settings y el orden son idénticos.",
+      "action": "Sin acción."
+    },
+    {
+      "id": "PM-08",
+      "area": "content",
+      "severity": "baja",
+      "item": "Categorías default",
+      "detail": "Quedan Uncategorized (category 1, 3 entradas), Uncategorized ES (30, 0), product_cat Uncategorized (15, 0) y uncategorized-es (34, 0).",
+      "impact": "Categorías vacías heredadas de WP/Woo/Polylang.",
+      "action": "Deferred; sin borrar."
+    },
+    {
+      "id": "PM-09",
+      "area": "options",
+      "severity": "info",
+      "item": "blog_public",
+      "detail": "Valor en BD 1 (igual que A); el mu-plugin bedrock-disallow-indexing fuerza noindex efectivo en este entorno.",
+      "impact": "Esperado para staging; no es divergencia de datos.",
+      "action": "Sin acción; revisar en C-09-07."
+    }
+  ]
+}

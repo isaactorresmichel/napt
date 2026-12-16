@@ -1,0 +1,45 @@
+{
+  "page": "blog",
+  "title": "Blog",
+  "page_id": 18,
+  "language": "en",
+  "url_path": "/blog/",
+  "template": "index.php",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/blog/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/18.html"
+  },
+  "section_count": 2,
+  "sections": [
+    {
+      "page": "blog",
+      "order": 1,
+      "id": "blog-header",
+      "selector": ".page-header",
+      "html": "<div class=\"page-header\">\n  <h1>Blog</h1>\n</div>",
+      "text": "Blog",
+      "images": [],
+      "notes": "Origen: index.php + templates/page-header.php. H1 Blog.",
+      "html_file": "01-blog-header.html"
+    },
+    {
+      "page": "blog",
+      "order": 2,
+      "id": "blog-list",
+      "selector": "main .container",
+      "html": "<div class=\"container\">\n\t\n\t\t\t\t<article class=\"odd post-95 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized\">\n\t\t\t\t\t\t\t\t\t<div class=\"featured-image top\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/20160206_135722.jpg')\">\n\t\t\t</div>\n\t\t\t<div class=\"content\">\n\t\t\t\t<header>\n\t\t\t\t\t<h2 class=\"entry-title\"><a href=\"http://napt-legacy.localhost:8080/training-hills-can-be-fun/\">Training hills can be fun</a></h2>\n\t\t\t\t\t<time class=\"updated\" datetime=\"2017-04-06T02:11:25+00:00\">April 5, 2017</time>\n<p class=\"byline author vcard\">By <a href=\"http://napt-legacy.localhost:8080/author/isaac/\" rel=\"author\" class=\"fn\">isaac</a></p>\n\t\t\t\t</header>\n\t\t\t\t<div class=\"entry-summary\">\n\t\t\t\t\t<p>Running hills is not just an excellent way to improve speed and endurance, but they can be super fun!! Start with easy hills and build up. Train hard but most importantly have fun.</p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div class=\"featured-image bottom\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/20160206_135722.jpg')\">\n\t\t\t</div>\n\t\t\t\t\t</article>\n\n\t\t\t<article class=\"even post-1 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized\">\n\t\t\t\t\t\t\t\t\t<div class=\"featured-image top\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_1164.jpg')\">\n\t\t\t</div>\n\t\t\t<div class=\"content\">\n\t\t\t\t<header>\n\t\t\t\t\t<h2 class=\"entry-title\"><a href=\"http://napt-legacy.localhost:8080/online-training/\">Online Training</a></h2>\n\t\t\t\t\t<time class=\"updated\" datetime=\"2017-02-10T02:27:06+00:00\">February 10, 2017</time>\n<p class=\"byline author vcard\">By <a href=\"http://napt-legacy.localhost:8080/author/isaac/\" rel=\"author\" class=\"fn\">isaac</a></p>\n\t\t\t\t</header>\n\t\t\t\t<div class=\"entry-summary\">\n\t\t\t\t\t<p>Initial consultation (phone call, face time or similar). Weekly routine tailored towards your needs and specific goals. Short videos will be send to make sure that you know how to perform the exercises with the appropriate technique. Nutrition coaching (includes simple meal plan). Adjustments of your training program (follow ups-phone call, email, face time, etc). &hellip; <a href=\"http://napt-legacy.localhost:8080/online-training/\">Continued</a></p>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t\t<div class=\"featured-image bottom\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_1164.jpg')\">\n\t\t\t</div>\n\t\t\t\t\t</article>\n\n\t\n\t</div>",
+      "text": "Training hills can be fun April 5, 2017 By isaac Running hills is not just an excellent way to improve speed and endurance, but they can be super fun!! Start with easy hills and build up. Train hard but most importantly have fun. Online Training February 10, 2017 By isaac Initial consultation (phone call, face time or similar). Weekly routine tailored towards your needs and specific goals. Short videos will be send to make sure that you know how to perform the exercises with the appropriate technique. Nutrition coaching (includes simple meal plan). Adjustments of your training program (follow ups-phone call, email, face time, etc). … Continued",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/20160206_135722.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_1164.jpg"
+      ],
+      "notes": "Origen: index.php, loop de posts. 2 posts publicados: 95 (Training hills can be fun) y 1 (Online Training), con excerpt, autor público y fechas. HTML dinámico del listado; no incluye single.php. Sin paginación visible con 2 posts.",
+      "html_file": "02-blog-list.html"
+    }
+  ]
+}

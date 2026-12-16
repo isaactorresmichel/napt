@@ -1,0 +1,53 @@
+{
+  "page": "videos",
+  "title": "Videos",
+  "page_id": 34,
+  "language": "en",
+  "url_path": "/videos/",
+  "template": "template-videos.php",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/videos/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/34.html"
+  },
+  "section_count": 3,
+  "sections": [
+    {
+      "page": "videos",
+      "order": 1,
+      "id": "videos-header",
+      "selector": ".page-header",
+      "html": "<div class=\"page-header\">\n  <h1>Videos</h1>\n</div>",
+      "text": "Videos",
+      "images": [],
+      "notes": "Origen: template-videos.php + templates/page-header.php. H1 Videos.",
+      "html_file": "01-videos-header.html"
+    },
+    {
+      "page": "videos",
+      "order": 2,
+      "id": "videos-grid",
+      "selector": "#videos",
+      "html": "\t    <div id=\"videos\" class=\"container\">\n\t\t<div class=\"video-type-1\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/LEvsILw1ZpA?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>SWIMMING SISTERS</h2>\n<p>        <small>2017-05-22 19:51:54</small>\n    </div>\n</div>\n<div class=\"video-type-2\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/Rntoad3QWRk?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>PADDLES SWIMMING</h2>\n<p>        <small>2017-05-22 19:51:31</small>\n    </div>\n</div>\n<div class=\"video-type-3\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/h3DTWlPVYIU?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>Cross Training</h2>\n<p>        <small>2017-04-10 10:31:57</small>\n    </div>\n</div>\n<div class=\"video-type-1\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/kpS-DkNwJdA?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>Online Training</h2>\n<p>        <small>2017-04-10 10:31:43</small>\n    </div>\n</div>\n<div class=\"video-type-3\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/LtJs-iRGTuY?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>Online Training</h2>\n<p>        <small>2017-04-10 10:29:42</small>\n    </div>\n</div>\n<div class=\"video-type-2\">\n<div class=\"video\"><iframe width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/cMFYvgI5AxM?feature=oembed&#038;rel=0&#038;controls=0&#038;showinfo=0\" frameborder=\"0\" allowfullscreen></iframe></div>\n<div class=\"title\">\n<h2>New Year Workout</h2>\n<p>        <small>2017-04-10 10:28:48</small>\n    </div>\n</div>\n    </div>",
+      "text": "SWIMMING SISTERS 2017-05-22 19:51:54 PADDLES SWIMMING 2017-05-22 19:51:31 Cross Training 2017-04-10 10:31:57 Online Training 2017-04-10 10:31:43 Online Training 2017-04-10 10:29:42 New Year Workout 2017-04-10 10:28:48",
+      "images": [],
+      "notes": "Origen: template-videos.php + twig videos.html.twig; CPT videos, 6 por página con 3 layouts alternados (type 1/2/3). iframes de YouTube; sin imágenes locales. Títulos y fechas exactos.",
+      "html_file": "02-videos-grid.html"
+    },
+    {
+      "page": "videos",
+      "order": 3,
+      "id": "videos-pagination",
+      "selector": ".pagination-container",
+      "html": "\t        <div class=\"container pagination-container\">\n\n\t\t\t\t\t\t\n\t<nav class=\"navigation posts-navigation\" role=\"navigation\">\n\t\t<h2 class=\"screen-reader-text\">Posts navigation</h2>\n\t\t<div class=\"nav-links\"><div class=\"nav-previous\"><a href=\"http://napt-legacy.localhost:8080/videos/page/2/\" >Older posts</a></div><div class=\"nav-next\"></div></div>\n\t</nav>        </div>",
+      "text": "Posts navigation Older posts",
+      "images": [],
+      "notes": "Origen: template-videos.php; enlace \"Older posts\" a /videos/page/2/. Solo se extrae la página 1. Nota: el partial templates/footer-video.php no se renderizó en A porque la página no tiene featured images.",
+      "html_file": "03-videos-pagination.html"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "generated_at": "2026-12-14T05:58:06+00:00",
+  "site": "http://napt-progressive.localhost:8100",
+  "mode": "read-only",
+  "verdict": {
+    "cause": "Sitemaps deshabilitados por Bedrock: DISALLOW_INDEXING=true fuerza blog_public=0; WP_Sitemaps::sitemaps_enabled() devuelve false y render_sitemaps() responde 404.",
+    "category": "configuracion_de_entorno_no_defecto",
+    "affects": [
+      "local (WP_ENV=development)",
+      "staging local (WP_ENV=staging)"
+    ],
+    "production_expected": "OK: no existe config/environments/production.php y blog_public=1 en BD; el core serviría /wp-sitemap.xml 200.",
+    "design_change_required": false,
+    "recommendation": "Deferred: comportamiento intencional de no-indexación en dev/staging. Validar sitemap en producción; si QA local exige 200, es cambio de config de entorno + rebuild."
+  },
+  "environment": {
+    "wordpress": "7.1.5",
+    "wp_env": "development",
+    "disallow_indexing": true,
+    "blog_public_filtered": 0,
+    "blog_public_db": 1,
+    "permalink_structure": "/%postname%/",
+    "sitemaps_enabled": false
+  },
+  "chain": [
+    {
+      "step": 1,
+      "request": "GET /sitemap.xml",
+      "result": "301 -> /wp-sitemap.xml",
+      "origin": "WordPress canonical (wp-includes/canonical.php:434-436) porque hay query var sitemap"
+    },
+    {
+      "step": 2,
+      "request": "GET /wp-sitemap.xml",
+      "result": "404 (página 404 de WordPress, 50 KB)",
+      "origin": "WP_Sitemaps::render_sitemaps() detecta sitemaps_enabled()=false y llama send_404() (wp-includes/sitemaps/class-wp-sitemaps.php:186-188)"
+    }
+  ],
+  "evidence": [
+    {
+      "check": "permalink_structure",
+      "command": "wp option get permalink_structure",
+      "result": "/%postname%/"
+    },
+    {
+      "check": "rewrite rule sitemap",
+      "command": "wp rewrite list",
+      "result": "sitemap\\.xml => index.php?sitemap=index; ^wp-sitemap\\.xml$ => index.php?sitemap=index"
+    },
+    {
+      "check": "blog_public (filtrado)",
+      "command": "wp option get blog_public",
+      "result": "0"
+    },
+    {
+      "check": "blog_public (BD cruda)",
+      "command": "SELECT option_value FROM wp_options WHERE option_name='blog_public'",
+      "result": "1"
+    },
+    {
+      "check": "DISALLOW_INDEXING",
+      "command": "wp eval \"defined('DISALLOW_INDEXING')...\"",
+      "result": "true"
+    },
+    {
+      "check": "mu-plugin",
+      "command": "bedrock-disallow-indexing.php",
+      "result": "línea 18: add_action(\"pre_option_blog_public\", \"__return_zero\")"
+    },
+    {
+      "check": "config entorno",
+      "command": "config/environments/development.php",
+      "result": "línea 17: Config::define(\"DISALLOW_INDEXING\", true); staging.php línea 9 igual"
+    },
+    {
+      "check": "sitemaps_enabled",
+      "command": "wp eval \"wp_sitemaps_get_server()->sitemaps_enabled()\"",
+      "result": "0 / false"
+    },
+    {
+      "check": "filtro wp_sitemaps_enabled",
+      "command": "has_filter(\"wp_sitemaps_enabled\")",
+      "result": "sin callbacks (no hay plugin que lo desactive)"
+    },
+    {
+      "check": "providers",
+      "command": "wp_sitemaps_get_server()->registry->get_providers()",
+      "result": "vacío (register_sitemaps() no se ejecuta al estar deshabilitado)"
+    },
+    {
+      "check": "simulación en memoria (sin escribir BD)",
+      "command": "add_filter(\"pre_option_blog_public\", fn()=>1); new WP_Sitemaps()->init()",
+      "result": "enabled=1, providers=posts,taxonomies,users, index_entries=8 (incluye ES vía Polylang)"
+    },
+    {
+      "check": "plugins SEO",
+      "command": "wp plugin list / constantes RANK_MATH_VERSION, WPSEO_VERSION, AIOSEO_VERSION",
+      "result": "ninguno instalado (Rank Math/Yoast/AIOSEO ausentes)"
+    },
+    {
+      "check": "función wp_sitemaps_enabled()",
+      "command": "grep wp-includes/sitemaps.php",
+      "result": "no existe en WP 7.1.5; solo el método WP_Sitemaps::sitemaps_enabled() (no es la causa)"
+    },
+    {
+      "check": "robots.txt",
+      "command": "GET /robots.txt",
+      "result": "200; sin línea Sitemap: (add_robots solo se engancha si sitemaps está habilitado)"
+    }
+  ],
+  "nginx": {
+    "config": "docker/nginx/default.conf",
+    "checks": [
+      {
+        "item": "location /",
+        "line": 46,
+        "content": "try_files $uri $uri/ /index.php?$args",
+        "ok": true
+      },
+      {
+        "item": "location ~ \\.php$",
+        "line": 53,
+        "content": "fastcgi_pass php-fpm:9000",
+        "ok": true
+      },
+      {
+        "item": "wp-sitemap.xml",
+        "content": "no hay regla específica; cae en location / y se enruta a index.php",
+        "ok": true
+      }
+    ],
+    "conclusion": "Nginx no causa el 404: /wp-sitemap.xml llega a PHP (X-Powered-By: PHP/8.4.28) y devuelve la página 404 de WordPress."
+  },
+  "logs": {
+    "nginx": [
+      "GET /sitemap.xml HTTP/1.1\" 301 5",
+      "GET /wp-sitemap.xml HTTP/1.1\" 404 50572"
+    ],
+    "php_fpm": [
+      "GET /index.php 404 (para /wp-sitemap.xml)"
+    ],
+    "conclusion": "El 404 lo genera WordPress; nginx solo proxya a PHP-FPM."
+  },
+  "fix_options": [
+    {
+      "id": "A",
+      "name": "Aceptar como esperado en dev/staging",
+      "action": "Ajustar expectativa del smoke no-prod: /sitemap.xml 301 y /wp-sitemap.xml 404, o excluir sitemap en local/staging.",
+      "touch": "expectativas de QA",
+      "requires_rebuild": false,
+      "risk": "ninguno",
+      "recommended": true,
+      "note": "No cambia código ni entorno; documenta el comportamiento intencional de Bedrock."
+    },
+    {
+      "id": "B",
+      "name": "Habilitar sitemap core en dev/staging",
+      "action": "Poner DISALLOW_INDEXING=false en config/environments/development.php (y staging si aplica) y rebuild de imagen.",
+      "touch": "config de entorno + rebuild",
+      "requires_rebuild": true,
+      "risk": "permite indexación en local/staging; rompe la convención de no-indexación",
+      "recommended": false,
+      "note": "Producción no se ve afectada (no existe production.php y blog_public=1)."
+    },
+    {
+      "id": "C",
+      "name": "Filtro puntual wp_sitemaps_enabled",
+      "action": "mu-plugin/filtro local: add_filter(\"wp_sitemaps_enabled\", \"__return_true\").",
+      "touch": "código (mu-plugin)",
+      "requires_rebuild": true,
+      "risk": "sitemap visible aunque blog_public=0; intención contradictoria",
+      "recommended": false
+    },
+    {
+      "id": "D",
+      "name": "Plugin SEO (Rank Math/Yoast)",
+      "action": "Instalar y configurar Rank Math para su propio sitemap (/sitemap_index.xml).",
+      "touch": "plugin + licencia/config",
+      "requires_rebuild": true,
+      "risk": "fuera de alcance actual; requiere decisión e instalación",
+      "recommended": false,
+      "note": "Previsto en C-09/13; no se instala en esta tarea."
+    },
+    {
+      "id": "E",
+      "name": "Validar en producción",
+      "action": "En producción (WP_ENV=production), comprobar /wp-sitemap.xml 200 y Sitemap: en robots.txt.",
+      "touch": "verificación",
+      "requires_rebuild": false,
+      "risk": "ninguno",
+      "recommended": true,
+      "note": "Producción no define DISALLOW_INDEXING; blog_public BD=1."
+    }
+  ],
+  "deferred": {
+    "should_defer": true,
+    "reason": "No es defecto de tema/nginx/plugin: es la política intencional de no-indexación de Bedrock en dev/staging. No requiere cambio de diseño. La corrección (si QA local la exige) es configuración de entorno, no plantillas.",
+    "owner_decision": "Orquestador/arquitecto: aceptar 404 en no-prod (A) o habilitar sitemap en dev/staging (B)."
+  },
+  "no_pii": true
+}

@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-14T07:48:37+00:00",
+  "task": "Verificación C-04-03 (menús/locations) y C-05-04 (Services)",
+  "C-04-03": {
+    "menus": [
+      {
+        "term_id": 21,
+        "name": "Main menu",
+        "slug": "main-menu",
+        "items": 6,
+        "locations": [
+          "primary_navigation"
+        ],
+        "language": "en"
+      },
+      {
+        "term_id": 23,
+        "name": "Menu principal",
+        "slug": "menu-principal",
+        "items": 6,
+        "locations": [
+          "primary_navigation___es"
+        ],
+        "language": "es"
+      },
+      {
+        "term_id": 22,
+        "name": "Shop",
+        "slug": "shop",
+        "items": 4,
+        "locations": [],
+        "language": "en"
+      },
+      {
+        "term_id": 20,
+        "name": "Social Networks",
+        "slug": "social-networks",
+        "items": 3,
+        "locations": [
+          "social_navigation",
+          "social_navigation___es"
+        ],
+        "language": "ambos"
+      },
+      {
+        "term_id": 24,
+        "name": "Tienda",
+        "slug": "tienda",
+        "items": 4,
+        "locations": [],
+        "language": "es"
+      }
+    ],
+    "menus_total": 5,
+    "items_total": 23,
+    "locations": [
+      {
+        "location": "primary_navigation",
+        "assigned": "Main menu (21)",
+        "status": "ok"
+      },
+      {
+        "location": "primary_navigation___es",
+        "assigned": "Menu principal (23)",
+        "status": "ok (Polylang)"
+      },
+      {
+        "location": "social_navigation",
+        "assigned": "Social Networks (20)",
+        "status": "ok"
+      },
+      {
+        "location": "social_navigation___es",
+        "assigned": "Social Networks (20)",
+        "status": "ok (Polylang)"
+      },
+      {
+        "location": "footer_navigation",
+        "assigned": null,
+        "status": "no aplica: el footer usa el widget sidebar-footer (nav_menu-3); A no tiene menú de footer (D-24); el tema no llama wp_nav_menu(footer_navigation)"
+      },
+      {
+        "location": "primary",
+        "assigned": null,
+        "status": "no aplica: location legacy del tema padre, sin uso"
+      }
+    ],
+    "render": {
+      "header_en": [
+        "Home",
+        "About us",
+        "Services",
+        "Blog",
+        "Videos",
+        "Contact"
+      ],
+      "header_es": [
+        "Inicio",
+        "Acerca de nosotros",
+        "Servicios",
+        "Blog",
+        "Videos",
+        "Contacto"
+      ],
+      "footer_social": {
+        "en": 3,
+        "es": 3
+      },
+      "pages_checked": [
+        "/",
+        "/es/inicio/",
+        "/services/",
+        "/es/servicios/"
+      ],
+      "fatal_errors": 0,
+      "php_warnings": 0
+    },
+    "gaps": [
+      {
+        "id": "G-C04-01",
+        "severity": "low",
+        "detail": "Ítem ES \"Servicios\" del menú 23 enlaza /es/services/ (301 -> /services/ EN). Heredado de A; no inventar. Deferred."
+      },
+      {
+        "id": "G-C04-02",
+        "severity": "info",
+        "detail": "Ítems ES custom sin slash final (/es/inicio, /es/nosotros, /es/blog-es, /es/videos-es, /es/contacto): 301 a la URL con slash. Heredado de A."
+      },
+      {
+        "id": "G-C04-03",
+        "severity": "info",
+        "detail": "social_navigation asignada pero el tema pinta las redes vía widget sidebar-footer (UI-02); location sin uso directo."
+      },
+      {
+        "id": "G-C04-04",
+        "severity": "info",
+        "detail": "location \"primary\" (tema padre) sin asignar; no se usa."
+      }
+    ],
+    "recommendation": "Hecho con gap Deferred (G-C04-01). 5 menús, 23 ítems, primary EN/ES, social y footer operativos."
+  },
+  "C-05-04": {
+    "services": {
+      "en": {
+        "url": "/services/",
+        "status": 200,
+        "categories": 4,
+        "thumbnail_divs": 4,
+        "content_divs": 4,
+        "paypal_images": 4,
+        "sidebar": "Shop"
+      },
+      "es": {
+        "url": "/es/servicios/",
+        "status": 200,
+        "categories": 4,
+        "thumbnail_divs": 4,
+        "content_divs": 4,
+        "paypal_images": 4,
+        "sidebar": "Tienda"
+      }
+    },
+    "category_status": {
+      "en": {
+        "/product-category/nutrition-coaching/": 200,
+        "/product-category/other-services/": 200,
+        "/product-category/personal-training/": 200,
+        "/product-category/running/": 200
+      },
+      "es": {
+        "/es/product-category/coaching-de-running/": 200,
+        "/es/product-category/consulta-de-nutricion/": 200,
+        "/es/product-category/entrenamiento-personal/": 200,
+        "/es/product-category/otros-servicios/": 200
+      }
+    },
+    "cta": {
+      "thanks_link": {
+        "en": "/blog/",
+        "es": "/blog/"
+      },
+      "matches_A": true
+    },
+    "A_reference": {
+      "en": "4 categorías, 4 thumbnail/content, 4 paypal; igual a C",
+      "es": "A no imprime contenido de servicios en /es/servicios/; C sí (V-03) - mejora"
+    },
+    "blocker": "D-37 (dependencia de mapeo Woo shop/terms) ya no aplica: categorías y sidebar resuelven",
+    "recommendation": "Hecho (desbloqueada)"
+  },
+  "verification": {
+    "pages": [
+      "/",
+      "/es/inicio/",
+      "/services/",
+      "/es/servicios/"
+    ],
+    "fatal_errors": 0,
+    "php_warnings": 0,
+    "a_b_clean": true
+  }
+}

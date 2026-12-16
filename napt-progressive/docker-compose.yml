@@ -1,0 +1,82 @@
+name: napt-progressive-dev
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: napt-progressive-dev-mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-napt_progressive_dev}
+      MYSQL_USER: ${DB_USER:-napt_progressive_dev}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-napt_progressive_dev}
+    volumes:
+      - db:/var/lib/mysql
+    ports:
+      - "3309:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  php-fpm:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: php
+    container_name: napt-progressive-dev-php-fpm
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      WP_HOME: http://napt-progressive.localhost:8100
+      WP_SITEURL: http://napt-progressive.localhost:8100/wp
+      DB_HOST: mariadb
+    volumes:
+      - uploads:/var/www/html/web/app/uploads
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: nginx
+    container_name: napt-progressive-dev-nginx
+    restart: unless-stopped
+    ports:
+      - "8100:80"
+    volumes:
+      # NGINX solo lee uploads; PHP-FPM es el único que escribe.
+      - uploads:/var/www/html/web/app/uploads:ro
+    depends_on:
+      php-fpm:
+        condition: service_started
+
+  adminer:
+    image: adminer:5
+    container_name: napt-progressive-dev-adminer
+    restart: unless-stopped
+    ports:
+      - "8101:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: mariadb
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    container_name: napt-progressive-dev-mailpit
+    restart: unless-stopped
+    ports:
+      - "8026:8025"
+      - "1026:1025"
+
+volumes:
+  db:
+    name: napt_progressive_dev_db
+  uploads:
+    name: napt_progressive_dev_uploads

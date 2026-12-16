@@ -1,0 +1,625 @@
+{
+  "generated_at": "2026-12-13",
+  "scope": "Auditoría read-only de WooCommerce, checkout y PDF para C-07-07 y C-07-08",
+  "method": "Lectura de archivos, SELECT a BD de A y WP-CLI de solo lectura en C. Sin escrituras, sin plugins, sin regenerate.",
+  "sources": {
+    "a_theme": "napt-legacy/public/content/themes/napt",
+    "a_plugins": "napt-legacy/public/content/plugins",
+    "a_db": "wordpress_napt (A)",
+    "c_theme": "napt-progressive/web/app/themes/napt-child",
+    "c_plugins": "napt-progressive/web/app/plugins (contenedor napt-progressive-dev-php-fpm)",
+    "c_db": "napt_progressive_dev (C)"
+  },
+  "versions": {
+    "a": {
+      "woocommerce": "3.6.4",
+      "php": "7.2.34",
+      "pdf_invoices_packing_slips": "2.2.14",
+      "reference": "napt-legacy/public/content/plugins/woocommerce/woocommerce.php:6; plugin PDF: woocommerce-pdf-invoices-packingslips.php:6"
+    },
+    "c": {
+      "woocommerce": "11.3.1",
+      "php": "8.4.28",
+      "pdf_invoices_packing_slips": null,
+      "reference": "wp plugin list; php -v; wp plugin is-installed woocommerce-pdf-invoices-packing-slips (no instalado)"
+    }
+  },
+  "hpos": {
+    "a": {
+      "enabled": false,
+      "storage": "wp_posts/wp_postmeta",
+      "orders_total": 72,
+      "orders_by_status": {
+        "wc-cancelled": 3,
+        "wc-completed": 7,
+        "wc-processing": 62
+      },
+      "wc_orders_tables": [],
+      "reference": "SELECT post_type,post_status FROM wp_posts WHERE post_type='shop_order'; SHOW TABLES LIKE 'wp_wc_orders%'"
+    },
+    "c": {
+      "enabled": true,
+      "compatibility_mode": false,
+      "unsynced_orders": 0,
+      "orders_total": 0,
+      "wc_orders_tables": [
+        "wp_wc_orders",
+        "wp_wc_orders_meta"
+      ],
+      "options": {
+        "woocommerce_custom_orders_table_enabled": "yes",
+        "woocommerce_custom_orders_table_created": "yes",
+        "woocommerce_custom_orders_table_data_sync_enabled": null
+      },
+      "reference": "wp wc hpos status; wp db query SHOW TABLES LIKE 'wp_wc_orders%'; SELECT COUNT(*) FROM wp_wc_orders"
+    }
+  },
+  "pages": {
+    "a": {
+      "shop_page": {
+        "id": 30,
+        "title": "Services",
+        "slug": "services",
+        "path": "/services/",
+        "content": "",
+        "rendered_as": "archive-product"
+      },
+      "shop_placeholder": {
+        "id": 126,
+        "title": "Shop",
+        "slug": "shop",
+        "path": "/shop/",
+        "content": "",
+        "rendered_as": "page"
+      },
+      "cart": {
+        "id": 127,
+        "path": "/cart/",
+        "content": "[woocommerce_cart]"
+      },
+      "checkout": {
+        "id": 128,
+        "path": "/checkout/",
+        "content": "[woocommerce_checkout]"
+      },
+      "account": {
+        "id": 129,
+        "path": "/my-account/",
+        "content": "[woocommerce_my_account]"
+      },
+      "terms": {
+        "id": 132,
+        "path": "/terms-and-conditions/",
+        "content": ""
+      },
+      "options": {
+        "woocommerce_shop_page_id": 30,
+        "woocommerce_cart_page_id": 127,
+        "woocommerce_checkout_page_id": 128,
+        "woocommerce_myaccount_page_id": 129,
+        "woocommerce_terms_page_id": 132,
+        "woocommerce_shop_page_display": "subcategories",
+        "woocommerce_category_archive_display": "both",
+        "woocommerce_default_catalog_orderby": "menu_order"
+      },
+      "reference": "SELECT ID,post_title,post_name,post_content FROM wp_posts WHERE ID IN (30,126,127,128,129,132); SELECT option_name,option_value FROM wp_options WHERE option_name LIKE 'woocommerce_%page_id' OR option_name IN ('woocommerce_shop_page_display','woocommerce_category_archive_display','woocommerce_default_catalog_orderby')"
+    },
+    "c": {
+      "shop_page": {
+        "id": 5,
+        "title": "Shop",
+        "slug": "shop",
+        "path": "/shop/",
+        "content": "",
+        "rendered_as": "archive-product (coming-soon overlay)"
+      },
+      "services_page": {
+        "id": 75,
+        "title": "Services",
+        "slug": "services",
+        "path": "/services/",
+        "content": "",
+        "rendered_as": "page"
+      },
+      "cart": {
+        "id": 6,
+        "path": "/cart/",
+        "content": "[woocommerce_cart]"
+      },
+      "checkout": {
+        "id": 7,
+        "path": "/checkout/",
+        "content": "[woocommerce_checkout]"
+      },
+      "account": {
+        "id": 8,
+        "path": "/my-account/",
+        "content": "[woocommerce_my_account]"
+      },
+      "terms": {
+        "id": 82,
+        "path": "/terms-and-conditions/",
+        "content": ""
+      },
+      "options": {
+        "woocommerce_shop_page_id": 5,
+        "woocommerce_cart_page_id": 6,
+        "woocommerce_checkout_page_id": 7,
+        "woocommerce_myaccount_page_id": 8,
+        "woocommerce_terms_page_id": null,
+        "woocommerce_shop_page_display": null,
+        "woocommerce_category_archive_display": null,
+        "woocommerce_default_catalog_orderby": "menu_order",
+        "woocommerce_coming_soon": "yes",
+        "woocommerce_store_pages_only": "yes"
+      },
+      "reference": "wp option get woocommerce_shop_page_id; wp post get 5/6/7/8/75/82 --fields=ID,post_title,post_name,post_content; wp option list --search='woocommerce_coming_soon*'"
+    },
+    "d23": {
+      "issue": "A publica el archivo de tienda en /services/ (página 30) y deja /shop/ (126) como página vacía; C publica el archivo en /shop/ (5) y deja /services/ (75) como página normal vacía.",
+      "a_archive": "/services/",
+      "c_archive": "/shop/",
+      "risk": "Cambio de URL/SEO y de paridad 1:1; enlaces y menús apuntan a destinos distintos.",
+      "evidence": "A: body archive-product en /services/; C: body page-id-75 en /services/ y archive-product en /shop/"
+    }
+  },
+  "templates": {
+    "a_theme": [
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/checkout/thankyou.php",
+        "version": "3.0.0",
+        "lines": 92,
+        "hooks": [
+          "woocommerce_thankyou_{payment_method}",
+          "woocommerce_thankyou"
+        ],
+        "line_refs": {
+          "version": 16,
+          "invoice_status_row": "71-74",
+          "thankyou_hooks": "81-82",
+          "print_button": 90,
+          "unescaped_order_received_text": "42, 86"
+        },
+        "notes": "No usa woocommerce_before_thankyou ni checkout/order-received.php; añade fila Invoice status y botón Print."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/content-product_cat.php",
+        "version": "2.6.1",
+        "lines": 67,
+        "hooks": [
+          "woocommerce_before_subcategory",
+          "woocommerce_before_subcategory_title",
+          "woocommerce_shop_loop_subcategory_title",
+          "woocommerce_after_subcategory_title",
+          "woocommerce_after_subcategory"
+        ],
+        "line_refs": {
+          "version": 16,
+          "thumbnail_wrapper": 34,
+          "content_wrapper": 43,
+          "paypal_badge": 56,
+          "paypal_src": 56
+        },
+        "notes": "Markup con div.thumbnail/div.content e imagen PayPal; el src usa get_template_directory_uri()."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce.php",
+        "lines": 1,
+        "content": "woocommerce_content();"
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/page-checkout.php",
+        "lines": 7,
+        "notes": "Template de jerarquía para page slug checkout; llama the_content()."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/pdf/Crayon/invoice.php",
+        "lines": 158,
+        "line_refs": {
+          "before_document": 5,
+          "invoice_status": "76-85",
+          "after_document": 158
+        },
+        "notes": "Usa global $wpo_wcpdf; hooks wpo_wcpdf_*; añade Invoice Status con wc_get_order_status_name()."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/pdf/Crayon/packing-slip.php",
+        "lines": 113,
+        "line_refs": {
+          "before_document": 2,
+          "after_document": 114
+        },
+        "notes": "Usa global $wpo_wcpdf."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/pdf/Crayon/html-document-wrapper.php",
+        "lines": 12,
+        "line_refs": {
+          "global": 1,
+          "output_body": 11
+        }
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/pdf/Crayon/style.css",
+        "lines": null,
+        "notes": "Empieza con <?php global $wpo_wcpdf;?> en línea 1; revisar al portar."
+      },
+      {
+        "file": "napt-legacy/public/content/themes/napt/woocommerce/pdf/Crayon/template-functions.php",
+        "lines": 7,
+        "line_refs": {
+          "requires_pdf_plugin": 4
+        },
+        "notes": "Indica compatibilidad con PDF Invoices & Packing Slips 1.4.13+."
+      }
+    ],
+    "c_theme": [
+      {
+        "file": "napt-progressive/web/app/themes/napt-child/woocommerce.php",
+        "lines": 13,
+        "line_refs": {
+          "header": 7,
+          "function_exists": 9,
+          "content": 10,
+          "footer": 13
+        },
+        "notes": "Wrapper propio; no incluye sidebar-primary."
+      }
+    ],
+    "c_core": [
+      {
+        "file": "napt-progressive/web/app/plugins/woocommerce/templates/checkout/thankyou.php",
+        "version": "11.2.0",
+        "lines": 105,
+        "hooks": [
+          "woocommerce_before_thankyou",
+          "woocommerce_thankyou_{payment_method}",
+          "woocommerce_thankyou"
+        ],
+        "line_refs": {
+          "version": 15,
+          "before_thankyou": 28,
+          "order_received_template": "59, 101",
+          "email_row": "73-78",
+          "thankyou_hooks": "96-97"
+        }
+      },
+      {
+        "file": "napt-progressive/web/app/plugins/woocommerce/templates/checkout/order-received.php",
+        "version": "8.8.0",
+        "lines": 42,
+        "line_refs": {
+          "version": 15,
+          "message_filter": "33-41"
+        }
+      },
+      {
+        "file": "napt-progressive/web/app/plugins/woocommerce/templates/content-product-cat.php",
+        "version": "4.7.0",
+        "lines": 57,
+        "hooks": [
+          "woocommerce_before_subcategory",
+          "woocommerce_before_subcategory_title",
+          "woocommerce_shop_loop_subcategory_title",
+          "woocommerce_after_subcategory_title",
+          "woocommerce_after_subcategory"
+        ],
+        "line_refs": {
+          "version": 15,
+          "hooks": "29,36,43,48,55"
+        },
+        "notes": "Sin div.thumbnail, div.content ni badge PayPal."
+      }
+    ]
+  },
+  "theme_integration": {
+    "a": {
+      "theme": "napt",
+      "theme_support": "lib/setup.php:20",
+      "category_title_override": "lib/setup.php:121-145",
+      "remove_woocommerce_general_css": "lib/setup.php:168",
+      "sidebar_on_woocommerce": "lib/setup.php:150-160 + base.php:26-30",
+      "body_evidence": "/services/ A: <body class='archive ... sidebar-primary'>; <aside class='sidebar'> presente"
+    },
+    "c": {
+      "theme": "napt-child",
+      "theme_support": "heredado de GeneratePress functions.php:32; el hijo no lo declara",
+      "category_title_override": "ninguno (greps sin coincidencias en functions.php)",
+      "remove_woocommerce_general_css": "ninguno",
+      "sidebar_on_woocommerce": "ninguno en woocommerce.php; no se imprime sidebar-primary",
+      "body_evidence": "/shop/ C: body con right-sidebar pero sin aside/sidebar-primary; /services/ C: page-id-75 sin sidebar-primary"
+    },
+    "scss": {
+      "copied": true,
+      "identical_files": [
+        "assets/scss/layouts/_woocommerce.scss",
+        "assets/scss/woocommerce/woocommerce.scss",
+        "assets/scss/woocommerce/_variables.scss"
+      ],
+      "expects_markup": [
+        "div.thumbnail",
+        "div.content",
+        "img.paypal"
+      ],
+      "line_refs": "napt-child/assets/scss/layouts/_woocommerce.scss:56,73,117"
+    }
+  },
+  "hooks_comparison": {
+    "a_thankyou": {
+      "present": [
+        "woocommerce_thankyou_{payment_method}",
+        "woocommerce_thankyou"
+      ],
+      "missing_vs_core": [
+        "woocommerce_before_thankyou",
+        "woocommerce_thankyou_order_failed_text"
+      ],
+      "reference": "A thankyou.php:81-82; C core thankyou.php:28,96-97"
+    },
+    "c_core_thankyou": {
+      "added": [
+        "woocommerce_before_thankyou",
+        "woocommerce_thankyou_order_failed_text",
+        "checkout/order-received.php"
+      ],
+      "reference": "C core thankyou.php:28,44,59,96-97; order-received.php:33-41"
+    },
+    "a_product_cat": {
+      "hooks": [
+        "woocommerce_before_subcategory",
+        "woocommerce_before_subcategory_title",
+        "woocommerce_shop_loop_subcategory_title",
+        "woocommerce_after_subcategory_title",
+        "woocommerce_after_subcategory"
+      ],
+      "custom_theme_hooks": [
+        "woocommerce_after_subcategory_title -> description",
+        "woocommerce_shop_loop_subcategory_title -> custom title"
+      ],
+      "reference": "A content-product_cat.php:30,41,50,55; lib/setup.php:121-145"
+    },
+    "c_theme": {
+      "custom_woocommerce_hooks": [],
+      "reference": "grep 'woocommerce' en napt-child/functions.php: sin coincidencias"
+    }
+  },
+  "checkout_flow": {
+    "shortcodes_blocks": {
+      "a": {
+        "cart": "[woocommerce_cart]",
+        "checkout": "[woocommerce_checkout]",
+        "account": "[woocommerce_my_account]",
+        "blocks": []
+      },
+      "c": {
+        "cart": "[woocommerce_cart]",
+        "checkout": "[woocommerce_checkout]",
+        "account": "[woocommerce_my_account]",
+        "blocks": []
+      },
+      "note": "Mismos shortcodes legacy en A y C; no hay checkout blocks."
+    },
+    "endpoints": {
+      "a": {
+        "order_received": "order-received",
+        "pay": "order-pay",
+        "orders": "orders",
+        "view_order": "view-order"
+      },
+      "c": {
+        "order_received": "order-received",
+        "pay": "order-pay",
+        "orders": "orders",
+        "view_order": "view-order"
+      }
+    },
+    "http": {
+      "a": {
+        "/services/": 200,
+        "/shop/": 200,
+        "/cart/": 200,
+        "/checkout/": "302 -> /cart/",
+        "/my-account/": 200
+      },
+      "c": {
+        "/services/": 200,
+        "/shop/": "200 coming-soon",
+        "/cart/": "200 coming-soon",
+        "/checkout/": "302 -> /cart/",
+        "/my-account/": 200
+      }
+    },
+    "orders": {
+      "a": 72,
+      "c": 0,
+      "test_order_c": false
+    },
+    "hpos_flow": {
+      "c": "HPOS activo, compatibility mode off, 0 pedidos; checkout shortcode no probado end-to-end.",
+      "a": "Sin HPOS; 72 pedidos legacy en posts/postmeta."
+    }
+  },
+  "pdf": {
+    "a": {
+      "plugin": "woocommerce-pdf-invoices-packing-slips",
+      "version": "2.2.14",
+      "active": true,
+      "template": "Crayon (tema napt)",
+      "template_path_absolute": true,
+      "paper_size": "letter",
+      "header_logo_attachment_id": 159,
+      "invoice_number_format": {
+        "prefix": "[invoice_year] -",
+        "padding": 6,
+        "reset_yearly": true
+      },
+      "display_email": true,
+      "display_phone": true,
+      "packing_slip_enabled": true,
+      "shop_name_configured": true,
+      "shop_address_configured": true,
+      "value_policy": "No se copian nombre, dirección, email ni teléfono de la tienda.",
+      "frontend_hook": "woocommerce_my_account_my_orders_actions (class-wcpdf-frontend.php:17)",
+      "custom_templates_use_global": "$wpo_wcpdf (invoice.php:2; packing-slip.php:1)",
+      "plugin_simple_template_uses_this": "templates/Simple/invoice.php:2",
+      "hpos_risk": "includes/wcpdf-functions.php:23 usa get_post_status()"
+    },
+    "c": {
+      "plugin": null,
+      "active": false,
+      "wpo_wcpdf_options": 0,
+      "template_overrides": [],
+      "woocommerce_pdf_directory": null,
+      "status": "C-07-07 bloqueado: PDF no instalado; no se debe instalar sin decisión."
+    }
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "blocker",
+      "area": "checkout",
+      "finding": "C tiene la tienda en modo coming soon y store pages only; /shop/ y /cart/ muestran el aviso, /checkout/ redirige a /cart/.",
+      "evidence": "C: woocommerce_coming_soon=yes; woocommerce_store_pages_only=yes; curl /shop/ y /cart/ muestran woocommerce-coming-soon",
+      "impact": "C-07-08 no puede validar compra ni checkout hasta desactivar el modo."
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "area": "D-23",
+      "finding": "El archivo de tienda está invertido: A usa /services/ (página 30) como shop archive y /shop/ (126) como página vacía; C usa /shop/ (5) como archive y /services/ (75) como página normal vacía.",
+      "evidence": "A woocommerce_shop_page_id=30; C woocommerce_shop_page_id=5; body classes y contenidos de páginas",
+      "impact": "Cambio de URL/SEO y de paridad 1:1; los enlaces del menú y la navegación apuntan a destinos distintos."
+    },
+    {
+      "id": "F-03",
+      "severity": "high",
+      "area": "thankyou",
+      "finding": "A sobreescribe thankyou.php con versión 3.0.0 (fila Invoice status y botón Print); C no tiene override y usa el core 11.2.0.",
+      "evidence": "A thankyou.php:16,71-74,90; C core thankyou.php:15,59,96-97",
+      "impact": "Se pierden Invoice status y Print; además A no usa woocommerce_before_thankyou ni order-received.php."
+    },
+    {
+      "id": "F-04",
+      "severity": "high",
+      "area": "product-cat",
+      "finding": "A sobreescribe content-product_cat.php con versión 2.6.1 (div.thumbnail, div.content y badge PayPal); C usa el core 4.7.0 sin ese markup.",
+      "evidence": "A content-product_cat.php:16,34,43,56; C core content-product_cat.php:15,29-55",
+      "impact": "El SCSS legacy espera ese markup; sin él se rompe el layout de categorías y falta el badge PayPal."
+    },
+    {
+      "id": "F-05",
+      "severity": "high",
+      "area": "theme",
+      "finding": "C no replica los hooks Woo de A: título/descripción de categoría, removal de woocommerce-general y sidebar en is_woocommerce.",
+      "evidence": "A lib/setup.php:121-145,150-160,168; C napt-child/functions.php sin hooks Woo",
+      "impact": "Categorías y estilos Woo no se comportan como A; el CSS general de Woo sigue cargando en C."
+    },
+    {
+      "id": "F-06",
+      "severity": "high",
+      "area": "layout",
+      "finding": "C no imprime sidebar-primary en páginas Woo; A sí lo hace vía display_sidebar/base.php.",
+      "evidence": "A base.php:26-30 y /services/ con <aside class='sidebar'>; C woocommerce.php:7-13 sin sidebar",
+      "impact": "Se pierden menús/carrito/categorías de la barra lateral en shop, cart y checkout."
+    },
+    {
+      "id": "F-07",
+      "severity": "high",
+      "area": "pdf",
+      "finding": "C no tiene PDF Invoices & Packing Slips ni plantillas PDF; A usa el plugin 2.2.14 con plantillas Crayon basadas en global $wpo_wcpdf.",
+      "evidence": "A plugin 2.2.14 y Crayon; C wp plugin is-installed vacío, 0 opciones wpo_wcpdf, sin woocommerce/pdf",
+      "impact": "C-07-07 bloqueado; portar Crayon tal cual no es compatible con versiones modernas del plugin."
+    },
+    {
+      "id": "F-08",
+      "severity": "medium",
+      "area": "pages",
+      "finding": "C no configura woocommerce_terms_page_id; A apunta a la página 132.",
+      "evidence": "A woocommerce_terms_page_id=132; C opción vacía; C página 82 existe",
+      "impact": "El checkout no muestra/valida términos como A; falta decisión de mapeo."
+    },
+    {
+      "id": "F-09",
+      "severity": "medium",
+      "area": "catalog",
+      "finding": "C no tiene woocommerce_shop_page_display ni woocommerce_category_archive_display; A usa subcategories y both.",
+      "evidence": "A options subcategories/both; C wp option get devuelve 'does not exist'",
+      "impact": "El shop archive y las categorías pueden mostrar productos en vez de subcategorías, distinto de A."
+    },
+    {
+      "id": "F-10",
+      "severity": "low",
+      "area": "template",
+      "finding": "A tiene page-checkout.php; C no lo tiene.",
+      "evidence": "A page-checkout.php:1-7; C no existe page-checkout.php",
+      "impact": "El checkout de C cae en page.php; funcionalmente usa el shortcode, pero el template no es 1:1."
+    },
+    {
+      "id": "F-11",
+      "severity": "high",
+      "area": "payments",
+      "finding": "A tiene PayPal Express Checkout activo; C no tiene plugin de PayPal.",
+      "evidence": "A active_plugins incluye woocommerce-gateway-paypal-express-checkout; C wp plugin list no lo incluye",
+      "impact": "C-07-06/C-07-08 no pueden reproducir el flujo de pago de A."
+    },
+    {
+      "id": "F-12",
+      "severity": "medium",
+      "area": "hpos",
+      "finding": "C usa HPOS con compatibility mode off; A no tiene HPOS. El plugin PDF de A usa get_post_status().",
+      "evidence": "C wp wc hpos status; A PDF includes/wcpdf-functions.php:23",
+      "impact": "La integración PDF/thankyou debe validarse contra HPOS; el plugin 2.2.14 no es HPOS-aware."
+    },
+    {
+      "id": "F-13",
+      "severity": "medium",
+      "area": "styles",
+      "finding": "C carga woocommerce-general-css; A lo elimina explícitamente.",
+      "evidence": "A lib/setup.php:168; C /shop/ HTML incluye woocommerce-general-css",
+      "impact": "Posibles conflictos con el CSS legacy 1:1."
+    },
+    {
+      "id": "F-14",
+      "severity": "medium",
+      "area": "thankyou",
+      "finding": "A thankyou imprime texto con apply_filters sin wp_kses_post y no tiene la fila de email del core; el core actual escapó y añadió filtros.",
+      "evidence": "A thankyou.php:42,86; C core thankyou.php:73-78 y order-received.php:33-41",
+      "impact": "Si se porta A tal cual, se pierden mejoras de seguridad y la fila de email; hay que decidir port vs core."
+    },
+    {
+      "id": "F-15",
+      "severity": "medium",
+      "area": "product-cat",
+      "finding": "El badge PayPal de A usa get_template_directory_uri(); en el tema hijo resolvería al padre, no a napt-child/assets/images/paypal.png.",
+      "evidence": "A content-product_cat.php:56; C assets/images/paypal.png existe",
+      "impact": "Si se copia el template sin ajustar la ruta, la imagen no carga."
+    },
+    {
+      "id": "F-16",
+      "severity": "low",
+      "area": "pdf",
+      "finding": "El style.css de Crayon empieza con una apertura PHP y el template_path de A es una ruta absoluta de producción.",
+      "evidence": "A Crayon/style.css:1; A wp_options wpo_wcpdf_settings_general template_path",
+      "impact": "Riesgo de salida literal de PHP y de ruta no portable al migrar."
+    },
+    {
+      "id": "F-17",
+      "severity": "medium",
+      "area": "checkout",
+      "finding": "C no tiene pedidos ni prueba de checkout; A tiene 72 pedidos legacy.",
+      "evidence": "C wp_wc_orders=0; A shop_order=72 (3 cancelled, 7 completed, 62 processing)",
+      "impact": "C-07-08 no está validado end-to-end; no hay evidencia de order-received, PDF ni emails."
+    }
+  ],
+  "deferred": [
+    "Decidir si C-07-08 desactiva coming soon/store pages only o si se hace una excepción controlada para QA.",
+    "Decidir D-23: mantener /shop/ como archive en C o mover el archive a /services/ para 1:1 con A, con redirects.",
+    "Decidir si se porta thankyou.php de A (actualizándolo a 11.x/HPOS) o se acepta el core 11.2.0.",
+    "Decidir si se porta content-product_cat.php y se corrige la ruta del badge PayPal, o se adapta el SCSS al core.",
+    "Decidir si C replica los hooks Woo de A (título/descripción de categoría, removal de woocommerce-general, sidebar).",
+    "Elegir versión de PDF Invoices & Packing Slips y estrategia de plantillas; no instalar hasta decisión.",
+    "Mapear woocommerce_terms_page_id (A 132) y las opciones shop/category display.",
+    "Decidir gateway PayPal y alcance de C-07-06/C-07-08.",
+    "Ejecutar una compra de prueba en sandbox con HPOS y verificar order-received, PDF y emails."
+  ]
+}

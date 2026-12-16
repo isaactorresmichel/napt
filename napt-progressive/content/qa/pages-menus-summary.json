@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-14T05:50:04.170Z",
+  "scope": "C-08-01 / C-08-04: páginas, posts, menús, widgets y opciones contra A (solo lectura)",
+  "counts": {
+    "pages": {
+      "expected": 21,
+      "legacy_matched": 21,
+      "live_total": 24,
+      "live_publish": 22,
+      "live_draft": 2,
+      "extra_not_in_manifest": 3,
+      "sha_match": 21,
+      "slug_match": 21,
+      "status_match": 21,
+      "template_match": 21,
+      "language_match": 21
+    },
+    "posts": {
+      "expected": 2,
+      "legacy_matched": 2,
+      "live_total": 3,
+      "extra_not_in_manifest": 1,
+      "sha_match": 2,
+      "slug_match": 2,
+      "status_match": 2,
+      "template_match": 2,
+      "language_match": 2
+    },
+    "menus": {
+      "expected": 5,
+      "live": 5,
+      "items_expected": 23,
+      "items_live": 23,
+      "items_match": 5,
+      "with_language_live": 0
+    },
+    "widgets": {
+      "sidebars_expected": 3,
+      "sidebars_live": 3,
+      "widgets_expected": 7,
+      "widgets_live": 7,
+      "widgets_match": 7
+    },
+    "options": {
+      "checked": 15,
+      "match": 13,
+      "mismatch": 2
+    },
+    "discrepancies": 6
+  }
+}

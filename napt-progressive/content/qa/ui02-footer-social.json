@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-14T07:14:15+00:00",
+  "task": "UI-02 footer redes sociales",
+  "source_A": {
+    "site": "http://napt-legacy.localhost:8080",
+    "sidebar_footer": [
+      "nav_menu-2"
+    ],
+    "widget_nav_menu_2": {
+      "nav_menu": 2
+    },
+    "menu_name": "Social Networks",
+    "footer_social_urls": [
+      "https://twitter.com/carla.dimitrescu",
+      "https://www.facebook.com/carla.dimitrescu",
+      "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ"
+    ],
+    "footer_social_count": 3
+  },
+  "before_C": {
+    "sidebar_footer": [
+      "nav_menu-3"
+    ],
+    "widget_nav_menu_3": {
+      "nav_menu": 2
+    },
+    "menu_2_exists": false,
+    "footer_social_count": {
+      "en": 0,
+      "es": 0
+    }
+  },
+  "change": {
+    "widget": "nav_menu-3",
+    "sidebar": "sidebar-footer",
+    "field": "nav_menu",
+    "old": 2,
+    "new": 20,
+    "menu_name": "Social Networks",
+    "title": null,
+    "pll_lang": null,
+    "note": "Se mantienen título/orden/pll_lang (sin cambios); solo se corrige el ID de menú."
+  },
+  "after_C": {
+    "sidebar_footer": [
+      "nav_menu-3"
+    ],
+    "widget_nav_menu_3": {
+      "nav_menu": 20
+    },
+    "footer_social_count": {
+      "en": 3,
+      "es": 3
+    },
+    "footer_social_urls": {
+      "en": [
+        "https://twitter.com/carla.dimitrescu",
+        "https://www.facebook.com/carla.dimitrescu",
+        "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ"
+      ],
+      "es": [
+        "https://twitter.com/carla.dimitrescu",
+        "https://www.facebook.com/carla.dimitrescu",
+        "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ"
+      ]
+    },
+    "matches_A": true
+  },
+  "verification": {
+    "en": {
+      "url": "/",
+      "code": 200,
+      "footer": true,
+      "social": 3
+    },
+    "es": {
+      "url": "/es/inicio/",
+      "code": 200,
+      "footer": true,
+      "social": 3
+    }
+  },
+  "ui02_closed": true
+}

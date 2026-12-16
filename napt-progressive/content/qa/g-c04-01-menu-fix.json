@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-14T07:55:58+00:00",
+  "task": "G-C04-01 — corregir enlace ES \"Servicios\"",
+  "item": {
+    "id": 129,
+    "menu_id": 23,
+    "menu": "Menu principal",
+    "title": "Servicios",
+    "type": "custom"
+  },
+  "url": {
+    "before": "/es/services/",
+    "after": "/es/servicios/",
+    "target_page_id": 89,
+    "target_permalink": "http://napt-progressive.localhost:8100/es/servicios/"
+  },
+  "unchanged_items": [
+    {
+      "id": 127,
+      "title": "Inicio",
+      "link": "/es/inicio"
+    },
+    {
+      "id": 128,
+      "title": "Acerca de nosotros",
+      "link": "/es/nosotros"
+    },
+    {
+      "id": 130,
+      "title": "Blog",
+      "link": "/es/blog-es"
+    },
+    {
+      "id": 131,
+      "title": "Videos",
+      "link": "/es/videos-es"
+    },
+    {
+      "id": 132,
+      "title": "Contacto",
+      "link": "/es/contacto"
+    }
+  ],
+  "verification": {
+    "header_/es/inicio/": {
+      "servicios_href": "/es/servicios/",
+      "has_/es/services/": false
+    },
+    "header_/es/servicios/": {
+      "servicios_href": "/es/servicios/",
+      "has_/es/services/": false
+    },
+    "target_/es/servicios/": {
+      "status": 200,
+      "redirect": null
+    },
+    "/es/services/": {
+      "status": 200,
+      "note": "no se tocó; D-25 sigue abierto"
+    }
+  },
+  "g_c04_01": "corregido (el ítem ya no apunta a /es/services/)",
+  "constraints": {
+    "no_theme": true,
+    "no_html": true,
+    "no_nginx": true,
+    "no_compose": true,
+    "no_A_B": true,
+    "no_commit": true
+  }
+}

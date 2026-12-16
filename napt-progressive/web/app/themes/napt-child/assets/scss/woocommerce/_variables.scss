@@ -1,0 +1,21 @@
+/**
+ * WooCommerce CSS Variables
+ */
+
+$woocommerce:   	$brand-warning;
+$green:         	$brand-success;
+$red:           	$brand-danger;
+$orange:        	$brand-info;
+$blue:          	$brand-primary;
+
+$primary:           $brand-warning;                                    // Primary color for buttons (alt)
+$primarytext:       white;    // Text on primary color bg
+
+$secondary:         desaturate(lighten($primary, 40%), 21%);    // Secondary buttons
+$secondarytext:     white;
+
+$highlight:         $brand-success;               // Prices, In stock labels, sales flash
+$highlightext:      white;  // Text on highlight color bg
+
+$contentbg:         #fff;                                       // Content BG - Tabs (active state)
+$subtext:           #777;                                       // small, breadcrumbs etc

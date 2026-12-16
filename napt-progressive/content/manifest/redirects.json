@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-12-13",
+  "source": "docs/09-mapa-urls-y-redirects.md",
+  "applied": [
+    {
+      "from": "/es/",
+      "to": "/es/inicio/",
+      "status": 301,
+      "mechanism": "Polylang",
+      "date": "2026-12-11"
+    },
+    {
+      "from": "/sitemap.xml",
+      "to": "/sitemap_index.xml",
+      "status": 301,
+      "mechanism": "Rank Math",
+      "date": "2026-12-11"
+    },
+    {
+      "from": "/wp-login.php",
+      "to": "/wp/wp-login.php",
+      "status": 301,
+      "mechanism": "NGINX",
+      "date": "2026-12-11"
+    },
+    {
+      "from": "/app/wp-login.php",
+      "to": "/wp/wp-login.php",
+      "status": 301,
+      "mechanism": "NGINX",
+      "date": "2026-12-11"
+    }
+  ],
+  "wildcards": [
+    {
+      "from": "/content/*",
+      "to": "/app/*",
+      "status": 301,
+      "mechanism": "NGINX"
+    },
+    {
+      "from": "/app/wp-admin/*",
+      "to": "/wp/wp-admin/*",
+      "status": 301,
+      "mechanism": "NGINX"
+    }
+  ],
+  "blocked_404": [
+    {
+      "from": "/dev/password_reset.php",
+      "status": 404,
+      "mechanism": "NGINX (location ^~ /dev/)"
+    },
+    {
+      "from": "/info.php",
+      "status": 404,
+      "mechanism": "NGINX (location = /info.php)"
+    },
+    {
+      "from": "/xmlrpc.php",
+      "status": 404,
+      "mechanism": "NGINX (location = /xmlrpc.php)"
+    },
+    {
+      "from": "/app/xmlrpc.php",
+      "status": 404,
+      "mechanism": "NGINX (location = /app/xmlrpc.php)"
+    }
+  ],
+  "gone_410": [
+    {
+      "from": "/es/services/",
+      "status": 410,
+      "reason": "Página ES duplicada (ID 16) movida a papelera; evita que Polylang resuelva /es/services/ a 200.",
+      "mechanism": "NGINX (location = /es/services/)"
+    }
+  ],
+  "legacy_non_editorial": [
+    {
+      "from": "/app/* (core, wp-admin, wp-includes)",
+      "to": "/wp/* (Bedrock)",
+      "action": "Redirigir solo lo público; el admin cambia de ruta"
+    },
+    {
+      "from": "/app/wp-login.php",
+      "to": "/wp/wp-login.php",
+      "action": "Avisar a la clienta del nuevo login"
+    },
+    {
+      "from": "/app/xmlrpc.php",
+      "to": null,
+      "action": "403/404"
+    },
+    {
+      "from": "/content/* (plugins, themes, uploads)",
+      "to": "/app/* (Bedrock) o /media/*",
+      "action": "Redirigir assets y uploads antiguos"
+    },
+    {
+      "from": "/wp-login.php (404 actual)",
+      "to": "/wp/wp-login.php",
+      "action": "301 opcional"
+    },
+    {
+      "from": "/feed/",
+      "to": "/feed/",
+      "action": "Mantener"
+    },
+    {
+      "from": "/sitemap.xml",
+      "to": "Generado por SEO plugin",
+      "action": "Mantener"
+    },
+    {
+      "from": "/robots.txt",
+      "to": "Generar",
+      "action": "Mantener"
+    },
+    {
+      "from": "?p=ID, ?page_id=ID",
+      "to": null,
+      "action": "No soportado: IDs no migrados; sin redirect"
+    },
+    {
+      "from": "Adjuntos /?attachment_id=ID",
+      "to": "URL del archivo",
+      "action": "301 si se detecta"
+    }
+  ],
+  "no_redirect": [
+    {
+      "path": "/services/ ↔ /shop/",
+      "reason": "Sin redirect entre ellas; /services/ es la shop archive (woocommerce_shop_page_id=30 en A) y /shop/ página separada sin contenido."
+    },
+    {
+      "path": "/es/tienda/",
+      "reason": "Destino propuesto en B para la página ES 480; en A es 404 (draft sin slug). No hay contenido ni redirect que conservar."
+    },
+    {
+      "path": "?p=ID y ?page_id=ID",
+      "reason": "No soportado; los IDs de A no existen en B. Decisión cerrada: sin redirect ni mapa de IDs."
+    },
+    {
+      "path": "/videos/<slug>/ y /es/videos-es/<slug>/",
+      "reason": "404 intencional en B por paridad con A (CPT videos sin single público)."
+    }
+  ],
+  "notes": [
+    "docs/09 lista /sitemap.xml como “mantener” en URLs no editoriales y como 301 a /sitemap_index.xml en Redirects aplicados; se copian ambas filas sin resolver la ambigüedad.",
+    "No se añadieron redirects nuevos: solo se transcriben los documentados en docs/09."
+  ]
+}

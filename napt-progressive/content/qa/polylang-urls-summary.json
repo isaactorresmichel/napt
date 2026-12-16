@@ -1,0 +1,502 @@
+{
+  "generated_at": "2026-12-14T05:50:43+00:00",
+  "site": "http://napt-progressive.localhost:8100",
+  "counts": {
+    "pages_en": 11,
+    "pages_es": 10,
+    "pages_system": 3,
+    "posts_en": 2,
+    "posts_none": 1,
+    "products_en": 17,
+    "products_es": 16,
+    "content_total": 60,
+    "translation_groups": 26,
+    "translation_groups_pages": 10,
+    "translation_groups_products": 16
+  },
+  "urls": {
+    "all_content_200": 54,
+    "all_content_total": 60,
+    "home_en": {
+      "url": "http://napt-progressive.localhost:8100/",
+      "status": 200
+    },
+    "home_es": {
+      "url": "http://napt-progressive.localhost:8100/es/inicio/",
+      "status": 200
+    },
+    "es_root": {
+      "url": "http://napt-progressive.localhost:8100/es/",
+      "status": 301,
+      "redirect": "http://napt-progressive.localhost:8100/es/inicio/"
+    },
+    "es_pages_200": [
+      "http://napt-progressive.localhost:8100/es/inicio/",
+      "http://napt-progressive.localhost:8100/es/nosotros/",
+      "http://napt-progressive.localhost:8100/es/contacto/",
+      "http://napt-progressive.localhost:8100/es/videos-es/",
+      "http://napt-progressive.localhost:8100/es/blog-es/",
+      "http://napt-progressive.localhost:8100/es/terminos-y-condiciones/",
+      "http://napt-progressive.localhost:8100/es/servicios/"
+    ],
+    "es_pages_200_count": 7,
+    "es_system_pages_200": [
+      "http://napt-progressive.localhost:8100/es/carrito-de-compras/",
+      "http://napt-progressive.localhost:8100/es/mi-cuenta/"
+    ],
+    "es_shop_archive": {
+      "url": "http://napt-progressive.localhost:8100/es/shop/",
+      "status": 200
+    },
+    "es_products_200_count": 16,
+    "en_invalid_prefix": {
+      "url": "http://napt-progressive.localhost:8100/en/inicio/",
+      "status": 301,
+      "redirect": "http://napt-progressive.localhost:8100/es/inicio/"
+    },
+    "en_root_anomaly": {
+      "url": "http://napt-progressive.localhost:8100/en/",
+      "status": 301,
+      "redirect": "http://napt-progressive.localhost:8100/es/product/en-linea-6-semanas/"
+    },
+    "non_200": [
+      {
+        "id": 2,
+        "type": "page",
+        "slug": "sample-page",
+        "lang": null,
+        "url": "http://napt-progressive.localhost:8100/sample-page/",
+        "status": 404,
+        "redirect": null
+      },
+      {
+        "id": 3,
+        "type": "page",
+        "slug": "privacy-policy",
+        "lang": null,
+        "url": "http://napt-progressive.localhost:8100/?page_id=3",
+        "status": 404,
+        "redirect": null
+      },
+      {
+        "id": 9,
+        "type": "page",
+        "slug": "refund_returns",
+        "lang": null,
+        "url": "http://napt-progressive.localhost:8100/?page_id=9",
+        "status": 404,
+        "redirect": null
+      },
+      {
+        "id": 7,
+        "type": "page",
+        "slug": "checkout",
+        "lang": "en",
+        "url": "http://napt-progressive.localhost:8100/checkout/",
+        "status": 302,
+        "redirect": "http://napt-progressive.localhost:8100/cart/"
+      },
+      {
+        "id": 91,
+        "type": "page",
+        "slug": "caja",
+        "lang": "es",
+        "url": "http://napt-progressive.localhost:8100/es/caja/",
+        "status": 302,
+        "redirect": "http://napt-progressive.localhost:8100/es/carrito-de-compras/"
+      },
+      {
+        "id": 1,
+        "type": "post",
+        "slug": "hello-world",
+        "lang": null,
+        "url": "http://napt-progressive.localhost:8100/hello-world/",
+        "status": 404,
+        "redirect": null
+      }
+    ],
+    "missing_es_shop": {
+      "legacy_manifest_id": 480,
+      "url": "http://napt-progressive.localhost:8100/es/tienda/",
+      "status": 404
+    }
+  },
+  "menus": {
+    "items": [
+      {
+        "term_id": 21,
+        "name": "Main menu",
+        "slug": "main-menu",
+        "locations": [
+          "primary_navigation"
+        ],
+        "count": 6,
+        "items": [
+          {
+            "db_id": 117,
+            "title": "Home",
+            "link": "/",
+            "path": "/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 118,
+            "title": "About us",
+            "link": "http://napt-progressive.localhost:8100/about-us/",
+            "path": "/about-us/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 119,
+            "title": "Services",
+            "link": "http://napt-progressive.localhost:8100/services/",
+            "path": "/services/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 120,
+            "title": "Blog",
+            "link": "http://napt-progressive.localhost:8100/blog/",
+            "path": "/blog/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 121,
+            "title": "Videos",
+            "link": "http://napt-progressive.localhost:8100/videos/",
+            "path": "/videos/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 122,
+            "title": "Contact",
+            "link": "http://napt-progressive.localhost:8100/contact/",
+            "path": "/contact/",
+            "link_language": "en"
+          }
+        ]
+      },
+      {
+        "term_id": 23,
+        "name": "Menu principal",
+        "slug": "menu-principal",
+        "locations": [
+          "primary_navigation___es"
+        ],
+        "count": 6,
+        "items": [
+          {
+            "db_id": 127,
+            "title": "Inicio",
+            "link": "/es/inicio",
+            "path": "/es/inicio",
+            "link_language": "es"
+          },
+          {
+            "db_id": 128,
+            "title": "Acerca de nosotros",
+            "link": "/es/nosotros",
+            "path": "/es/nosotros",
+            "link_language": "es"
+          },
+          {
+            "db_id": 129,
+            "title": "Servicios",
+            "link": "/es/services/",
+            "path": "/es/services/",
+            "link_language": "es"
+          },
+          {
+            "db_id": 130,
+            "title": "Blog",
+            "link": "/es/blog-es",
+            "path": "/es/blog-es",
+            "link_language": "es"
+          },
+          {
+            "db_id": 131,
+            "title": "Videos",
+            "link": "/es/videos-es",
+            "path": "/es/videos-es",
+            "link_language": "es"
+          },
+          {
+            "db_id": 132,
+            "title": "Contacto",
+            "link": "/es/contacto",
+            "path": "/es/contacto",
+            "link_language": "es"
+          }
+        ]
+      },
+      {
+        "term_id": 22,
+        "name": "Shop",
+        "slug": "shop",
+        "locations": [],
+        "count": 4,
+        "items": [
+          {
+            "db_id": 123,
+            "title": "My account",
+            "link": "http://napt-progressive.localhost:8100/my-account/",
+            "path": "/my-account/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 124,
+            "title": "Cart",
+            "link": "http://napt-progressive.localhost:8100/cart/",
+            "path": "/cart/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 125,
+            "title": "Terms and conditions",
+            "link": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+            "path": "/terms-and-conditions/",
+            "link_language": "en"
+          },
+          {
+            "db_id": 126,
+            "title": "Logout",
+            "link": "/my-account/customer-logout/",
+            "path": "/my-account/customer-logout/",
+            "link_language": "en"
+          }
+        ]
+      },
+      {
+        "term_id": 20,
+        "name": "Social Networks",
+        "slug": "social-networks",
+        "locations": [
+          "social_navigation",
+          "social_navigation___es"
+        ],
+        "count": 3,
+        "items": [
+          {
+            "db_id": 114,
+            "title": "Facebook",
+            "link": "https://www.facebook.com/carla.dimitrescu",
+            "path": "https://www.facebook.com/carla.dimitrescu",
+            "link_language": "external"
+          },
+          {
+            "db_id": 115,
+            "title": "Twitter",
+            "link": "https://twitter.com/carla.dimitrescu",
+            "path": "https://twitter.com/carla.dimitrescu",
+            "link_language": "external"
+          },
+          {
+            "db_id": 116,
+            "title": "Youtube",
+            "link": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+            "path": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+            "link_language": "external"
+          }
+        ]
+      },
+      {
+        "term_id": 24,
+        "name": "Tienda",
+        "slug": "tienda",
+        "locations": [],
+        "count": 4,
+        "items": [
+          {
+            "db_id": 133,
+            "title": "Mi cuenta",
+            "link": "/es/mi-cuenta/",
+            "path": "/es/mi-cuenta/",
+            "link_language": "es"
+          },
+          {
+            "db_id": 134,
+            "title": "Carrito de compras",
+            "link": "/es/carrito-de-compras/",
+            "path": "/es/carrito-de-compras/",
+            "link_language": "es"
+          },
+          {
+            "db_id": 135,
+            "title": "Términos y condiciones",
+            "link": "/es/terminos-y-condiciones",
+            "path": "/es/terminos-y-condiciones",
+            "link_language": "es"
+          },
+          {
+            "db_id": 136,
+            "title": "Cerrar sesión",
+            "link": "/my-account/customer-logout",
+            "path": "/my-account/customer-logout",
+            "link_language": "en"
+          }
+        ]
+      }
+    ],
+    "locations": {
+      "primary_navigation": "Main menu",
+      "primary_navigation___es": "Menu principal",
+      "social_navigation": "Social Networks",
+      "social_navigation___es": "Social Networks",
+      "footer_navigation": null,
+      "primary": null
+    },
+    "footer_assigned": false,
+    "shop_tienda_no_location": [
+      "Shop",
+      "Tienda"
+    ],
+    "findings": [
+      {
+        "menu": "Menu principal",
+        "item": "Servicios",
+        "link": "/es/services/",
+        "issue": "ES menu redirige a ruta EN",
+        "final": "http://napt-progressive.localhost:8100/services/"
+      },
+      {
+        "menu": "Tienda",
+        "item": "Cerrar sesión",
+        "link": "/my-account/customer-logout",
+        "issue": "ES menu enlaza ruta EN",
+        "final": "http://napt-progressive.localhost:8100/my-account/customer-logout/"
+      }
+    ],
+    "menu_links_status": {
+      "/": {
+        "status": 200,
+        "redirect": null,
+        "final": "/"
+      },
+      "/es/blog-es": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/blog-es/",
+        "final": "http://napt-progressive.localhost:8100/es/blog-es/"
+      },
+      "/es/carrito-de-compras/": {
+        "status": 200,
+        "redirect": null,
+        "final": "/es/carrito-de-compras/"
+      },
+      "/es/contacto": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/contacto/",
+        "final": "http://napt-progressive.localhost:8100/es/contacto/"
+      },
+      "/es/inicio": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/inicio/",
+        "final": "http://napt-progressive.localhost:8100/es/inicio/"
+      },
+      "/es/mi-cuenta/": {
+        "status": 200,
+        "redirect": null,
+        "final": "/es/mi-cuenta/"
+      },
+      "/es/nosotros": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/nosotros/",
+        "final": "http://napt-progressive.localhost:8100/es/nosotros/"
+      },
+      "/es/services/": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/services/",
+        "final": "http://napt-progressive.localhost:8100/services/"
+      },
+      "/es/terminos-y-condiciones": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/terminos-y-condiciones/",
+        "final": "http://napt-progressive.localhost:8100/es/terminos-y-condiciones/"
+      },
+      "/es/videos-es": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/es/videos-es/",
+        "final": "http://napt-progressive.localhost:8100/es/videos-es/"
+      },
+      "/my-account/customer-logout": {
+        "status": 301,
+        "redirect": "http://napt-progressive.localhost:8100/my-account/customer-logout/",
+        "final": "http://napt-progressive.localhost:8100/my-account/customer-logout/"
+      },
+      "/my-account/customer-logout/": {
+        "status": 302,
+        "redirect": "http://napt-progressive.localhost:8100/my-account/",
+        "final": "http://napt-progressive.localhost:8100/my-account/"
+      }
+    }
+  },
+  "notices": {
+    "theme_call": "header.php:37 pasa show_wrapper=>false",
+    "notice_without_show_wrapper": true,
+    "notice_with_theme_args": false,
+    "debug_log_polylang_entries": 0
+  },
+  "issues": [
+    {
+      "type": "page",
+      "id": 5,
+      "slug": "shop",
+      "lang": "en",
+      "legacy_id": 126,
+      "issues": [
+        "pareja es esperada legacy 480, live None"
+      ]
+    },
+    {
+      "type": "post",
+      "id": 1,
+      "slug": "hello-world",
+      "lang": null,
+      "legacy_id": null,
+      "issues": [
+        "post sin idioma y fuera de manifest"
+      ]
+    }
+  ],
+  "content_language_findings": [
+    {
+      "location": "front-page.php:123-124",
+      "page": "http://napt-progressive.localhost:8100/es/inicio/",
+      "evidence": "<a href=\"/services\" title=\"Services\">Services</a>",
+      "issue": "home ES enlaza a /services (EN) y etiqueta Services; href hardcodeado"
+    },
+    {
+      "location": "Menú principal (ES), ítem Servicios",
+      "page": "http://napt-progressive.localhost:8100/es/services/",
+      "evidence": "301 -> http://napt-progressive.localhost:8100/services/",
+      "issue": "enlace del menú ES apunta a ruta EN"
+    },
+    {
+      "location": "Menú Tienda (ES), ítem Cerrar sesión",
+      "page": "http://napt-progressive.localhost:8100/my-account/customer-logout",
+      "evidence": "endpoint global WooCommerce",
+      "issue": "enlace EN en menú ES (impacto menor)"
+    }
+  ],
+  "page_126_480": {
+    "manifest": {
+      "en": {
+        "legacy_id": 126,
+        "slug": "shop",
+        "translation_id": 480
+      },
+      "es": {
+        "legacy_id": 480,
+        "expected": true
+      }
+    },
+    "live": {
+      "en": {
+        "id": 5,
+        "slug": "shop"
+      },
+      "es": null
+    },
+    "es_tienda_status": 404,
+    "es_shop_archive_status": 200
+  }
+}

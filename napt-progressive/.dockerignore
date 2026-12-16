@@ -1,0 +1,26 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Dependencias y core generados por Composer
+/vendor
+/web/wp
+/auth.json
+
+# Theme instalado por Composer (GeneratePress free)
+/web/app/themes/generatepress/
+
+# Uploads y cachés
+/web/app/uploads/*
+!/web/app/uploads/.gitkeep
+/web/app/cache/*
+
+# Basura
+.DS_Store
+node_modules
+*.log
+
+# Artefactos locales con credenciales
+.local-admin

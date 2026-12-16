@@ -1,0 +1,105 @@
+{
+  "generated_at": "2026-12-14T07:05:00Z",
+  "task": "Auditoría UI ES final (V-01 + cadenas + menús + sidebar)",
+  "scope": "solo lectura; no se editó tema, BD, HTML, nginx, compose, A ni B",
+  "selector": {
+    "checks": 8,
+    "widths": [1440, 1024, 768, 390],
+    "languages": ["en", "es"],
+    "flags_visible": "16/16 (2 por página en 8 combinaciones)",
+    "labels": "EN/ES presentes en el DOM pero con display:none (16/16); A también muestra solo banderas",
+    "flag_size": "18x12 px",
+    "ul_size": { "1440": "46x12", "1024": "46x12", "768": "23x24 (apiladas)", "390": "23x24 (apiladas)" },
+    "hrefs_ok": true,
+    "hreflang": { "en": "en-US", "es": "es-ES", "a": { "en": "en-CA", "es": "es-MX" } },
+    "a11y": { "alt": "", "aria_label": null, "a_alt": ["English", "Español"] }
+  },
+  "pages_scanned": [
+    "/es/inicio/",
+    "/es/contacto/",
+    "/es/videos-es/",
+    "/es/carrito-de-compras/",
+    "/es/caja/",
+    "/es/mi-cuenta/",
+    "/es/servicios/",
+    "/es/blog-es/",
+    "/es/terminos-y-condiciones/"
+  ],
+  "english_ui_hits": [
+    { "page": "/es/servicios/", "text": "Menu", "where": "aside.sidebar h3", "origin": "titulo de widget (config)", "severity": "baja" },
+    { "page": "/es/servicios/", "text": "Services", "where": "aside.sidebar h3", "origin": "titulo de widget (config)", "severity": "baja" },
+    { "page": "/es/servicios/", "text": "Uncategorized", "where": "aside.sidebar a", "origin": "categoria default sin traducir", "severity": "baja" },
+    { "page": "/es/contacto/", "text": "Name *", "where": "label Ninja Forms", "origin": "config del formulario (A igual)", "severity": "baja" },
+    { "page": "/es/contacto/", "text": "Email *", "where": "label Ninja Forms", "origin": "config del formulario (A igual)", "severity": "baja" },
+    { "page": "/es/contacto/", "text": "Message *", "where": "label Ninja Forms", "origin": "config del formulario (A igual)", "severity": "baja" },
+    { "page": "/es/contacto/", "text": "Contact Me - Copy", "where": "titulo del formulario Ninja Forms", "origin": "config del formulario (A igual)", "severity": "baja" }
+  ],
+  "neutral_or_content_english": {
+    "neutral_same_in_spanish": ["Blog", "Videos"],
+    "content_brand": ["Nutrition and Personal Training"],
+    "content_items": ["titulos de videos SWIMMING SISTERS / PADDLES SWIMMING", "nombres de producto en ingles (One on One)", "fechas de video"],
+    "note": "No son cadenas de UI; no se traducen."
+  },
+  "menus": {
+    "header_es": {
+      "items": 6,
+      "labels": ["Inicio", "Acerca de nosotros", "Servicios", "Blog", "Videos", "Contacto"],
+      "hrefs": ["/es/inicio", "/es/nosotros", "/es/services/", "/es/blog-es", "/es/videos-es", "/es/contacto"],
+      "trailing_slash_301": 6,
+      "services_link": "/es/services/",
+      "menu_language_terms": "sin idioma asignado; render por option polylang.nav_menus"
+    },
+    "footer_es": {
+      "top_visible_on": ["inicio", "carrito", "caja", "mi-cuenta", "servicios", "terminos"],
+      "top_hidden_on": ["contacto", "videos-es", "blog-es"],
+      "top_text": ["¡Gracias por contactarme!", "Llama o envía un correo electrónico para obtener información adicional"],
+      "blog_link": "/blog/ (EN)",
+      "social_menu": "no se imprime",
+      "contact_data": "email/telefono/firma vacios (theme mods)"
+    },
+    "sidebar": {
+      "present_on": ["/es/servicios/"],
+      "absent_on": ["/es/inicio/", "/es/contacto/", "/es/videos-es/", "/es/carrito-de-compras/", "/es/caja/", "/es/mi-cuenta/", "/es/blog-es/", "/es/terminos-y-condiciones/"],
+      "es_widgets": ["Menu (menu Tienda: Mi cuenta, Carrito de compras, Términos y condiciones)", "Services (categorias: Coaching de running, Consulta de nutrición, Entrenamiento personal, Otros servicios disponibles, Uncategorized)", "Carrito"],
+      "logout_item": "oculto, igual que en A"
+    }
+  },
+  "services_url": {
+    "path": "/es/services/",
+    "status": 200,
+    "title": "Servicios – Nutrition and Personal Training",
+    "h1": "Servicios",
+    "products": 6,
+    "canonical": null,
+    "equivalent": "/es/servicios/",
+    "note": "Ambas URLs ES sirven el mismo archivo de producto; la regla 410 de docs/09 no esta aplicada (D-25)."
+  },
+  "findings": [
+    { "id": "UI-01", "severity": "media-alta", "area": "URLs/SEO", "detail": "/es/services/ responde 200 y duplica /es/servicios/ (mismo title, H1 y 6 productos), sin canonical; el menu ES enlaza ahi. La regla 410 de docs/09 no esta aplicada.", "deferred": "D-25 / AUD-02", "fixable_now": false },
+    { "id": "UI-02", "severity": "media", "area": "footer", "detail": "El menu social del footer no se imprime: widget_nav_menu-3 apunta a nav_menu=2, que no existe (los menus viven en 20-24). A muestra Facebook/Twitter/Youtube en el footer.", "deferred": "C-08-04 / config widgets", "fixable_now": false },
+    { "id": "UI-03", "severity": "media", "area": "footer", "detail": "Email, telefono y firma del footer vacios en C; A los mostraba. Contacto si muestra email/telefono desde su plantilla.", "deferred": "D-14", "fixable_now": false },
+    { "id": "UI-04", "severity": "baja", "area": "sidebar", "detail": "Titulos de widget 'Menu' y 'Services' y categoria 'Uncategorized' visibles en ES. A solo los mostraba en EN.", "deferred": "D-23 / PM-08", "fixable_now": false },
+    { "id": "UI-05", "severity": "baja", "area": "formulario", "detail": "Labels 'Name *', 'Email *', 'Message *' y titulo 'Contact Me - Copy' en ES; A tiene lo mismo (paridad heredada). Placeholders y boton si estan en ES.", "deferred": "C-08-05 / contenido", "fixable_now": false },
+    { "id": "UI-06", "severity": "baja", "area": "footer", "detail": "El enlace 'Blog' del footer apunta a /blog/ (EN) desde paginas ES; A hace lo mismo.", "deferred": "D-25 (paridad A)", "fixable_now": false },
+    { "id": "UI-07", "severity": "baja", "area": "menu", "detail": "Los 6 items del menu ES no llevan slash final (/es/inicio, /es/nosotros, /es/blog-es, /es/videos-es, /es/contacto y terminos): 301 adicional. A igual.", "deferred": "D-25 (paridad A)", "fixable_now": false },
+    { "id": "UI-08", "severity": "baja", "area": "accesibilidad", "detail": "Banderas con alt vacio y sin aria-label; A tenia alt 'English'/'Español'.", "deferred": "accesibilidad (D-08)", "fixable_now": false },
+    { "id": "UI-09", "severity": "info", "area": "selector", "detail": "Labels EN/ES presentes en DOM pero display:none; visualmente solo banderas, igual que A.", "deferred": null, "fixable_now": false },
+    { "id": "UI-10", "severity": "info", "area": "selector", "detail": "hreflang en-US/es-ES frente a en-CA/es-MX de A (locale de Polylang), sin efecto visual.", "deferred": "config idioma", "fixable_now": false },
+    { "id": "UI-11", "severity": "media", "area": "contenido", "detail": "/es/terminos-y-condiciones/ no tiene cuerpo legal (solo H1 y footer); A tambien estaba vacia.", "deferred": "D-05", "fixable_now": false },
+    { "id": "UI-12", "severity": "info", "area": "sidebar", "detail": "Conteo 'Otros servicios disponibles (4)' frente a 5 de A; mapeo de categorias de producto.", "deferred": "auditoria productos / D-23", "fixable_now": false }
+  ],
+  "verified_ok": [
+    "Selector con 2 banderas EN/ES a 1440/1024/768/390; disposicion movil apilada como A",
+    "Woo cart/checkout/account en ES, incluida la notice 'added to cart' cuando el flujo empieza en ES",
+    "Menu ES con 6 etiquetas en espanol y orden de A",
+    "Footer-top ES traducido y oculto en contacto/videos/blog como A",
+    "Sidebar se imprime solo en archivo de tienda, como A; menu Tienda y carrito en ES",
+    "Sin cadenas de UI en ingles en las 9 paginas fuera de los hallazgos listados"
+  ],
+  "limits": [
+    "No se probo checkout E2E: sigue bloqueado por D-46/D-48 (sin pasarela).",
+    "Sesion de carrito usada solo para verificar textos; sin datos de cliente."
+  ],
+  "screenshots": "content/qa/ui-es-final/ (8 header + 9 page)",
+  "status": "completed"
+}

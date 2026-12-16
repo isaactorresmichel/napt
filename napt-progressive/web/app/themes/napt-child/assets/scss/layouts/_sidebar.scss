@@ -1,0 +1,64 @@
+aside.sidebar {
+  flex-grow: 0;
+  flex-shrink: 0;
+  margin-left: 30px;
+  width: 220px;
+
+  @media screen and (max-width: $screen-md){
+    margin-left: auto;
+    margin-right: auto;
+    min-width: 230px;
+    width: 80%;
+  }
+
+  @media screen and (max-width: $screen-xs) {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  section.widget {
+    border: 1px solid $brand-warning;
+    margin: 0 0 20px;
+    padding: 0;
+
+    &:first-of-type {
+      @media screen and (min-width: $screen-sm) {
+        margin-top: 55px;
+      }
+    }
+
+    h3 {
+      background: $brand-warning;
+      color: white;
+      font-size: $font-size-h2;
+      font-weight: 200;
+      margin: 0;
+      padding: 5px 0;
+      text-align: center;
+      text-transform: lowercase;
+    }
+
+    & > div {
+      padding: 10px;
+    }
+
+    & > ul {
+      padding: 10px !important;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      li {
+        list-style: none;
+        margin: 5px 0;
+        a {
+          color: $brand-warning;
+          display: block;
+        }
+      }
+    }
+  }
+
+}

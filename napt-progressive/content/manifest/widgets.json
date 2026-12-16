@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "options": [
+      "sidebars_widgets",
+      "widget_nav_menu",
+      "widget_woocommerce_product_categories",
+      "widget_woocommerce_widget_cart"
+    ],
+    "theme_registration": "napt/lib/setup.php register_sidebar(): sidebar-primary, sidebar-footer, contact-region"
+  },
+  "counts": {
+    "sidebars": 3,
+    "widgets": 7,
+    "inactive": 0
+  },
+  "sidebars": [
+    {
+      "id": "sidebar-primary",
+      "name": "Primary",
+      "before_widget": "<section class=\"widget %1$s %2$s\">",
+      "after_widget": "</section>",
+      "before_title": "<h3>",
+      "after_title": "</h3>",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id": "nav_menu-5",
+          "type": "nav_menu",
+          "settings": {
+            "title": "Menu",
+            "nav_menu": 23,
+            "pll_lang": "en"
+          },
+          "menu_id": 23,
+          "menu_name": "Shop",
+          "language": "en"
+        },
+        {
+          "position": 2,
+          "widget_id": "nav_menu-6",
+          "type": "nav_menu",
+          "settings": {
+            "title": "Menu",
+            "nav_menu": 112,
+            "pll_lang": "es"
+          },
+          "menu_id": 112,
+          "menu_name": "Tienda",
+          "language": "es"
+        },
+        {
+          "position": 3,
+          "widget_id": "woocommerce_product_categories-2",
+          "type": "woocommerce_product_categories",
+          "settings": {
+            "title": "Services",
+            "orderby": "name",
+            "dropdown": 0,
+            "count": 0,
+            "hierarchical": 1,
+            "show_children_only": 0,
+            "hide_empty": 0
+          }
+        },
+        {
+          "position": 4,
+          "widget_id": "woocommerce_widget_cart-2",
+          "type": "woocommerce_widget_cart",
+          "settings": {
+            "title": "Cart",
+            "hide_if_empty": 0,
+            "pll_lang": "en"
+          },
+          "language": "en"
+        },
+        {
+          "position": 5,
+          "widget_id": "woocommerce_widget_cart-3",
+          "type": "woocommerce_widget_cart",
+          "settings": {
+            "title": "Carrito",
+            "hide_if_empty": 0,
+            "pll_lang": "es"
+          },
+          "language": "es"
+        }
+      ],
+      "widget_count": 5
+    },
+    {
+      "id": "sidebar-footer",
+      "name": "Footer",
+      "before_widget": "<section class=\"widget %1$s %2$s\">",
+      "after_widget": "</section>",
+      "before_title": "<h3>",
+      "after_title": "</h3>",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id": "nav_menu-2",
+          "type": "nav_menu",
+          "settings": {
+            "nav_menu": 2
+          },
+          "menu_id": 2,
+          "menu_name": "Social Networks"
+        }
+      ],
+      "widget_count": 1
+    },
+    {
+      "id": "contact-region",
+      "name": "Contact",
+      "before_widget": "<section class=\"widget %1$s %2$s\">",
+      "after_widget": "</section>",
+      "before_title": "<h3>",
+      "after_title": "</h3>",
+      "widgets": [
+        {
+          "position": 1,
+          "widget_id": "nav_menu-3",
+          "type": "nav_menu",
+          "settings": {
+            "nav_menu": 2
+          },
+          "menu_id": 2,
+          "menu_name": "Social Networks"
+        }
+      ],
+      "widget_count": 1
+    }
+  ],
+  "inactive_widgets": [],
+  "array_version": 3,
+  "notes": [
+    "nav_menu-3 (contact-region) apunta al menú 2 “Social Networks”, igual que nav_menu-2 (sidebar-footer); no hay un menú específico de contacto.",
+    "sidebar-primary contiene nav_menu-5 (Shop, EN) y nav_menu-6 (Tienda, ES), además de dos widgets de carrito con pll_lang en/es y el widget de categorías “Services” sin pll_lang.",
+    "Los widgets de carrito y menús usan pll_lang para mostrarse por idioma; se conserva tal cual."
+  ]
+}

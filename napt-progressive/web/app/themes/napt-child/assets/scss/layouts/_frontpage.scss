@@ -1,0 +1,457 @@
+body.home {
+  div.main-wrapper {
+    margin-top: 110px;
+
+    @media screen and (max-width: $screen-sm) {
+      margin-top: 0;
+    }
+
+    main {
+    }
+  }
+
+  section {
+    background: white;
+    position: relative;
+    z-index: 1;
+  }
+
+  section#landing {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    div#slider-container {
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+    }
+  }
+
+  section#page-content {
+    margin: 0 auto;
+    max-width: 2000px;
+    & > div[class^=block-] {
+      min-height: 350px;
+      padding: 30px 0;
+      position: relative;
+      text-align: center;
+
+      p {
+        color: $gray;
+        font-weight: 600;
+        line-height: 2.1;
+        width: 50%;
+        @media screen and (max-width: $screen-sm) {
+          width: 85%;
+        }
+        strong {
+          color: $gray-base;
+          font-weight: 900;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+        }
+      }
+
+      &.flex {
+        display: flex;
+        flex-flow: row nowrap;
+        padding: 0;
+
+        @media screen and (max-width: $screen-xs) {
+          flex-wrap: wrap;
+        }
+
+        & > div {
+          height: 350px;
+
+          &.block-small,
+          &.block-medium,
+          &.block-large {
+            align-items: center;
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: flex-end;
+            padding: 0;
+
+            div.top,
+            div.bottom {
+              align-items: center;
+              display: flex;
+              flex-flow: column nowrap;
+              justify-content: center;
+              @media screen and (max-width: $screen-xs) {
+                width: 100% !important;
+              }
+            }
+
+            div.top {
+              min-height: 60%;
+              padding: 10px;
+              width: 100%;
+
+              @media screen and (max-width: $screen-xs) {
+                padding: 25px 0;
+              }
+
+              &:after {
+                content: '';
+                display: block;
+                border-top: 1px solid $gray-lighter;
+                margin: 10px auto 0;
+                width: 40px;
+              }
+            }
+
+            div.bottom {
+              height: 40%;
+              min-height: 130px;
+              position: relative;
+              width: 100%;
+
+              @media screen and (max-width: $screen-xs) {
+                min-height: 180px;
+              }
+
+              &:before {
+                border-bottom: none;
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-top: 15px solid white;
+                content: '';
+                display: block;
+                height: 0;
+                left: 60%;
+                position: absolute;
+                top: 0;
+                width: 0;
+              }
+            }
+
+            p {
+              width: 95%;
+            }
+          }
+
+          &.block-small {
+            height: 100%;
+            width: 40%;
+            @media screen and (max-width: $screen-xs) {
+              width: 100%;
+            }
+          }
+
+          &.block-large {
+            height: 100%;
+            width: 60%;
+            @media screen and (max-width: $screen-xs) {
+              height: 450px;
+              width: 100%;
+            }
+          }
+
+          &.block-medium {
+            height: 100%;
+            width: 33.33%;
+            @media screen and (max-width: $screen-xs) {
+              height: 450px;
+              width: 100%;
+            }
+          }
+
+        }
+      }
+
+      @mixin background {
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      @mixin icon {
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        content: '';
+        display: block;
+        height: 40px;
+        margin-bottom: 15px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 40px;
+      }
+
+      &.block-1 {
+        align-items: center;
+        background: $gray-lighter;
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        &:before {
+          @include icon;
+          background-image: url("../images/icon-001.png");
+        }
+      }
+
+      &.block-2 {
+        height: 480px;
+
+        @media screen and (max-width: $screen-xs) {
+          height: auto;
+        }
+
+        .block-large {
+          @include background;
+          background-image: url('../images/front-01.jpg')
+        }
+        .top {
+          &:before {
+            @include icon;
+            background-image: url("../images/icon-002.png");
+            margin-bottom: 0;
+          }
+        }
+        .bottom {
+          @include background;
+          background-image: url('../images/front-07.jpg');
+        }
+      }
+
+      &.block-3 {
+        height: 480px;
+
+        @media screen and (max-width: $screen-xs) {
+          height: auto;
+        }
+
+        .block-large {
+          @include background;
+          background-image: url('../images/front-02.jpg');
+
+          @media screen and (max-width: $screen-xs) {
+            display: none !important;
+          }
+        }
+
+        .top {
+          &:before {
+            @include icon;
+            background-image: url("../images/icon-003.png");
+            margin-bottom: 0;
+          }
+        }
+        .bottom {
+          @include background;
+          background-image: url('../images/front-03.jpg');
+        }
+      }
+
+      &.block-4 {
+        height: 480px;
+        @media screen and (max-width: $screen-xs) {
+          height: auto;
+        }
+
+        .block-medium-1 {
+          @include background;
+          background-image: url('../images/front-04.jpg');
+
+          @media screen and (max-width: $screen-xs) {
+            display: none !important;
+          }
+        }
+
+        .block-medium-2 {
+          .top {
+            padding: 10px;
+            &:before {
+              @include background;
+              background: url("../images/logo-full.png");
+              background-size: contain;
+              background-repeat: no-repeat;
+              background-position: center;
+              content: '';
+              display: block;
+              height: 100px;
+              margin-bottom: 15px;
+              width: 100%;
+            }
+          }
+          .bottom {
+            @include background;
+            background-image: url('../images/front-06.jpg');
+          }
+        }
+
+        .block-medium-3 {
+          @include background;
+          background-image: url('../images/front-05.jpg');
+        }
+      }
+    }
+  }
+
+  section#services {
+    align-items: center;
+    background: $brand-danger;
+    display: flex;
+    justify-content: center;
+    min-height: 190px;
+    a {
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      display: block;
+      font-size: $font-size-small;
+      font-weight: 300;
+      letter-spacing: 2px;
+      padding: 15px;
+      max-width: 300px;
+      text-align: center;
+      text-transform: uppercase;
+      width: 100%;
+      &:hover {
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 255);
+      }
+    }
+  }
+
+  section#personal-training {
+    background: $gray-lighter;
+    height: 350px;
+    @media screen and (max-width: $screen-xs) {
+      height: 500px;
+    }
+    div.swiper-container {
+      height: 100%;
+      position: relative;
+      width: 100%;
+      div.swiper-wrapper {
+        div.swiper-slide {
+          align-items: center;
+          display: flex;
+          flex-flow: column nowrap;
+          justify-content: center;
+
+          h2 {
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+          }
+          p {
+            font-weight: 600;
+          }
+          h2, p {
+            color: $gray;
+            max-width: 60%;
+            text-align: center;
+            @media screen and (max-width: $screen-xs) {
+              max-width: 90%;
+            }
+          }
+        }
+      }
+      div.swiper-pagination {
+        bottom: 40px;
+        span.swiper-pagination-bullet-active {
+          background: $gray;
+          border: none;
+          opacity: 1;
+        }
+        span {
+          background: none;
+          border: 1px solid $gray-darker;
+          opacity: .4;
+        }
+      }
+    }
+  }
+
+  section#gallery {
+    display: flex;
+    flex-flow: row nowrap;
+    margin: 0 auto;
+    max-width: 2000px;
+    @media screen and (max-width: $screen-sm) {
+      flex-flow: row wrap;
+    }
+    & > div.part {
+      display: flex;
+      flex-flow: row wrap;
+
+      @media screen and (max-width: $screen-sm) {
+        display: none;
+        height: 350px;
+        width: 100%;
+        &:first-of-type {
+          display: flex;
+        }
+      }
+      @media screen and (min-width: $screen-sm) and (max-width: $screen-md) {
+        height: 300px;
+        width: 33.3333%;
+      }
+      @media screen and (max-width: $screen-lg) and (min-width: $screen-md) {
+        height: 350px;
+        width: 33.3333%;
+      }
+      @media screen and (min-width: $screen-lg) {
+        height: 400px;
+        width: 33.3333%;
+      }
+
+      .background-btm {
+        background-position: bottom center;
+      }
+
+      .background-top {
+        background-position: top center;
+      }
+
+      div {
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        overflow: hidden;
+        position: relative;
+      }
+
+      div.img-square,
+      div.img-horizontal-rectangle {
+        @media screen and (max-width: $screen-sm) {
+          height: 175px;
+        }
+        @media screen and (min-width: $screen-sm) and (max-width: $screen-md) {
+          height: 150px;
+        }
+        @media screen and (max-width: $screen-lg) and (min-width: $screen-md) {
+          height: 175px;
+        }
+        @media screen and (min-width: $screen-lg) {
+          height: 200px;
+        }
+      }
+
+      div.img-square {
+        width: 50%;
+      }
+
+      div.img-horizontal-rectangle {
+        width: 100%;
+      }
+
+      div.img-vertical-rectangle {
+        height: 100%;
+        width: 50%;
+      }
+      div.img-full {
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
+}

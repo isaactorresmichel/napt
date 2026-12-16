@@ -1,0 +1,1339 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "database": "wordpress_napt",
+    "snapshot": "napt-legacy/db/dumps/legacy-20261211-182524.sql",
+    "note": "33 productos publicados (17 EN + 16 ES). Precios y slugs tal cual A; vacíos quedan null. 15 servicios sin precio usan stock_status=outofstock."
+  },
+  "counts": {
+    "total": 33,
+    "en": 17,
+    "es": 16,
+    "with_translation": 32
+  },
+  "items": [
+    {
+      "id": 131,
+      "language": "en",
+      "title": "One on One",
+      "slug": "personal-training-one-on-one-10-sessions",
+      "status": "publish",
+      "url_path": "/product/personal-training-one-on-one-10-sessions/",
+      "translation_id": 486,
+      "price": "380",
+      "regular_price": "400",
+      "sale_price": "380",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!</p>\n<p><span style=\"font-weight: 400;\">I recommend training at least 2/week *</span></p>\n\n<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!</p>",
+      "image": {
+        "attachment_id": 216,
+        "file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "copied_path": "media/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-10-sessions",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "907529a078f59fc8a7cb1fcc763a61bbd96441416578621c457dc171faf7f168"
+    },
+    {
+      "id": 134,
+      "language": "en",
+      "title": "Group (max 2 people) - 10 Sessions",
+      "slug": "personal-training-group-2-people-10-sessions",
+      "status": "publish",
+      "url_path": "/product/personal-training-group-2-people-10-sessions/",
+      "translation_id": 487,
+      "price": "265",
+      "regular_price": "270",
+      "sale_price": "265",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "<span style=\"font-weight: 400;\">No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!</span>\n\n<span style=\"font-weight: 400;\">*NOTE: Packages of 10 sessions include one 60-Minute Assessment </span>",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help.</p>",
+      "image": {
+        "attachment_id": 181,
+        "file": "2017/04/group-2-people-10-session.jpg",
+        "copied_path": "media/2017/04/group-2-people-10-session.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-group-2-people-10-sessions",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "6590896bd384cf82ecaf5d3cade5c3757353b93f64df231d42578ba5d2c11b9c"
+    },
+    {
+      "id": 135,
+      "language": "en",
+      "title": "Group (max 2 people) - Single session",
+      "slug": "personal-training-group-2-people-single-session",
+      "status": "publish",
+      "url_path": "/product/personal-training-group-2-people-single-session/",
+      "translation_id": 488,
+      "price": "38",
+      "regular_price": "45",
+      "sale_price": "38",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help.</p>",
+      "image": {
+        "attachment_id": 180,
+        "file": "2017/04/group-2-people-1-session-.jpg",
+        "copied_path": "media/2017/04/group-2-people-1-session-.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-group-2-people-single-session",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "de55218be2d830c2f4b2bef5ba5f76e5aa4cc8d5727fb05d28508398abe44027"
+    },
+    {
+      "id": 137,
+      "language": "en",
+      "title": "One on One - 1 session",
+      "slug": "personal-training-one-on-one-1-session",
+      "status": "publish",
+      "url_path": "/product/personal-training-one-on-one-1-session/",
+      "translation_id": 489,
+      "price": "45",
+      "regular_price": "55",
+      "sale_price": "45",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!</p>",
+      "image": {
+        "attachment_id": 182,
+        "file": "2017/04/one-on-one-session-1-session.jpg",
+        "copied_path": "media/2017/04/one-on-one-session-1-session.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-single-session",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "de55218be2d830c2f4b2bef5ba5f76e5aa4cc8d5727fb05d28508398abe44027"
+    },
+    {
+      "id": 138,
+      "language": "en",
+      "title": "In person (1 race program)",
+      "slug": "running-inperson-1-race",
+      "status": "publish",
+      "url_path": "/product/running-inperson-1-race/",
+      "translation_id": 491,
+      "price": "200",
+      "regular_price": "250",
+      "sale_price": "200",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 18,
+          "name": "Running Coaching",
+          "slug": "running"
+        }
+      ],
+      "description": "<span style=\"font-weight: 400;\">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</span>\n\n<span style=\"font-weight: 400;\">It includes 2 one on one training sessions</span>\n\n<strong>Includes:</strong>\n<ul>\n \t<li><span style=\"font-weight: 400;\">Initial consultation (phone call, face time or similar)</span></li>\n \t<li><span style=\"font-weight: 400;\">Running program tailored towards your goal race</span></li>\n \t<li><span style=\"font-weight: 400;\">Strength routine exercises</span></li>\n \t<li><span style=\"font-weight: 400;\">Sports nutrition coaching</span></li>\n \t<li><span style=\"font-weight: 400;\">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></li>\n</ul>",
+      "short_description": "<p>Whether you are looking to complete your first 5km, set a new PB or step up in distance, my running coaching plan will help you to reach your goal.</p>",
+      "image": {
+        "attachment_id": 184,
+        "file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "copied_path": "media/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "running-coaching-in-person",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "1360276a71a32e73e0690cbefa99836fa0baebd6faed186b6af5f17960879ba4"
+    },
+    {
+      "id": 139,
+      "language": "en",
+      "title": "Online training (6 weeks)",
+      "slug": "personal-training-online-training-6-weeks",
+      "status": "publish",
+      "url_path": "/product/personal-training-online-training-6-weeks/",
+      "translation_id": 490,
+      "price": "120",
+      "regular_price": "140",
+      "sale_price": "120",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!\n\n<strong>Includes:</strong>\n<ul>\n \t<li>Initial consultation (phone call, face time or similar)</li>\n \t<li>Weekly routine tailored towards your needs and specific goals</li>\n \t<li>Short videos will be sent to make sure that you know how to perform the exercises with the appropriate technique.</li>\n \t<li>Nutrition coaching (healthy recipes, general nutrition information)</li>\n \t<li>Adjustments of your training program (follow ups-phone call, email, face time, etc.)</li>\n</ul>",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help.</p>",
+      "image": {
+        "attachment_id": 183,
+        "file": "2017/04/online-training-6-weeks.jpg",
+        "copied_path": "media/2017/04/online-training-6-weeks.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-semi-online",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "c24053096bee690689f944e3118a659cd16336e5294857b7bc3d4c6d346a4460"
+    },
+    {
+      "id": 140,
+      "language": "en",
+      "title": "Online (1 race program)",
+      "slug": "online-1-race",
+      "status": "publish",
+      "url_path": "/product/online-1-race/",
+      "translation_id": 492,
+      "price": "125",
+      "regular_price": "160",
+      "sale_price": "125",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 18,
+          "name": "Running Coaching",
+          "slug": "running"
+        }
+      ],
+      "description": "<span style=\"font-weight: 400;\">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</span>\n\n<strong>Includes:</strong>\n<ul>\n \t<li><span style=\"font-weight: 400;\">Initial consultation (phone call, face time or similar)</span></li>\n \t<li><span style=\"font-weight: 400;\">Running program tailored towards your goal race</span></li>\n \t<li><span style=\"font-weight: 400;\">Strength routine exercises</span></li>\n \t<li><span style=\"font-weight: 400;\">Sports nutrition coaching</span></li>\n \t<li><span style=\"font-weight: 400;\">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></li>\n</ul>",
+      "short_description": "<p><span style=\"font-weight: 400;\">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</span></p>",
+      "image": {
+        "attachment_id": 185,
+        "file": "2017/04/running-coaching-online.jpg",
+        "copied_path": "media/2017/04/running-coaching-online.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "running-coaching-online",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "bc456185e6c4075c5d0e45245c001290b851580ef7c0f3407d45c27aeddd9455"
+    },
+    {
+      "id": 142,
+      "language": "en",
+      "title": "Basic nutrition coaching",
+      "slug": "basic-nutrition-coaching",
+      "status": "publish",
+      "url_path": "/product/basic-nutrition-coaching/",
+      "translation_id": 497,
+      "price": "75",
+      "regular_price": "80",
+      "sale_price": "75",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 20,
+          "name": "Nutrition Coaching",
+          "slug": "nutrition-coaching"
+        }
+      ],
+      "description": "<strong>Includes:</strong>\n<ul>\n \t<li>One 60-Minute Assessment</li>\n \t<li>Handouts and Worksheets</li>\n \t<li>Full Nutritional Recommendations</li>\n \t<li>1 Follow up</li>\n</ul>\nIn this package, you will discuss your main health concerns and goals with me, and I will come up with a basic action plan to get you started. Upgrading is available as well as month to month continuation.",
+      "short_description": "",
+      "image": {
+        "attachment_id": 50,
+        "file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "basic-nutrition-coaching",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "4d4deb9ddff6d5a89f93b53741bcf1fe54e2290da00df3cde632c99424b90bc1"
+    },
+    {
+      "id": 143,
+      "language": "en",
+      "title": "Sports nutrition coaching",
+      "slug": "sports-nutrition-coaching",
+      "status": "publish",
+      "url_path": "/product/sports-nutrition-coaching/",
+      "translation_id": 498,
+      "price": "120",
+      "regular_price": "125",
+      "sale_price": "120",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 20,
+          "name": "Nutrition Coaching",
+          "slug": "nutrition-coaching"
+        }
+      ],
+      "description": "<strong>Full sports nutrition package</strong>\n\n<strong>Includes:</strong>\n<ul>\n \t<li>One 60-Minute assessment</li>\n \t<li>Handouts and Worksheets</li>\n \t<li>Customized pre-and post-race nutrition (Includes: hydration needs and specific tips, electrolytes, supplement strategies, matching your nutrition needs with your training load, basically I work with you to find the perfect plan for your race, this can include matching your nutrition with your training paces and potential race pace)</li>\n \t<li>Recovery nutrition (“metabolic window”)</li>\n \t<li>Race Nutrition (hydration, type of formula suitable to your race and specific needs, g/kg of carbohydrates/hour, electrolytes/hour and much more)</li>\n</ul>",
+      "short_description": "",
+      "image": {
+        "attachment_id": 172,
+        "file": "2017/04/final-nutrition-coaching.jpg",
+        "copied_path": "media/2017/04/final-nutrition-coaching.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "sports-nutrition-coaching",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "d279714a9b8cd0aba59ed6b507344b65e78715680c7b28bae1625c1173a0e8e5"
+    },
+    {
+      "id": 177,
+      "language": "en",
+      "title": "Online 8-week program (options include: off-season, in-season training, core and balance, toning and strength and much more)",
+      "slug": "online-training-8-weeks",
+      "status": "publish",
+      "url_path": "/product/online-training-8-weeks/",
+      "translation_id": 495,
+      "price": "60",
+      "regular_price": "80",
+      "sale_price": "60",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 17,
+          "name": "Personal Training",
+          "slug": "personal-training"
+        }
+      ],
+      "description": "<b>Includes:</b>\n<ul>\n \t<li><span style=\"font-weight: 400;\">Initial consultation (phone call, face time or similar)</span></li>\n \t<li><span style=\"font-weight: 400;\">Weekly routine tailored towards your needs and specific goals</span></li>\n \t<li><span style=\"font-weight: 400;\">Short videos will be sent to make sure that you know how to perform the exercises with the appropriate technique.</span></li>\n \t<li><span style=\"font-weight: 400;\">Nutrition coaching (healthy recipes, general nutrition information)</span></li>\n</ul>",
+      "short_description": "<p>No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help.</p>",
+      "image": {
+        "attachment_id": 179,
+        "file": "2017/05/basic-online-training-8-weeks.jpg",
+        "copied_path": "media/2017/05/basic-online-training-8-weeks.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-online",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "6a9c1e32674417d1bdda9951d41547569fb4da7b3be9ca505fb08f9b5213efb4"
+    },
+    {
+      "id": 248,
+      "language": "en",
+      "title": "Monthly Fee (for more than 1 race program-all online)",
+      "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+      "status": "publish",
+      "url_path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "translation_id": 496,
+      "price": "45",
+      "regular_price": "50",
+      "sale_price": "45",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 18,
+          "name": "Running Coaching",
+          "slug": "running"
+        }
+      ],
+      "description": "<span style=\"font-weight: 400;\">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</span>\n\n<strong>Includes:</strong>\n<ul>\n \t<li><span style=\"font-weight: 400;\">Initial consultation (phone call, face time or similar)</span></li>\n \t<li><span style=\"font-weight: 400;\">Running program tailored towards your goal race</span></li>\n \t<li><span style=\"font-weight: 400;\">Strength routine exercises</span></li>\n \t<li><span style=\"font-weight: 400;\">Sports nutrition coaching</span></li>\n \t<li><span style=\"font-weight: 400;\">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></li>\n</ul>",
+      "short_description": "<p><span style=\"font-weight: 400;\">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</span></p>",
+      "image": {
+        "attachment_id": 175,
+        "file": "2017/04/final-running.jpg",
+        "copied_path": "media/2017/04/final-running.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "running-coaching-online-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "bc456185e6c4075c5d0e45245c001290b851580ef7c0f3407d45c27aeddd9455"
+    },
+    {
+      "id": 249,
+      "language": "en",
+      "title": "Montly packages (Available in 3 and 6 months) - Please contact me first for availability",
+      "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+      "status": "publish",
+      "url_path": "/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/",
+      "translation_id": 499,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 20,
+          "name": "Nutrition Coaching",
+          "slug": "nutrition-coaching"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\r\n<p><strong>Packages include:</strong></p>\r\n<!-- /wp:paragraph -->\r\n\r\n<!-- wp:list -->\r\n<ul><li> One 60-Minute assessments</li><li> Handouts and Worksheets</li><li> 30-Minute follow up sessions (In person or Face Time, or phone call) every second week (30 min) or monthly (60 min)</li><li> Daily customized meal plan (with adjustments made as needed)</li><li> Grocery List, recommended brands, cooking recipes.</li><li> Nutritional recommendations &amp; protocols</li><li> Weekly e-mail check-ins</li><li> Continuous guidance, education and strategies to help you to reach your goal</li></ul>\r\n<!-- /wp:list -->\r\n\r\n<!-- wp:paragraph -->\r\n<p><strong>PRICE:</strong> $350 USD for 3 months and $630USD for 6 months (Installment Payment Option Available)</p>\r\n<!-- /wp:paragraph -->",
+      "short_description": "",
+      "image": {
+        "attachment_id": 176,
+        "file": "2017/04/final-sport-nutrition.jpg",
+        "copied_path": "media/2017/04/final-sport-nutrition.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "montly-packages",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "cab4790824898008f1cd94f8aee2beb7e0c8b22e85aaaaf5d126475ac7948049"
+    },
+    {
+      "id": 250,
+      "language": "en",
+      "title": "Simple training or nutrition consultation",
+      "slug": "simple-training-or-nutrition-consultation",
+      "status": "publish",
+      "url_path": "/product/simple-training-or-nutrition-consultation/",
+      "translation_id": 506,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 53,
+          "name": "Other services available",
+          "slug": "other-services"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\n<p>Do you have specific questions about your training and/or nutrition? I will provide as much information as possible with the appropriate references</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><a href=\"http://local.nutritionandpersonaltraining.com/contact\">Call or e-mail for additional information</a></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p><strong>Do you have specific questions about your training and/or nutrition? I will provide as much information as possible with the appropriate references</strong></p>",
+      "image": {
+        "attachment_id": 174,
+        "file": "2017/04/final-personal-training.jpg",
+        "copied_path": "media/2017/04/final-personal-training.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "1539d85b81ece2b4f5c836c78d410464d9038635941623f08b7f6e6c1fa47677"
+    },
+    {
+      "id": 251,
+      "language": "en",
+      "title": "Nutrition & Personal Training bundles",
+      "slug": "nutrition-personal-training-bundles",
+      "status": "publish",
+      "url_path": "/product/nutrition-personal-training-bundles/",
+      "translation_id": 503,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 53,
+          "name": "Other services available",
+          "slug": "other-services"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\n<p><strong>Nutrition &amp; Personal Training bundles</strong> are available at a reduced price</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p> <a href=\"http://local.nutritionandpersonaltraining.com/contact\">Call or e-mail for additional information</a> <br></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p><strong>Nutrition &amp; Personal Training bundles</strong> are available at a reduced price</p>",
+      "image": {
+        "attachment_id": 51,
+        "file": "2017/02/IMG_0049-compressed.jpg",
+        "copied_path": "media/2017/02/IMG_0049-compressed.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "8fbeb1082f920fbd801440265a07b18672ce025704db10453c82e61ef8303d06"
+    },
+    {
+      "id": 254,
+      "language": "en",
+      "title": "Corporate training",
+      "slug": "corporate-training",
+      "status": "publish",
+      "url_path": "/product/corporate-training/",
+      "translation_id": 502,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 53,
+          "name": "Other services available",
+          "slug": "other-services"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\n<p><strong>Corporate training</strong> (e.g. boot camps, express energizing sessions)</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><a href=\"/contact\">Call or e-mail for additional information</a><br></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p><b>Corporate training</b><span style=\"font-weight: 400;\"> (e.g. boot camps, express energizing sessions)</span></p>",
+      "image": {
+        "attachment_id": 172,
+        "file": "2017/04/final-nutrition-coaching.jpg",
+        "copied_path": "media/2017/04/final-nutrition-coaching.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "85fc753d55c99c360c9fe532ed77eccc7c04ff26f7e21a432efbec95667cf6cb"
+    },
+    {
+      "id": 255,
+      "language": "en",
+      "title": "Race nutrition support",
+      "slug": "race-nutrition-support",
+      "status": "publish",
+      "url_path": "/product/race-nutrition-support/",
+      "translation_id": 501,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 53,
+          "name": "Other services available",
+          "slug": "other-services"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\n<p>Race nutrition support</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><a href=\"http://local.nutritionandpersonaltraining.com/contact\">Call or e-mail for additional information</a></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p><b>Race nutrition support</b></p>",
+      "image": {
+        "attachment_id": 110,
+        "file": "2017/02/IMG_0981-1.jpg",
+        "copied_path": "media/2017/02/IMG_0981-1.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "492535fa318a45a84337c12e9490aacd4adccb8f58e4ac4bb435bb06efde6ff9"
+    },
+    {
+      "id": 256,
+      "language": "en",
+      "title": "Group nutrition and education speaking",
+      "slug": "group-nutrition-and-education-speaking",
+      "status": "publish",
+      "url_path": "/product/group-nutrition-and-education-speaking/",
+      "translation_id": null,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 53,
+          "name": "Other services available",
+          "slug": "other-services"
+        }
+      ],
+      "description": "<!-- wp:paragraph -->\n<p>Group nutrition and education speaking</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p> <a href=\"http://local.nutritionandpersonaltraining.com/contact\">Call or e-mail for additional information</a> <br></p>\n<!-- /wp:paragraph -->",
+      "short_description": "<p><b>Group nutrition and education speaking</b></p>",
+      "image": {
+        "attachment_id": 50,
+        "file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "a2b19f1d9f3390c58a9b44384cfb20f0e4c936a064cca53978228bba17df705d"
+    },
+    {
+      "id": 486,
+      "language": "es",
+      "title": "Una persona",
+      "slug": "una-persona",
+      "status": "publish",
+      "url_path": "/es/product/una-persona/",
+      "translation_id": 131,
+      "price": "380",
+      "regular_price": "400",
+      "sale_price": "380",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "<p>Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carreara; estoy aquí para ayudarte a que tengas el mayor de los éxitos.</p>\r\n<p><span style=\"font-weight: 400;\">Recomiendo entrenar por lo menos 2 veces/semana*</span></p>",
+      "short_description": "<p>Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carreara; estoy aquí para ayudarte a que tengas el mayor de los éxitos.</p>",
+      "image": {
+        "attachment_id": 216,
+        "file": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "copied_path": "media/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-10-sessions-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "c11c19ad5a8219bfc9a2e7021996cb8a59007ce4907733180580e84840ea0be2"
+    },
+    {
+      "id": 487,
+      "language": "es",
+      "title": "Grupo (max 2 personas) - 10 Sesiones",
+      "slug": "grupo-max-2-personas-10-sesiones",
+      "status": "publish",
+      "url_path": "/es/product/grupo-max-2-personas-10-sesiones/",
+      "translation_id": 134,
+      "price": "265",
+      "regular_price": "270",
+      "sale_price": "265",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "<span style=\"font-weight: 400;\">Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.</span>\r\n\r\n<span style=\"font-weight: 400;\">*NOTA: Los paquetes de 10 sesiones incluyen una evaluación de 60 minutos</span>",
+      "short_description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "image": {
+        "attachment_id": 181,
+        "file": "2017/04/group-2-people-10-session.jpg",
+        "copied_path": "media/2017/04/group-2-people-10-session.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-group-2-people-10-sessions-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "d39526ad249028f5e91178e85d061a130f938bcf63d8ec019e093a50eee0bf5c"
+    },
+    {
+      "id": 488,
+      "language": "es",
+      "title": "Grupo (max 2 personas) - Sesión única",
+      "slug": "grupo-max-2-personas-sesion-unica",
+      "status": "publish",
+      "url_path": "/es/product/grupo-max-2-personas-sesion-unica/",
+      "translation_id": 135,
+      "price": "38",
+      "regular_price": "45",
+      "sale_price": "38",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "short_description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "image": {
+        "attachment_id": 180,
+        "file": "2017/04/group-2-people-1-session-.jpg",
+        "copied_path": "media/2017/04/group-2-people-1-session-.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-group-2-people-single-session-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "ddd0205dac3edaac60ad9217d18e6b6e3f90257694ca791d1c65f339ad629b6f"
+    },
+    {
+      "id": 489,
+      "language": "es",
+      "title": "Una persona - 1 sesión",
+      "slug": "una-persona-1-sesion",
+      "status": "publish",
+      "url_path": "/es/product/una-persona-1-sesion/",
+      "translation_id": 137,
+      "price": "45",
+      "regular_price": "55",
+      "sale_price": "45",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "short_description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "image": {
+        "attachment_id": 182,
+        "file": "2017/04/one-on-one-session-1-session.jpg",
+        "copied_path": "media/2017/04/one-on-one-session-1-session.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-single-session-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "ddd0205dac3edaac60ad9217d18e6b6e3f90257694ca791d1c65f339ad629b6f"
+    },
+    {
+      "id": 490,
+      "language": "es",
+      "title": "En línea (6 semanas)",
+      "slug": "en-linea-6-semanas",
+      "status": "publish",
+      "url_path": "/es/product/en-linea-6-semanas/",
+      "translation_id": 139,
+      "price": "120",
+      "regular_price": "140",
+      "sale_price": "120",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.\r\n\r\nIncluye:\r\n<ul>\r\n \t<li>Consulta inicial (llamada telefónica, Face time o similar)</li>\r\n \t<li>Rutina semanal adaptada a tus necesidades y metas específicas</li>\r\n \t<li>Videos cortos con el fin de asegurarme que sepas como realizar los ejercicios con la técnica adecuada.</li>\r\n \t<li>Ayuda Nutricional (recetas saludables, información general de nutrición, esto incluye material educativo y demás)</li>\r\n \t<li>Ajustes a tu programa de entrenamiento (seguimiento mediante llamadas telefónicas, correo electrónico, Face time, etc.)</li>\r\n</ul>",
+      "short_description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+      "image": {
+        "attachment_id": 183,
+        "file": "2017/04/online-training-6-weeks.jpg",
+        "copied_path": "media/2017/04/online-training-6-weeks.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "personal-training-semi-online-1",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "e90ca8d254b31e990d9a93033edd9791daaffde5752942460753ea1b62806558"
+    },
+    {
+      "id": 491,
+      "language": "es",
+      "title": "En persona (plan para 1 carrera)",
+      "slug": "en-persona-1-carrera",
+      "status": "publish",
+      "url_path": "/es/product/en-persona-1-carrera/",
+      "translation_id": 138,
+      "price": "200",
+      "regular_price": "250",
+      "sale_price": "200",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 90,
+          "name": "Coaching de running",
+          "slug": "coaching-de-running"
+        }
+      ],
+      "description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.\r\n\r\nIncluye:\r\nConsulta inicial (llamada telefónica, Face time o similar)\r\nPrograma de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones\r\nEjercicios de rutina de fuerza\r\nNutrición deportiva (especifica)\r\nAjustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)\r\n",
+      "short_description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.",
+      "image": {
+        "attachment_id": 184,
+        "file": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "copied_path": "media/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "en-persona-1-carrera",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "b8d04c26b9d9ecfd674d872f0238be64ee89f3e86486060ca8510ff867e7e63f"
+    },
+    {
+      "id": 492,
+      "language": "es",
+      "title": "En línea (plan para 1 carrera)",
+      "slug": "enlinea-1-carrera",
+      "status": "publish",
+      "url_path": "/es/product/enlinea-1-carrera/",
+      "translation_id": 140,
+      "price": "125",
+      "regular_price": "160",
+      "sale_price": "125",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 90,
+          "name": "Coaching de running",
+          "slug": "coaching-de-running"
+        }
+      ],
+      "description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.\r\n\r\nIncluye:\r\nConsulta inicial (llamada telefónica, Face time o similar)\r\nPrograma de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones\r\nEjercicios de rutina de fuerza\r\nNutrición deportiva (especifica)\r\nAjustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)\r\n",
+      "short_description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.",
+      "image": {
+        "attachment_id": 185,
+        "file": "2017/04/running-coaching-online.jpg",
+        "copied_path": "media/2017/04/running-coaching-online.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "enlinea-1-carrera",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "b8d04c26b9d9ecfd674d872f0238be64ee89f3e86486060ca8510ff867e7e63f"
+    },
+    {
+      "id": 495,
+      "language": "es",
+      "title": "Programa en línea de 8 semanas (las opciones incluyen: off season, in season, entrenamiento de core, balance y equilibrio entre otras opciones)",
+      "slug": "programa-enlinea-8-semanas",
+      "status": "publish",
+      "url_path": "/es/product/programa-enlinea-8-semanas/",
+      "translation_id": 177,
+      "price": "60",
+      "regular_price": "80",
+      "sale_price": "60",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 88,
+          "name": "Entrenamiento personal",
+          "slug": "entrenamiento-personal"
+        }
+      ],
+      "description": "Incluye:\r\n<ul>\r\n \t<li>Consulta inicial (llamada telefónica, Face time o similar)</li>\r\n \t<li>Rutina semanal adaptada a tus necesidades y metas específicas</li>\r\n \t<li>Videos cortos con el fin de asegurarme que sepas como realizar los ejercicios con la técnica adecuada.</li>\r\n \t<li>Ayuda Nutricional (recetas saludables, información general de nutrición, esto incluye material educativo y demás)</li>\r\n</ul>",
+      "short_description": "Sin importar cuáles sean tus objetivos, ya sea que te quieras poner en forma, quieras perder algunos kilos o estés entrenando para tu siguiente carrera; estoy aquí para ayudarte a que tengas el mayor de los éxitos",
+      "image": {
+        "attachment_id": 179,
+        "file": "2017/05/basic-online-training-8-weeks.jpg",
+        "copied_path": "media/2017/05/basic-online-training-8-weeks.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "programa-enlinea-8-semanas",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "bb68b6d51334f32f6efd09b873ccb9476304979f7978110ffdc841aa6b466b43"
+    },
+    {
+      "id": 496,
+      "language": "es",
+      "title": "Programa mensual (Cuando planeas más de una competencia)",
+      "slug": "programa-mensual-running",
+      "status": "publish",
+      "url_path": "/es/product/programa-mensual-running/",
+      "translation_id": 248,
+      "price": "45",
+      "regular_price": "50",
+      "sale_price": "45",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 90,
+          "name": "Coaching de running",
+          "slug": "coaching-de-running"
+        }
+      ],
+      "description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.\r\n\r\nIncluye:\r\nConsulta inicial (llamada telefónica, Face time o similar)\r\nPrograma de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones\r\nEjercicios de rutina de fuerza\r\nNutrición deportiva (especifica)\r\nAjustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)\r\n",
+      "short_description": "Ya sea que quieras completar tus primero 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. Si estas planeando más de una carrera, entonces el programa mensual será más adecuado para ti.",
+      "image": {
+        "attachment_id": 175,
+        "file": "2017/04/final-running.jpg",
+        "copied_path": "media/2017/04/final-running.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "programa-mensual-running",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "b8d04c26b9d9ecfd674d872f0238be64ee89f3e86486060ca8510ff867e7e63f"
+    },
+    {
+      "id": 497,
+      "language": "es",
+      "title": "Consulta básica de nutrición",
+      "slug": "consulta-basica-de-nutricion",
+      "status": "publish",
+      "url_path": "/es/product/consulta-basica-de-nutricion/",
+      "translation_id": 142,
+      "price": "75",
+      "regular_price": "80",
+      "sale_price": "75",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 92,
+          "name": "Consulta de nutrición",
+          "slug": "consulta-de-nutricion"
+        }
+      ],
+      "description": "Incluye:\r\n60 minutos de consulta \r\nFolletos, material educativo y mucho más\r\nPlan de alimentación \r\n1 seguimiento\r\n\r\nEn este paquete, se discutirán tus principales preocupaciones y objetivos y/o metas. Si tienes análisis de laboratorio los puedo revisar o en su defecto sugerirte que análisis de laboratorio serian adecuados.\r\n\r\nCon la información obtenida desarrollo tu plan de acción. \r\n\r\n",
+      "short_description": "En este paquete, se discutirán tus principales preocupaciones y objetivos y/o metas. Si tienes análisis de laboratorio los puedo revisar o en su defecto sugerirte que análisis de laboratorio serian adecuados.",
+      "image": {
+        "attachment_id": 50,
+        "file": "2017/02/measuring_tape_fruits_hires-small.jpg",
+        "copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "consulta-basica-de-nutricion",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "544067f03c4101ce472719fc885956d4a1c852fe6f3f9f6680aef564785eb534"
+    },
+    {
+      "id": 498,
+      "language": "es",
+      "title": "Nutrición deportiva",
+      "slug": "nutricion-deportiva",
+      "status": "publish",
+      "url_path": "/es/product/nutricion-deportiva/",
+      "translation_id": 143,
+      "price": "120",
+      "regular_price": "125",
+      "sale_price": "120",
+      "stock_status": "instock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 92,
+          "name": "Consulta de nutrición",
+          "slug": "consulta-de-nutricion"
+        }
+      ],
+      "description": "Paquete completo de nutrición deportiva\r\n\r\nIncluye:\r\n60 minutos de consulta \r\nFolletos, material educativo y mucho más\r\nNutrición personalizada diaria, antes (carb loading) y después de la carrera. Incluye: requerimientos de hidratación y especificaciones, electrolitos, estrategias de suplementación en caso de ser necesario, las recomendaciones de nutrición corresponderán a tu carga especifica de entrenamiento y utilizando tus carreras de simulación determinaremos el plan ideal de nutrición para tu carrera \r\nEstrategias para recuperarse post entrenamiento y post competencia (\"ventana metabólica\")\r\nNutrición durante la competencia (hidratación, tipo de fórmula adecuada y necesidades específicas, g/kg de carbohidratos/hora, electrólitos/hora y mucho más)\r\n",
+      "short_description": "",
+      "image": {
+        "attachment_id": 172,
+        "file": "2017/04/final-nutrition-coaching.jpg",
+        "copied_path": "media/2017/04/final-nutrition-coaching.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "nutricion-deportiva",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "c8f5183dd2a8b3d16ffed8aa0c632f3c13aad8556024c6f64880783bcd5dda6a"
+    },
+    {
+      "id": 499,
+      "language": "es",
+      "title": "Paquetes mensuales (disponibles en 3 y 6 meses) - Por favor contáctame primero para confirmar disponibilidad",
+      "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "status": "publish",
+      "url_path": "/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/",
+      "translation_id": 249,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 92,
+          "name": "Consulta de nutrición",
+          "slug": "consulta-de-nutricion"
+        }
+      ],
+      "description": "Los paquetes incluyen:\r\n\r\n60 minutos de consulta \r\nFolletos, material educativo y mucho más\r\nSesiones de seguimiento de 30 minutos (en persona o Face time, o llamada telefónica) cada segunda semana (30 min) o mensual (60 min)\r\nPlan de alimentación (con ajustes realizados según sea necesario)\r\nLista de alimentos de compra (shopping list, marcas recomendadas, recetas de cocina, etc.)\r\nRecomendaciones nutricionales y protocolos\r\nOrientación continua, educación y estrategias para ayudarte a alcanzar tus metas\r\n",
+      "short_description": "",
+      "image": {
+        "attachment_id": 176,
+        "file": "2017/04/final-sport-nutrition.jpg",
+        "copied_path": "media/2017/04/final-sport-nutrition.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "875203baa8c047074128fa633410a71aa792d245b6f2338ed73289e3b77703fd"
+    },
+    {
+      "id": 501,
+      "language": "es",
+      "title": "Apoyo nutricional durante la competencia",
+      "slug": "apoyo-nutricional-durante-la-competencia",
+      "status": "publish",
+      "url_path": "/es/product/apoyo-nutricional-durante-la-competencia/",
+      "translation_id": 255,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 94,
+          "name": "Otros servicios disponibles",
+          "slug": "otros-servicios"
+        }
+      ],
+      "description": "<p><a href=\"http://local.nutritionandpersonaltraining.com/es/contacto\">Llame o envíe un correo electrónico para obtener información adicional</a></p>",
+      "short_description": "Apoyo nutricional durante la competencia",
+      "image": {
+        "attachment_id": 110,
+        "file": "2017/02/IMG_0981-1.jpg",
+        "copied_path": "media/2017/02/IMG_0981-1.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "424f1f866de3ac5f963202d47b48b443f184f921b1528eafd78e918200b7b255"
+    },
+    {
+      "id": 502,
+      "language": "es",
+      "title": "Educación a grupos (corporativo)",
+      "slug": "educacion-a-grupos-corporativo",
+      "status": "publish",
+      "url_path": "/es/product/educacion-a-grupos-corporativo/",
+      "translation_id": 254,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 94,
+          "name": "Otros servicios disponibles",
+          "slug": "otros-servicios"
+        }
+      ],
+      "description": "<p><a href=\"http://local.nutritionandpersonaltraining.com/es/contacto\">Llame o envíe un correo electrónico para obtener información adicional</a></p>",
+      "short_description": "Educación a grupos (corporativo)\r\n",
+      "image": {
+        "attachment_id": 172,
+        "file": "2017/04/final-nutrition-coaching.jpg",
+        "copied_path": "media/2017/04/final-nutrition-coaching.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "424f1f866de3ac5f963202d47b48b443f184f921b1528eafd78e918200b7b255"
+    },
+    {
+      "id": 503,
+      "language": "es",
+      "title": "Paquetes de nutrición y entrenamiento personal",
+      "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+      "status": "publish",
+      "url_path": "/es/product/paquetes-de-nutricion-y-entrenamiento-personal/",
+      "translation_id": 251,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 94,
+          "name": "Otros servicios disponibles",
+          "slug": "otros-servicios"
+        }
+      ],
+      "description": "<p><a href=\"http://local.nutritionandpersonaltraining.com/es/contacto\">Llame o envíe un correo electrónico para obtener información adicional</a></p>",
+      "short_description": "Paquetes de nutrición y entrenamiento personal están disponibles a un precio reducido\r\n",
+      "image": {
+        "attachment_id": 51,
+        "file": "2017/02/IMG_0049-compressed.jpg",
+        "copied_path": "media/2017/02/IMG_0049-compressed.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "424f1f866de3ac5f963202d47b48b443f184f921b1528eafd78e918200b7b255"
+    },
+    {
+      "id": 506,
+      "language": "es",
+      "title": "Consulta simple de nutrición SIN plan alimenticio",
+      "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+      "status": "publish",
+      "url_path": "/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/",
+      "translation_id": 250,
+      "price": null,
+      "regular_price": null,
+      "sale_price": null,
+      "stock_status": "outofstock",
+      "stock_quantity": null,
+      "manage_stock": "no",
+      "categories": [
+        {
+          "id": 94,
+          "name": "Otros servicios disponibles",
+          "slug": "otros-servicios"
+        }
+      ],
+      "description": "Llame o envíe un correo electrónico para obtener información adicional",
+      "short_description": "Consulta simple de nutrición SIN plan alimenticio (ejemplos: preguntas de como alterar tu dieta, interpretación de análisis de laboratorio, ajustes de tu dieta competitiva, etc.)",
+      "image": {
+        "attachment_id": 174,
+        "file": "2017/04/final-personal-training.jpg",
+        "copied_path": "media/2017/04/final-personal-training.jpg",
+        "alt": null
+      },
+      "gallery": [],
+      "sku": null,
+      "virtual": "yes",
+      "downloadable": "no",
+      "description_sha256": "acb5dae363b41253d4422a399f09f36ff43f7214820a0adf4eaafda7f2f02159"
+    }
+  ],
+  "issues": [
+    {
+      "product_id": 249,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 249,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 250,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 250,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 251,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 251,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 254,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 254,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 255,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 255,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 256,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 256,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 256,
+      "field": "translation_id",
+      "issue": "producto sin pareja de traducción",
+      "value": null
+    },
+    {
+      "product_id": 499,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 499,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 501,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 501,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 502,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 502,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 503,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 503,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 506,
+      "field": "price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    },
+    {
+      "product_id": 506,
+      "field": "regular_price",
+      "issue": "campo ausente o vacío en A; queda null",
+      "value": null,
+      "stock_status": "outofstock"
+    }
+  ],
+  "notes": [
+    "Producto 256 (Group nutrition and education speaking) existe en A y falta en las tablas de docs/05 y docs/09; no tiene traducción ES.",
+    "Conteo real: 22 con precio/instock y 11 sin precio/outofstock. docs/05 indica 18 con precio y 15 por cotización; no coincide.",
+    "Precios y slugs se copian tal cual A. Los vacíos quedan null; no se calcularon ni tradujeron valores."
+  ]
+}

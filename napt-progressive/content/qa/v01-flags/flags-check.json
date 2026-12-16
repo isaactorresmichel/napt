@@ -1,0 +1,349 @@
+{
+  "generated_at": "2026-12-14T06:43:40.222Z",
+  "results": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 1259,
+        "y": 49,
+        "w": 46,
+        "h": 12
+      }
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 1259,
+        "y": 49,
+        "w": 46,
+        "h": 12
+      }
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 951,
+        "y": 49,
+        "w": 46,
+        "h": 12
+      }
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 951,
+        "y": 49,
+        "w": 46,
+        "h": 12
+      }
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 667,
+        "y": 13,
+        "w": 23,
+        "h": 24
+      }
+    },
+    {
+      "width": 768,
+      "lang": "es",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 667,
+        "y": 13,
+        "w": 23,
+        "h": 24
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 298,
+        "y": 13,
+        "w": 23,
+        "h": 24
+      }
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "items": [
+        {
+          "href": "http://napt-progressive.localhost:8100/",
+          "lang": "en-US",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        },
+        {
+          "href": "http://napt-progressive.localhost:8100/es/inicio/",
+          "lang": "es-ES",
+          "hasFlagImg": true,
+          "flagSrcPrefix": "data:image/svg+xml,%3Csvg%20xm",
+          "liVisible": true,
+          "liBox": {
+            "w": 18,
+            "h": 12
+          },
+          "flagBox": {
+            "w": 18,
+            "h": 12
+          }
+        }
+      ],
+      "ulVisible": true,
+      "ulBox": {
+        "x": 298,
+        "y": 13,
+        "w": 23,
+        "h": 24
+      }
+    }
+  ]
+}

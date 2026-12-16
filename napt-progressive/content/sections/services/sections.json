@@ -1,0 +1,59 @@
+{
+  "page": "services",
+  "title": "Services",
+  "page_id": 30,
+  "language": "en",
+  "url_path": "/services/",
+  "template": "woocommerce.php (page 30 = shop)",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/services/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/30.html"
+  },
+  "section_count": 3,
+  "sections": [
+    {
+      "page": "services",
+      "order": 1,
+      "id": "services-header",
+      "selector": "h1.page-title",
+      "html": "\t\t\t\t<h1 class=\"page-title\">Services</h1>",
+      "text": "Services",
+      "images": [],
+      "notes": "Origen: woocommerce.php -> woocommerce_content() sobre la página 30, que es woocommerce_shop_page_id=30 con woocommerce_shop_page_display=subcategories. No usa templates/page-header.php; el H1 es .page-title.",
+      "html_file": "01-services-header.html"
+    },
+    {
+      "page": "services",
+      "order": 2,
+      "id": "services-categories",
+      "selector": "ul.products",
+      "html": "\t\t\t\t<ul class=\"products columns-4\">\n<li class=\"product-category product first\">\n\t<a href=\"http://napt-legacy.localhost:8080/product-category/personal-training/\">\n    <div class=\"thumbnail\">\n\t\t<img src=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training.jpg\" alt=\"Personal Training\" width=\"800\" height=\"800\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training.jpg 960w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training-450x450.jpg 450w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training-800x800.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training-768x768.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training-180x180.jpg 180w\" sizes=\"(max-width: 800px) 100vw, 800px\" />    </div>\n    <div class=\"content\">\n\t\t    <h2 class=\"woocommerce-loop-category__title\">\n\t\t<span>Personal</span> Training <mark class=\"count\">(6)</mark>    </h2>\n\t<p>No matter what your goals are, whether it is getting in shape, losing some pounds or training for your next race I am here to help you to succeed!</p>        <img class=\"paypal\" src=\"http://napt-legacy.localhost:8080/content/themes/napt/dist/images/paypal.png\" alt=\"PayPal\">\n    </div>\n\n\t</a></li>\n<li class=\"product-category product\">\n\t<a href=\"http://napt-legacy.localhost:8080/product-category/running/\">\n    <div class=\"thumbnail\">\n\t\t<img src=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running.jpg\" alt=\"Running Coaching\" width=\"800\" height=\"800\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running.jpg 1368w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-450x450.jpg 450w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-800x800.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-768x768.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-1280x1280.jpg 1280w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-180x180.jpg 180w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running-1024x1024.jpg 1024w\" sizes=\"(max-width: 800px) 100vw, 800px\" />    </div>\n    <div class=\"content\">\n\t\t    <h2 class=\"woocommerce-loop-category__title\">\n\t\t<span>Running</span> Coaching <mark class=\"count\">(3)</mark>    </h2>\n\t<p>Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.\n</p>        <img class=\"paypal\" src=\"http://napt-legacy.localhost:8080/content/themes/napt/dist/images/paypal.png\" alt=\"PayPal\">\n    </div>\n\n\t</a></li>\n<li class=\"product-category product\">\n\t<a href=\"http://napt-legacy.localhost:8080/product-category/nutrition-coaching/\">\n    <div class=\"thumbnail\">\n\t\t<img src=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching.jpg\" alt=\"Nutrition Coaching\" width=\"800\" height=\"800\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching.jpg 1200w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching-450x450.jpg 450w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching-800x800.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching-768x768.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching-180x180.jpg 180w, http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching-1024x1024.jpg 1024w\" sizes=\"(max-width: 800px) 100vw, 800px\" />    </div>\n    <div class=\"content\">\n\t\t    <h2 class=\"woocommerce-loop-category__title\">\n\t\t<span>Nutrition</span> Coaching <mark class=\"count\">(3)</mark>    </h2>\n\t<p>Monthly coaching packages. Daily customized meal plan, recommendations and weekly check-ins.</p>        <img class=\"paypal\" src=\"http://napt-legacy.localhost:8080/content/themes/napt/dist/images/paypal.png\" alt=\"PayPal\">\n    </div>\n\n\t</a></li>\n<li class=\"product-category product last\">\n\t<a href=\"http://napt-legacy.localhost:8080/product-category/other-services/\">\n    <div class=\"thumbnail\">\n\t\t<img src=\"http://napt-legacy.localhost:8080/content/uploads/2017/05/basic-online-training-8-weeks.jpg\" alt=\"Other services available\" width=\"800\" height=\"800\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/05/basic-online-training-8-weeks.jpg 720w, http://napt-legacy.localhost:8080/content/uploads/2017/05/basic-online-training-8-weeks-450x450.jpg 450w, http://napt-legacy.localhost:8080/content/uploads/2017/05/basic-online-training-8-weeks-180x180.jpg 180w\" sizes=\"(max-width: 720px) 100vw, 720px\" />    </div>\n    <div class=\"content\">\n\t\t    <h2 class=\"woocommerce-loop-category__title\">\n\t\t<span>Other</span> services available <mark class=\"count\">(5)</mark>    </h2>\n\t<p>Other services available, call or e-mail for additional information.</p>        <img class=\"paypal\" src=\"http://napt-legacy.localhost:8080/content/themes/napt/dist/images/paypal.png\" alt=\"PayPal\">\n    </div>\n\n\t</a></li>\n\n\t\t\t\t\n\t\t\t\t</ul>",
+      "text": "Personal Training (6) No matter what your goals are, whether it is getting in shape, losing some pounds or training for your next race I am here to help you to succeed! Running Coaching (3) Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable. Nutrition Coaching (3) Monthly coaching packages. Daily customized meal plan, recommendations and weekly check-ins. Other services available (5) Other services available, call or e-mail for additional information.",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/04/final-personal-training.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/paypal.png",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/04/final-running.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/04/final-nutrition-coaching.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/05/basic-online-training-8-weeks.jpg"
+      ],
+      "notes": "Origen: loop WooCommerce de subcategorías (4 categorías con conteo y logo PayPal). Contenido dinámico de productos/categorías; C-05-04 está bloqueada por C-07 (WooCommerce). Se conserva el HTML del render de A.",
+      "html_file": "02-services-categories.html"
+    },
+    {
+      "page": "services",
+      "order": 3,
+      "id": "services-sidebar",
+      "selector": "aside.sidebar",
+      "html": "\t        <aside class=\"sidebar\">\n\t\t\t<section class=\"widget nav_menu-5 widget_nav_menu\"><h3>Menu</h3><div class=\"menu-shop-container\"><ul id=\"menu-shop\" class=\"menu\"><li id=\"menu-item-146\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-146\"><a href=\"http://napt-legacy.localhost:8080/my-account/\">My account</a></li>\n<li id=\"menu-item-156\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-156\"><a href=\"http://napt-legacy.localhost:8080/cart/\">Cart</a></li>\n<li id=\"menu-item-145\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-145\"><a href=\"http://napt-legacy.localhost:8080/terms-and-conditions/\">Terms and conditions</a></li>\n</ul></div></section><section class=\"widget woocommerce_product_categories-2 woocommerce widget_product_categories\"><h3>Services</h3><ul class=\"product-categories\"><li class=\"cat-item cat-item-20\"><a href=\"http://napt-legacy.localhost:8080/product-category/nutrition-coaching/\">Nutrition Coaching</a></li>\n<li class=\"cat-item cat-item-53\"><a href=\"http://napt-legacy.localhost:8080/product-category/other-services/\">Other services available</a></li>\n<li class=\"cat-item cat-item-17\"><a href=\"http://napt-legacy.localhost:8080/product-category/personal-training/\">Personal Training</a></li>\n<li class=\"cat-item cat-item-18\"><a href=\"http://napt-legacy.localhost:8080/product-category/running/\">Running Coaching</a></li>\n<li class=\"cat-item cat-item-54\"><a href=\"http://napt-legacy.localhost:8080/product-category/uncategorized/\">Uncategorized</a></li>\n</ul></section><section class=\"widget woocommerce_widget_cart-2 woocommerce widget_shopping_cart\"><h3>Cart</h3><div class=\"widget_shopping_cart_content\"></div></section>        </aside><!-- /.sidebar -->",
+      "text": "Menu My account Cart Terms and conditions Services Nutrition Coaching Other services available Personal Training Running Coaching Uncategorized Cart",
+      "images": [],
+      "notes": "Origen: sidebar WooCommerce de A (menú shop, categorías de producto y carrito). Widgets dinámicos; el carrito está vacío. El menú enlaza a My account, Cart y Terms and conditions.",
+      "html_file": "03-services-sidebar.html"
+    }
+  ]
+}

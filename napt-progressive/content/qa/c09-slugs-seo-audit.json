@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-14T08:00:00Z",
+  "scope": "Auditoria read-only C-09-03 (slugs/redirects) y C-09-05 (Rank Math/SEO)",
+  "readonly": true,
+  "unchanged": ["tema", "BD", "HTML", "nginx", "compose", "napt-legacy", "napt-next"],
+  "c09_03_slugs": {
+    "pages": { "expected": 21, "matched": 21, "mismatches": [] },
+    "posts": { "expected": 2, "matched": 2, "mismatches": [] },
+    "products": { "expected": 33, "matched": 33, "mismatches": [] },
+    "menus": {
+      "expected": 5,
+      "matched": 5,
+      "items_expected": 23,
+      "items_live": 23,
+      "slugs": [
+        { "manifest": "social-networks", "live_id": 20, "items": 3 },
+        { "manifest": "main-menu", "live_id": 21, "items": 6 },
+        { "manifest": "shop", "live_id": 22, "items": 4 },
+        { "manifest": "menu-principal", "live_id": 23, "items": 6 },
+        { "manifest": "tienda", "live_id": 24, "items": 4 }
+      ]
+    },
+    "docs09_coverage": {
+      "page_urls": { "expected": 21, "matched": 21 },
+      "products": { "expected": 33, "matched_in_docs09": 32, "missing": [256], "note": "El producto 256 no esta en docs/05 ni docs/09 (D-18); su slug vive en el manifest." },
+      "note": "docs/09 muestra slugs de producto sin la base /product/; las URLs reales incluyen /product/ y /es/product/, tal como documenta el propio mapa."
+    },
+    "live_slug_source": "wp_posts.post_name por _napt_legacy_id, comparado con content/manifest/pages.json y products.json"
+  },
+  "c09_03_redirects": [
+    { "path": "/es/", "status": 301, "location": "/es/inicio/", "final": 200, "hops": 1, "expected": "301 a /es/inicio/", "state": "ok" },
+    { "path": "/wp-login.php", "status": 301, "location": "/wp/wp-login.php", "final": 200, "hops": 1, "expected": "301 a /wp/wp-login.php", "state": "ok" },
+    { "path": "/app/wp-login.php", "status": 301, "location": "/wp/wp-login.php", "final": 200, "hops": 1, "expected": "301 a /wp/wp-login.php", "state": "ok" },
+    { "path": "/content/uploads/2017/02/20160206_135722.jpg", "status": 301, "location": "/app/uploads/2017/02/20160206_135722.jpg", "final": 200, "hops": 1, "expected": "301 a /app/*", "state": "ok" },
+    { "path": "/content/plugins/layerslider/layerslider.php", "status": 301, "location": "/app/plugins/layerslider/layerslider.php", "final": null, "hops": 1, "expected": "301 a /app/*", "state": "ok", "note": "El destino puede no existir; la regla es de path." },
+    { "path": "/app/wp-admin/", "status": 301, "location": "/wp/wp-admin/", "final": 302, "hops": 2, "expected": "301 a /wp/wp-admin/ y luego login", "state": "ok" },
+    { "path": "/sitemap.xml", "status": 301, "location": "/wp-sitemap.xml", "final": 404, "hops": 1, "expected": "Deferred AUD-01", "state": "deferred", "note": "Redirect de WordPress core; el destino da 404 porque el sitemap core esta deshabilitado por blog_public=0 (noindex de dev). D-47." },
+    { "path": "/es/services/", "status": 200, "location": null, "final": 200, "hops": 0, "expected": "410 segun docs/09 (deferred)", "state": "deferred", "note": "D-25: sirve 200 con el mismo contenido que /es/servicios/ (title, H1 y 6 productos), sin canonical." },
+    { "path": "/es/tienda/", "status": 404, "location": null, "final": 404, "hops": 0, "expected": "404 en A (pagina 480 draft); sin URL legacy que conservar", "state": "deferred", "note": "AUD-03/D-23: no hay pagina ES de tienda en C; no se inventa redirect." },
+    { "path": "/product-category/running/", "status": 200, "location": null, "final": 200, "hops": 0, "expected": "200 tras cambio de slug (V-03)", "state": "ok" },
+    { "path": "/product-category/running-coaching/", "status": 404, "location": null, "final": 404, "hops": 0, "expected": "404 conocido tras corregir slug", "state": "deferred", "note": "D-68: evaluar redirect si la URL antigua tiene enlaces externos." }
+  ],
+  "c09_05_seo": {
+    "rank_math": {
+      "installed": false,
+      "active_plugins": ["dynamic-featured-image", "LayerSlider", "napt-core", "ninja-forms", "polylang-wc", "polylang-pro", "woocommerce", "woocommerce-paypal-payments"],
+      "rank_math_options": [],
+      "zip_available": "seo-by-rank-math-pro.zip (3.0.126) en plugins/; requiere Rank Math free 1.0.284 (docs/anexos/plugins-descargados.md)",
+      "note": "No se instalo nada: la instalacion requiere build de imagen y decision de licencia/fuente."
+    },
+    "endpoints": [
+      { "path": "/sitemap.xml", "status": 301, "location": "/wp-sitemap.xml", "note": "Redirect de WordPress core (WP_Rewrite)" },
+      { "path": "/wp-sitemap.xml", "status": 404, "note": "Sitemap core deshabilitado por blog_public efectivo 0 (D-47); en produccion debe dar 200" },
+      { "path": "/sitemap_index.xml", "status": 404, "note": "No hay plugin SEO que lo genere" },
+      { "path": "/robots.txt", "status": 200, "note": "Generado por WooCommerce; sin linea Sitemap:" }
+    ],
+    "signals": {
+      "titles": "Presentes en home, paginas y archivos (WP/GeneratePress); sin control por pagina",
+      "meta_description": "Ausente en las paginas revisadas",
+      "canonical": "Presente en singulares y home (WP core); ausente en archivos (/services/, /es/servicios/)",
+      "hreflang": "Presente (Polylang): en/es en home y producto; en el archivo ES apunta a /es/servicios/",
+      "noindex": "Meta robots 'noindex, nofollow' en todas las paginas por blog_public efectivo 0 (mu-plugin bedrock-disallow-indexing); blog_public en BD = 1",
+      "og_twitter": "Ausentes",
+      "schema": "Ausente",
+      "redirect_manager": "No hay plugin de redirects; las reglas viven en NGINX"
+    },
+    "missing_for_c09_05": [
+      "Plugin SEO (Rank Math free + Pro) instalado y activo por build",
+      "Sitemap XML gestionado y con 200 en produccion (core o plugin)",
+      "Meta descriptions y metadatos sociales",
+      "Canonical en archivos y URLs duplicadas (/es/services/)",
+      "Directiva Sitemap en robots.txt",
+      "Control de noindex por entorno (staging si, produccion no)",
+      "Redirecciones gestionadas para D-68 si hay enlaces externos"
+    ]
+  },
+  "findings": [
+    { "id": "SL-01", "area": "slugs", "severity": "info", "detail": "21/21 paginas, 2/2 posts y 33/33 productos coinciden con el manifest; URLs de pagina 21/21 contra docs/09.", "deferred": null },
+    { "id": "SL-02", "area": "slugs", "severity": "baja", "detail": "Producto 256 fuera de docs/09 (32/33 documentados); slug correcto en vivo y en manifest.", "deferred": "D-18" },
+    { "id": "SL-03", "area": "menus", "severity": "info", "detail": "5/5 menus con slug y conteo iguales al manifest (3/6/4/6/4 = 23 items).", "deferred": null },
+    { "id": "RD-01", "area": "redirects", "severity": "info", "detail": "/es/, logins, /content/* y /app/wp-admin/* responden 301 en 1 salto con destino correcto.", "deferred": null },
+    { "id": "RD-02", "area": "redirects", "severity": "media", "detail": "/sitemap.xml 301 -> /wp-sitemap.xml 404; el sitemap core esta deshabilitado por noindex (dev). Produccion debe dar 200.", "deferred": "AUD-01 / D-47 / C-09-06" },
+    { "id": "RD-03", "area": "redirects", "severity": "media-alta", "detail": "/es/services/ responde 200 y duplica /es/servicios/ (sin canonical); docs/09 espera 410.", "deferred": "D-25 / AUD-02" },
+    { "id": "RD-04", "area": "redirects", "severity": "baja", "detail": "/es/tienda/ 404; no hay URL legacy que conservar en A (pagina 480 draft).", "deferred": "AUD-03 / D-23" },
+    { "id": "RD-05", "area": "redirects", "severity": "baja", "detail": "/product-category/running/ 200 y /product-category/running-coaching/ 404 tras V-03; evaluar redirect si hay enlaces externos.", "deferred": "D-68" },
+    { "id": "SEO-01", "area": "seo", "severity": "alta", "detail": "Rank Math no esta instalado ni hay opciones rank_math; C-09-05 no puede cerrarse.", "deferred": "C-09-05 (build)" },
+    { "id": "SEO-02", "area": "seo", "severity": "media", "detail": "/wp-sitemap.xml 404 en dev por noindex; /sitemap_index.xml 404; /sitemap.xml 301 al core. Sin plugin SEO no hay sitemap gestionado.", "deferred": "C-09-05 / C-09-06" },
+    { "id": "SEO-03", "area": "seo", "severity": "media", "detail": "Sin meta descriptions, OG/Twitter ni schema; canonical solo en singulares (sin canonical en archivos ni en /es/services/).", "deferred": "C-09-05" },
+    { "id": "SEO-04", "area": "seo", "severity": "baja", "detail": "robots.txt de WooCommerce sin linea Sitemap; noindex,nofollow en todas las paginas por el mu-plugin de dev.", "deferred": "C-09-06 / C-09-07" }
+  ],
+  "recommendation": {
+    "c09_03": "Slugs cerrados (21/2/33/5). C-09-03 puede darse por cumplido en slugs; los redirects aplicados estan OK y quedan D-25 (410 /es/services/), AUD-03 (/es/tienda/) y D-68 (running-coaching) como deferred.",
+    "c09_05": "Deferred hasta build/produccion. Requiere instalar Rank Math (free + Pro) en la imagen por developer 3 y decidir licencia/fuente; no instalarlo en runtime (se pierde en rebuild y el noindex local impide validar el sitemap). Cerrar C-09-05 despues de: sitemap 200 en prod, canonical en archivos, robots con Sitemap, noindex solo en staging y metadatos configurados.",
+    "can_close_now": ["C-09-03 (slugs y redirects aplicados)"],
+    "cannot_close_now": ["C-09-05 (Rank Math/SEO)", "C-09-06 (depende de C-09-05)"]
+  },
+  "evidence": [
+    "SQL post_name por _napt_legacy_id vs content/manifest/pages.json y products.json",
+    "SQL nav_menu terms y conteo de 23 items",
+    "curl -sI para redirects y estados; seguimiento de saltos",
+    "curl para /wp-sitemap.xml, /sitemap.xml, /sitemap_index.xml, /robots.txt, canonical, hreflang y meta robots",
+    "wp plugin list y busqueda de opciones rank_math",
+    "docs/19-plan-c.html C-09-05 y D-47/D-68; docs/anexos/plugins-descargados.md"
+  ],
+  "limits": [
+    "No se instalo ni activo Rank Math.",
+    "No se cambio blog_public ni el mu-plugin de noindex; el 200 del sitemap en produccion se deduce de D-47, no se valido en local."
+  ]
+}

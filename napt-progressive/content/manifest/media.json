@@ -1,0 +1,1873 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "uploads_root": "napt-legacy/public/content/uploads/",
+    "note": "Solo los 29 adjuntos de wp_posts (post_type=attachment) y sus tamaños registrados en _wp_attachment_metadata. Excluye logs, Sucuri, wc-logs y PDFs de pedidos."
+  },
+  "counts": {
+    "attachments": 29,
+    "original_files": 29,
+    "size_entries": 135,
+    "unique_size_files": 125,
+    "unique_files_on_disk": 154,
+    "copy_operations": 164,
+    "bytes": 18389795,
+    "megabytes": 17.54,
+    "missing": 0
+  },
+  "items": [
+    {
+      "id": 47,
+      "title": "front",
+      "file": "front-1.jpg",
+      "original_path": "2017/02/front-1.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/front-1.jpg",
+      "copied_path": "media/2017/02/front-1.jpg",
+      "mime": "image/jpeg",
+      "width": 2400,
+      "height": 1800,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/front-1-450x450.jpg",
+          "copied_path": "media/2017/02/front-1-450x450.jpg",
+          "original_path": "2017/02/front-1-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/front-1-800x600.jpg",
+          "copied_path": "media/2017/02/front-1-800x600.jpg",
+          "original_path": "2017/02/front-1-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/front-1-768x576.jpg",
+          "copied_path": "media/2017/02/front-1-768x576.jpg",
+          "original_path": "2017/02/front-1-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/front-1-1280x960.jpg",
+          "copied_path": "media/2017/02/front-1-1280x960.jpg",
+          "original_path": "2017/02/front-1-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/front-1-180x180.jpg",
+          "copied_path": "media/2017/02/front-1-180x180.jpg",
+          "original_path": "2017/02/front-1-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/front-1-800x800.jpg",
+          "copied_path": "media/2017/02/front-1-800x800.jpg",
+          "original_path": "2017/02/front-1-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/front-1-1024x1024.jpg",
+          "copied_path": "media/2017/02/front-1-1024x1024.jpg",
+          "original_path": "2017/02/front-1-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "layerslider",
+          "id": 1,
+          "via": "slide_image",
+          "name": "Homepage Slider"
+        },
+        {
+          "type": "layerslider",
+          "id": 2,
+          "via": "slide_image",
+          "name": "Homepage ESPAÑOL"
+        }
+      ],
+      "bytes": 876201
+    },
+    {
+      "id": 49,
+      "title": "run-compressed",
+      "file": "run-compressed.jpg",
+      "original_path": "2017/02/run-compressed.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/run-compressed.jpg",
+      "copied_path": "media/2017/02/run-compressed.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1360,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/run-compressed-450x450.jpg",
+          "copied_path": "media/2017/02/run-compressed-450x450.jpg",
+          "original_path": "2017/02/run-compressed-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/run-compressed-800x531.jpg",
+          "copied_path": "media/2017/02/run-compressed-800x531.jpg",
+          "original_path": "2017/02/run-compressed-800x531.jpg",
+          "width": 800,
+          "height": 531
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/run-compressed-768x510.jpg",
+          "copied_path": "media/2017/02/run-compressed-768x510.jpg",
+          "original_path": "2017/02/run-compressed-768x510.jpg",
+          "width": 768,
+          "height": 510
+        },
+        {
+          "name": "large",
+          "file": "2017/02/run-compressed-1280x850.jpg",
+          "copied_path": "media/2017/02/run-compressed-1280x850.jpg",
+          "original_path": "2017/02/run-compressed-1280x850.jpg",
+          "width": 1280,
+          "height": 850
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/run-compressed-180x180.jpg",
+          "copied_path": "media/2017/02/run-compressed-180x180.jpg",
+          "original_path": "2017/02/run-compressed-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/run-compressed-800x800.jpg",
+          "copied_path": "media/2017/02/run-compressed-800x800.jpg",
+          "original_path": "2017/02/run-compressed-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/run-compressed-1024x1024.jpg",
+          "copied_path": "media/2017/02/run-compressed-1024x1024.jpg",
+          "original_path": "2017/02/run-compressed-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "layerslider",
+          "id": 1,
+          "via": "slide_image",
+          "name": "Homepage Slider"
+        },
+        {
+          "type": "layerslider",
+          "id": 2,
+          "via": "slide_image",
+          "name": "Homepage ESPAÑOL"
+        }
+      ],
+      "bytes": 404160
+    },
+    {
+      "id": 50,
+      "title": "measuring_tape_fruits_hires-small",
+      "file": "measuring_tape_fruits_hires-small.jpg",
+      "original_path": "2017/02/measuring_tape_fruits_hires-small.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+      "copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1356,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/measuring_tape_fruits_hires-small-450x450.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-450x450.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/measuring_tape_fruits_hires-small-800x530.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-800x530.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-800x530.jpg",
+          "width": 800,
+          "height": 530
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/measuring_tape_fruits_hires-small-768x509.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-768x509.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-768x509.jpg",
+          "width": 768,
+          "height": 509
+        },
+        {
+          "name": "large",
+          "file": "2017/02/measuring_tape_fruits_hires-small-1280x848.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-1280x848.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-1280x848.jpg",
+          "width": 1280,
+          "height": 848
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/measuring_tape_fruits_hires-small-180x180.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-180x180.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/measuring_tape_fruits_hires-small-1024x1024.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-1024x1024.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "woocommerce_thumbnail",
+          "file": "2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "copied_path": "media/2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "original_path": "2017/02/measuring_tape_fruits_hires-small-800x800.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 142,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 256,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 497,
+          "via": "featured_image"
+        },
+        {
+          "type": "layerslider",
+          "id": 1,
+          "via": "slide_image",
+          "name": "Homepage Slider"
+        },
+        {
+          "type": "layerslider",
+          "id": 2,
+          "via": "slide_image",
+          "name": "Homepage ESPAÑOL"
+        }
+      ],
+      "bytes": 160945
+    },
+    {
+      "id": 51,
+      "title": "IMG_0049-compressed",
+      "file": "IMG_0049-compressed.jpg",
+      "original_path": "2017/02/IMG_0049-compressed.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/IMG_0049-compressed.jpg",
+      "copied_path": "media/2017/02/IMG_0049-compressed.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1536,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/IMG_0049-compressed-450x450.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-450x450.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/IMG_0049-compressed-800x600.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-800x600.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/IMG_0049-compressed-768x576.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-768x576.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/IMG_0049-compressed-1280x960.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-1280x960.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/IMG_0049-compressed-180x180.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-180x180.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/IMG_0049-compressed-800x800.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-800x800.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/IMG_0049-compressed-1024x1024.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-1024x1024.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "woocommerce_thumbnail",
+          "file": "2017/02/IMG_0049-compressed-800x800.jpg",
+          "copied_path": "media/2017/02/IMG_0049-compressed-800x800.jpg",
+          "original_path": "2017/02/IMG_0049-compressed-800x800.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 251,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 503,
+          "via": "featured_image"
+        },
+        {
+          "type": "layerslider",
+          "id": 1,
+          "via": "slide_image",
+          "name": "Homepage Slider"
+        },
+        {
+          "type": "layerslider",
+          "id": 2,
+          "via": "slide_image",
+          "name": "Homepage ESPAÑOL"
+        }
+      ],
+      "bytes": 182169
+    },
+    {
+      "id": 63,
+      "title": "logo-header",
+      "file": "logo-header.png",
+      "original_path": "2017/03/logo-header.png",
+      "source_file": "napt-legacy/public/content/uploads/2017/03/logo-header.png",
+      "copied_path": "media/2017/03/logo-header.png",
+      "mime": "image/png",
+      "width": 600,
+      "height": 640,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/03/logo-header-450x450.png",
+          "copied_path": "media/2017/03/logo-header-450x450.png",
+          "original_path": "2017/03/logo-header-450x450.png",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/03/logo-header-180x180.png",
+          "copied_path": "media/2017/03/logo-header-180x180.png",
+          "original_path": "2017/03/logo-header-180x180.png",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "theme",
+          "id": "napt",
+          "via": "header_logo"
+        },
+        {
+          "type": "theme",
+          "id": "napt",
+          "via": "css_background"
+        }
+      ],
+      "bytes": 43066
+    },
+    {
+      "id": 74,
+      "title": "mountains",
+      "file": "mountains.jpg",
+      "original_path": "2017/03/mountains.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/03/mountains.jpg",
+      "copied_path": "media/2017/03/mountains.jpg",
+      "mime": "image/jpeg",
+      "width": 1920,
+      "height": 1282,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/03/mountains-450x450.jpg",
+          "copied_path": "media/2017/03/mountains-450x450.jpg",
+          "original_path": "2017/03/mountains-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/03/mountains-800x534.jpg",
+          "copied_path": "media/2017/03/mountains-800x534.jpg",
+          "original_path": "2017/03/mountains-800x534.jpg",
+          "width": 800,
+          "height": 534
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/03/mountains-768x513.jpg",
+          "copied_path": "media/2017/03/mountains-768x513.jpg",
+          "original_path": "2017/03/mountains-768x513.jpg",
+          "width": 768,
+          "height": 513
+        },
+        {
+          "name": "large",
+          "file": "2017/03/mountains-1280x855.jpg",
+          "copied_path": "media/2017/03/mountains-1280x855.jpg",
+          "original_path": "2017/03/mountains-1280x855.jpg",
+          "width": 1280,
+          "height": 855
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/03/mountains-180x180.jpg",
+          "copied_path": "media/2017/03/mountains-180x180.jpg",
+          "original_path": "2017/03/mountains-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/03/mountains-800x800.jpg",
+          "copied_path": "media/2017/03/mountains-800x800.jpg",
+          "original_path": "2017/03/mountains-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/03/mountains-1024x1024.jpg",
+          "copied_path": "media/2017/03/mountains-1024x1024.jpg",
+          "original_path": "2017/03/mountains-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "page",
+          "id": 36,
+          "via": "featured_image"
+        },
+        {
+          "type": "page",
+          "id": 34,
+          "via": "featured_image"
+        },
+        {
+          "type": "page",
+          "id": 466,
+          "via": "featured_image"
+        },
+        {
+          "type": "page",
+          "id": 468,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 502340
+    },
+    {
+      "id": 89,
+      "title": "Running",
+      "file": "running.jpg",
+      "original_path": "2017/02/running.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/running.jpg",
+      "copied_path": "media/2017/02/running.jpg",
+      "mime": "image/jpeg",
+      "width": 1280,
+      "height": 960,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/running-450x450.jpg",
+          "copied_path": "media/2017/02/running-450x450.jpg",
+          "original_path": "2017/02/running-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/running-800x600.jpg",
+          "copied_path": "media/2017/02/running-800x600.jpg",
+          "original_path": "2017/02/running-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/running-768x576.jpg",
+          "copied_path": "media/2017/02/running-768x576.jpg",
+          "original_path": "2017/02/running-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/running-1280x960.jpg",
+          "copied_path": "media/2017/02/running-1280x960.jpg",
+          "original_path": "2017/02/running-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/running-180x180.jpg",
+          "copied_path": "media/2017/02/running-180x180.jpg",
+          "original_path": "2017/02/running-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/running-800x800.jpg",
+          "copied_path": "media/2017/02/running-800x800.jpg",
+          "original_path": "2017/02/running-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/running-1024x960.jpg",
+          "copied_path": "media/2017/02/running-1024x960.jpg",
+          "original_path": "2017/02/running-1024x960.jpg",
+          "width": 1024,
+          "height": 960
+        }
+      ],
+      "usage": [],
+      "bytes": 190403
+    },
+    {
+      "id": 108,
+      "title": "Training",
+      "file": "20160206_135722.jpg",
+      "original_path": "2017/02/20160206_135722.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/20160206_135722.jpg",
+      "copied_path": "media/2017/02/20160206_135722.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1536,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/20160206_135722-450x450.jpg",
+          "copied_path": "media/2017/02/20160206_135722-450x450.jpg",
+          "original_path": "2017/02/20160206_135722-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/20160206_135722-800x600.jpg",
+          "copied_path": "media/2017/02/20160206_135722-800x600.jpg",
+          "original_path": "2017/02/20160206_135722-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/20160206_135722-768x576.jpg",
+          "copied_path": "media/2017/02/20160206_135722-768x576.jpg",
+          "original_path": "2017/02/20160206_135722-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/20160206_135722-1280x960.jpg",
+          "copied_path": "media/2017/02/20160206_135722-1280x960.jpg",
+          "original_path": "2017/02/20160206_135722-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/20160206_135722-180x180.jpg",
+          "copied_path": "media/2017/02/20160206_135722-180x180.jpg",
+          "original_path": "2017/02/20160206_135722-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/20160206_135722-800x800.jpg",
+          "copied_path": "media/2017/02/20160206_135722-800x800.jpg",
+          "original_path": "2017/02/20160206_135722-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/20160206_135722-1024x1024.jpg",
+          "copied_path": "media/2017/02/20160206_135722-1024x1024.jpg",
+          "original_path": "2017/02/20160206_135722-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "post",
+          "id": 95,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 656766
+    },
+    {
+      "id": 109,
+      "title": "DSCN2241",
+      "file": "DSCN2241.jpg",
+      "original_path": "2017/02/DSCN2241.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/DSCN2241.jpg",
+      "copied_path": "media/2017/02/DSCN2241.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1536,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/DSCN2241-450x450.jpg",
+          "copied_path": "media/2017/02/DSCN2241-450x450.jpg",
+          "original_path": "2017/02/DSCN2241-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/DSCN2241-800x600.jpg",
+          "copied_path": "media/2017/02/DSCN2241-800x600.jpg",
+          "original_path": "2017/02/DSCN2241-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/DSCN2241-768x576.jpg",
+          "copied_path": "media/2017/02/DSCN2241-768x576.jpg",
+          "original_path": "2017/02/DSCN2241-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/DSCN2241-1280x960.jpg",
+          "copied_path": "media/2017/02/DSCN2241-1280x960.jpg",
+          "original_path": "2017/02/DSCN2241-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/DSCN2241-180x180.jpg",
+          "copied_path": "media/2017/02/DSCN2241-180x180.jpg",
+          "original_path": "2017/02/DSCN2241-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/DSCN2241-800x800.jpg",
+          "copied_path": "media/2017/02/DSCN2241-800x800.jpg",
+          "original_path": "2017/02/DSCN2241-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/DSCN2241-1024x1024.jpg",
+          "copied_path": "media/2017/02/DSCN2241-1024x1024.jpg",
+          "original_path": "2017/02/DSCN2241-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "page",
+          "id": 28,
+          "via": "featured_image"
+        },
+        {
+          "type": "page",
+          "id": 460,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 833468
+    },
+    {
+      "id": 110,
+      "title": "IMG_0981 (1)",
+      "file": "IMG_0981-1.jpg",
+      "original_path": "2017/02/IMG_0981-1.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/IMG_0981-1.jpg",
+      "copied_path": "media/2017/02/IMG_0981-1.jpg",
+      "mime": "image/jpeg",
+      "width": 1600,
+      "height": 1200,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/IMG_0981-1-450x450.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-450x450.jpg",
+          "original_path": "2017/02/IMG_0981-1-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/IMG_0981-1-800x600.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-800x600.jpg",
+          "original_path": "2017/02/IMG_0981-1-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/IMG_0981-1-768x576.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-768x576.jpg",
+          "original_path": "2017/02/IMG_0981-1-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/IMG_0981-1-1280x960.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-1280x960.jpg",
+          "original_path": "2017/02/IMG_0981-1-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/IMG_0981-1-180x180.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-180x180.jpg",
+          "original_path": "2017/02/IMG_0981-1-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/IMG_0981-1-800x800.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-800x800.jpg",
+          "original_path": "2017/02/IMG_0981-1-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/IMG_0981-1-1024x1024.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-1024x1024.jpg",
+          "original_path": "2017/02/IMG_0981-1-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "name": "woocommerce_thumbnail",
+          "file": "2017/02/IMG_0981-1-800x800.jpg",
+          "copied_path": "media/2017/02/IMG_0981-1-800x800.jpg",
+          "original_path": "2017/02/IMG_0981-1-800x800.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 255,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 501,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 224463
+    },
+    {
+      "id": 111,
+      "title": "IMG_1164",
+      "file": "IMG_1164.jpg",
+      "original_path": "2017/02/IMG_1164.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/02/IMG_1164.jpg",
+      "copied_path": "media/2017/02/IMG_1164.jpg",
+      "mime": "image/jpeg",
+      "width": 2048,
+      "height": 1536,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/02/IMG_1164-450x450.jpg",
+          "copied_path": "media/2017/02/IMG_1164-450x450.jpg",
+          "original_path": "2017/02/IMG_1164-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/02/IMG_1164-800x600.jpg",
+          "copied_path": "media/2017/02/IMG_1164-800x600.jpg",
+          "original_path": "2017/02/IMG_1164-800x600.jpg",
+          "width": 800,
+          "height": 600
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/02/IMG_1164-768x576.jpg",
+          "copied_path": "media/2017/02/IMG_1164-768x576.jpg",
+          "original_path": "2017/02/IMG_1164-768x576.jpg",
+          "width": 768,
+          "height": 576
+        },
+        {
+          "name": "large",
+          "file": "2017/02/IMG_1164-1280x960.jpg",
+          "copied_path": "media/2017/02/IMG_1164-1280x960.jpg",
+          "original_path": "2017/02/IMG_1164-1280x960.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/02/IMG_1164-180x180.jpg",
+          "copied_path": "media/2017/02/IMG_1164-180x180.jpg",
+          "original_path": "2017/02/IMG_1164-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/02/IMG_1164-800x800.jpg",
+          "copied_path": "media/2017/02/IMG_1164-800x800.jpg",
+          "original_path": "2017/02/IMG_1164-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/02/IMG_1164-1024x1024.jpg",
+          "copied_path": "media/2017/02/IMG_1164-1024x1024.jpg",
+          "original_path": "2017/02/IMG_1164-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "post",
+          "id": 1,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 304296
+    },
+    {
+      "id": 159,
+      "title": "Logo Full",
+      "file": "logo-full.png",
+      "original_path": "2017/04/logo-full.png",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/logo-full.png",
+      "copied_path": "media/2017/04/logo-full.png",
+      "mime": "image/png",
+      "width": 570,
+      "height": 330,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/logo-full-450x330.png",
+          "copied_path": "media/2017/04/logo-full-450x330.png",
+          "original_path": "2017/04/logo-full-450x330.png",
+          "width": 450,
+          "height": 330
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/logo-full-180x180.png",
+          "copied_path": "media/2017/04/logo-full-180x180.png",
+          "original_path": "2017/04/logo-full-180x180.png",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "theme",
+          "id": "napt",
+          "via": "footer_logo"
+        },
+        {
+          "type": "theme",
+          "id": "napt",
+          "via": "css_background"
+        }
+      ],
+      "bytes": 22046
+    },
+    {
+      "id": 171,
+      "title": "final-challenge training",
+      "file": "final-challenge-training.jpg",
+      "original_path": "2017/04/final-challenge-training.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-challenge-training.jpg",
+      "copied_path": "media/2017/04/final-challenge-training.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-challenge-training-450x450.jpg",
+          "copied_path": "media/2017/04/final-challenge-training-450x450.jpg",
+          "original_path": "2017/04/final-challenge-training-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-challenge-training-180x180.jpg",
+          "copied_path": "media/2017/04/final-challenge-training-180x180.jpg",
+          "original_path": "2017/04/final-challenge-training-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [],
+      "bytes": 104572
+    },
+    {
+      "id": 172,
+      "title": "final-nutrition coaching",
+      "file": "final-nutrition-coaching.jpg",
+      "original_path": "2017/04/final-nutrition-coaching.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-nutrition-coaching.jpg",
+      "copied_path": "media/2017/04/final-nutrition-coaching.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1200,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-nutrition-coaching-450x450.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-450x450.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/final-nutrition-coaching-800x800.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-800x800.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/final-nutrition-coaching-768x768.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-768x768.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-nutrition-coaching-180x180.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-180x180.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/final-nutrition-coaching-800x800.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-800x800.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/04/final-nutrition-coaching-1024x1024.jpg",
+          "copied_path": "media/2017/04/final-nutrition-coaching-1024x1024.jpg",
+          "original_path": "2017/04/final-nutrition-coaching-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 143,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 254,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 498,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 502,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 311330
+    },
+    {
+      "id": 173,
+      "title": "final-nutrition consultation",
+      "file": "final-nutrition-consultation.jpg",
+      "original_path": "2017/04/final-nutrition-consultation.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-nutrition-consultation.jpg",
+      "copied_path": "media/2017/04/final-nutrition-consultation.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1200,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-nutrition-consultation-450x450.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-450x450.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/final-nutrition-consultation-800x800.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-800x800.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/final-nutrition-consultation-768x768.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-768x768.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-nutrition-consultation-180x180.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-180x180.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/final-nutrition-consultation-800x800.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-800x800.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/04/final-nutrition-consultation-1024x1024.jpg",
+          "copied_path": "media/2017/04/final-nutrition-consultation-1024x1024.jpg",
+          "original_path": "2017/04/final-nutrition-consultation-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [],
+      "bytes": 215161
+    },
+    {
+      "id": 174,
+      "title": "final-personal training",
+      "file": "final-personal-training.jpg",
+      "original_path": "2017/04/final-personal-training.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-personal-training.jpg",
+      "copied_path": "media/2017/04/final-personal-training.jpg",
+      "mime": "image/jpeg",
+      "width": 960,
+      "height": 960,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-personal-training-450x450.jpg",
+          "copied_path": "media/2017/04/final-personal-training-450x450.jpg",
+          "original_path": "2017/04/final-personal-training-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/final-personal-training-800x800.jpg",
+          "copied_path": "media/2017/04/final-personal-training-800x800.jpg",
+          "original_path": "2017/04/final-personal-training-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/final-personal-training-768x768.jpg",
+          "copied_path": "media/2017/04/final-personal-training-768x768.jpg",
+          "original_path": "2017/04/final-personal-training-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-personal-training-180x180.jpg",
+          "copied_path": "media/2017/04/final-personal-training-180x180.jpg",
+          "original_path": "2017/04/final-personal-training-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/final-personal-training-800x800.jpg",
+          "copied_path": "media/2017/04/final-personal-training-800x800.jpg",
+          "original_path": "2017/04/final-personal-training-800x800.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 250,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 506,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 235681
+    },
+    {
+      "id": 175,
+      "title": "final-running",
+      "file": "final-running.jpg",
+      "original_path": "2017/04/final-running.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-running.jpg",
+      "copied_path": "media/2017/04/final-running.jpg",
+      "mime": "image/jpeg",
+      "width": 1368,
+      "height": 1368,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-running-450x450.jpg",
+          "copied_path": "media/2017/04/final-running-450x450.jpg",
+          "original_path": "2017/04/final-running-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/final-running-800x800.jpg",
+          "copied_path": "media/2017/04/final-running-800x800.jpg",
+          "original_path": "2017/04/final-running-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/final-running-768x768.jpg",
+          "copied_path": "media/2017/04/final-running-768x768.jpg",
+          "original_path": "2017/04/final-running-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "large",
+          "file": "2017/04/final-running-1280x1280.jpg",
+          "copied_path": "media/2017/04/final-running-1280x1280.jpg",
+          "original_path": "2017/04/final-running-1280x1280.jpg",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-running-180x180.jpg",
+          "copied_path": "media/2017/04/final-running-180x180.jpg",
+          "original_path": "2017/04/final-running-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/final-running-800x800.jpg",
+          "copied_path": "media/2017/04/final-running-800x800.jpg",
+          "original_path": "2017/04/final-running-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/04/final-running-1024x1024.jpg",
+          "copied_path": "media/2017/04/final-running-1024x1024.jpg",
+          "original_path": "2017/04/final-running-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 248,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 496,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 530575
+    },
+    {
+      "id": 176,
+      "title": "final-sport nutrition",
+      "file": "final-sport-nutrition.jpg",
+      "original_path": "2017/04/final-sport-nutrition.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/final-sport-nutrition.jpg",
+      "copied_path": "media/2017/04/final-sport-nutrition.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1200,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/final-sport-nutrition-450x450.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-450x450.jpg",
+          "original_path": "2017/04/final-sport-nutrition-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/final-sport-nutrition-800x800.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-800x800.jpg",
+          "original_path": "2017/04/final-sport-nutrition-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/final-sport-nutrition-768x768.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-768x768.jpg",
+          "original_path": "2017/04/final-sport-nutrition-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/final-sport-nutrition-180x180.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-180x180.jpg",
+          "original_path": "2017/04/final-sport-nutrition-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/final-sport-nutrition-800x800.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-800x800.jpg",
+          "original_path": "2017/04/final-sport-nutrition-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/04/final-sport-nutrition-1024x1024.jpg",
+          "copied_path": "media/2017/04/final-sport-nutrition-1024x1024.jpg",
+          "original_path": "2017/04/final-sport-nutrition-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 249,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 499,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 287231
+    },
+    {
+      "id": 178,
+      "title": "Basic consultation",
+      "file": "basic-consultation.jpg",
+      "original_path": "2017/05/basic-consultation.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/05/basic-consultation.jpg",
+      "copied_path": "media/2017/05/basic-consultation.jpg",
+      "mime": "image/jpeg",
+      "width": 542,
+      "height": 542,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/05/basic-consultation-450x450.jpg",
+          "copied_path": "media/2017/05/basic-consultation-450x450.jpg",
+          "original_path": "2017/05/basic-consultation-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/05/basic-consultation-180x180.jpg",
+          "copied_path": "media/2017/05/basic-consultation-180x180.jpg",
+          "original_path": "2017/05/basic-consultation-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [],
+      "bytes": 74216
+    },
+    {
+      "id": 179,
+      "title": "basic online training 8 weeks",
+      "file": "basic-online-training-8-weeks.jpg",
+      "original_path": "2017/05/basic-online-training-8-weeks.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/05/basic-online-training-8-weeks.jpg",
+      "copied_path": "media/2017/05/basic-online-training-8-weeks.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/05/basic-online-training-8-weeks-450x450.jpg",
+          "copied_path": "media/2017/05/basic-online-training-8-weeks-450x450.jpg",
+          "original_path": "2017/05/basic-online-training-8-weeks-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/05/basic-online-training-8-weeks-180x180.jpg",
+          "copied_path": "media/2017/05/basic-online-training-8-weeks-180x180.jpg",
+          "original_path": "2017/05/basic-online-training-8-weeks-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 177,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 495,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 101344
+    },
+    {
+      "id": 180,
+      "title": "group 2 people 1 session",
+      "file": "group-2-people-1-session-.jpg",
+      "original_path": "2017/04/group-2-people-1-session-.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/group-2-people-1-session-.jpg",
+      "copied_path": "media/2017/04/group-2-people-1-session-.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/group-2-people-1-session--450x450.jpg",
+          "copied_path": "media/2017/04/group-2-people-1-session--450x450.jpg",
+          "original_path": "2017/04/group-2-people-1-session--450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/group-2-people-1-session--180x180.jpg",
+          "copied_path": "media/2017/04/group-2-people-1-session--180x180.jpg",
+          "original_path": "2017/04/group-2-people-1-session--180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 135,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 488,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 107504
+    },
+    {
+      "id": 181,
+      "title": "group 2 people 10 session",
+      "file": "group-2-people-10-session.jpg",
+      "original_path": "2017/04/group-2-people-10-session.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/group-2-people-10-session.jpg",
+      "copied_path": "media/2017/04/group-2-people-10-session.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/group-2-people-10-session-450x450.jpg",
+          "copied_path": "media/2017/04/group-2-people-10-session-450x450.jpg",
+          "original_path": "2017/04/group-2-people-10-session-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/group-2-people-10-session-180x180.jpg",
+          "copied_path": "media/2017/04/group-2-people-10-session-180x180.jpg",
+          "original_path": "2017/04/group-2-people-10-session-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 134,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 487,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 92430
+    },
+    {
+      "id": 182,
+      "title": "one on one session 1 session",
+      "file": "one-on-one-session-1-session.jpg",
+      "original_path": "2017/04/one-on-one-session-1-session.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/one-on-one-session-1-session.jpg",
+      "copied_path": "media/2017/04/one-on-one-session-1-session.jpg",
+      "mime": "image/jpeg",
+      "width": 960,
+      "height": 960,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/one-on-one-session-1-session-450x450.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-1-session-450x450.jpg",
+          "original_path": "2017/04/one-on-one-session-1-session-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/one-on-one-session-1-session-800x800.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-1-session-800x800.jpg",
+          "original_path": "2017/04/one-on-one-session-1-session-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/one-on-one-session-1-session-768x768.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-1-session-768x768.jpg",
+          "original_path": "2017/04/one-on-one-session-1-session-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/one-on-one-session-1-session-180x180.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-1-session-180x180.jpg",
+          "original_path": "2017/04/one-on-one-session-1-session-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/one-on-one-session-1-session-800x800.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-1-session-800x800.jpg",
+          "original_path": "2017/04/one-on-one-session-1-session-800x800.jpg",
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 137,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 489,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 238173
+    },
+    {
+      "id": 183,
+      "title": "online training 6 weeks",
+      "file": "online-training-6-weeks.jpg",
+      "original_path": "2017/04/online-training-6-weeks.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/online-training-6-weeks.jpg",
+      "copied_path": "media/2017/04/online-training-6-weeks.jpg",
+      "mime": "image/jpeg",
+      "width": 272,
+      "height": 272,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/online-training-6-weeks-180x180.jpg",
+          "copied_path": "media/2017/04/online-training-6-weeks-180x180.jpg",
+          "original_path": "2017/04/online-training-6-weeks-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 139,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 490,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 18464
+    },
+    {
+      "id": 184,
+      "title": "running coaching 3 one on one sessions",
+      "file": "running-coaching-3-one-on-one-sessions.jpg",
+      "original_path": "2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "copied_path": "media/2017/04/running-coaching-3-one-on-one-sessions.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/running-coaching-3-one-on-one-sessions-450x450.jpg",
+          "copied_path": "media/2017/04/running-coaching-3-one-on-one-sessions-450x450.jpg",
+          "original_path": "2017/04/running-coaching-3-one-on-one-sessions-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/running-coaching-3-one-on-one-sessions-180x180.jpg",
+          "copied_path": "media/2017/04/running-coaching-3-one-on-one-sessions-180x180.jpg",
+          "original_path": "2017/04/running-coaching-3-one-on-one-sessions-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 138,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 491,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 91717
+    },
+    {
+      "id": 185,
+      "title": "running coaching online",
+      "file": "running-coaching-online.jpg",
+      "original_path": "2017/04/running-coaching-online.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/running-coaching-online.jpg",
+      "copied_path": "media/2017/04/running-coaching-online.jpg",
+      "mime": "image/jpeg",
+      "width": 641,
+      "height": 641,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/running-coaching-online-450x450.jpg",
+          "copied_path": "media/2017/04/running-coaching-online-450x450.jpg",
+          "original_path": "2017/04/running-coaching-online-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/running-coaching-online-180x180.jpg",
+          "copied_path": "media/2017/04/running-coaching-online-180x180.jpg",
+          "original_path": "2017/04/running-coaching-online-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 140,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 492,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 89407
+    },
+    {
+      "id": 186,
+      "title": "sports nutrition",
+      "file": "sports-nutrition.jpg",
+      "original_path": "2017/04/sports-nutrition.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/sports-nutrition.jpg",
+      "copied_path": "media/2017/04/sports-nutrition.jpg",
+      "mime": "image/jpeg",
+      "width": 1200,
+      "height": 1200,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/sports-nutrition-450x450.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-450x450.jpg",
+          "original_path": "2017/04/sports-nutrition-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "medium",
+          "file": "2017/04/sports-nutrition-800x800.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-800x800.jpg",
+          "original_path": "2017/04/sports-nutrition-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "medium_large",
+          "file": "2017/04/sports-nutrition-768x768.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-768x768.jpg",
+          "original_path": "2017/04/sports-nutrition-768x768.jpg",
+          "width": 768,
+          "height": 768
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/sports-nutrition-180x180.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-180x180.jpg",
+          "original_path": "2017/04/sports-nutrition-180x180.jpg",
+          "width": 180,
+          "height": 180
+        },
+        {
+          "name": "shop_catalog",
+          "file": "2017/04/sports-nutrition-800x800.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-800x800.jpg",
+          "original_path": "2017/04/sports-nutrition-800x800.jpg",
+          "width": 800,
+          "height": 800
+        },
+        {
+          "name": "shop_single",
+          "file": "2017/04/sports-nutrition-1024x1024.jpg",
+          "copied_path": "media/2017/04/sports-nutrition-1024x1024.jpg",
+          "original_path": "2017/04/sports-nutrition-1024x1024.jpg",
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "usage": [],
+      "bytes": 285407
+    },
+    {
+      "id": 216,
+      "title": "one-on-one-session-10-sessions-e1496204175677",
+      "file": "one-on-one-session-10-sessions-e1496204175677.jpg",
+      "original_path": "2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "source_file": "napt-legacy/public/content/uploads/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "copied_path": "media/2017/04/one-on-one-session-10-sessions-e1496204175677.jpg",
+      "mime": "image/jpeg",
+      "width": 720,
+      "height": 720,
+      "alt": null,
+      "sizes": [
+        {
+          "name": "thumbnail",
+          "file": "2017/04/one-on-one-session-10-sessions-e1496204175677-450x450.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-10-sessions-e1496204175677-450x450.jpg",
+          "original_path": "2017/04/one-on-one-session-10-sessions-e1496204175677-450x450.jpg",
+          "width": 450,
+          "height": 450
+        },
+        {
+          "name": "shop_thumbnail",
+          "file": "2017/04/one-on-one-session-10-sessions-e1496204175677-180x180.jpg",
+          "copied_path": "media/2017/04/one-on-one-session-10-sessions-e1496204175677-180x180.jpg",
+          "original_path": "2017/04/one-on-one-session-10-sessions-e1496204175677-180x180.jpg",
+          "width": 180,
+          "height": 180
+        }
+      ],
+      "usage": [
+        {
+          "type": "product",
+          "id": 131,
+          "via": "featured_image"
+        },
+        {
+          "type": "product",
+          "id": 486,
+          "via": "featured_image"
+        }
+      ],
+      "bytes": 53483
+    },
+    {
+      "id": 257,
+      "title": "woocommerce-placeholder",
+      "file": "woocommerce-placeholder.png",
+      "original_path": "woocommerce-placeholder.png",
+      "source_file": "napt-legacy/public/content/uploads/woocommerce-placeholder.png",
+      "copied_path": "media/woocommerce-placeholder.png",
+      "mime": "image/png",
+      "width": 1200,
+      "height": 1200,
+      "alt": null,
+      "sizes": [],
+      "usage": [
+        {
+          "type": "woocommerce",
+          "id": "placeholder",
+          "via": "woocommerce_placeholder_image"
+        }
+      ],
+      "bytes": 102644
+    }
+  ],
+  "missing": [],
+  "notes": [
+    "Los 29 adjuntos tienen alt vacío en A (meta _wp_attachment_image_alt ausente). No se inventó alt.",
+    "5 adjuntos no tienen referencia detectada en contenido, thumbnails, galerías, LayerSlider ni opciones: 89, 171, 173, 178, 186.",
+    "63 y 159 son idénticos byte a byte a las copias del tema napt en dist/images (header y footer).",
+    "El total de 18.5 MB corresponde a los 29 originales (7.0 MB) más sus tamaños registrados. El dato ~41 MB de docs/05 es el total de uploads (299 archivos, incluye GeoIP, PDFs de pedidos y logs excluidos)."
+  ]
+}

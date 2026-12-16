@@ -1,0 +1,56 @@
+/*
+Theme Name: NAPT Child
+Theme URI: https://nutritionandpersonaltraining.com
+Description: Tema hijo de GeneratePress para NAPT (Plan C). Header, footer y estilos globales viven aquí; el contenido se edita con Gutenberg.
+Author: NAPT
+Version: 0.1.0
+Template: generatepress
+Text Domain: napt-child
+Requires at least: 6.0
+Requires PHP: 8.3
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/* Los estilos del legacy se portan en C-03; este archivo es solo el marcador del tema hijo. */
+
+/* C-04-04: skip link visible al recibir foco (accesibilidad básica). */
+.skip-link.screen-reader-text:focus {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100000;
+  width: auto;
+  height: auto;
+  padding: .75rem 1rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  background: #fff;
+  color: #4d4b59;
+  text-decoration: underline;
+}
+
+/*
+ * V-01: main.css oculta todos los `li span` del selector de idioma y Polylang
+ * 3.9 envuelve flags y nombres en spans. Mostrar la flag; si un idioma no tiene
+ * flag, mostrar su nombre como fallback. UI-04 añade el `alt` del idioma.
+ */
+header#main-header div.wrapper ul.language-container li span.pll-switcher-flag {
+  display: inline-block;
+}
+
+header#main-header div.wrapper ul.language-container li {
+  margin-left: .5rem;
+}
+
+header#main-header div.wrapper ul.language-container li span.pll-switcher-label {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+header#main-header div.wrapper ul.language-container li .pll-switcher-flag + .pll-switcher-label {
+  display: none;
+}

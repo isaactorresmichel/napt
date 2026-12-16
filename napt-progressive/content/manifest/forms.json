@@ -1,0 +1,272 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "tables": [
+      "wp_nf3_forms",
+      "wp_nf3_fields",
+      "wp_nf3_field_meta",
+      "wp_nf3_actions",
+      "wp_nf3_action_meta",
+      "wp_nf3_form_meta"
+    ],
+    "template": "napt/template-contacto.php"
+  },
+  "counts": {
+    "forms": 2,
+    "fields": 8,
+    "actions": 8,
+    "submissions_included": 0
+  },
+  "forms": [
+    {
+      "id": 1,
+      "title": "Contact Me",
+      "key": "",
+      "language": "en",
+      "usage": {
+        "page_id": 36,
+        "template": "template-contacto.php",
+        "condition": "pll_current_language() == 'en'"
+      },
+      "settings": {
+        "form_title": "Contact Me",
+        "default_label_pos": "above",
+        "show_title": true,
+        "clear_complete": true,
+        "hide_complete": true,
+        "logged_in": false,
+        "seq_num": 92,
+        "formContentData": [
+          "name",
+          "email",
+          "message",
+          "submit"
+        ],
+        "add_submit": true
+      },
+      "fields": [
+        {
+          "id": 1,
+          "order": 1,
+          "type": "textbox",
+          "key": "name",
+          "label": "Name",
+          "placeholder": "name",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": false
+        },
+        {
+          "id": 2,
+          "order": 2,
+          "type": "email",
+          "key": "email",
+          "label": "Email",
+          "placeholder": "email",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": false
+        },
+        {
+          "id": 3,
+          "order": 3,
+          "type": "textarea",
+          "key": "message",
+          "label": "Message",
+          "placeholder": "message",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": false
+        },
+        {
+          "id": 4,
+          "order": 5,
+          "type": "submit",
+          "key": "submit",
+          "label": "Submit",
+          "placeholder": null,
+          "required": false,
+          "label_pos": "",
+          "default_value": null,
+          "personally_identifiable": false
+        }
+      ],
+      "actions": [
+        {
+          "id": 1,
+          "type": "save",
+          "label": "Save to Database",
+          "active": true,
+          "settings": {}
+        },
+        {
+          "id": 2,
+          "type": "email",
+          "label": "Email Confirmation",
+          "active": true,
+          "settings": {
+            "to": "{field:email}",
+            "email_subject": "Submission Confirmation ",
+            "email_message": "<p>{field:all_fields}<br></p>",
+            "email_format": "html"
+          }
+        },
+        {
+          "id": 3,
+          "type": "email",
+          "label": "Email Notification",
+          "active": true,
+          "settings": {
+            "to": "{system:admin_email}",
+            "reply_to": "{field:email}",
+            "email_subject": "New message from {field:name}",
+            "email_message": "<p>{field:message}</p><p>- {field:name} ( {field:email} )</p>",
+            "email_format": "html",
+            "attach_csv": "0"
+          }
+        },
+        {
+          "id": 4,
+          "type": "successmessage",
+          "label": "Success Message",
+          "active": true,
+          "settings": {
+            "message": "Thank you {field:name} for filling out my form!"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Contact Me - Copy",
+      "key": null,
+      "language": "es",
+      "usage": {
+        "page_id": 466,
+        "template": "template-contacto.php",
+        "condition": "pll_current_language() != 'en'"
+      },
+      "settings": {
+        "form_title": "Contact Me - Copy",
+        "default_label_pos": "above",
+        "show_title": true,
+        "clear_complete": true,
+        "hide_complete": true,
+        "logged_in": false,
+        "seq_num": null,
+        "formContentData": [
+          "name",
+          "email",
+          "message",
+          "enviar_1560711289963"
+        ],
+        "add_submit": true,
+        "unique_field_error": "A form with this value has already been submitted."
+      },
+      "fields": [
+        {
+          "id": 5,
+          "order": 1,
+          "type": "textbox",
+          "key": "name",
+          "label": "Name",
+          "placeholder": "Nombre",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": false
+        },
+        {
+          "id": 6,
+          "order": 2,
+          "type": "email",
+          "key": "email",
+          "label": "Email",
+          "placeholder": "E-mail",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": true
+        },
+        {
+          "id": 7,
+          "order": 3,
+          "type": "textarea",
+          "key": "message",
+          "label": "Message",
+          "placeholder": "Mensaje",
+          "required": true,
+          "label_pos": "hidden",
+          "default_value": null,
+          "personally_identifiable": false
+        },
+        {
+          "id": 8,
+          "order": 5,
+          "type": "submit",
+          "key": "enviar_1560711289963",
+          "label": "Enviar",
+          "placeholder": null,
+          "required": false,
+          "label_pos": "",
+          "default_value": null,
+          "personally_identifiable": false
+        }
+      ],
+      "actions": [
+        {
+          "id": 5,
+          "type": "save",
+          "label": "Save to Database",
+          "active": true,
+          "settings": {}
+        },
+        {
+          "id": 6,
+          "type": "email",
+          "label": "Email Confirmation",
+          "active": true,
+          "settings": {
+            "to": "{field:email}",
+            "email_subject": "Submission Confirmation ",
+            "email_message": "<p>{field:all_fields}<br></p>",
+            "email_format": "html"
+          }
+        },
+        {
+          "id": 7,
+          "type": "email",
+          "label": "Email Notification",
+          "active": true,
+          "settings": {
+            "to": "{system:admin_email}",
+            "reply_to": "{field:email}",
+            "email_subject": "New message from {field:name}",
+            "email_message": "<p>{field:message}</p><p>- {field:name} ( {field:email} )</p>",
+            "email_format": "html",
+            "attach_csv": "0"
+          }
+        },
+        {
+          "id": 8,
+          "type": "successmessage",
+          "label": "Success Message",
+          "active": true,
+          "settings": {
+            "message": "Thank you {field:name} for filling out my form!"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "No se incluyen envíos, objetos ni relaciones de Ninja Forms (wp_nf3_objects, wp_nf3_object_meta, wp_nf3_relationships, posts nf_sub).",
+    "Los destinatarios usan tokens ({system:admin_email}, {field:email}); no se copió ninguna dirección real.",
+    "El formulario 2 (ES) conserva labels internos en inglés (Name/Email/Message) pero placeholders visibles en español (Nombre/E-mail/Mensaje) y botón Enviar, tal como A.",
+    "Las labels se muestran ocultas (label_pos=hidden) en ambos formularios, igual que A."
+  ]
+}

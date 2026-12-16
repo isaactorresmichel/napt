@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-14T07:05:00Z",
+  "scope": "Paridad de layout /services/ y /es/servicios/ C vs A",
+  "cause": "WooCommerce 11 eliminó los wrappers div.thumbnail/div.content y los hooks de título/descripción que A usaba con content-product_cat.php 2.6.1; el CSS legacy depende de ese markup.",
+  "changes": [
+    "napt-child/woocommerce/content-product_cat.php (port 2.6.1, PayPal con assets del child)",
+    "napt-child/functions.php: hooks woocommerce_shop_loop_subcategory_title y woocommerce_after_subcategory_title"
+  ],
+  "pages": [
+    "services-en",
+    "services-es"
+  ],
+  "viewports": [
+    "1440x900",
+    "1024x900",
+    "768x1024",
+    "390x844"
+  ],
+  "before": "services-fix/before/<viewport>/<page>.png",
+  "after": "services-fix/after/<viewport>/<page>.png",
+  "checks": {
+    "status": {
+      "services-en": 200,
+      "services-es": 200
+    },
+    "categories": 4,
+    "thumbnail": 4,
+    "content": 4,
+    "paypal": 4,
+    "sidebar": true,
+    "descriptions": true,
+    "alternating_desktop": true,
+    "stacked_mobile": true
+  },
+  "notes": [
+    "La estructura de categorías/sidebar queda igual a A en EN; ES replica la estructura EN (A /es/servicios/ estaba vacío por la tienda ES en borrador, V-03).",
+    "Footer inferior sin contacto/redes/firma sigue siendo V-06, no forma parte del layout de categorías.",
+    "El aviso PHP-FPM \"max_children\" es de capacidad del pool durante capturas, no un fatal de la página."
+  ],
+  "geometry": {
+    "1440x900": {
+      "A": {
+        "card": 890,
+        "thumb": 445,
+        "content": 445,
+        "aside": 220
+      },
+      "C": {
+        "card": 890,
+        "thumb": 445,
+        "content": 445,
+        "aside": 220
+      }
+    },
+    "1024x900": {
+      "A": {
+        "card": 690,
+        "thumb": 345,
+        "content": 345,
+        "aside": 220
+      },
+      "C": {
+        "card": 690,
+        "thumb": 345,
+        "content": 345,
+        "aside": 220
+      }
+    },
+    "768x1024": {
+      "A": {
+        "card": 720,
+        "thumb": 720,
+        "content": 720,
+        "aside": 576
+      },
+      "C": {
+        "card": 720,
+        "thumb": 720,
+        "content": 720,
+        "aside": 576
+      }
+    },
+    "390x844": {
+      "A": {
+        "card": 360,
+        "thumb": 360,
+        "content": 360,
+        "aside": 360
+      },
+      "C": {
+        "card": 360,
+        "thumb": 360,
+        "content": 360,
+        "aside": 360
+      }
+    }
+  }
+}

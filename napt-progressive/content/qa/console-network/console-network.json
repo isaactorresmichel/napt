@@ -1,0 +1,1588 @@
+{
+  "generated_at": "2026-12-14T06:02:42+00:00",
+  "site": "http://napt-progressive.localhost:8100",
+  "engine": "chromium/playwright",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "policy": {
+    "navigation": "GET únicamente; sin formularios, pagos ni login",
+    "non_get": "bloqueados y registrados (abort)",
+    "external": "bloqueados y registrados (abort); no forzados",
+    "mixed_content": "detectado por mensajes de consola"
+  },
+  "summary": {
+    "pages_total": 16,
+    "http_200": 16,
+    "pages_with_local_errors": 0,
+    "console_local_errors": 0,
+    "pageerrors": 0,
+    "failed_requests": 0,
+    "bad_responses_4xx_5xx": 0,
+    "mixed_content": 0,
+    "warnings": 0,
+    "console_external_blocked_errors": 34,
+    "external_requests_blocked": 34,
+    "non_get_requests_blocked": 0,
+    "jqmigrate_logs": 16,
+    "external_hosts": [
+      "fonts.googleapis.com",
+      "s.w.org"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "info",
+      "title": "Sin errores locales en 16/16 páginas",
+      "detail": "0 errores JS locales, 0 pageerrors, 0 requests fallidos, 0 respuestas 404/4xx de assets y 0 mixed content."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "title": "Dependencia de Google Fonts externas",
+      "detail": "Cada página solicita https://fonts.googleapis.com/css?family=Open+Sans:300 y PT+Sans:400. Bloqueadas por la política de QA (abort), generan 2 errores de consola por página (32 en total). No es defecto funcional; sí dependencia externa (privacidad/rendimiento) para Deferred."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "title": "Emoji SVG externo de s.w.org en productos",
+      "detail": "Las páginas de producto solicitan https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg (loader de emojis de WordPress). Bloqueado en QA; 2 errores externos adicionales."
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "title": "jQuery Migrate en modo logging",
+      "detail": "16/16 páginas registran en consola: \"JQMIGRATE: Migrate is installed with logging active, version 3.4.1\" como type=log. No es error; ruido de diagnóstico (WP_DEBUG/SCRIPT_DEBUG en development)."
+    }
+  ],
+  "pages": [
+    {
+      "name": "home-en",
+      "path": "/",
+      "url": "http://napt-progressive.localhost:8100/",
+      "final_url": "http://napt-progressive.localhost:8100/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Nutrition and Personal Training",
+      "load_ms": 180,
+      "request_count": 41,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "home-es",
+      "path": "/es/inicio/",
+      "url": "http://napt-progressive.localhost:8100/es/inicio/",
+      "final_url": "http://napt-progressive.localhost:8100/es/inicio/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Nutrition and Personal Training",
+      "load_ms": 168,
+      "request_count": 41,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "about-en",
+      "path": "/about-us/",
+      "url": "http://napt-progressive.localhost:8100/about-us/",
+      "final_url": "http://napt-progressive.localhost:8100/about-us/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "About us – Nutrition and Personal Training",
+      "load_ms": 163,
+      "request_count": 25,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "about-es",
+      "path": "/es/nosotros/",
+      "url": "http://napt-progressive.localhost:8100/es/nosotros/",
+      "final_url": "http://napt-progressive.localhost:8100/es/nosotros/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Acerca de nosotros – Nutrition and Personal Training",
+      "load_ms": 139,
+      "request_count": 25,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "services-en",
+      "path": "/services/",
+      "url": "http://napt-progressive.localhost:8100/services/",
+      "final_url": "http://napt-progressive.localhost:8100/services/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Services – Nutrition and Personal Training",
+      "load_ms": 160,
+      "request_count": 25,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "videos-en",
+      "path": "/videos/",
+      "url": "http://napt-progressive.localhost:8100/videos/",
+      "final_url": "http://napt-progressive.localhost:8100/videos/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Videos – Nutrition and Personal Training",
+      "load_ms": 153,
+      "request_count": 24,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "videos-es",
+      "path": "/es/videos-es/",
+      "url": "http://napt-progressive.localhost:8100/es/videos-es/",
+      "final_url": "http://napt-progressive.localhost:8100/es/videos-es/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Videos – Nutrition and Personal Training",
+      "load_ms": 184,
+      "request_count": 25,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "contact-en",
+      "path": "/contact/",
+      "url": "http://napt-progressive.localhost:8100/contact/",
+      "final_url": "http://napt-progressive.localhost:8100/contact/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Contact – Nutrition and Personal Training",
+      "load_ms": 187,
+      "request_count": 30,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "contact-es",
+      "path": "/es/contacto/",
+      "url": "http://napt-progressive.localhost:8100/es/contacto/",
+      "final_url": "http://napt-progressive.localhost:8100/es/contacto/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Contacto – Nutrition and Personal Training",
+      "load_ms": 175,
+      "request_count": 31,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "terms-en",
+      "path": "/terms-and-conditions/",
+      "url": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+      "final_url": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Terms and conditions – Nutrition and Personal Training",
+      "load_ms": 176,
+      "request_count": 25,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "blog-en",
+      "path": "/blog/",
+      "url": "http://napt-progressive.localhost:8100/blog/",
+      "final_url": "http://napt-progressive.localhost:8100/blog/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Blog – Nutrition and Personal Training",
+      "load_ms": 158,
+      "request_count": 24,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "shop-en",
+      "path": "/shop/",
+      "url": "http://napt-progressive.localhost:8100/shop/",
+      "final_url": "http://napt-progressive.localhost:8100/shop/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Shop – Nutrition and Personal Training",
+      "load_ms": 157,
+      "request_count": 40,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "product-en",
+      "path": "/product/personal-training-one-on-one-10-sessions/",
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-10-sessions/",
+      "final_url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-10-sessions/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "One on One – Nutrition and Personal Training",
+      "load_ms": 147,
+      "request_count": 40,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+          "resourceType": "image"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com",
+        "s.w.org"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "product-es",
+      "path": "/es/product/una-persona/",
+      "url": "http://napt-progressive.localhost:8100/es/product/una-persona/",
+      "final_url": "http://napt-progressive.localhost:8100/es/product/una-persona/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Una persona – Nutrition and Personal Training",
+      "load_ms": 186,
+      "request_count": 40,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://s.w.org/images/core/emoji/17.0.2/svg/1f50d.svg",
+          "resourceType": "image"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com",
+        "s.w.org"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "cart-en",
+      "path": "/cart/",
+      "url": "http://napt-progressive.localhost:8100/cart/",
+      "final_url": "http://napt-progressive.localhost:8100/cart/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "Cart – Nutrition and Personal Training",
+      "load_ms": 166,
+      "request_count": 31,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    },
+    {
+      "name": "account-en",
+      "path": "/my-account/",
+      "url": "http://napt-progressive.localhost:8100/my-account/",
+      "final_url": "http://napt-progressive.localhost:8100/my-account/",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "title": "My account – Nutrition and Personal Training",
+      "load_ms": 157,
+      "request_count": 28,
+      "result": "warnings",
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "log",
+          "text": "JQMIGRATE: Migrate is installed with logging active, version 3.4.1",
+          "location": {
+            "url": "http://napt-progressive.localhost:8100/wp/wp-includes/js/jquery/jquery-migrate.js?ver=3.4.1",
+            "line": 103,
+            "column": 16,
+            "lineNumber": 103,
+            "columnNumber": 16
+          }
+        }
+      ],
+      "console_errors_local": [],
+      "console_errors_external_blocked": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": {
+            "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "pageerrors": [],
+      "failed_requests": [],
+      "bad_responses": [],
+      "mixed_content": [],
+      "external_blocked": [
+        {
+          "url": "https://fonts.googleapis.com/css?family=Open+Sans:300",
+          "resourceType": "stylesheet"
+        },
+        {
+          "url": "https://fonts.googleapis.com/css?family=PT+Sans:400",
+          "resourceType": "stylesheet"
+        }
+      ],
+      "external_hosts": [
+        "fonts.googleapis.com"
+      ],
+      "non_get_blocked": [],
+      "goto_error": null
+    }
+  ]
+}

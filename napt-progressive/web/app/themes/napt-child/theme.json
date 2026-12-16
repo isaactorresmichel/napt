@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "layout": {
+      "contentSize": "1170px",
+      "wideSize": "1170px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "custom": true,
+      "palette": [
+        { "slug": "brand-primary", "color": "#d0eab7", "name": "Brand primary" },
+        { "slug": "brand-success", "color": "#64bf1a", "name": "Brand success" },
+        { "slug": "brand-info", "color": "#ff7f7e", "name": "Brand info" },
+        { "slug": "brand-warning", "color": "#cf142b", "name": "Brand warning" },
+        { "slug": "brand-danger", "color": "#a30001", "name": "Brand danger" },
+        { "slug": "gray-base", "color": "#353638", "name": "Gray base" },
+        { "slug": "gray-dark", "color": "#4d4b59", "name": "Gray dark" },
+        { "slug": "gray", "color": "#83878a", "name": "Gray" },
+        { "slug": "gray-light", "color": "#aaafb3", "name": "Gray light" },
+        { "slug": "gray-lighter", "color": "#f7f7f7", "name": "Gray lighter" },
+        { "slug": "white", "color": "#ffffff", "name": "White" }
+      ]
+    },
+    "typography": {
+      "customFontSize": true,
+      "fontFamilies": [
+        {
+          "slug": "base",
+          "name": "Base",
+          "fontFamily": "\"Myriad Pro Regular\", \"Open Sans\", \"PT Sans\", Helvetica, Arial, sans-serif"
+        },
+        {
+          "slug": "bold",
+          "name": "Bold",
+          "fontFamily": "\"Myriad Pro Bold\", \"Myriad Pro Regular\", \"Open Sans\", \"PT Sans\", Helvetica, Arial, sans-serif"
+        },
+        {
+          "slug": "monospace",
+          "name": "Monospace",
+          "fontFamily": "Menlo, Monaco, Consolas, \"Courier New\", monospace"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "size": "12px", "name": "Small (h6)" },
+        { "slug": "base", "size": "15px", "name": "Base (h5)" },
+        { "slug": "h4", "size": "18px", "name": "h4" },
+        { "slug": "h3", "size": "24px", "name": "h3" },
+        { "slug": "h2", "size": "30px", "name": "h2" },
+        { "slug": "h1", "size": "36px", "name": "h1" }
+      ]
+    }
+  }
+}

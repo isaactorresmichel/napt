@@ -1,0 +1,186 @@
+header#main-header {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.65);
+  display: flex;
+  height: 110px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+
+  @media screen and (max-width: $screen-sm) {
+    height: auto;
+  }
+
+  div.wrapper {
+    @include container-fixed();
+    position: relative;
+    width: 100%;
+
+    @media (min-width: $screen-sm-min) {
+      width: $container-sm;
+    }
+
+    @media (min-width: $screen-md-min) {
+      width: $container-md;
+    }
+
+    @media (min-width: $screen-lg-min) {
+      width: $container-lg;
+    }
+
+    ul.language-container {
+      display: flex;
+      flex-flow: row nowrap;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: absolute;
+      right: 0;
+      transform: translateY(-50%);
+      top: 50%;
+      z-index: 100;
+
+      @media (max-width: $screen-sm-min) {
+        display: block;
+        right: 69px;
+        top: 25px;
+        z-index: 1000;
+      }
+
+      li {
+        display: block;
+        margin-left: 1rem;
+
+        a {
+          display: flex;
+        }
+
+        span {
+          display: none;
+        }
+      }
+    }
+
+    div.brand-container {
+      display: block;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translateX(-50%) translateY(-50%);
+      z-index: 500;
+
+      @media screen and (max-width: $screen-sm) {
+        display: flex;
+        left: 0;
+        margin: 0;
+        position: relative;
+        top: 0;
+        transform: unset;
+        width: 100%;
+      }
+
+      a.brand {
+        font-size: 0;
+        @media screen and (max-width: $screen-sm) {
+          width: 30%;
+        }
+        img {
+          height: auto;
+          max-width: 70px;
+          @media screen and (max-width: $screen-sm) {
+            margin: 8px 0 0;
+            max-width: 30px;
+          }
+
+          @media print {
+            height: 75px;
+            width: 70px;
+          }
+        }
+      }
+
+      div.btn-container {
+        text-align: right;
+
+        @media screen and (max-width: $screen-sm) {
+          width: 70%;
+        }
+
+        button {
+          margin: 8px 0 0;
+          span.icon-bar {
+            background: $brand-danger;
+          }
+        }
+      }
+    }
+
+    nav.navbar {
+      @media screen and (max-width: $screen-sm) {
+        margin: 0;
+        min-height: unset;
+      }
+
+      @media screen and (min-width: $screen-sm) {
+        display: block;
+        margin-bottom: 0;
+        border: none;
+        width: 100%;
+      }
+
+      & > div {
+
+        ul.navbar-nav {
+          justify-content: center;
+          display: flex;
+          width: 100%;
+
+          @media screen and (max-width: $screen-sm) {
+            display: block;
+          }
+
+          li {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            max-width: 14%;
+            text-align: center;
+            width: 100%;
+
+            @media screen and (max-width: $screen-sm) {
+              display: block;
+              max-width: unset;
+              text-align: left;
+            }
+
+            &:nth-child(3) {
+              margin-right: 12%;
+              @media screen and (max-width: $screen-sm) {
+                margin-right: 0;
+              }
+            }
+
+            a {
+              color: $gray-dark;
+              font-size: $font-size-base * .9;
+              letter-spacing: 1px;
+              text-transform: uppercase;
+              &:hover,
+              &:focus,
+              &:active {
+                background: none;
+                color: $gray-darker;
+              }
+              @media screen and (max-width: $screen-sm) {
+                display: block;
+              }
+            }
+          }
+        }
+      }
+    }
+
+  }
+}

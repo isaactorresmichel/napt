@@ -1,0 +1,1609 @@
+{
+  "generated_at": "2026-12-14T05:50:43+00:00",
+  "site": "http://napt-progressive.localhost:8100",
+  "items": [
+    {
+      "id": 2,
+      "type": "page",
+      "legacy_id": null,
+      "title": "Sample Page",
+      "slug": "sample-page",
+      "language": null,
+      "status": "publish",
+      "http_status": 404,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/sample-page/",
+      "pair": {},
+      "translation_group_size": 0,
+      "manifest_match": false,
+      "result": "system",
+      "issues": []
+    },
+    {
+      "id": 3,
+      "type": "page",
+      "legacy_id": null,
+      "title": "Privacy Policy",
+      "slug": "privacy-policy",
+      "language": null,
+      "status": "draft",
+      "http_status": 404,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/?page_id=3",
+      "pair": {},
+      "translation_group_size": 0,
+      "manifest_match": false,
+      "result": "system",
+      "issues": []
+    },
+    {
+      "id": 9,
+      "type": "page",
+      "legacy_id": null,
+      "title": "Refund and Returns Policy",
+      "slug": "refund_returns",
+      "language": null,
+      "status": "draft",
+      "http_status": 404,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/?page_id=9",
+      "pair": {},
+      "translation_group_size": 0,
+      "manifest_match": false,
+      "result": "system",
+      "issues": []
+    },
+    {
+      "id": 5,
+      "type": "page",
+      "legacy_id": 126,
+      "title": "Shop",
+      "slug": "shop",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/shop/",
+      "pair": {},
+      "translation_group_size": 1,
+      "manifest_match": true,
+      "result": "diff",
+      "issues": [
+        "pareja es esperada legacy 480, live None"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "page",
+      "legacy_id": 127,
+      "title": "Cart",
+      "slug": "cart",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/cart/",
+      "pair": {
+        "es": {
+          "live_id": 90,
+          "slug": "carrito-de-compras",
+          "url": "http://napt-progressive.localhost:8100/es/carrito-de-compras/",
+          "legacy_id": 477
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 7,
+      "type": "page",
+      "legacy_id": 128,
+      "title": "Checkout",
+      "slug": "checkout",
+      "language": "en",
+      "status": "publish",
+      "http_status": 302,
+      "redirect": "http://napt-progressive.localhost:8100/cart/",
+      "url": "http://napt-progressive.localhost:8100/checkout/",
+      "pair": {
+        "es": {
+          "live_id": 91,
+          "slug": "caja",
+          "url": "http://napt-progressive.localhost:8100/es/caja/",
+          "legacy_id": 478
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 8,
+      "type": "page",
+      "legacy_id": 129,
+      "title": "My account",
+      "slug": "my-account",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/my-account/",
+      "pair": {
+        "es": {
+          "live_id": 92,
+          "slug": "mi-cuenta",
+          "url": "http://napt-progressive.localhost:8100/es/mi-cuenta/",
+          "legacy_id": 479
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 72,
+      "type": "page",
+      "legacy_id": 15,
+      "title": "Home",
+      "slug": "home",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/",
+      "pair": {
+        "es": {
+          "live_id": 83,
+          "slug": "inicio",
+          "url": "http://napt-progressive.localhost:8100/es/inicio/",
+          "legacy_id": 453
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 73,
+      "type": "page",
+      "legacy_id": 18,
+      "title": "Blog",
+      "slug": "blog",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/blog/",
+      "pair": {
+        "es": {
+          "live_id": 87,
+          "slug": "blog-es",
+          "url": "http://napt-progressive.localhost:8100/es/blog-es/",
+          "legacy_id": 470
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 74,
+      "type": "page",
+      "legacy_id": 28,
+      "title": "About us",
+      "slug": "about-us",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/about-us/",
+      "pair": {
+        "es": {
+          "live_id": 84,
+          "slug": "nosotros",
+          "url": "http://napt-progressive.localhost:8100/es/nosotros/",
+          "legacy_id": 460
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 75,
+      "type": "page",
+      "legacy_id": 30,
+      "title": "Services",
+      "slug": "services",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/services/",
+      "pair": {
+        "es": {
+          "live_id": 89,
+          "slug": "servicios",
+          "url": "http://napt-progressive.localhost:8100/es/servicios/",
+          "legacy_id": 475
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 76,
+      "type": "page",
+      "legacy_id": 34,
+      "title": "Videos",
+      "slug": "videos",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/videos/",
+      "pair": {
+        "es": {
+          "live_id": 86,
+          "slug": "videos-es",
+          "url": "http://napt-progressive.localhost:8100/es/videos-es/",
+          "legacy_id": 468
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 77,
+      "type": "page",
+      "legacy_id": 36,
+      "title": "Contact",
+      "slug": "contact",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/contact/",
+      "pair": {
+        "es": {
+          "live_id": 85,
+          "slug": "contacto",
+          "url": "http://napt-progressive.localhost:8100/es/contacto/",
+          "legacy_id": 466
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 82,
+      "type": "page",
+      "legacy_id": 132,
+      "title": "Terms and conditions",
+      "slug": "terms-and-conditions",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+      "pair": {
+        "es": {
+          "live_id": 88,
+          "slug": "terminos-y-condiciones",
+          "url": "http://napt-progressive.localhost:8100/es/terminos-y-condiciones/",
+          "legacy_id": 473
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 83,
+      "type": "page",
+      "legacy_id": 453,
+      "title": "Inicio",
+      "slug": "inicio",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/inicio/",
+      "pair": {
+        "en": {
+          "live_id": 72,
+          "slug": "home",
+          "url": "http://napt-progressive.localhost:8100/",
+          "legacy_id": 15
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 84,
+      "type": "page",
+      "legacy_id": 460,
+      "title": "Acerca de nosotros",
+      "slug": "nosotros",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/nosotros/",
+      "pair": {
+        "en": {
+          "live_id": 74,
+          "slug": "about-us",
+          "url": "http://napt-progressive.localhost:8100/about-us/",
+          "legacy_id": 28
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 85,
+      "type": "page",
+      "legacy_id": 466,
+      "title": "Contacto",
+      "slug": "contacto",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/contacto/",
+      "pair": {
+        "en": {
+          "live_id": 77,
+          "slug": "contact",
+          "url": "http://napt-progressive.localhost:8100/contact/",
+          "legacy_id": 36
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 86,
+      "type": "page",
+      "legacy_id": 468,
+      "title": "Videos",
+      "slug": "videos-es",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/videos-es/",
+      "pair": {
+        "en": {
+          "live_id": 76,
+          "slug": "videos",
+          "url": "http://napt-progressive.localhost:8100/videos/",
+          "legacy_id": 34
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 87,
+      "type": "page",
+      "legacy_id": 470,
+      "title": "Blog",
+      "slug": "blog-es",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/blog-es/",
+      "pair": {
+        "en": {
+          "live_id": 73,
+          "slug": "blog",
+          "url": "http://napt-progressive.localhost:8100/blog/",
+          "legacy_id": 18
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 88,
+      "type": "page",
+      "legacy_id": 473,
+      "title": "Términos y condiciones",
+      "slug": "terminos-y-condiciones",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/terminos-y-condiciones/",
+      "pair": {
+        "en": {
+          "live_id": 82,
+          "slug": "terms-and-conditions",
+          "url": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+          "legacy_id": 132
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 89,
+      "type": "page",
+      "legacy_id": 475,
+      "title": "Servicios",
+      "slug": "servicios",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/servicios/",
+      "pair": {
+        "en": {
+          "live_id": 75,
+          "slug": "services",
+          "url": "http://napt-progressive.localhost:8100/services/",
+          "legacy_id": 30
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 90,
+      "type": "page",
+      "legacy_id": 477,
+      "title": "Carrito de compras",
+      "slug": "carrito-de-compras",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/carrito-de-compras/",
+      "pair": {
+        "en": {
+          "live_id": 6,
+          "slug": "cart",
+          "url": "http://napt-progressive.localhost:8100/cart/",
+          "legacy_id": 127
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 91,
+      "type": "page",
+      "legacy_id": 478,
+      "title": "Caja",
+      "slug": "caja",
+      "language": "es",
+      "status": "publish",
+      "http_status": 302,
+      "redirect": "http://napt-progressive.localhost:8100/es/carrito-de-compras/",
+      "url": "http://napt-progressive.localhost:8100/es/caja/",
+      "pair": {
+        "en": {
+          "live_id": 7,
+          "slug": "checkout",
+          "url": "http://napt-progressive.localhost:8100/checkout/",
+          "legacy_id": 128
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 92,
+      "type": "page",
+      "legacy_id": 479,
+      "title": "Mi cuenta",
+      "slug": "mi-cuenta",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/mi-cuenta/",
+      "pair": {
+        "en": {
+          "live_id": 8,
+          "slug": "my-account",
+          "url": "http://napt-progressive.localhost:8100/my-account/",
+          "legacy_id": 129
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 1,
+      "type": "post",
+      "legacy_id": null,
+      "title": "Hello world!",
+      "slug": "hello-world",
+      "language": null,
+      "status": "publish",
+      "http_status": 404,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/hello-world/",
+      "pair": {},
+      "translation_group_size": 0,
+      "manifest_match": false,
+      "result": "extra",
+      "issues": [
+        "post sin idioma y fuera de manifest"
+      ]
+    },
+    {
+      "id": 93,
+      "type": "post",
+      "legacy_id": 1,
+      "title": "Online Training",
+      "slug": "online-training",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/online-training/",
+      "pair": {},
+      "translation_group_size": 1,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 94,
+      "type": "post",
+      "legacy_id": 95,
+      "title": "Training hills can be fun",
+      "slug": "training-hills-can-be-fun",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/training-hills-can-be-fun/",
+      "pair": {},
+      "translation_group_size": 1,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 10,
+      "type": "product",
+      "legacy_id": 131,
+      "title": "One on One",
+      "slug": "personal-training-one-on-one-10-sessions",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-10-sessions/",
+      "pair": {
+        "es": {
+          "live_id": 27,
+          "slug": "una-persona",
+          "url": "http://napt-progressive.localhost:8100/es/product/una-persona/",
+          "legacy_id": 486
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 11,
+      "type": "product",
+      "legacy_id": 134,
+      "title": "Group (max 2 people) - 10 Sessions",
+      "slug": "personal-training-group-2-people-10-sessions",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-group-2-people-10-sessions/",
+      "pair": {
+        "es": {
+          "live_id": 28,
+          "slug": "grupo-max-2-personas-10-sesiones",
+          "url": "http://napt-progressive.localhost:8100/es/product/grupo-max-2-personas-10-sesiones/",
+          "legacy_id": 487
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 12,
+      "type": "product",
+      "legacy_id": 135,
+      "title": "Group (max 2 people) - Single session",
+      "slug": "personal-training-group-2-people-single-session",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-group-2-people-single-session/",
+      "pair": {
+        "es": {
+          "live_id": 29,
+          "slug": "grupo-max-2-personas-sesion-unica",
+          "url": "http://napt-progressive.localhost:8100/es/product/grupo-max-2-personas-sesion-unica/",
+          "legacy_id": 488
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 13,
+      "type": "product",
+      "legacy_id": 137,
+      "title": "One on One - 1 session",
+      "slug": "personal-training-one-on-one-1-session",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-1-session/",
+      "pair": {
+        "es": {
+          "live_id": 30,
+          "slug": "una-persona-1-sesion",
+          "url": "http://napt-progressive.localhost:8100/es/product/una-persona-1-sesion/",
+          "legacy_id": 489
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 14,
+      "type": "product",
+      "legacy_id": 138,
+      "title": "In person (1 race program)",
+      "slug": "running-inperson-1-race",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/running-inperson-1-race/",
+      "pair": {
+        "es": {
+          "live_id": 32,
+          "slug": "en-persona-1-carrera",
+          "url": "http://napt-progressive.localhost:8100/es/product/en-persona-1-carrera/",
+          "legacy_id": 491
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 15,
+      "type": "product",
+      "legacy_id": 139,
+      "title": "Online training (6 weeks)",
+      "slug": "personal-training-online-training-6-weeks",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/personal-training-online-training-6-weeks/",
+      "pair": {
+        "es": {
+          "live_id": 31,
+          "slug": "en-linea-6-semanas",
+          "url": "http://napt-progressive.localhost:8100/es/product/en-linea-6-semanas/",
+          "legacy_id": 490
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 16,
+      "type": "product",
+      "legacy_id": 140,
+      "title": "Online (1 race program)",
+      "slug": "online-1-race",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/online-1-race/",
+      "pair": {
+        "es": {
+          "live_id": 33,
+          "slug": "enlinea-1-carrera",
+          "url": "http://napt-progressive.localhost:8100/es/product/enlinea-1-carrera/",
+          "legacy_id": 492
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 17,
+      "type": "product",
+      "legacy_id": 142,
+      "title": "Basic nutrition coaching",
+      "slug": "basic-nutrition-coaching",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/basic-nutrition-coaching/",
+      "pair": {
+        "es": {
+          "live_id": 36,
+          "slug": "consulta-basica-de-nutricion",
+          "url": "http://napt-progressive.localhost:8100/es/product/consulta-basica-de-nutricion/",
+          "legacy_id": 497
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 18,
+      "type": "product",
+      "legacy_id": 143,
+      "title": "Sports nutrition coaching",
+      "slug": "sports-nutrition-coaching",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/sports-nutrition-coaching/",
+      "pair": {
+        "es": {
+          "live_id": 37,
+          "slug": "nutricion-deportiva",
+          "url": "http://napt-progressive.localhost:8100/es/product/nutricion-deportiva/",
+          "legacy_id": 498
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 19,
+      "type": "product",
+      "legacy_id": 177,
+      "title": "Online 8-week program (options include: off-season, in-season training, core and balance, toning and strength and much more)",
+      "slug": "online-training-8-weeks",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/online-training-8-weeks/",
+      "pair": {
+        "es": {
+          "live_id": 34,
+          "slug": "programa-enlinea-8-semanas",
+          "url": "http://napt-progressive.localhost:8100/es/product/programa-enlinea-8-semanas/",
+          "legacy_id": 495
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 20,
+      "type": "product",
+      "legacy_id": 248,
+      "title": "Monthly Fee (for more than 1 race program-all online)",
+      "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "pair": {
+        "es": {
+          "live_id": 35,
+          "slug": "programa-mensual-running",
+          "url": "http://napt-progressive.localhost:8100/es/product/programa-mensual-running/",
+          "legacy_id": 496
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 21,
+      "type": "product",
+      "legacy_id": 249,
+      "title": "Montly packages (Available in 3 and 6 months) - Please contact me first for availability",
+      "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/",
+      "pair": {
+        "es": {
+          "live_id": 38,
+          "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+          "url": "http://napt-progressive.localhost:8100/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/",
+          "legacy_id": 499
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 22,
+      "type": "product",
+      "legacy_id": 250,
+      "title": "Simple training or nutrition consultation",
+      "slug": "simple-training-or-nutrition-consultation",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/simple-training-or-nutrition-consultation/",
+      "pair": {
+        "es": {
+          "live_id": 42,
+          "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+          "url": "http://napt-progressive.localhost:8100/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/",
+          "legacy_id": 506
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 23,
+      "type": "product",
+      "legacy_id": 251,
+      "title": "Nutrition & Personal Training bundles",
+      "slug": "nutrition-personal-training-bundles",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/nutrition-personal-training-bundles/",
+      "pair": {
+        "es": {
+          "live_id": 41,
+          "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+          "url": "http://napt-progressive.localhost:8100/es/product/paquetes-de-nutricion-y-entrenamiento-personal/",
+          "legacy_id": 503
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 24,
+      "type": "product",
+      "legacy_id": 254,
+      "title": "Corporate training",
+      "slug": "corporate-training",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/corporate-training/",
+      "pair": {
+        "es": {
+          "live_id": 40,
+          "slug": "educacion-a-grupos-corporativo",
+          "url": "http://napt-progressive.localhost:8100/es/product/educacion-a-grupos-corporativo/",
+          "legacy_id": 502
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 25,
+      "type": "product",
+      "legacy_id": 255,
+      "title": "Race nutrition support",
+      "slug": "race-nutrition-support",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/race-nutrition-support/",
+      "pair": {
+        "es": {
+          "live_id": 39,
+          "slug": "apoyo-nutricional-durante-la-competencia",
+          "url": "http://napt-progressive.localhost:8100/es/product/apoyo-nutricional-durante-la-competencia/",
+          "legacy_id": 501
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 26,
+      "type": "product",
+      "legacy_id": 256,
+      "title": "Group nutrition and education speaking",
+      "slug": "group-nutrition-and-education-speaking",
+      "language": "en",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/product/group-nutrition-and-education-speaking/",
+      "pair": {},
+      "translation_group_size": 1,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 27,
+      "type": "product",
+      "legacy_id": 486,
+      "title": "Una persona",
+      "slug": "una-persona",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/una-persona/",
+      "pair": {
+        "en": {
+          "live_id": 10,
+          "slug": "personal-training-one-on-one-10-sessions",
+          "url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-10-sessions/",
+          "legacy_id": 131
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 28,
+      "type": "product",
+      "legacy_id": 487,
+      "title": "Grupo (max 2 personas) - 10 Sesiones",
+      "slug": "grupo-max-2-personas-10-sesiones",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/grupo-max-2-personas-10-sesiones/",
+      "pair": {
+        "en": {
+          "live_id": 11,
+          "slug": "personal-training-group-2-people-10-sessions",
+          "url": "http://napt-progressive.localhost:8100/product/personal-training-group-2-people-10-sessions/",
+          "legacy_id": 134
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 29,
+      "type": "product",
+      "legacy_id": 488,
+      "title": "Grupo (max 2 personas) - Sesión única",
+      "slug": "grupo-max-2-personas-sesion-unica",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/grupo-max-2-personas-sesion-unica/",
+      "pair": {
+        "en": {
+          "live_id": 12,
+          "slug": "personal-training-group-2-people-single-session",
+          "url": "http://napt-progressive.localhost:8100/product/personal-training-group-2-people-single-session/",
+          "legacy_id": 135
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 30,
+      "type": "product",
+      "legacy_id": 489,
+      "title": "Una persona - 1 sesión",
+      "slug": "una-persona-1-sesion",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/una-persona-1-sesion/",
+      "pair": {
+        "en": {
+          "live_id": 13,
+          "slug": "personal-training-one-on-one-1-session",
+          "url": "http://napt-progressive.localhost:8100/product/personal-training-one-on-one-1-session/",
+          "legacy_id": 137
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 31,
+      "type": "product",
+      "legacy_id": 490,
+      "title": "En línea (6 semanas)",
+      "slug": "en-linea-6-semanas",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/en-linea-6-semanas/",
+      "pair": {
+        "en": {
+          "live_id": 15,
+          "slug": "personal-training-online-training-6-weeks",
+          "url": "http://napt-progressive.localhost:8100/product/personal-training-online-training-6-weeks/",
+          "legacy_id": 139
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 32,
+      "type": "product",
+      "legacy_id": 491,
+      "title": "En persona (plan para 1 carrera)",
+      "slug": "en-persona-1-carrera",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/en-persona-1-carrera/",
+      "pair": {
+        "en": {
+          "live_id": 14,
+          "slug": "running-inperson-1-race",
+          "url": "http://napt-progressive.localhost:8100/product/running-inperson-1-race/",
+          "legacy_id": 138
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 33,
+      "type": "product",
+      "legacy_id": 492,
+      "title": "En línea (plan para 1 carrera)",
+      "slug": "enlinea-1-carrera",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/enlinea-1-carrera/",
+      "pair": {
+        "en": {
+          "live_id": 16,
+          "slug": "online-1-race",
+          "url": "http://napt-progressive.localhost:8100/product/online-1-race/",
+          "legacy_id": 140
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 34,
+      "type": "product",
+      "legacy_id": 495,
+      "title": "Programa en línea de 8 semanas (las opciones incluyen: off season, in season, entrenamiento de core, balance y equilibrio entre otras opciones)",
+      "slug": "programa-enlinea-8-semanas",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/programa-enlinea-8-semanas/",
+      "pair": {
+        "en": {
+          "live_id": 19,
+          "slug": "online-training-8-weeks",
+          "url": "http://napt-progressive.localhost:8100/product/online-training-8-weeks/",
+          "legacy_id": 177
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 35,
+      "type": "product",
+      "legacy_id": 496,
+      "title": "Programa mensual (Cuando planeas más de una competencia)",
+      "slug": "programa-mensual-running",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/programa-mensual-running/",
+      "pair": {
+        "en": {
+          "live_id": 20,
+          "slug": "monthly-fee-for-more-than-1-race-program-all-online",
+          "url": "http://napt-progressive.localhost:8100/product/monthly-fee-for-more-than-1-race-program-all-online/",
+          "legacy_id": 248
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 36,
+      "type": "product",
+      "legacy_id": 497,
+      "title": "Consulta básica de nutrición",
+      "slug": "consulta-basica-de-nutricion",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/consulta-basica-de-nutricion/",
+      "pair": {
+        "en": {
+          "live_id": 17,
+          "slug": "basic-nutrition-coaching",
+          "url": "http://napt-progressive.localhost:8100/product/basic-nutrition-coaching/",
+          "legacy_id": 142
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 37,
+      "type": "product",
+      "legacy_id": 498,
+      "title": "Nutrición deportiva",
+      "slug": "nutricion-deportiva",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/nutricion-deportiva/",
+      "pair": {
+        "en": {
+          "live_id": 18,
+          "slug": "sports-nutrition-coaching",
+          "url": "http://napt-progressive.localhost:8100/product/sports-nutrition-coaching/",
+          "legacy_id": 143
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 38,
+      "type": "product",
+      "legacy_id": 499,
+      "title": "Paquetes mensuales (disponibles en 3 y 6 meses) - Por favor contáctame primero para confirmar disponibilidad",
+      "slug": "paquetes-mensuales-disponibles-en-3-y-6-meses",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/paquetes-mensuales-disponibles-en-3-y-6-meses/",
+      "pair": {
+        "en": {
+          "live_id": 21,
+          "slug": "montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability",
+          "url": "http://napt-progressive.localhost:8100/product/montly-packages-available-in-3-and-6-months-please-contact-me-first-for-availability/",
+          "legacy_id": 249
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 39,
+      "type": "product",
+      "legacy_id": 501,
+      "title": "Apoyo nutricional durante la competencia",
+      "slug": "apoyo-nutricional-durante-la-competencia",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/apoyo-nutricional-durante-la-competencia/",
+      "pair": {
+        "en": {
+          "live_id": 25,
+          "slug": "race-nutrition-support",
+          "url": "http://napt-progressive.localhost:8100/product/race-nutrition-support/",
+          "legacy_id": 255
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 40,
+      "type": "product",
+      "legacy_id": 502,
+      "title": "Educación a grupos (corporativo)",
+      "slug": "educacion-a-grupos-corporativo",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/educacion-a-grupos-corporativo/",
+      "pair": {
+        "en": {
+          "live_id": 24,
+          "slug": "corporate-training",
+          "url": "http://napt-progressive.localhost:8100/product/corporate-training/",
+          "legacy_id": 254
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 41,
+      "type": "product",
+      "legacy_id": 503,
+      "title": "Paquetes de nutrición y entrenamiento personal",
+      "slug": "paquetes-de-nutricion-y-entrenamiento-personal",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/paquetes-de-nutricion-y-entrenamiento-personal/",
+      "pair": {
+        "en": {
+          "live_id": 23,
+          "slug": "nutrition-personal-training-bundles",
+          "url": "http://napt-progressive.localhost:8100/product/nutrition-personal-training-bundles/",
+          "legacy_id": 251
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    },
+    {
+      "id": 42,
+      "type": "product",
+      "legacy_id": 506,
+      "title": "Consulta simple de nutrición SIN plan alimenticio",
+      "slug": "consulta-simple-de-nutricion-sin-plan-alimenticio",
+      "language": "es",
+      "status": "publish",
+      "http_status": 200,
+      "redirect": null,
+      "url": "http://napt-progressive.localhost:8100/es/product/consulta-simple-de-nutricion-sin-plan-alimenticio/",
+      "pair": {
+        "en": {
+          "live_id": 22,
+          "slug": "simple-training-or-nutrition-consultation",
+          "url": "http://napt-progressive.localhost:8100/product/simple-training-or-nutrition-consultation/",
+          "legacy_id": 250
+        }
+      },
+      "translation_group_size": 2,
+      "manifest_match": true,
+      "result": "ok",
+      "issues": []
+    }
+  ],
+  "menus": [
+    {
+      "term_id": 21,
+      "name": "Main menu",
+      "slug": "main-menu",
+      "locations": [
+        "primary_navigation"
+      ],
+      "count": 6,
+      "items": [
+        {
+          "db_id": 117,
+          "title": "Home",
+          "link": "/",
+          "path": "/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 118,
+          "title": "About us",
+          "link": "http://napt-progressive.localhost:8100/about-us/",
+          "path": "/about-us/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 119,
+          "title": "Services",
+          "link": "http://napt-progressive.localhost:8100/services/",
+          "path": "/services/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 120,
+          "title": "Blog",
+          "link": "http://napt-progressive.localhost:8100/blog/",
+          "path": "/blog/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 121,
+          "title": "Videos",
+          "link": "http://napt-progressive.localhost:8100/videos/",
+          "path": "/videos/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 122,
+          "title": "Contact",
+          "link": "http://napt-progressive.localhost:8100/contact/",
+          "path": "/contact/",
+          "link_language": "en"
+        }
+      ]
+    },
+    {
+      "term_id": 23,
+      "name": "Menu principal",
+      "slug": "menu-principal",
+      "locations": [
+        "primary_navigation___es"
+      ],
+      "count": 6,
+      "items": [
+        {
+          "db_id": 127,
+          "title": "Inicio",
+          "link": "/es/inicio",
+          "path": "/es/inicio",
+          "link_language": "es"
+        },
+        {
+          "db_id": 128,
+          "title": "Acerca de nosotros",
+          "link": "/es/nosotros",
+          "path": "/es/nosotros",
+          "link_language": "es"
+        },
+        {
+          "db_id": 129,
+          "title": "Servicios",
+          "link": "/es/services/",
+          "path": "/es/services/",
+          "link_language": "es"
+        },
+        {
+          "db_id": 130,
+          "title": "Blog",
+          "link": "/es/blog-es",
+          "path": "/es/blog-es",
+          "link_language": "es"
+        },
+        {
+          "db_id": 131,
+          "title": "Videos",
+          "link": "/es/videos-es",
+          "path": "/es/videos-es",
+          "link_language": "es"
+        },
+        {
+          "db_id": 132,
+          "title": "Contacto",
+          "link": "/es/contacto",
+          "path": "/es/contacto",
+          "link_language": "es"
+        }
+      ]
+    },
+    {
+      "term_id": 22,
+      "name": "Shop",
+      "slug": "shop",
+      "locations": [],
+      "count": 4,
+      "items": [
+        {
+          "db_id": 123,
+          "title": "My account",
+          "link": "http://napt-progressive.localhost:8100/my-account/",
+          "path": "/my-account/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 124,
+          "title": "Cart",
+          "link": "http://napt-progressive.localhost:8100/cart/",
+          "path": "/cart/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 125,
+          "title": "Terms and conditions",
+          "link": "http://napt-progressive.localhost:8100/terms-and-conditions/",
+          "path": "/terms-and-conditions/",
+          "link_language": "en"
+        },
+        {
+          "db_id": 126,
+          "title": "Logout",
+          "link": "/my-account/customer-logout/",
+          "path": "/my-account/customer-logout/",
+          "link_language": "en"
+        }
+      ]
+    },
+    {
+      "term_id": 20,
+      "name": "Social Networks",
+      "slug": "social-networks",
+      "locations": [
+        "social_navigation",
+        "social_navigation___es"
+      ],
+      "count": 3,
+      "items": [
+        {
+          "db_id": 114,
+          "title": "Facebook",
+          "link": "https://www.facebook.com/carla.dimitrescu",
+          "path": "https://www.facebook.com/carla.dimitrescu",
+          "link_language": "external"
+        },
+        {
+          "db_id": 115,
+          "title": "Twitter",
+          "link": "https://twitter.com/carla.dimitrescu",
+          "path": "https://twitter.com/carla.dimitrescu",
+          "link_language": "external"
+        },
+        {
+          "db_id": 116,
+          "title": "Youtube",
+          "link": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+          "path": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+          "link_language": "external"
+        }
+      ]
+    },
+    {
+      "term_id": 24,
+      "name": "Tienda",
+      "slug": "tienda",
+      "locations": [],
+      "count": 4,
+      "items": [
+        {
+          "db_id": 133,
+          "title": "Mi cuenta",
+          "link": "/es/mi-cuenta/",
+          "path": "/es/mi-cuenta/",
+          "link_language": "es"
+        },
+        {
+          "db_id": 134,
+          "title": "Carrito de compras",
+          "link": "/es/carrito-de-compras/",
+          "path": "/es/carrito-de-compras/",
+          "link_language": "es"
+        },
+        {
+          "db_id": 135,
+          "title": "Términos y condiciones",
+          "link": "/es/terminos-y-condiciones",
+          "path": "/es/terminos-y-condiciones",
+          "link_language": "es"
+        },
+        {
+          "db_id": 136,
+          "title": "Cerrar sesión",
+          "link": "/my-account/customer-logout",
+          "path": "/my-account/customer-logout",
+          "link_language": "en"
+        }
+      ]
+    }
+  ]
+}

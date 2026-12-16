@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "tables": [
+      "wp_options",
+      "wp_terms",
+      "wp_term_taxonomy",
+      "wp_woocommerce_tax_rates",
+      "wp_woocommerce_tax_rate_locations",
+      "wp_woocommerce_shipping_zones",
+      "wp_woocommerce_shipping_zone_locations",
+      "wp_woocommerce_shipping_zone_methods"
+    ]
+  },
+  "site": {
+    "show_on_front": "page",
+    "page_on_front": 15,
+    "page_for_posts": 18,
+    "permalink_structure": "/%postname%/",
+    "WPLANG": "en_CA",
+    "blog_public": true
+  },
+  "woocommerce": {
+    "currency": "USD",
+    "currency_pos": "left",
+    "price_num_decimals": 2,
+    "price_thousand_sep": ",",
+    "price_decimal_sep": ".",
+    "price_display_suffix": "(GST not included / GST no incluido)",
+    "default_country": "CA:AB",
+    "allowed_countries": "all",
+    "specific_allowed_countries": [],
+    "default_customer_address": "geolocation",
+    "calc_taxes": true,
+    "prices_include_tax": false,
+    "tax_based_on": "base",
+    "tax_display_shop": "excl",
+    "tax_display_cart": "excl",
+    "tax_total_display": "itemized",
+    "tax_round_at_subtotal": false,
+    "tax_classes": null,
+    "enable_guest_checkout": true,
+    "enable_signup_and_login_from_checkout": true,
+    "enable_myaccount_registration": false,
+    "registration_generate_username": true,
+    "registration_generate_password": false,
+    "enable_checkout_login_reminder": true,
+    "enable_coupons": true,
+    "ship_to_countries": "all",
+    "specific_ship_to_countries": [],
+    "ship_to_destination": "billing",
+    "shipping_cost_requires_address": false,
+    "enable_shipping_calc": false,
+    "shipping_tax_class": "inherit",
+    "shop_page_id": 30,
+    "cart_page_id": 127,
+    "checkout_page_id": 128,
+    "myaccount_page_id": 129,
+    "terms_page_id": 132,
+    "permalinks": {
+      "product_base": "product",
+      "category_base": "product-category",
+      "tag_base": "product-tag",
+      "attribute_base": "",
+      "use_verbose_page_rules": false
+    }
+  },
+  "tax": {
+    "rates": [
+      {
+        "id": 1,
+        "country": "",
+        "state": "",
+        "rate": "5.0000",
+        "name": "GST",
+        "priority": 1,
+        "compound": 0,
+        "shipping": 0,
+        "class": ""
+      }
+    ],
+    "locations": []
+  },
+  "shipping": {
+    "zones": [],
+    "zone_locations": [],
+    "zone_methods": []
+  },
+  "polylang": {
+    "default_lang": "en",
+    "hide_default": true,
+    "force_lang": 1,
+    "rewrite": true,
+    "browser": false,
+    "redirect_lang": false,
+    "media_support": true,
+    "post_types": [
+      "sponsors_image",
+      "product"
+    ],
+    "taxonomies": [
+      "product_cat",
+      "product_tag"
+    ],
+    "nav_menus": {
+      "napt": {
+        "primary_navigation": {
+          "en": 3,
+          "es": 64
+        }
+      }
+    },
+    "languages": [
+      {
+        "slug": "en",
+        "name": "English",
+        "locale": "en_CA",
+        "rtl": false,
+        "flag_code": "ca",
+        "default": true
+      },
+      {
+        "slug": "es",
+        "name": "Español",
+        "locale": "es_MX",
+        "rtl": false,
+        "flag_code": "mx",
+        "default": false
+      }
+    ]
+  },
+  "notes": [
+    "No se incluyen opciones de pago, correo, licencias, API keys ni credenciales.",
+    "A no tiene zonas ni métodos de envío configurados (0 filas); el impuesto es una única tasa GST 5% sin país/estado (aplica a todos).",
+    "El país base es CA:AB; la moneda USD; precios sin impuesto incluido y visualización excl. tax.",
+    "guest checkout y login/registro desde checkout están activos; el registro libre en Mi cuenta está desactivado."
+  ]
+}

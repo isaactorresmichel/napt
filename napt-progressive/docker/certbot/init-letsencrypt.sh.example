@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#
+# Emisión inicial de certificados (PLANTILLA, no ejecutar sin dominio real).
+# Copiar a init-letsencrypt.sh y sustituir __DOMAIN__ / __EMAIL__.
+# No hay certificados ni ejecución en el esqueleto de C-12.
+#
+set -euo pipefail
+
+DOMAIN="__DOMAIN__"
+EMAIL="__EMAIL__"
+COMPOSE_FILE="$(dirname "$0")/../../docker-compose.prod.yml"
+
+docker compose -f "$COMPOSE_FILE" --profile tls run --rm certbot \
+  certonly --webroot -w /var/www/certbot \
+  -d "$DOMAIN" --email "$EMAIL" --agree-tos --no-eff-email
+
+# Renovación (cron del host, no monitorización local):
+#   0 3 * * * docker compose -f docker-compose.prod.yml --profile tls run --rm certbot renew --webroot -w /var/www/certbot

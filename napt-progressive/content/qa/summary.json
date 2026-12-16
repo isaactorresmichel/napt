@@ -1,0 +1,226 @@
+{
+  "generated_at": "2026-12-14T05:36:00+00:00",
+  "scope": "napt-progressive (read-only audit)",
+  "products": {
+    "expected_total": 33,
+    "expected_en": 17,
+    "expected_es": 16,
+    "live_total": 33,
+    "ok": 14,
+    "diff": 19,
+    "with_image": 33,
+    "without_image": [],
+    "missing_in_live": [],
+    "extra_in_live": [],
+    "slug_match": 33,
+    "price_match": 33,
+    "stock_match": 33,
+    "categories_match": 14,
+    "thumbnail_match": 33
+  },
+  "diff_counts_by_field": {
+    "categories": 19
+  },
+  "media": {
+    "expected_total": 29,
+    "live_total": 30,
+    "matched_in_manifest": 29,
+    "missing_in_live": [],
+    "wrong_path": [],
+    "matched_2017_paths": 28,
+    "non_2017_paths": [
+      "woocommerce-placeholder.png"
+    ],
+    "attachments_with_alt_nonempty": [],
+    "extra_not_in_manifest": [
+      {
+        "live_id": 4,
+        "file": "woocommerce-placeholder.webp",
+        "alt": null
+      }
+    ],
+    "images_without_product": [
+      {
+        "live_id": 4,
+        "file": "woocommerce-placeholder.webp",
+        "manifest_usage": null
+      },
+      {
+        "live_id": 43,
+        "file": "2017/02/front-1.jpg",
+        "manifest_usage": [
+          {
+            "type": "layerslider",
+            "id": 1,
+            "via": "slide_image",
+            "name": "Homepage Slider"
+          },
+          {
+            "type": "layerslider",
+            "id": 2,
+            "via": "slide_image",
+            "name": "Homepage ESPAÑOL"
+          }
+        ]
+      },
+      {
+        "live_id": 44,
+        "file": "2017/02/run-compressed.jpg",
+        "manifest_usage": [
+          {
+            "type": "layerslider",
+            "id": 1,
+            "via": "slide_image",
+            "name": "Homepage Slider"
+          },
+          {
+            "type": "layerslider",
+            "id": 2,
+            "via": "slide_image",
+            "name": "Homepage ESPAÑOL"
+          }
+        ]
+      },
+      {
+        "live_id": 47,
+        "file": "2017/03/logo-header.png",
+        "manifest_usage": [
+          {
+            "type": "theme",
+            "id": "napt",
+            "via": "header_logo"
+          },
+          {
+            "type": "theme",
+            "id": "napt",
+            "via": "css_background"
+          }
+        ]
+      },
+      {
+        "live_id": 48,
+        "file": "2017/03/mountains.jpg",
+        "manifest_usage": [
+          {
+            "type": "page",
+            "id": 36,
+            "via": "featured_image"
+          },
+          {
+            "type": "page",
+            "id": 34,
+            "via": "featured_image"
+          },
+          {
+            "type": "page",
+            "id": 466,
+            "via": "featured_image"
+          },
+          {
+            "type": "page",
+            "id": 468,
+            "via": "featured_image"
+          }
+        ]
+      },
+      {
+        "live_id": 49,
+        "file": "2017/02/running.jpg",
+        "manifest_usage": []
+      },
+      {
+        "live_id": 50,
+        "file": "2017/02/20160206_135722.jpg",
+        "manifest_usage": [
+          {
+            "type": "post",
+            "id": 95,
+            "via": "featured_image"
+          }
+        ]
+      },
+      {
+        "live_id": 51,
+        "file": "2017/02/DSCN2241.jpg",
+        "manifest_usage": [
+          {
+            "type": "page",
+            "id": 28,
+            "via": "featured_image"
+          },
+          {
+            "type": "page",
+            "id": 460,
+            "via": "featured_image"
+          }
+        ]
+      },
+      {
+        "live_id": 53,
+        "file": "2017/02/IMG_1164.jpg",
+        "manifest_usage": [
+          {
+            "type": "post",
+            "id": 1,
+            "via": "featured_image"
+          }
+        ]
+      },
+      {
+        "live_id": 54,
+        "file": "2017/04/logo-full.png",
+        "manifest_usage": [
+          {
+            "type": "theme",
+            "id": "napt",
+            "via": "footer_logo"
+          },
+          {
+            "type": "theme",
+            "id": "napt",
+            "via": "css_background"
+          }
+        ]
+      },
+      {
+        "live_id": 55,
+        "file": "2017/04/final-challenge-training.jpg",
+        "manifest_usage": []
+      },
+      {
+        "live_id": 57,
+        "file": "2017/04/final-nutrition-consultation.jpg",
+        "manifest_usage": []
+      },
+      {
+        "live_id": 61,
+        "file": "2017/05/basic-consultation.jpg",
+        "manifest_usage": []
+      },
+      {
+        "live_id": 69,
+        "file": "2017/04/sports-nutrition.jpg",
+        "manifest_usage": []
+      },
+      {
+        "live_id": 71,
+        "file": "woocommerce-placeholder.png",
+        "manifest_usage": [
+          {
+            "type": "woocommerce",
+            "id": "placeholder",
+            "via": "woocommerce_placeholder_image"
+          }
+        ]
+      }
+    ],
+    "unused_in_manifest": [
+      "2017/02/running.jpg",
+      "2017/04/final-challenge-training.jpg",
+      "2017/04/final-nutrition-consultation.jpg",
+      "2017/05/basic-consultation.jpg",
+      "2017/04/sports-nutrition.jpg"
+    ],
+    "files_missing_on_disk": []
+  }
+}

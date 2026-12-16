@@ -1,0 +1,160 @@
+body.woocommerce,
+body.woocommerce-page {
+  div.main-wrapper {
+    @include container-fixed();
+    display: flex;
+    flex-flow: row nowrap;
+
+    @media screen and (max-width: $screen-md) {
+      display: block;
+    }
+
+    @media (min-width: $screen-sm-min) {
+      width: $container-sm;
+    }
+
+    @media (min-width: $screen-md-min) {
+      width: $container-md;
+    }
+
+    @media (min-width: $screen-lg-min) {
+      width: $container-lg;
+    }
+
+    @media screen and (max-width: $screen-xs) {
+      display: block;
+    }
+
+    main.main {
+      flex-grow: 1;
+      width: 85%;
+
+      @media screen and (max-width: $screen-md) {
+        width: 100% !important;
+      }
+
+      h1.page-title {
+        color: black;
+        font-weight: 200;
+        text-align: center;
+        text-transform: lowercase;
+      }
+    }
+
+    ul.products {
+      li.product-category {
+        float: none;
+        margin: 0 0 5px;
+        width: 100%;
+
+        @media screen and (max-width: $screen-sm) {
+          margin-bottom: 30px;
+        }
+
+        &:nth-of-type(even) {
+          a {
+            div.thumbnail {
+              order: 2;
+            }
+            div.content {
+              order: 1;
+            }
+          }
+        }
+
+        a {
+          display: flex;
+          flex-flow: row nowrap;
+
+          @media screen and (max-width: $screen-sm) {
+            display: block;
+          }
+
+          div.thumbnail {
+            border: none;
+            margin-bottom: 0;
+            position: relative;
+            width: 50%;
+
+            @media screen and (max-width: $screen-sm) {
+              height: 350px;
+              width: 100%;
+            }
+
+            @media screen and (max-width: $screen-xs) {
+              height: auto;
+              max-height: unset;
+            }
+
+            img {
+              margin: 0;
+
+              @media screen and (max-width: $screen-sm) {
+                display: block;
+                height: 100%;
+                margin: 0 auto;
+                max-width: unset;
+                width: auto;
+              }
+
+              @media screen and (max-width: $screen-xs) {
+                height: unset;
+                width: 100%;
+              }
+            }
+          }
+
+          div.content {
+            flex-grow: 1;
+            padding: 25px 10px 0;
+            width: 50%;
+
+            @media screen and (max-width: $screen-sm) {
+              padding: 5px 0 0;
+              width: 100%;
+            }
+
+            img.paypal {
+              max-height: 25px;
+              margin: 20px 10px 0;
+              width: auto;
+            }
+
+            h2 {
+              color: black;
+              font-family: $myriad-pro-bold, $font-family-sans-serif;
+              font-size: $font-size-h2;
+              font-weight: 900;
+              margin: 0;
+              padding: 0;
+              text-transform: lowercase;
+
+              span {
+                display: block;
+                font-family: $font-family-sans-serif;
+                font-size: $font-size-h3;
+                font-weight: 200;
+              }
+
+              &:after {
+                border-bottom: 2px solid black;
+                content: '';
+                display: block;
+                margin: 10px 0 20px;
+                width: 60px;
+              }
+
+              mark {
+                display: none;
+              }
+            }
+
+            p {
+              color: $gray-base;
+            }
+          }
+        }
+      }
+    }
+  }
+}

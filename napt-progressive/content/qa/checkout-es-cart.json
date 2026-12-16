@@ -1,0 +1,120 @@
+{
+  "generated_at": "2026-12-13",
+  "scope": "QA efímera de /es/caja/ con carrito",
+  "status": "validated_with_cart",
+  "checkout_es_validated": true,
+  "checkout_can_complete": false,
+  "blocker": "No hay métodos de pago disponibles; no se envió POST de checkout ni se creó pedido.",
+  "environment": {
+    "site": "napt-progressive",
+    "url": "http://napt-progressive.localhost:8100",
+    "woocommerce": "11.3.1",
+    "currency": "USD",
+    "default_country": "CA:AB",
+    "coming_soon": "no",
+    "terms_page_id": 82,
+    "shop_page_id": 75
+  },
+  "product": {
+    "id": 27,
+    "name": "Una persona",
+    "slug": "una-persona",
+    "url": "/es/product/una-persona/",
+    "price": "380",
+    "stock_status": "instock",
+    "purchasable": true
+  },
+  "flow": [
+    {
+      "step": "add_to_cart",
+      "url": "/es/product/una-persona/?add-to-cart=27",
+      "status": 200,
+      "cookie_jar": true
+    },
+    {
+      "step": "cart_es",
+      "url": "/es/carrito-de-compras/",
+      "status": 200,
+      "redirect": null,
+      "markers": [
+        "woocommerce-cart-form",
+        "Una persona",
+        "380"
+      ]
+    },
+    {
+      "step": "checkout_es",
+      "url": "/es/caja/",
+      "status": 200,
+      "redirect": null,
+      "markers": [
+        "woocommerce-checkout",
+        "Una persona",
+        "380"
+      ]
+    },
+    {
+      "step": "checkout_es_before_cart",
+      "url": "/es/caja/",
+      "status": 302,
+      "redirect": "/es/carrito-de-compras/"
+    },
+    {
+      "step": "checkout_es_after_cleanup",
+      "url": "/es/caja/",
+      "status": 302,
+      "redirect": "/es/carrito-de-compras/"
+    }
+  ],
+  "checkout_fields": {
+    "billing_first_name": true,
+    "billing_last_name": true,
+    "billing_country": true,
+    "billing_state": true,
+    "billing_address_1": true,
+    "billing_city": true,
+    "billing_postcode": true,
+    "billing_email": true,
+    "billing_phone": true,
+    "country_selected": "Canadá (CA)",
+    "state_selected": "Alberta (AB)",
+    "default_country_matches": true
+  },
+  "terms": {
+    "checkbox_present": true,
+    "name": "terms",
+    "id": "terms",
+    "text": "He leído y estoy de acuerdo con los términos y condiciones",
+    "terms_page_id": 82,
+    "terms_page_content_length": 0,
+    "d05_open": true
+  },
+  "payment": {
+    "methods_available": 0,
+    "notice": "Lo siento, parece que no hay métodos de pago disponibles. Por favor, ponte en contacto con nosotros si necesitas ayuda.",
+    "place_order_button_present": true,
+    "checkout_post_sent": false,
+    "paypal_configured": false,
+    "cod_configured": false
+  },
+  "orders": {
+    "before": 0,
+    "after": 0,
+    "legacy_shop_order_posts": 0,
+    "order_created": false
+  },
+  "cleanup": {
+    "qa_session_deleted": true,
+    "cookie_file_deleted": true,
+    "sessions_after": 21,
+    "wp_wc_orders_after": 0,
+    "shop_order_posts_after": 0,
+    "cart_empty_after": true
+  },
+  "verification": {
+    "checkout_es_200_with_cart": true,
+    "checkout_es_not_302_with_cart": true,
+    "no_fatal_errors": true,
+    "a_b_unchanged": true
+  }
+}

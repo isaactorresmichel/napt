@@ -1,0 +1,225 @@
+{
+  "generated_at": "2026-12-13",
+  "stage": "C-09",
+  "tasks": ["C-09-04"],
+  "source": {
+    "file": "docs/09-mapa-urls-y-redirects.md",
+    "read_only": true,
+    "note": "Auditoria de solo lectura. No se aplican, crean ni modifican reglas en C, NGINX, BD ni B. Se transcribe docs/09 y se marcan sus conflictos.",
+    "sections": {
+      "no_editorial": "lineas 117-130",
+      "applied": "lineas 134-155",
+      "wildcards": "lineas 166-179",
+      "blocked_404": "lineas 182-190",
+      "gone_410": "lineas 193-198",
+      "sitemap": "lineas 201-215",
+      "strategy": "lineas 219-247",
+      "verification": "lineas 277-283"
+    }
+  },
+  "counts": {
+    "rule_rows": 21,
+    "documented_rows_including_no_redirect": 25,
+    "applied": 4,
+    "wildcards": 2,
+    "gone_410": 1,
+    "blocked_404": 4,
+    "non_editorial": 10,
+    "no_redirect": 4,
+    "conflicts": 6,
+    "pending_checks": 16
+  },
+  "applied": [
+    {
+      "from": "/es/",
+      "to": "/es/inicio/",
+      "status": 301,
+      "mechanism": "Polylang (front page estatica por idioma)",
+      "date": "2026-12-11",
+      "source_line": 142,
+      "verification": {"max_hops": 1, "target_expected": 200, "forbidden": "/es/ nunca sirve 200", "b_status": "aplicado", "evidence": "P7.2 2026-12-12"}
+    },
+    {
+      "from": "/sitemap.xml",
+      "to": "/sitemap_index.xml",
+      "status": 301,
+      "mechanism": "Rank Math (class-router.php)",
+      "date": "2026-12-11",
+      "source_line": 143,
+      "verification": {"max_hops": 1, "target_expected": 200, "b_status": "aplicado", "evidence": "P7.2 2026-12-12", "conflict": "AUD-01"}
+    },
+    {
+      "from": "/wp-login.php",
+      "to": "/wp/wp-login.php",
+      "status": 301,
+      "mechanism": "NGINX (docker/nginx/default.conf)",
+      "date": "2026-12-11",
+      "source_line": 144,
+      "verification": {"max_hops": 1, "target_expected": 200, "b_status": "aplicado", "evidence": "P7.2 2026-12-12"}
+    },
+    {
+      "from": "/app/wp-login.php",
+      "to": "/wp/wp-login.php",
+      "status": 301,
+      "mechanism": "NGINX (docker/nginx/default.conf)",
+      "date": "2026-12-11",
+      "source_line": 145,
+      "verification": {"max_hops": 1, "target_expected": 200, "b_status": "aplicado", "evidence": "P7.2 2026-12-12"}
+    }
+  ],
+  "wildcards": [
+    {
+      "from": "/content/*",
+      "to": "/app/*",
+      "status": 301,
+      "mechanism": "NGINX",
+      "source_line": 173,
+      "verification": {"max_hops": 1, "target_expected": null, "b_status": "aplicado", "note": "Mapeo de path; el archivo puede no existir (docs/09 lineas 176-179). No se verifica fila a fila."}
+    },
+    {
+      "from": "/app/wp-admin/*",
+      "to": "/wp/wp-admin/*",
+      "status": 301,
+      "mechanism": "NGINX",
+      "source_line": 174,
+      "verification": {"max_hops": 1, "target_expected": null, "b_status": "aplicado", "note": "Mapeo de path; verificar con una sola ruta de muestra."}
+    }
+  ],
+  "gone_410": [
+    {
+      "from": "/es/services/",
+      "status": 410,
+      "reason": "Pagina ES duplicada (ID 16, papelera 2026-12-12) del placeholder /es/servicios/ (ID 27); sin la regla, Polylang resuelve el slug EN y sirve 200.",
+      "mechanism": "NGINX (location = /es/services/)",
+      "source_line": 197,
+      "verification": {"target_expected": null, "must_not": "200", "b_status": "aplicado", "evidence": "P7.2 2026-12-12", "conflict": "AUD-02"}
+    }
+  ],
+  "blocked_404": [
+    {"from": "/dev/password_reset.php", "status": 404, "mechanism": "NGINX (location ^~ /dev/)", "source_line": 186},
+    {"from": "/info.php", "status": 404, "mechanism": "NGINX (location = /info.php)", "source_line": 187},
+    {"from": "/xmlrpc.php", "status": 404, "mechanism": "NGINX (location = /xmlrpc.php)", "source_line": 188},
+    {"from": "/app/xmlrpc.php", "status": 404, "mechanism": "NGINX (location = /app/xmlrpc.php)", "source_line": 189}
+  ],
+  "non_editorial": [
+    {"from": "/app/* (core, wp-admin, wp-includes)", "to": "/wp/* (Bedrock)", "action": "Redirigir solo lo publico; el admin cambia de ruta", "source_line": 121, "status": null},
+    {"from": "/app/wp-login.php", "to": "/wp/wp-login.php", "action": "Avisar a la clienta del nuevo login", "source_line": 122, "status": 301},
+    {"from": "/app/xmlrpc.php", "to": null, "action": "403/404", "source_line": 123, "status": 404},
+    {"from": "/content/* (plugins, themes, uploads)", "to": "/app/* (Bedrock) o /media/*", "action": "Redirigir assets y uploads antiguos", "source_line": 124, "status": 301},
+    {"from": "/wp-login.php (404 actual)", "to": "/wp/wp-login.php", "action": "301 opcional", "source_line": 125, "status": 301},
+    {"from": "/feed/", "to": "/feed/", "action": "Mantener", "source_line": 126, "status": null},
+    {"from": "/sitemap.xml", "to": "Generado por SEO plugin", "action": "Mantener", "source_line": 127, "status": null},
+    {"from": "/robots.txt", "to": "Generar", "action": "Mantener", "source_line": 128, "status": null},
+    {"from": "?p=ID, ?page_id=ID", "to": null, "action": "No soportado: IDs no migrados; sin redirect", "source_line": 129, "status": null},
+    {"from": "Adjuntos /?attachment_id=ID", "to": "URL del archivo", "action": "301 si se detecta", "source_line": 130, "status": null}
+  ],
+  "no_redirect": [
+    {
+      "path": "/services/ <-> /shop/",
+      "reason": "Sin redirect. /services/ (ID 30) es la shop archive (woocommerce_shop_page_id=30 en A, 26 en B); /shop/ (ID 126) es pagina separada 200 sin contenido.",
+      "source_line": "69-81",
+      "verification": "Ambas 200, sin hops entre ellas"
+    },
+    {
+      "path": "/es/tienda/",
+      "reason": "Destino propuesto en B (pagina 158, traduccion de 126). En A es 404: pagina 480 draft sin post_name. No hay contenido ni redirect que conservar.",
+      "source_line": "58-63",
+      "conflict": "AUD-03"
+    },
+    {
+      "path": "?p=ID y ?page_id=ID",
+      "reason": "No soportado; los IDs de A no existen en B (los posts se recrearon). Decision cerrada: sin redirect ni mapa de IDs. /?p=15 en B resuelve a contenido ajeno.",
+      "source_line": "158-162"
+    },
+    {
+      "path": "/videos/<slug>/ y /es/videos-es/<slug>/",
+      "reason": "404 intencional en B por paridad con A (CPT videos sin single publico), via filtro redirect_canonical en mu-plugin napt-content-types.php. No afecta a /videos/, /es/videos-es/ ni /online-training/.",
+      "source_line": "96-104"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "AUD-01",
+      "kind": "doble_tratamiento",
+      "path": "/sitemap.xml",
+      "detail": "docs/09 lo lista como 'Mantener' en URLs no editoriales (linea 127) y como 301 a /sitemap_index.xml en Redirects aplicados (linea 143). Ambas filas se transcriben; no se resuelve.",
+      "impact": "C-09-06 (robots y sitemap) y criterio 2 de tasks/012 no pueden validar una sola expectativa.",
+      "deferred": "D-21",
+      "needs_decision": true
+    },
+    {
+      "id": "AUD-02",
+      "kind": "enlace_interno_a_410",
+      "path": "/es/services/",
+      "detail": "La regla 410 (linea 197) choca con el item 435 del menu ES 64 (label 'Servicios'), que apunta exactamente a /es/services/ y se conserva tal cual A.",
+      "impact": "La navegacion principal ES enlaza a una URL 410; C-09-03/C-09-04 no pueden cerrar sin decidir item o regla.",
+      "deferred": "D-25",
+      "needs_decision": true
+    },
+    {
+      "id": "AUD-03",
+      "kind": "destino_sin_origen",
+      "path": "/es/tienda/",
+      "detail": "Pagina 480 (ES de 126 Shop) esta draft y sin slug en A: /es/tienda/ y /?page_id=480 son 404. En B /es/tienda/ es la pagina 158 (200). No existe URL legacy que redirigir.",
+      "impact": "C-09-04 no debe inventar un 301 a /es/tienda/; el sitemap y el menu ES no deben referenciar el ID 480.",
+      "deferred": "D-21",
+      "needs_decision": false
+    },
+    {
+      "id": "AUD-04",
+      "kind": "fuga_de_idioma",
+      "path": "/my-account/customer-logout",
+      "detail": "Item 510 del menu ES 112 usa /my-account/customer-logout sin prefijo /es/. El equivalente EN (item 150, menu 23) usa /my-account/customer-logout/ con slash final. Se conserva tal cual A.",
+      "impact": "Logout desde ES cae en contexto EN; posible 404 o 302 adicional. C-09-04/C-10-06 no pueden validar sin decision de ruta.",
+      "deferred": "D-25",
+      "needs_decision": true
+    },
+    {
+      "id": "AUD-05",
+      "kind": "slash_final",
+      "path": "menus 64 y 112",
+      "detail": "Items de menu usan URLs sin slash final (/es/inicio, /es/nosotros, /es/blog-es, /es/videos-es, /es/contacto, /es/terminos-y-condiciones) frente a los permalinks con slash de docs/09. El item 435 si lleva slash.",
+      "impact": "Riesgo de 1 hop adicional si el canonical exige slash; no se normaliza en A.",
+      "deferred": "D-25",
+      "needs_decision": true
+    },
+    {
+      "id": "AUD-06",
+      "kind": "filas_duplicadas",
+      "path": "/wp-login.php, /app/xmlrpc.php, /content/*",
+      "detail": "Las tres rutas aparecen a la vez en 'URLs no editoriales' y en las tablas aplicadas/comodin/bloqueos, con la misma accion. No es contradiccion, pero duplica la fuente de verdad.",
+      "impact": "Auditoria debe tomar como canonica la tabla aplicada; docs/09 queda con filas redundantes.",
+      "deferred": null,
+      "needs_decision": false
+    }
+  ],
+  "pending_checks": [
+    {"id": "CHK-01", "request": "GET /es/", "expect": "301 -> /es/inicio/ (1 salto)", "blocks": "C-09-04"},
+    {"id": "CHK-02", "request": "GET /es/inicio/", "expect": "200", "blocks": "C-09-04"},
+    {"id": "CHK-03", "request": "GET /sitemap.xml", "expect": "segun decision AUD-01", "blocks": "C-09-06"},
+    {"id": "CHK-04", "request": "GET /sitemap_index.xml", "expect": "200", "blocks": "C-09-06"},
+    {"id": "CHK-05", "request": "GET /robots.txt", "expect": "200 y sitemap declarado", "blocks": "C-09-06"},
+    {"id": "CHK-06", "request": "GET /wp-login.php y /app/wp-login.php", "expect": "301 -> /wp/wp-login.php (1 salto)", "blocks": "C-09-04"},
+    {"id": "CHK-07", "request": "GET /content/<muestra>", "expect": "301 -> /app/<path>", "blocks": "C-09-04"},
+    {"id": "CHK-08", "request": "GET /app/wp-admin/<muestra>", "expect": "301 -> /wp/wp-admin/<path>", "blocks": "C-09-04"},
+    {"id": "CHK-09", "request": "GET /dev/password_reset.php, /info.php", "expect": "404", "blocks": "C-10-07"},
+    {"id": "CHK-10", "request": "GET y POST /xmlrpc.php, /app/xmlrpc.php", "expect": "404", "blocks": "C-10-07"},
+    {"id": "CHK-11", "request": "GET /es/services/", "expect": "410 (nunca 200)", "blocks": "C-09-04"},
+    {"id": "CHK-12", "request": "GET /es/tienda/", "expect": "200 en B (pagina 158), sin redirect", "blocks": "C-09-04"},
+    {"id": "CHK-13", "request": "GET /services/, /es/servicios/, /shop/", "expect": "200 con H1 propio y sin redirect entre ellas", "blocks": "C-09-04"},
+    {"id": "CHK-14", "request": "GET /videos/<slug>/ y /es/videos-es/<slug>/", "expect": "404 sin redireccion", "blocks": "C-09-04"},
+    {"id": "CHK-15", "request": "GET /feed/", "expect": "200", "blocks": "C-09-06"},
+    {"id": "CHK-16", "request": "GET /?p=15 y /?page_id=15", "expect": "sin redirect (no soportado); documentar 200 ajeno o 404", "blocks": "C-09-04"}
+  ],
+  "post_launch": [
+    "Crawl del legacy para listar todas las URLs 200 (docs/09 linea 279).",
+    "Crawl del sitio nuevo para detectar 404 (docs/09 linea 280).",
+    "Search Console: enviar sitemap nuevo y revisar cobertura (docs/09 linea 282).",
+    "Analitica: comparar trafico y rebotes tras el lanzamiento (docs/09 linea 283)."
+  ],
+  "notes": [
+    "No se anadio ningun redirect nuevo: solo se auditan y clasifican los documentados en docs/09.",
+    "Los tres conflictos con decision pendiente (AUD-01, AUD-02, AUD-04/AUD-05) quedan para el arquitecto via Deferred D-21 y D-25.",
+    "Los enlaces internos de menu se auditan contra menus.json (manifiesto de A), no contra la BD de C."
+  ]
+}

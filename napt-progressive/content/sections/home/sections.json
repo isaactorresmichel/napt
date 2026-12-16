@@ -1,0 +1,135 @@
+{
+  "page": "home",
+  "title": "Home",
+  "page_id": 15,
+  "language": "en",
+  "url_path": "/",
+  "template": "template-frontpage.php",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/15.html"
+  },
+  "section_count": 8,
+  "sections": [
+    {
+      "page": "home",
+      "order": 1,
+      "id": "home-hero",
+      "selector": "#landing",
+      "html": "\t\t    <section id=\"landing\">\n    <div id=\"slider-container\">\n            <script data-cfasync=\"false\" type=\"text/javascript\">var lsjQuery = jQuery;</script><script data-cfasync=\"false\" type=\"text/javascript\">\nlsjQuery(document).ready(function() {\nif(typeof lsjQuery.fn.layerSlider == \"undefined\") {\nif( window._layerSlider && window._layerSlider.showNotice) { \nwindow._layerSlider.showNotice('layerslider_1','jquery');\n}\n} else {\nlsjQuery(\"#layerslider_1\").layerSlider({sliderVersion: '6.1.0', type: 'fullsize', allowFullscreen: false, pauseOnHover: 'disabled', hoverPrevNext: false, navStartStop: false, navButtons: false, showCircleTimer: false, skinsPath: 'http://napt-legacy.localhost:8080/content/plugins/layerslider/static/layerslider/skins/', height: 600});\n}\n});\n</script><div id=\"layerslider_1\" class=\"ls-wp-container fitvidsignore\" style=\"width:800px;height:100vh;max-width:100px;margin:0 auto;margin-bottom: 0px;\"><div class=\"ls-slide\" data-ls=\"bgsize:cover;duration:5000;transition2d:5;kenburnsscale:1.2;\"><img width=\"2048\" height=\"1360\" src=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed.jpg\" class=\"ls-bg\" alt=\"\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed.jpg 2048w, http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed-800x531.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed-768x510.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed-1280x850.jpg 1280w\" sizes=\"(max-width: 2048px) 100vw, 2048px\" /><h1 style=\"top:294px;left:132px;text-align:initial;font-weight:900;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;font-size:53px;line-height:73px;color:#ffffff;\" class=\"ls-l\" data-ls=\"durationin:500;parallax:true;parallaxlevel:10;\">Coaching with Carla</h1><h1 style=\"top:367px;left:132px;text-align:initial;font-weight:700;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;font-family:Helvetica;background:rgba(15, 15, 15, 0.61);border-radius:.2px;padding-top:5px;padding-right:5px;padding-bottom:5px;padding-left:5px;\" class=\"ls-l\" data-ls=\"durationin:1500;delayin:500;parallax:true;parallaxlevel:10;\">Now Accepting clients!</h1><a style=\"\" class=\"ls-l\" href=\"#\" target=\"_self\" data-ls=\"durationin:500;delayin:1000;parallax:true;parallaxlevel:10;\"><h2 style=\"top:418px;left:132px;text-align:initial;font-weight:600;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;font-family:Helvetica;background:#de3e3e;padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;font-size:13px;line-height:17px;\" class=\"\">Apply</h2></a></div><div class=\"ls-slide\" data-ls=\"bgsize:cover;duration:5000;transition2d:5;kenburnsscale:1.2;\"><img width=\"2048\" height=\"1356\" src=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg\" class=\"ls-bg\" alt=\"\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg 2048w, http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small-800x530.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small-768x509.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small-1280x848.jpg 1280w\" sizes=\"(max-width: 2048px) 100vw, 2048px\" /><h1 style=\"top:385px;left:127px;text-align:initial;font-weight:800;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;font-family:Helvetica;font-size:46px;line-height:55px;background:#de3e3e;padding-top:5px;padding-right:5px;padding-bottom:5px;padding-left:5px;\" class=\"ls-l\" data-ls=\"parallax:true;parallaxlevel:10;\">Nutrition coaching</h1><p style=\"top:456px;left:130px;text-align:initial;font-weight:700;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;background:rgba(31, 31, 31, 0.74);padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;font-family:Helvetica;font-size:23px;line-height:29px;\" class=\"ls-l\" data-ls=\"durationin:600;delayin:1000;parallax:true;parallaxlevel:10;\">Balanced well-being in your life.</p></div><div class=\"ls-slide\" data-ls=\"bgsize:cover;bgposition:50% 100%;duration:5000;transition2d:5;kenburnsscale:1.2;\"><img width=\"2400\" height=\"1800\" src=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1.jpg\" class=\"ls-bg\" alt=\"\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1.jpg 2400w, http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1-800x600.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1-768x576.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1-1280x960.jpg 1280w\" sizes=\"(max-width: 2400px) 100vw, 2400px\" /><h1 style=\"top:265px;left:108px;text-align:right;font-weight:700;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;font-size:32px;line-height:44px;background:rgba(222, 60, 60, 0.71);padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;\" class=\"ls-l\" data-ls=\"parallax:true;parallaxlevel:10;\">Expand your horizons</h1></div><div class=\"ls-slide\" data-ls=\"bgsize:cover;bgposition:50% 50%;duration:5000;transition2d:5;kenburnsscale:1.2;\"><img width=\"2048\" height=\"1536\" src=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed.jpg\" class=\"ls-bg\" alt=\"\" srcset=\"http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed.jpg 2048w, http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed-800x600.jpg 800w, http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed-768x576.jpg 768w, http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed-1280x960.jpg 1280w\" sizes=\"(max-width: 2048px) 100vw, 2048px\" /><h1 style=\"top:350px;left:114px;text-align:initial;font-weight:800;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;font-family:Helvetica;color:#ffffff;font-size:40px;line-height:48px;background:rgba(222, 60, 60, 0.71);padding-top:10px;padding-right:10px;padding-bottom:10px;padding-left:10px;\" class=\"ls-l\" data-ls=\"parallax:true;parallaxlevel:10;\">Achieve your goals</h1><p style=\"top:421px;left:114px;text-align:initial;font-weight:700;font-style:normal;text-decoration:none;wordwrap:false;opacity:1;color:#ffffff;font-size:17px;line-height:24px;background:rgba(31, 31, 31, 0.75);padding-top:5px;padding-right:5px;padding-bottom:5px;padding-left:5px;\" class=\"ls-l\" data-ls=\"durationin:800;delayin:1000;parallax:true;parallaxlevel:10;\">Accomplish your dreams with the \nhelp of a professional</p></div></div>          </div>\n  </section>",
+      "text": "Coaching with Carla Now Accepting clients! Apply Nutrition coaching Balanced well-being in your life. Expand your horizons Achieve your goals Accomplish your dreams with the help of a professional",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/run-compressed.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/front-1.jpg",
+        "http://napt-legacy.localhost:8080/content/uploads/2017/02/IMG_0049-compressed.jpg"
+      ],
+      "notes": "Origen: template-frontpage.php #landing + LayerSlider id=1 (EN). HTML exacto del render local de A; el slider se genera con JS de LayerSlider y las rutas de skin apuntan a A. 4 slides; los textos y fondos están en el HTML. Portar con LayerSlider 9.0.2 (C-08-06).",
+      "html_file": "01-home-hero.html"
+    },
+    {
+      "page": "home",
+      "order": 2,
+      "id": "home-intro",
+      "selector": "#page-content .block-1",
+      "html": "          <div class=\"block-1\">\n        \n<p><strong>&#8220;The difference between a goal and a dream is a deadline&#8221;-Steve Smith</strong></p>\n<p><strong>Nutrition and Personal training</strong> by <strong>Carla Rodríguez Dimitrescu</strong> specializes in effective personal training as well as healthy nutrition to help you to perform better.</p>\n<p>No tricks, no &#8220;magic pills&#8221; just real knowledge about the right training and healthy food to fuel your body an help you to reach whatever goal yo have in mind.</p>\n<p>      </div>",
+      "text": "“The difference between a goal and a dream is a deadline”-Steve Smith Nutrition and Personal training by Carla Rodríguez Dimitrescu specializes in effective personal training as well as healthy nutrition to help you to perform better. No tricks, no “magic pills” just real knowledge about the right training and healthy food to fuel your body an help you to reach whatever goal yo have in mind.",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/icon-001.png"
+      ],
+      "notes": "Origen: template-frontpage.php + ContentSplitter, primer bloque de content/pages/15.html. El HTML de A deja <p> sin cerrar dentro de .block-1; se conserva tal cual. Fondo gris e icono definidos en SCSS _frontpage.scss (icon-001.png).",
+      "html_file": "02-home-intro.html"
+    },
+    {
+      "page": "home",
+      "order": 3,
+      "id": "home-services-training",
+      "selector": "#page-content .block-2",
+      "html": "              <div class=\"block-2 flex\">\n        <div class=\"block-large background\"></div>\n        <div class=\"block-small\">\n          <div class=\"top\">\n            <p><strong>Services available</strong></p>\n<p>Personal training (one on one, group and online training)</p>\n<p>Running coaching (online and in person)</p>\n<p>Sports nutrition (online option available)</p>\n<p>\n          </div>\n          <div class=\"bottom\"></div>\n        </div>\n      </div>",
+      "text": "Services available Personal training (one on one, group and online training) Running coaching (online and in person) Sports nutrition (online option available)",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-01.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-07.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/icon-002.png"
+      ],
+      "notes": "Origen: segundo bloque de content/pages/15.html. Fondos e icono vienen de SCSS _frontpage.scss: block-large=front-01.jpg, bottom=front-07.jpg, icon-002.png. Contiene la lista \"Services available\".",
+      "html_file": "03-home-services-training.html"
+    },
+    {
+      "page": "home",
+      "order": 4,
+      "id": "home-services-nutrition",
+      "selector": "#page-content .block-3",
+      "html": "              <div class=\"block-3 flex\">\n        <div class=\"block-small\">\n          <div class=\"top\"><p>Nutrition coaching (online option available)</p>\n<p>Nutrition and training bundles</p>\n<p>Corporate Training</p>\n<p>Group Nutrition and education speaking</p>\n<p>Race nutrition support</p>\n<p>\n</div>\n          <div class=\"bottom\"></div>\n        </div>\n        <div class=\"block-large\"></div>\n      </div>",
+      "text": "Nutrition coaching (online option available) Nutrition and training bundles Corporate Training Group Nutrition and education speaking Race nutrition support",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-02.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-03.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/icon-003.png"
+      ],
+      "notes": "Origen: tercer bloque de content/pages/15.html. Fondos e icono vienen de SCSS: block-large=front-02.jpg, bottom=front-03.jpg, icon-003.png. Lista de servicios de nutrición.",
+      "html_file": "04-home-services-nutrition.html"
+    },
+    {
+      "page": "home",
+      "order": 5,
+      "id": "home-closing",
+      "selector": "#page-content .block-4",
+      "html": "              <div class=\"block-4 flex\">\n        <div class=\"block-medium block-medium-1\"></div>\n        <div class=\"block-medium block-medium-2\">\n          <div class=\"top\"><p><strong>Nutrition &#038; Personal training</strong> addresses both, <strong>personal training and healthy nutrition</strong>. Let&#8217;s get you to the next level! I am here to help you to reach whatever goal you have in mind.</p>\n<p><!-- /wp:html --></p>\n</div>\n          <div class=\"bottom\"></div>\n        </div>\n        <div class=\"block-medium block-medium-3\"></div>\n      </div>",
+      "text": "Nutrition & Personal training addresses both, personal training and healthy nutrition . Let’s get you to the next level! I am here to help you to reach whatever goal you have in mind.",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-04.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-06.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/front-05.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/logo-full.png"
+      ],
+      "notes": "Origen: cuarto bloque de content/pages/15.html. Fondos SCSS: block-medium-1=front-04.jpg, bottom=front-06.jpg, block-medium-3=front-05.jpg; logo-full.png en .top. El HTML incluye el comentario <!-- /wp:html --> dentro de un <p>; se conserva.",
+      "html_file": "05-home-closing.html"
+    },
+    {
+      "page": "home",
+      "order": 6,
+      "id": "home-personal-training",
+      "selector": "#personal-training",
+      "html": "        <section id=\"personal-training\">\n      <div class=\"swiper-container\">\n        <div class=\"swiper-wrapper\">\n                      <div class=\"swiper-slide\">\n              <h2>RUNNING COACHING</h2>\n              <p>Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable.</p>\n            </div>\n                      <div class=\"swiper-slide\">\n              <h2>Personal Training</h2>\n              <p>No matter what your goals are, whether it is getting in shape, loosing some pounds or\ntraining for your next race I am here to help you to succeed!</p>\n            </div>\n                  </div>\n        <div class=\"swiper-pagination\"></div>\n      </div>\n    </section>",
+      "text": "RUNNING COACHING Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal. If you are planning more than a race, then the monthly program will be more suitable. Personal Training No matter what your goals are, whether it is getting in shape, loosing some pounds or training for your next race I am here to help you to succeed!",
+      "images": [],
+      "notes": "Origen: template-frontpage.php, loop Crayon\\Entity\\ServicesFrontSlider (2 slides EN, orden DESC). Contenido dinámico de servicios; textos exactos. En B debe mapearse a la fuente de servicios que decida C-05-04/C-07.",
+      "html_file": "06-home-personal-training.html"
+    },
+    {
+      "page": "home",
+      "order": 7,
+      "id": "home-gallery",
+      "selector": "#gallery",
+      "html": "    <section id=\"gallery\">\n    <div class=\"part\">\n      <div class=\"img-square\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-1.jpg')\">\n      </div>\n      <div class=\"img-square\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-2.jpg')\">\n      </div>\n      <div class=\"img-horizontal-rectangle background-btm\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-3.jpg')\">\n      </div>\n    </div>\n    <div class=\"part\">\n      <div class=\"img-vertical-rectangle\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-4.jpg')\">\n      </div>\n      <div class=\"img-vertical-rectangle background-top\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-5.jpg')\">\n      </div>\n    </div>\n    <div class=\"part\">\n      <div class=\"img-full\" style=\"background-image: url('http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-6.jpg')\">\n      </div>\n    </div>\n  </section>",
+      "text": "",
+      "images": [
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-1.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-2.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-3.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-4.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-5.jpg",
+        "http://napt-legacy.localhost:8080/content/themes/napt/dist/images/img-6.jpg"
+      ],
+      "notes": "Origen: template-frontpage.php #gallery. 6 imágenes de tema dist/images/img-1..6.jpg (no son de uploads). Sin texto. El layout depende de SCSS _frontpage.scss.",
+      "html_file": "07-home-gallery.html"
+    },
+    {
+      "page": "home",
+      "order": 8,
+      "id": "home-services-cta",
+      "selector": "#services",
+      "html": "  <section id=\"services\">\n    <a href=\"/services\" title=\"Services\">Services</a>\n  </section>",
+      "text": "Services",
+      "images": [],
+      "notes": "Origen: template-frontpage.php #services. Enlace CTA con href=\"/services\" relativo en A y texto traducido con __(\"Services\",\"sage\").",
+      "html_file": "08-home-services-cta.html"
+    }
+  ]
+}

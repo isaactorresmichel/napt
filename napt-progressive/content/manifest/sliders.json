@@ -1,0 +1,378 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "table": "wp_layerslider",
+    "plugin_version": "LayerSlider 6.1.0 (data)",
+    "template": "napt/template-frontpage.php"
+  },
+  "counts": {
+    "sliders": 2,
+    "slides": 8,
+    "sublayers": 16
+  },
+  "sliders": [
+    {
+      "id": 1,
+      "name": "Homepage Slider",
+      "language": "en",
+      "usage": {
+        "page_id": 15,
+        "template": "template-frontpage.php",
+        "condition": "pll_current_language() == 'en'"
+      },
+      "properties": {
+        "title": "Homepage Slider",
+        "slug": "",
+        "sliderVersion": "6.1.0",
+        "status": true,
+        "type": "fullsize",
+        "width": 800,
+        "height": 600,
+        "maxwidth": "100",
+        "responsiveunder": "",
+        "fullSizeMode": "normal",
+        "fitScreenWidth": true,
+        "insertMethod": "prependTo",
+        "insertSelector": "",
+        "hideunder": "",
+        "hideover": "",
+        "autostart": true,
+        "startinviewport": true,
+        "pauseonhover": "disabled",
+        "keybnav": true,
+        "touchnav": true,
+        "loops": "0",
+        "forceloopnum": true,
+        "skin": "v6",
+        "sliderstyle": "margin-bottom: 0px;",
+        "backgroundcolor": "",
+        "backgroundimage": "",
+        "globalBGRepeat": "no-repeat",
+        "globalBGAttachment": "scroll",
+        "globalBGPosition": "50% 50%",
+        "globalBGSize": "auto",
+        "navprevnext": true,
+        "navstartstop": false,
+        "navbuttons": false,
+        "hoverprevnext": false
+      },
+      "slide_count": 4,
+      "sublayer_count": 8,
+      "slides": [
+        {
+          "order": 1,
+          "background_attachment_id": 49,
+          "background_file": "run-compressed.jpg",
+          "background_copied_path": "media/2017/02/run-compressed.jpg",
+          "background_url_raw": "http://napt.crayon.com.mx/content/uploads/2017/02/run-compressed.jpg",
+          "background_size": "cover",
+          "background_position": "inherit",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Coaching with Carla",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "h1",
+              "html": "Now Accepting clients!",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 3,
+              "type": "h2",
+              "html": "Apply",
+              "url": "#",
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "background_attachment_id": 50,
+          "background_file": "measuring_tape_fruits_hires-small.jpg",
+          "background_copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+          "background_url_raw": "http://napt.crayon.com.mx/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+          "background_size": "cover",
+          "background_position": "inherit",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Nutrition coaching",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "p",
+              "html": "Balanced well-being in your life.",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "background_attachment_id": 47,
+          "background_file": "front-1.jpg",
+          "background_copied_path": "media/2017/02/front-1.jpg",
+          "background_url_raw": "http://napt.crayon.com.mx/content/uploads/2017/02/front-1.jpg",
+          "background_size": "cover",
+          "background_position": "50% 100%",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Expand your horizons",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "background_attachment_id": 51,
+          "background_file": "IMG_0049-compressed.jpg",
+          "background_copied_path": "media/2017/02/IMG_0049-compressed.jpg",
+          "background_url_raw": "http://napt.crayon.com.mx/content/uploads/2017/02/IMG_0049-compressed.jpg",
+          "background_size": "cover",
+          "background_position": "50% 50%",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Achieve your goals",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "p",
+              "html": "Accomplish your dreams with the \nhelp of a professional",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Homepage ESPAÑOL",
+      "language": "es",
+      "usage": {
+        "page_id": 453,
+        "template": "template-frontpage.php",
+        "condition": "pll_current_language() != 'en'"
+      },
+      "properties": {
+        "title": "Homepage ESPAÑOL",
+        "slug": "",
+        "sliderVersion": "6.1.0",
+        "status": true,
+        "type": "fullsize",
+        "width": 800,
+        "height": 600,
+        "maxwidth": "100",
+        "responsiveunder": "",
+        "fullSizeMode": "normal",
+        "fitScreenWidth": true,
+        "insertMethod": "prependTo",
+        "insertSelector": "",
+        "hideunder": "",
+        "hideover": "",
+        "autostart": true,
+        "startinviewport": true,
+        "pauseonhover": "disabled",
+        "keybnav": true,
+        "touchnav": true,
+        "loops": "0",
+        "forceloopnum": true,
+        "skin": "v6",
+        "sliderstyle": "margin-bottom: 0px;",
+        "backgroundcolor": "",
+        "backgroundimage": "",
+        "globalBGRepeat": "no-repeat",
+        "globalBGAttachment": "scroll",
+        "globalBGPosition": "50% 50%",
+        "globalBGSize": "auto",
+        "navprevnext": true,
+        "navstartstop": false,
+        "navbuttons": false,
+        "hoverprevnext": false
+      },
+      "slide_count": 4,
+      "sublayer_count": 8,
+      "slides": [
+        {
+          "order": 1,
+          "background_attachment_id": 49,
+          "background_file": "run-compressed.jpg",
+          "background_copied_path": "media/2017/02/run-compressed.jpg",
+          "background_url_raw": "http://local.nutritionandpersonaltraining.com/content/uploads/2017/02/run-compressed.jpg",
+          "background_size": "cover",
+          "background_position": "inherit",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Entrenando con Carla",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "h1",
+              "html": "Aceptamos clientes ahora!",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 3,
+              "type": "h2",
+              "html": "Aplicar",
+              "url": "#",
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 2,
+          "background_attachment_id": 50,
+          "background_file": "measuring_tape_fruits_hires-small.jpg",
+          "background_copied_path": "media/2017/02/measuring_tape_fruits_hires-small.jpg",
+          "background_url_raw": "http://local.nutritionandpersonaltraining.com/content/uploads/2017/02/measuring_tape_fruits_hires-small.jpg",
+          "background_size": "cover",
+          "background_position": "inherit",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Entrenamiento nutricional",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "p",
+              "html": "Bienestar en tu vida.",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 3,
+          "background_attachment_id": 47,
+          "background_file": "front-1.jpg",
+          "background_copied_path": "media/2017/02/front-1.jpg",
+          "background_url_raw": "http://local.nutritionandpersonaltraining.com/content/uploads/2017/02/front-1.jpg",
+          "background_size": "cover",
+          "background_position": "50% 100%",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Expande tus horizontes",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        },
+        {
+          "order": 4,
+          "background_attachment_id": 51,
+          "background_file": "IMG_0049-compressed.jpg",
+          "background_copied_path": "media/2017/02/IMG_0049-compressed.jpg",
+          "background_url_raw": "http://local.nutritionandpersonaltraining.com/content/uploads/2017/02/IMG_0049-compressed.jpg",
+          "background_size": "cover",
+          "background_position": "50% 50%",
+          "background_color": null,
+          "slide_delay": "5000",
+          "layer_link": null,
+          "layer_link_target": "_self",
+          "deeplink": null,
+          "sublayers": [
+            {
+              "order": 1,
+              "type": "h1",
+              "html": "Alcanza tus objetivos",
+              "url": null,
+              "target": "_self",
+              "image": null
+            },
+            {
+              "order": 2,
+              "type": "p",
+              "html": "Cumple tus sueños con el\nayuda de un profesional",
+              "url": null,
+              "target": "_self",
+              "image": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Slider 1 “Homepage Slider” se muestra en la home EN (página 15) y slider 2 “Homepage ESPAÑOL” en la home ES (página 453), ambos desde template-frontpage.php.",
+    "Se copian textos e imágenes tal cual A. Las URLs de background usan dominios antiguos (napt.crayon.com.mx / local.nutritionandpersonaltraining.com); se conserva el valor raw y se resuelve el archivo local.",
+    "No se copian historial, undoStack, author ni fechas de la tabla; solo definición de slider.",
+    "Las imágenes de fondo corresponden a los adjuntos 49, 50, 47 y 51 (ya copiados en media/)."
+  ]
+}

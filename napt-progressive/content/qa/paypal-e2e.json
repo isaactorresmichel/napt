@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-14",
+  "scope": "C-07-08 / C-07-09 / C-10-04 — checkout sandbox PayPal con buyer",
+  "status": "completed",
+  "buyer": {
+    "source": ".env.paypal-buyer (valores no copiados)",
+    "login_success": true,
+    "credentials_printed": false
+  },
+  "orders": [
+    {
+      "lang": "en",
+      "id": 159,
+      "checkout_path": "/checkout/",
+      "order_received_path": "/checkout/order-received/159/",
+      "order_received_status": 200,
+      "status": "wc-processing",
+      "type": "shop_order",
+      "currency": "USD",
+      "total": "399.00",
+      "tax": "19.00",
+      "payment_method": "ppcp-gateway",
+      "payment_method_title": "PayPal",
+      "payment_mode": "sandbox",
+      "created_via": "checkout",
+      "conserved": true
+    },
+    {
+      "lang": "es",
+      "id": 160,
+      "checkout_path": "/es/caja/",
+      "order_received_path": "/es/caja/order-received/160/",
+      "order_received_status": 200,
+      "status": "wc-processing",
+      "type": "shop_order",
+      "currency": "USD",
+      "total": "399.00",
+      "tax": "19.00",
+      "payment_method": "ppcp-gateway",
+      "payment_method_title": "PayPal",
+      "payment_mode": "sandbox",
+      "created_via": "checkout",
+      "conserved": true
+    }
+  ],
+  "legacy_shop_order_posts": 0,
+  "email": {
+    "in_criteria": false,
+    "smtp_configured": false,
+    "mailpit_messages": 0
+  },
+  "deferred": [
+    "D-85: títulos globales <title> diferidos a C-16."
+  ],
+  "credentials_or_tokens_in_logs": false
+}

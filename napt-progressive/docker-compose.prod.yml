@@ -1,0 +1,97 @@
+name: napt-progressive-prod
+
+# Producción en VPS 2 GB. Sin Adminer/Mailpit, sin bind mounts de código,
+# uploads y BD en volúmenes nombrados. Certificados en volumen propio.
+
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    env_file:
+      - path: .env.production
+        required: false
+    volumes:
+      - db:/var/lib/mysql
+      - ./docker/mariadb/my.cnf:/etc/mysql/conf.d/napt.cnf:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    mem_limit: 450m
+    networks: [edge]
+
+  php-fpm:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: php
+    restart: unless-stopped
+    env_file:
+      - path: .env.production
+        required: false
+    environment:
+      DB_HOST: mariadb
+    volumes:
+      - uploads:/var/www/html/web/app/uploads
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 900m
+    networks: [edge]
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - uploads:/var/www/html/web/app/uploads:ro
+      - certs:/etc/letsencrypt:ro
+      - acme:/var/www/certbot
+    depends_on:
+      php-fpm:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "nginx -t >/dev/null 2>&1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    mem_limit: 64m
+    networks: [edge]
+
+  # Perfil opcional: solo para emitir/renovar certificados (C-12-02).
+  # No se ejecuta por defecto ni emite certificados en este esqueleto.
+  certbot:
+    image: certbot/certbot:v2.11.0
+    profiles: ["tls"]
+    volumes:
+      - certs:/etc/letsencrypt
+      - acme:/var/www/certbot
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["echo 'Certbot listo: usar docker/certbot/init-letsencrypt.sh.example con el dominio real'"]
+    mem_limit: 64m
+    networks: [edge]
+
+volumes:
+  db:
+    name: napt_progressive_prod_db
+  uploads:
+    name: napt_progressive_prod_uploads
+  certs:
+    name: napt_progressive_prod_certs
+  acme:
+    name: napt_progressive_prod_acme
+
+networks:
+  edge:
+    name: napt-progressive-prod-edge

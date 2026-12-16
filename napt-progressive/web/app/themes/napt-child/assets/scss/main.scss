@@ -1,0 +1,26 @@
+@import "common/global";
+@import "common/_fonts";
+@import "common/_variables";
+
+// Vendor
+@import "node_modules/bootstrap-sass/assets/stylesheets/_bootstrap.scss";
+@import "node_modules/font-awesome/scss/font-awesome.scss";
+@import "node_modules/animate.css/animate";
+@import "node_modules/swipebox/scss/swipebox.scss";
+@import "node_modules/swiper/dist/css/swiper";
+// End Vendor block
+
+@import "components/buttons";
+@import "components/comments";
+@import "components/forms";
+@import "components/grid";
+@import "components/wp-classes";
+@import "layouts/header";
+@import "layouts/sidebar";
+@import "layouts/footer";
+@import "layouts/pages";
+@import "layouts/posts";
+@import "layouts/frontpage";
+@import "layouts/tinymce";
+@import "layouts/woocommerce";
+@import "woocommerce/woocommerce";

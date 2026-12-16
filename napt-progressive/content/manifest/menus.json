@@ -1,0 +1,640 @@
+{
+  "generated_at": "2026-12-13",
+  "source": {
+    "site": "napt-legacy (A)",
+    "tables": [
+      "wp_terms",
+      "wp_term_taxonomy",
+      "wp_posts (nav_menu_item)",
+      "wp_postmeta",
+      "wp_options (theme_mods_napt, polylang, sidebars_widgets, widget_*)"
+    ],
+    "theme_registration": "napt/lib/setup.php register_nav_menus(): primary_navigation"
+  },
+  "counts": {
+    "menus": 5,
+    "items": 23,
+    "theme_locations": 1,
+    "widget_assignments": 7
+  },
+  "theme_locations": {
+    "primary_navigation": {
+      "en": {
+        "menu_id": 3,
+        "menu_name": "Main menu"
+      },
+      "es": {
+        "menu_id": 64,
+        "menu_name": "Menu principal"
+      }
+    }
+  },
+  "widget_assignments": [
+    {
+      "sidebar": "sidebar-primary",
+      "position": 1,
+      "widget_id": "nav_menu-5",
+      "type": "nav_menu",
+      "settings": {
+        "title": "Menu",
+        "nav_menu": 23,
+        "pll_lang": "en"
+      },
+      "menu_id": 23,
+      "menu_name": "Shop",
+      "language": "en"
+    },
+    {
+      "sidebar": "sidebar-primary",
+      "position": 2,
+      "widget_id": "nav_menu-6",
+      "type": "nav_menu",
+      "settings": {
+        "title": "Menu",
+        "nav_menu": 112,
+        "pll_lang": "es"
+      },
+      "menu_id": 112,
+      "menu_name": "Tienda",
+      "language": "es"
+    },
+    {
+      "sidebar": "sidebar-primary",
+      "position": 3,
+      "widget_id": "woocommerce_product_categories-2",
+      "type": "woocommerce_product_categories",
+      "settings": {
+        "title": "Services",
+        "orderby": "name",
+        "dropdown": 0,
+        "count": 0,
+        "hierarchical": 1,
+        "show_children_only": 0,
+        "hide_empty": 0
+      }
+    },
+    {
+      "sidebar": "sidebar-primary",
+      "position": 4,
+      "widget_id": "woocommerce_widget_cart-2",
+      "type": "woocommerce_widget_cart",
+      "settings": {
+        "title": "Cart",
+        "hide_if_empty": 0,
+        "pll_lang": "en"
+      },
+      "language": "en"
+    },
+    {
+      "sidebar": "sidebar-primary",
+      "position": 5,
+      "widget_id": "woocommerce_widget_cart-3",
+      "type": "woocommerce_widget_cart",
+      "settings": {
+        "title": "Carrito",
+        "hide_if_empty": 0,
+        "pll_lang": "es"
+      },
+      "language": "es"
+    },
+    {
+      "sidebar": "sidebar-footer",
+      "position": 1,
+      "widget_id": "nav_menu-2",
+      "type": "nav_menu",
+      "settings": {
+        "nav_menu": 2
+      },
+      "menu_id": 2,
+      "menu_name": "Social Networks"
+    },
+    {
+      "sidebar": "contact-region",
+      "position": 1,
+      "widget_id": "nav_menu-3",
+      "type": "nav_menu",
+      "settings": {
+        "nav_menu": 2
+      },
+      "menu_id": 2,
+      "menu_name": "Social Networks"
+    }
+  ],
+  "menus": [
+    {
+      "id": 2,
+      "name": "Social Networks",
+      "slug": "social-networks",
+      "language": null,
+      "language_source": "sin asignación de idioma en A (menú compartido)",
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-footer",
+          "widget_id": "nav_menu-2",
+          "language": null
+        },
+        {
+          "type": "widget",
+          "sidebar": "contact-region",
+          "widget_id": "nav_menu-3",
+          "language": null
+        }
+      ],
+      "item_count": 3,
+      "items": [
+        {
+          "id": 6,
+          "order": 1,
+          "title_raw": "Facebook",
+          "title": "Facebook",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 6,
+          "url_raw": "https://www.facebook.com/carla.dimitrescu",
+          "url": "https://www.facebook.com/carla.dimitrescu",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 7,
+          "order": 2,
+          "title_raw": "Twitter",
+          "title": "Twitter",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 7,
+          "url_raw": "https://twitter.com/carla.dimitrescu",
+          "url": "https://twitter.com/carla.dimitrescu",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 124,
+          "order": 3,
+          "title_raw": "Youtube",
+          "title": "Youtube",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 124,
+          "url_raw": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+          "url": "https://www.youtube.com/channel/UCefWIznXfNVoRzl7y36eqRQ",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Main menu",
+      "slug": "main-menu",
+      "language": "en",
+      "language_source": "polylang nav_menus primary_navigation",
+      "locations": [
+        {
+          "type": "theme_location",
+          "location": "primary_navigation",
+          "language": "en"
+        }
+      ],
+      "item_count": 6,
+      "items": [
+        {
+          "id": 44,
+          "order": 1,
+          "title_raw": "Home",
+          "title": "Home",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 44,
+          "url_raw": "/",
+          "url": "/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 42,
+          "order": 2,
+          "title_raw": null,
+          "title": "About us",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 28,
+          "url_raw": null,
+          "url": "/about-us/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 41,
+          "order": 3,
+          "title_raw": null,
+          "title": "Services",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 30,
+          "url_raw": null,
+          "url": "/services/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 97,
+          "order": 4,
+          "title_raw": null,
+          "title": "Blog",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 18,
+          "url_raw": null,
+          "url": "/blog/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 39,
+          "order": 5,
+          "title_raw": null,
+          "title": "Videos",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 34,
+          "url_raw": null,
+          "url": "/videos/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 38,
+          "order": 6,
+          "title_raw": null,
+          "title": "Contact",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 36,
+          "url_raw": null,
+          "url": "/contact/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Shop",
+      "slug": "shop",
+      "language": "en",
+      "language_source": "widget nav_menu-5 pll_lang",
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-primary",
+          "widget_id": "nav_menu-5",
+          "language": "en"
+        }
+      ],
+      "item_count": 4,
+      "items": [
+        {
+          "id": 146,
+          "order": 1,
+          "title_raw": null,
+          "title": "My account",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 129,
+          "url_raw": null,
+          "url": "/my-account/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 156,
+          "order": 2,
+          "title_raw": null,
+          "title": "Cart",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 127,
+          "url_raw": null,
+          "url": "/cart/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 145,
+          "order": 3,
+          "title_raw": null,
+          "title": "Terms and conditions",
+          "title_source": "post",
+          "type": "post_type",
+          "object": "page",
+          "object_id": 132,
+          "url_raw": null,
+          "url": "/terms-and-conditions/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 150,
+          "order": 4,
+          "title_raw": "Logout",
+          "title": "Logout",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 150,
+          "url_raw": "/my-account/customer-logout/",
+          "url": "/my-account/customer-logout/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Menu principal",
+      "slug": "menu-principal",
+      "language": "es",
+      "language_source": "polylang nav_menus primary_navigation",
+      "locations": [
+        {
+          "type": "theme_location",
+          "location": "primary_navigation",
+          "language": "es"
+        }
+      ],
+      "item_count": 6,
+      "items": [
+        {
+          "id": 433,
+          "order": 1,
+          "title_raw": "Inicio",
+          "title": "Inicio",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 433,
+          "url_raw": "/es/inicio",
+          "url": "/es/inicio",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 434,
+          "order": 2,
+          "title_raw": "Acerca de nosotros",
+          "title": "Acerca de nosotros",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 434,
+          "url_raw": "/es/nosotros",
+          "url": "/es/nosotros",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 435,
+          "order": 3,
+          "title_raw": "Servicios",
+          "title": "Servicios",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 435,
+          "url_raw": "/es/services/",
+          "url": "/es/services/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 436,
+          "order": 4,
+          "title_raw": "Blog",
+          "title": "Blog",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 436,
+          "url_raw": "/es/blog-es",
+          "url": "/es/blog-es",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 437,
+          "order": 5,
+          "title_raw": "Videos",
+          "title": "Videos",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 437,
+          "url_raw": "/es/videos-es",
+          "url": "/es/videos-es",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 438,
+          "order": 6,
+          "title_raw": "Contacto",
+          "title": "Contacto",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 438,
+          "url_raw": "/es/contacto",
+          "url": "/es/contacto",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "name": "Tienda",
+      "slug": "tienda",
+      "language": "es",
+      "language_source": "widget nav_menu-6 pll_lang",
+      "locations": [
+        {
+          "type": "widget",
+          "sidebar": "sidebar-primary",
+          "widget_id": "nav_menu-6",
+          "language": "es"
+        }
+      ],
+      "item_count": 4,
+      "items": [
+        {
+          "id": 507,
+          "order": 1,
+          "title_raw": "Mi cuenta",
+          "title": "Mi cuenta",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 507,
+          "url_raw": "/es/mi-cuenta/",
+          "url": "/es/mi-cuenta/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 508,
+          "order": 2,
+          "title_raw": "Carrito de compras",
+          "title": "Carrito de compras",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 508,
+          "url_raw": "/es/carrito-de-compras/",
+          "url": "/es/carrito-de-compras/",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 509,
+          "order": 3,
+          "title_raw": "Términos y condiciones",
+          "title": "Términos y condiciones",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 509,
+          "url_raw": "/es/terminos-y-condiciones",
+          "url": "/es/terminos-y-condiciones",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        },
+        {
+          "id": 510,
+          "order": 4,
+          "title_raw": "Cerrar sesión",
+          "title": "Cerrar sesión",
+          "title_source": "custom",
+          "type": "custom",
+          "object": "custom",
+          "object_id": 510,
+          "url_raw": "/my-account/customer-logout",
+          "url": "/my-account/customer-logout",
+          "target": null,
+          "classes": [
+            ""
+          ],
+          "parent_id": 0,
+          "children": []
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "A tiene 5 menús: Social Networks (2), Main menu (3), Shop (23), Menu principal (64) y Tienda (112). No existen menús llamados “Contact” ni “Footer”; esos son sidebars.",
+    "Solo hay una location registrada por el tema: primary_navigation (EN=3, ES=64). Los menús 23 y 112 se publican vía widgets nav_menu-5/-6; el menú 2 se usa en sidebar-footer (nav_menu-2) y contact-region (nav_menu-3, que también apunta al menú 2).",
+    "El menú 64 (ES) contiene la URL /es/services/ (item 435), que docs/09 marca como 410; se conserva tal cual A y se reporta.",
+    "Los menús 64 y 112 usan URLs sin slash final y el logout de 112 apunta a /my-account/customer-logout (sin prefijo /es/); se conservan tal cual A.",
+    "No hay jerarquía: los 23 items tienen parent 0."
+  ]
+}

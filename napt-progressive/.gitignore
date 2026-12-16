@@ -1,0 +1,44 @@
+# Application
+web/app/plugins/*
+!web/app/plugins/.gitkeep
+# Plugin propio del Plan C (sí se versiona)
+!web/app/plugins/napt-core/
+# Theme instalado por Composer; napt-child se versiona
+web/app/themes/generatepress/
+web/app/upgrade
+web/app/uploads/*
+!web/app/uploads/.gitkeep
+web/app/cache/*
+web/app/debug.log
+
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# WordPress
+web/wp
+web/.htaccess
+
+# Logs
+*.log
+
+# Artefactos locales (credenciales de admin)
+.local-admin
+
+# Dotenv
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Composer
+/vendor
+auth.json
+
+# ZIPs de plugins (premium y free): nunca se versionan
+*.zip
+
+# WP-CLI
+wp-cli.local.yml

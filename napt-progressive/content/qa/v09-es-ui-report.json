@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-14T06:40:00Z",
+  "task": "V-09",
+  "scope": "UI ES en español en napt-progressive: packs de idioma + traducciones del tema hijo; sin contenido editorial, tema PHP, BD, compose ni rebuild",
+  "status": "done_with_deferred",
+  "initial_state": {
+    "core_languages_installed": ["en_US"],
+    "wp_lang_dir": "/var/www/html/web/app/languages (no existía)",
+    "child_theme_languages": "no existía",
+    "polylang_es_locale": "es_ES",
+    "wplang": "en_CA",
+    "symptoms": [
+      "WooCommerce: 'Your cart is currently empty' en /es/carrito-de-compras/",
+      "Tema: 'Thanks for contacting me!' y 'Call or e-mail...' en inglés en /es/contacto/",
+      "GeneratePress: 'Search for:' en inglés en el buscador del blog"
+    ]
+  },
+  "installed": {
+    "core": ["es_ES"],
+    "plugins": ["woocommerce", "ninja-forms", "polylang-pro"],
+    "themes": ["generatepress"],
+    "unavailable": [
+      { "plugin": "polylang-wc", "reason": "sin paquete es_ES en WordPress.org" },
+      { "plugin": "LayerSlider", "reason": "sin paquete es_ES en WordPress.org" },
+      { "plugin": "napt-core", "reason": "plugin propio; sin paquete de idioma" }
+    ]
+  },
+  "theme_translations": {
+    "file": "web/app/themes/napt-child/languages/es_ES.po",
+    "mo": "web/app/themes/napt-child/languages/es_ES.mo",
+    "source": "tema legacy napt (lang/es_MX.po, 2019) + cadenas oficiales es_ES del core para frases que A no traducía",
+    "entries": 20,
+    "highlights": {
+      "Thanks for contacting me!": "¡Gracias por contactarme!",
+      "Call or e-mail for additional information": "Llama o envía un correo electrónico para obtener información adicional",
+      "Older posts": "Entradas anteriores",
+      "Newer posts": "Entradas siguientes",
+      "Posts navigation": "Navegación de entradas",
+      "Latest Posts": "Últimas publicaciones",
+      "Not Found": "No encontrado",
+      "Search Results for %s": "Resultados de búsqueda para %s"
+    },
+    "runtime_copies": [
+      "/var/www/html/web/app/languages/napt-child-es_ES.mo",
+      "/var/www/html/web/app/languages/themes/napt-child-es_ES.mo"
+    ],
+    "loading": "Verificado: con solo web/app/themes/napt-child/languages/es_ES.mo cargado en runtime, las cadenas del tema salen en ES; no se editó functions.php."
+  },
+  "verification": [
+    { "url": "/es/inicio/", "evidence": "Servicios", "status": "pass" },
+    { "url": "/es/contacto/", "evidence": "¡Gracias por contactarme! · Llama o envía un correo electrónico para obtener información adicional", "status": "pass" },
+    { "url": "/es/videos-es/", "evidence": "Entradas anteriores · Navegación de entradas", "status": "pass" },
+    { "url": "/es/carrito-de-compras/", "evidence": "Tu carrito está vacío · Finalizar compra · Subtotal · Total (con producto en sesión)", "status": "pass" },
+    { "url": "/es/caja/", "evidence": "Detalles de facturación · Información adicional · Realizar el pedido · Subtotal", "status": "pass" },
+    { "url": "/es/mi-cuenta/", "evidence": "Acceder · Contraseña · Nombre de usuario o correo electrónico · Recuérdame", "status": "pass" },
+    { "url": "/es/blog-es/", "evidence": "Buscar (buscador GeneratePress) · Lo sentimos, no se encontraron resultados", "status": "pass" },
+    { "url": "/es/servicios/ y /es/product/una-persona/", "evidence": "Sin cadenas Woo visibles en inglés (clases/schema excluidos)", "status": "pass" },
+    { "url": "EN regression: /, /about-us/, /services/", "evidence": "Siguen en inglés; WPLANG= en_CA", "status": "pass" }
+  ],
+  "commands": [
+    "wp language core install es_ES",
+    "wp language plugin install woocommerce es_ES",
+    "wp language plugin install ninja-forms es_ES",
+    "wp language plugin install polylang-pro es_ES",
+    "wp language theme install generatepress es_ES",
+    "wp i18n make-mo web/app/themes/napt-child/languages/es_ES.po web/app/themes/napt-child/languages/es_ES.mo",
+    "wp language core list --status=installed",
+    "wp language plugin list --all --fields=plugin,language,status",
+    "wp language theme list --all --fields=theme,language,status"
+  ],
+  "deferred": [
+    {
+      "id": "V09-D1",
+      "item": "Persistencia de packs de idioma en rebuild",
+      "detail": "Los packs de core/plugins/themes viven solo en web/app/languages del contenedor y desaparecen al reconstruir la imagen. Developer 3 debe hornearlos en el build (wp language ... install) o provisionarlos en deploy. El tema hijo sí queda versionado en web/app/themes/napt-child/languages.",
+      "owner": "Developer 3 (build)",
+      "blocking": false
+    },
+    {
+      "id": "V09-D2",
+      "item": "Paquetes es_ES no disponibles",
+      "detail": "polylang-wc, LayerSlider y napt-core no tienen paquete es_ES. No se detectaron cadenas front visibles en inglés por estos plugins en el barrido realizado.",
+      "owner": "Developer / arquitecto",
+      "blocking": false
+    },
+    {
+      "id": "V09-D3",
+      "item": "Título de formulario Ninja Forms en ES",
+      "detail": "En /es/contacto/ el formulario conserva el título 'Contact Me - Copy' (configuración del formulario, no traducción de UI). Requiere decisión de contenido.",
+      "owner": "Developer / cliente",
+      "blocking": false
+    },
+    {
+      "id": "V09-D4",
+      "item": "Tooltip 'Services' en front-page",
+      "detail": "El enlace a servicios del front-page tiene title=\"Services\" fijo en PHP (el texto visible ya es 'Servicios'). Cambiarlo exige editar tema PHP, fuera de alcance.",
+      "owner": "Developer (con aprobación)",
+      "blocking": false
+    },
+    {
+      "id": "V09-D5",
+      "item": "Cadenas sin traducción en A",
+      "detail": "El plural de comentarios (_nx 'One response to...') y etiquetas de admin (Primary/Footer/Social Navigation) quedan sin traducir: A tampoco las traducía.",
+      "owner": "Developer",
+      "blocking": false
+    },
+    {
+      "id": "V09-D6",
+      "item": "Permisos de web/app/languages",
+      "detail": "Creado como root:root 755; futuras actualizaciones wp language como www-data fallarán. Resolver en build o ejecutar como root.",
+      "owner": "Developer 3 (build)",
+      "blocking": false
+    }
+  ],
+  "files_changed": [
+    "web/app/themes/napt-child/languages/es_ES.po",
+    "web/app/themes/napt-child/languages/es_ES.mo"
+  ],
+  "runtime_changes": [
+    "web/app/languages/** (packs es_ES de core, woocommerce, ninja-forms, polylang-pro, generatepress)",
+    "web/app/languages/napt-child-es_ES.mo y web/app/languages/themes/napt-child-es_ES.mo (copia de respaldo)"
+  ],
+  "untouched": ["tema PHP", "front-page.php", "napt-core", "BD de páginas/contenido", "compose", "HTML", "napt-legacy", "napt-next"],
+  "notes": [
+    "Sin PII ni secretos.",
+    "No se hizo rebuild ni commit/push.",
+    "Sesión de carrito usada para verificar checkout; no contiene datos de cliente.",
+    "Concurrencia: otro hilo modificó functions.php, header.php, footer.php y añadió templates/sidebar.php durante la tarea (ajeno a V-09). V-09 solo escribió languages/ y los reportes de content/qa/. functions.php sigue sin load_child_theme_textdomain; el MO del tema carga desde napt-child/languages/ (verificado)."
+  ]
+}

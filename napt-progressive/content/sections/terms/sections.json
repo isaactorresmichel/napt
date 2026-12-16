@@ -1,0 +1,31 @@
+{
+  "page": "terms",
+  "title": "Terms and conditions",
+  "page_id": 132,
+  "language": "en",
+  "url_path": "/terms-and-conditions/",
+  "template": "page.php",
+  "source": {
+    "site": "napt-legacy (A)",
+    "environment": "local",
+    "url": "http://napt-legacy.localhost:8080/terms-and-conditions/",
+    "captured_at": "2026-12-13",
+    "base_url": "http://napt-legacy.localhost:8080",
+    "policy": "HTML exacto del render de A; URLs absolutas sin normalizar. No se incluyen header/footer globales ni envíos de formularios.",
+    "content_page": "content/pages/132.html"
+  },
+  "section_count": 1,
+  "sections": [
+    {
+      "page": "terms",
+      "order": 1,
+      "id": "terms-header",
+      "selector": ".page-header",
+      "html": "<div class=\"page-header\">\n  <h1>Terms and conditions</h1>\n</div>",
+      "text": "Terms and conditions",
+      "images": [],
+      "notes": "Origen: page.php + templates/page-header.php. A no tiene cuerpo: content/pages/132.html está vacío (0 bytes) y docs/16 confirma que producción solo renderiza el H1. No hay texto legal heredado que extraer; faltante para Deferred D-05 (aprobación legal del cliente).",
+      "html_file": "01-terms-header.html"
+    }
+  ]
+}
