@@ -97,7 +97,8 @@
       "blocking_publish": true,
       "owner": "Developer (vía arquitecto)",
       "verify": "/services/ renderiza el archivo de producto como A; terms enlazada en checkout.",
-      "status": "pending"
+      "evidence": "Preview 2026-12-16 (D-23 Hecho): woocommerce_shop_page_id=75 (Services) y woocommerce_terms_page_id=82; /services/ y /es/servicios/ son archivo de producto (post-type-archive-product); checkout EN/ES con carrito enlaza /terms-and-conditions/ y /es/terminos-y-condiciones/; /es/tienda/ 404 (AUD-03/D-21 diferido).",
+      "status": "done"
     },
     {
       "id": "G-04",
