@@ -12,18 +12,31 @@
 #   4) ejecuta smoke exacto por ruta/estado/Location con `curl --resolve`;
 #   5) permite rollback por tag inmutable sin tocar volúmenes.
 #
+# Preview protegido (D-82): si PREVIEW_PROTECT=1 en el env file, el smoke
+# exige `SMOKE_AUTH_NETRC`, ejecuta la matriz autenticada con
+# `curl --netrc-file` (nunca `-u` en argv) y comprueba SIN credenciales que
+# las rutas de contenido respondan 401 + WWW-Authenticate: Basic, además de
+# `X-Robots-Tag: noindex, nofollow` y `/robots.txt` con `Disallow: /`.
+# Con PREVIEW_PROTECT=0/ausente valida la rama pública sin auth ni noindex.
+#
 # Uso:
 #   ./scripts/deploy-prod.sh deploy prod-<sha>
 #   ./scripts/deploy-prod.sh smoke
 #   ./scripts/deploy-prod.sh rollback prod-<sha-anterior>
 #
-# Variables opcionales (sin credenciales):
-#   ENV_FILE        default /srv/crayon/napt/.env.production
-#   COMPOSE_FILE    default <script>/../docker-compose.prod.yml
-#   STATE_FILE      default /srv/crayon/napt/backups/previous_tag
-#   SMOKE_IP        IP para --resolve (default 127.0.0.1; hit local del droplet)
-#   PROJECT         default crayon-napt-prod
-#   DRAIN_TIMEOUT   segundos de espera entre up y smoke (default 30)
+# Variables opcionales (sin credenciales en el repo):
+#   ENV_FILE          default /srv/crayon/napt/.env.production
+#   COMPOSE_FILE      default <script>/../docker-compose.prod.yml
+#   STATE_FILE        default /srv/crayon/napt/backups/previous_tag
+#   SMOKE_IP          IP para --resolve (default 127.0.0.1; hit local del droplet)
+#   PROJECT           default crayon-napt-prod
+#   DRAIN_TIMEOUT     segundos de espera entre up y smoke (default 30)
+#   SMOKE_AUTH_NETRC  default /srv/crayon/napt/secrets/smoke.netrc
+#                     netrc (chmod 600, fuera del repo) con
+#                     `machine <DOMAIN> login <user> password <pass>`;
+#                     obligatorio si PREVIEW_PROTECT=1.
+#   SMOKE_NO_AUTH     default 0; 1 = solo diagnóstico: omite el netrc (el
+#                     smoke de preview protegido fallará con 401).
 #
 set -euo pipefail
 
@@ -34,11 +47,14 @@ STATE_FILE="${STATE_FILE:-/srv/crayon/napt/backups/previous_tag}"
 PROJECT="${PROJECT:-crayon-napt-prod}"
 SMOKE_IP="${SMOKE_IP:-127.0.0.1}"
 DRAIN_TIMEOUT="${DRAIN_TIMEOUT:-30}"
+SMOKE_AUTH_NETRC="${SMOKE_AUTH_NETRC:-/srv/crayon/napt/secrets/smoke.netrc}"
+SMOKE_NO_AUTH="${SMOKE_NO_AUTH:-0}"
+PREVIEW_PROTECT_ACTIVE="0"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 usage() {
-  sed -n '3,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  awk 'NR > 2 { if ($0 ~ /^set -euo/) exit; sub(/^# ?/, ""); print }' "${BASH_SOURCE[0]}"
 }
 
 require_prereqs() {
@@ -92,6 +108,117 @@ save_previous_tag() {
   echo "→ previous_tag guardado: $tag"
 }
 
+# Ejecuta curl usando --netrc-file cuando el preview está protegido y no se
+# pidió el modo diagnóstico SMOKE_NO_AUTH=1 (nunca `-u` en argv).
+smoke_curl() {
+  local use_auth="$1"; shift
+  if [[ "$use_auth" == "1" && "$PREVIEW_PROTECT_ACTIVE" == "1" && "$SMOKE_NO_AUTH" != "1" ]]; then
+    curl --netrc-file "$SMOKE_AUTH_NETRC" "$@"
+  else
+    curl "$@"
+  fi
+}
+
+require_smoke_netrc() {
+  local mode
+  [[ "$PREVIEW_PROTECT_ACTIVE" == "1" ]] || return 0
+  if [[ "$SMOKE_NO_AUTH" == "1" ]]; then
+    echo "AVISO: SMOKE_NO_AUTH=1 (solo diagnóstico); se omiten credenciales y la matriz puede fallar con 401." >&2
+    return 0
+  fi
+  [[ -f "$SMOKE_AUTH_NETRC" ]] || die "PREVIEW_PROTECT=1 requiere SMOKE_AUTH_NETRC: no existe '$SMOKE_AUTH_NETRC' (crear netrc chmod 600 fuera del repo con 'machine <DOMAIN> login <user> password <pass>')."
+  [[ -r "$SMOKE_AUTH_NETRC" ]] || die "SMOKE_AUTH_NETRC='$SMOKE_AUTH_NETRC' no es legible."
+  mode="$(stat -c '%a' "$SMOKE_AUTH_NETRC" 2>/dev/null || stat -f '%Lp' "$SMOKE_AUTH_NETRC" 2>/dev/null || true)"
+  if [[ -n "$mode" && "$mode" != "600" && "$mode" != "400" ]]; then
+    die "SMOKE_AUTH_NETRC='$SMOKE_AUTH_NETRC' debe tener permisos 600 (actual $mode)."
+  fi
+}
+
+# Si todavía no hay certificado válido en 443, el fallo de curl sería opaco;
+# se traduce a un mensaje claro con la acción esperada.
+check_tls() {
+  local domain="$1" err
+  if ! err="$(curl -sS -o /dev/null -m 15 \
+      --resolve "${domain}:443:${SMOKE_IP}" \
+      "https://${domain}:443/nginx-health" 2>&1)"; then
+    echo "ERROR: TLS no disponible para ${domain}:443 (${SMOKE_IP})." >&2
+    echo "  Detalle: ${err}" >&2
+    echo "  Si el certificado aún no se emitió, ejecuta primero la emisión HTTP-01" >&2
+    echo "  (servicio crayon-napt-certbot, perfil tls) y reintenta el smoke." >&2
+    return 1
+  fi
+}
+
+# Petición sin credenciales a una ruta de contenido: debe responder 401 con
+# WWW-Authenticate: Basic cuando PREVIEW_PROTECT=1.
+smoke_unauth_basic() {
+  local path="$1" domain="$2" headers code auth
+  headers="$(mktemp)"
+  code="$(curl -sS -o /dev/null -D "$headers" -m 15 \
+      --resolve "${domain}:443:${SMOKE_IP}" \
+      "https://${domain}:443${path}" \
+      -w '%{http_code}' || true)"
+  auth="$(tr -d '\r' < "$headers" | sed -n 's/^[Ww][Ww][Ww]-[Aa][Uu][Tt][Hh][Ee][Nn][Tt][Ii][Cc][Aa][Tt][Ee]:[[:space:]]*//p' | tail -n 1)"
+  rm -f "$headers"
+  if [[ "$code" != "401" ]]; then
+    echo "  ✗ (sin auth) ${path} → HTTP ${code:-000} (esperado 401)" >&2
+    return 1
+  fi
+  if ! printf '%s' "$auth" | grep -qi '^Basic'; then
+    echo "  ✗ (sin auth) ${path} → WWW-Authenticate '${auth}' (esperado Basic)" >&2
+    return 1
+  fi
+  printf '  ✓ (sin auth) %-18s HTTP 401 + WWW-Authenticate: Basic\n' "$path"
+}
+
+# PREVIEW_PROTECT=1: X-Robots-Tag noindex, nofollow y robots.txt con Disallow: /.
+smoke_preview_checks() {
+  local domain="$1" headers tag norm robots
+  headers="$(mktemp)"
+  smoke_curl 1 -sS -o /dev/null -D "$headers" -m 15 \
+    --resolve "${domain}:443:${SMOKE_IP}" \
+    "https://${domain}:443/" || true
+  tag="$(tr -d '\r' < "$headers" | sed -n 's/^[Xx]-[Rr]obots-[Tt]ag:[[:space:]]*//p' | tail -n 1)"
+  rm -f "$headers"
+  norm="$(printf '%s' "$tag" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
+  if [[ "$norm" != "noindex,nofollow" ]]; then
+    echo "  ✗ X-Robots-Tag '${tag}' (esperado 'noindex, nofollow')" >&2
+    return 1
+  fi
+  printf '  ✓ X-Robots-Tag: noindex, nofollow\n'
+
+  robots="$(smoke_curl 1 -sS -m 15 \
+      --resolve "${domain}:443:${SMOKE_IP}" \
+      "https://${domain}:443/robots.txt" || true)"
+  if ! printf '%s\n' "$robots" | grep -Eq '^Disallow: /[[:space:]]*$'; then
+    echo "  ✗ /robots.txt no contiene 'Disallow: /' en preview protegido" >&2
+    return 1
+  fi
+  printf '  ✓ /robots.txt con Disallow: /\n'
+}
+
+# PREVIEW_PROTECT=0/ausente: / responde 200 sin auth y sin X-Robots-Tag noindex.
+smoke_public_checks() {
+  local domain="$1" headers code tag norm
+  headers="$(mktemp)"
+  code="$(curl -sS -o /dev/null -D "$headers" -m 15 \
+      --resolve "${domain}:443:${SMOKE_IP}" \
+      "https://${domain}:443/" \
+      -w '%{http_code}' || true)"
+  tag="$(tr -d '\r' < "$headers" | sed -n 's/^[Xx]-[Rr]obots-[Tt]ag:[[:space:]]*//p' | tail -n 1)"
+  rm -f "$headers"
+  if [[ "$code" != "200" ]]; then
+    echo "  ✗ (sin auth) / → HTTP ${code:-000} (esperado 200 en rama pública)" >&2
+    return 1
+  fi
+  norm="$(printf '%s' "$tag" | tr '[:upper:]' '[:lower:]')"
+  if [[ "$norm" == *noindex* || "$norm" == *nofollow* ]]; then
+    echo "  ✗ X-Robots-Tag '${tag}' no debe estar activo con PREVIEW_PROTECT=0" >&2
+    return 1
+  fi
+  printf '  ✓ Rama pública: / sin auth HTTP 200 y sin X-Robots-Tag noindex\n'
+}
+
 # smoke_request <scheme> <port> <path> <expect_status> [expect_location]
 # Valida status exacto y, si aplica, Location exacto; resuelve el dominio a
 # SMOKE_IP con --resolve para probar el vhost y TLS sin depender del DNS.
@@ -100,7 +227,7 @@ smoke_request() {
   local domain="$6" headers code location
 
   headers="$(mktemp)"
-  code="$(curl -sS -o /dev/null -D "$headers" -m 15 \
+  code="$(smoke_curl 1 -sS -o /dev/null -D "$headers" -m 15 \
       --resolve "${domain}:${port}:${SMOKE_IP}" \
       "${scheme}://${domain}:${port}${path}" \
       -w '%{http_code}' || true)"
@@ -139,6 +266,20 @@ smoke() {
   www="$(env_value WWW_DOMAIN)"
   [[ -n "$domain" && "$domain" != "__DOMAIN__" ]] || die "DOMAIN no definido en $ENV_FILE."
 
+  PREVIEW_PROTECT_ACTIVE="$(env_value PREVIEW_PROTECT)"
+  [[ "$PREVIEW_PROTECT_ACTIVE" == "1" ]] || PREVIEW_PROTECT_ACTIVE="0"
+  require_smoke_netrc
+  if [[ "$PREVIEW_PROTECT_ACTIVE" == "1" ]]; then
+    echo "Modo preview protegido (PREVIEW_PROTECT=1): matriz con --netrc-file y comprobación sin credenciales"
+  else
+    echo "Modo público (PREVIEW_PROTECT=0/ausente): sin basic auth ni noindex"
+  fi
+
+  check_tls "$domain" || exit 1
+  if [[ -n "$www" ]]; then
+    check_tls "$www" || exit 1
+  fi
+
   echo "Smoke exacto (--resolve ${domain}:443:${SMOKE_IP})"
   smoke_request https 443 "/" 200 "" "$domain" || fail=1
   smoke_request https 443 "/es/" 301 "/es/inicio/" "$domain" || fail=1
@@ -162,6 +303,22 @@ smoke() {
   smoke_request https 443 "/wp-sitemap.xml" 301 "/sitemap_index.xml" "$domain" || fail=1
   if [[ -n "$www" ]]; then
     smoke_request https 443 "/" 200 "" "$www" || fail=1
+  fi
+
+  if [[ "$PREVIEW_PROTECT_ACTIVE" == "1" ]]; then
+    # Las reglas `return` (redirects/bloqueos) no pasan por auth_basic; solo
+    # las rutas de contenido deben exigir 401 uniforme sin credenciales.
+    echo "Comprobación sin credenciales (401 + WWW-Authenticate: Basic)"
+    smoke_unauth_basic "/" "$domain" || fail=1
+    smoke_unauth_basic "/es/inicio/" "$domain" || fail=1
+    smoke_unauth_basic "/wp/wp-login.php" "$domain" || fail=1
+    smoke_unauth_basic "/wp-json/" "$domain" || fail=1
+    smoke_unauth_basic "/sitemap_index.xml" "$domain" || fail=1
+    smoke_unauth_basic "/es/?wc-ajax=test" "$domain" || fail=1
+    echo "Comprobación D-82 (noindex + robots)"
+    smoke_preview_checks "$domain" || fail=1
+  else
+    smoke_public_checks "$domain" || fail=1
   fi
 
   if (( fail > 0 )); then
