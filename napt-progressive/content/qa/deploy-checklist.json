@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:10:02.841Z",
+  "generated_at": "2026-12-16T14:30:00.000Z",
   "status": "in_progress",
   "scope": "C-12 producción en VPS 2 GB multitenant (checklist de preparación, sin aplicar cambios)",
   "environment": {
@@ -127,7 +127,7 @@
       "intro": "Se construyen imágenes por commit y se despliegan por tag. No se usa `build:` en producción ni bind mounts de código.",
       "tasks": [
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1201-01",
           "title": "Preflight del build (árbol limpio, plugins y lock)",
           "owner": "Developer",
@@ -144,10 +144,11 @@
           ],
           "expect": "SHA de 12 caracteres; los 4 plugins no-Composer presentes; composer.lock sin cambios pendientes.",
           "rollback": "Ninguno: solo lectura/verificación.",
-          "note": "Los ZIPs viven en ../plugins (fuera del contexto) y no se hornean."
+          "note": "Los ZIPs viven en ../plugins (fuera del contexto) y no se hornean.",
+          "evidence": "F4 (2026-12-16): árbol limpio en develop ef987b75ae9a; manifiesto de plugins (.napt-plugins.txt) presente y composer.lock validado; build prod ejecutado en estación autorizada."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1201-02",
           "title": "Build de imágenes PHP y NGINX con tag prod-<sha>",
           "owner": "Developer",
@@ -164,10 +165,11 @@
           ],
           "expect": "Dos imágenes con tag prod-$SHA; ID y digest registrados en la nota de release.",
           "rollback": "Borrar tags locales si el build falla: docker image rm napt-progressive/php:prod-$SHA.",
-          "note": "El plan C pide tag inmutable por release; prod-<sha> cumple. Se puede añadir un alias semver, nunca `latest` en producción."
+          "note": "El plan C pide tag inmutable por release; prod-<sha> cumple. Se puede añadir un alias semver, nunca `latest` en producción.",
+          "evidence": "F4 (2026-12-16): imágenes amd64 crayon-napt-php/nginx:prod-33044f2f4614 construidas fuera del droplet y transferidas; contenedores healthy con ese tag."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1201-03",
           "title": "Verificar que la imagen no lleva .env, secretos ni ZIPs",
           "owner": "Developer",
@@ -183,7 +185,7 @@
           "expect": "no-env-ok; sin coincidencias de .env/zip dentro de /var/www/html.",
           "rollback": "No aplica.",
           "note": ".dockerignore excluye .env, .env.*, vendor, web/wp, uploads y auth.json.",
-          "evidence": "F3 (2026-12-16): imagen prod verificada sin .env, ZIP, info.php, password_reset ni dynamic-featured-image; pendiente build amd64 con tag prod-<sha> y verificación en F4."
+          "evidence": "F4 (2026-12-16): imagen prod-33044f2f4614 verificada sin .env, ZIP, info.php, password_reset ni DFI (verificación F3 sobre build prod)."
         },
         {
           "status": "pending",
@@ -206,7 +208,7 @@
           "note": "Registro opcional; sin credenciales en el repo. `docker login` es interactivo."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1201-05",
           "title": "Verificar política read-only del código en la imagen",
           "owner": "Developer",
@@ -221,7 +223,7 @@
           "expect": "/var/www/html y web/app root:root sin escritura de grupo/otros; uploads www-data.",
           "rollback": "No aplica.",
           "note": "Coherente con docs/11: solo uploads/cachés pre-provisionados son escribibles.",
-          "evidence": "F3 (2026-12-16): política read-only verificada (código root:root sin escritura; solo uploads www-data escribible); pendiente verificación sobre imagen prod-<sha> en F4."
+          "evidence": "F4 (2026-12-16): política read-only verificada en imagen prod-33044f2f4614; solo uploads escribible (volumen crayon-napt-uploads)."
         }
       ]
     },
@@ -231,7 +233,7 @@
       "intro": "Un NGINX edge termina TLS, enruta por dominio y sirve estáticos. Certbot para certificados; HSTS solo tras validar HTTPS.",
       "tasks": [
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1202-01",
           "title": "Crear vhosts del edge (HTTP) y redirección a HTTPS",
           "owner": "Developer",
@@ -247,10 +249,10 @@
           "expect": "HTTP 80 responde 301 a https://{{DOMAIN}}; nginx -t OK.",
           "rollback": "Restaurar el vhost anterior y nginx -t + reload del edge.",
           "note": "El edge no se incluye todavía en el repo; se crea en C-12-02.",
-          "evidence": "F3 (2026-12-16): config nginx prod sin bind mounts en docker/nginx/prod-http.conf, prod-https.conf, napt-locations.conf y docker-entrypoint-prod.sh; nginx -t OK; pendiente aplicar en droplet y verificar 301 HTTPS en F7/F9."
+          "evidence": "F6/F7 (2026-12-16): vhosts prod aplicados en el droplet; HTTP 80→443 301 verificado (Location https://preview.nutritionandpersonaltraining.com/); solo nginx publica 80/443."
         },
         {
-          "status": "pending",
+          "status": "in_progress",
           "id": "C1202-02",
           "title": "Emitir certificado para apex y www",
           "owner": "Developer",
@@ -265,7 +267,8 @@
           ],
           "expect": "Certificado válido para ambos nombres; renovación dry-run OK.",
           "rollback": "Conservar el certificado anterior; certbot mantiene el último válido.",
-          "note": "Si el edge ocupa el puerto 80, usar --webroot o detener el edge durante la emisión."
+          "note": "Si el edge ocupa el puerto 80, usar --webroot o detener el edge durante la emisión.",
+          "evidence": "F6 (2026-12-16): certificado preview emitido por HTTP-01 con Let's Encrypt (CN/SAN preview.nutritionandpersonaltraining.com, 2026-12-16 → 2027-03-16); apex+www pendiente de cutover F9."
         },
         {
           "status": "in_progress",
@@ -283,10 +286,10 @@
           "expect": "TLS 1.2/1.3, cadena válida, 200 en la home.",
           "rollback": "Volver al vhost TLS anterior.",
           "note": "Incluir www en el certificado (hallazgo de docs/04).",
-          "evidence": "F3 (2026-12-16): prod-https.conf configura TLSv1.2/TLSv1.3 y cadena fullchain/privkey; nginx -t OK; pendiente emisión real del certificado y verificación openssl/curl en F7/F9."
+          "evidence": "F7 (2026-12-16): TLS 1.2 y TLS 1.3 OK; fullchain Let's Encrypt válido para preview; falta cubrir apex+www en F9."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1202-04",
           "title": "Headers de seguridad",
           "owner": "Developer",
@@ -304,7 +307,7 @@
           "expect": "Los 4 headers presentes en la respuesta.",
           "rollback": "Quitar los add_header y recargar el edge.",
           "note": "CSP se deja fuera (requiere inventario de orígenes; deferred).",
-          "evidence": "F3 (2026-12-16): headers X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy en prod-http.conf/prod-https.conf; pendiente verificación curl en producción (F7/F9)."
+          "evidence": "F7 (2026-12-16): headers verificados con curl HTTPS: X-Frame-Options SAMEORIGIN, X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy geolocation=(), microphone=(), camera=(); CSP evaluada queda diferida."
         },
         {
           "status": "in_progress",
@@ -324,7 +327,7 @@
           "expect": "HSTS presente; sin `preload`; sin includeSubDomains si hay subdominios HTTP.",
           "rollback": "Retirar el header y recargar el edge.",
           "note": "No aplicar HSTS antes de que el certificado cubra www (docs/04).",
-          "evidence": "F3 (2026-12-16): HSTS condicional implementado en docker-entrypoint-prod.sh vía HSTS_MAX_AGE (vacío por defecto; prod-https.conf añade Strict-Transport-Security); pendiente activar tras validar certificado (F7/F9)."
+          "evidence": "F7 (2026-12-16): HSTS_MAX_AGE vacío; Strict-Transport-Security ausente en 80/443 (correcto antes de cubrir apex+www); activar con rampa tras cutover F9."
         },
         {
           "status": "in_progress",
@@ -342,7 +345,7 @@
           "expect": "robots.txt 200 con Allow y sitemap; blog_public=1; sin DISALLOW_INDEXING en producción.",
           "rollback": "No aplica.",
           "note": "El noindex de staging se queda en staging (C-09-07).",
-          "evidence": "F3 (2026-12-16): production.php sin DISALLOW_INDEXING; robots.txt delegado a WordPress en napt-locations.conf; pendiente verificar robots.txt 200 y blog_public=1 en producción (F7/F9)."
+          "evidence": "F7 (2026-12-16): preview protegido con X-Robots-Tag: noindex, nofollow y robots.txt Disallow: / (D-82); production.php sin DISALLOW_INDEXING y blog_public=1; falta producción final sin preview protect (G-02/D-47) en F9."
         }
       ]
     },
@@ -352,7 +355,7 @@
       "intro": "Endurecimiento y límites del VPS de 2 GB según el presupuesto del plan C.",
       "tasks": [
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1203-01",
           "title": "Acceso SSH endurecido",
           "owner": "Infra/Developer",
@@ -367,10 +370,11 @@
           ],
           "expect": "Solo clave pública; root sin login; puerto {{SSH_PORT}} accesible.",
           "rollback": "Restaurar la config SSH anterior y recargar; mantener sesión abierta durante el cambio.",
-          "note": "No cerrar la sesión activa hasta validar el nuevo acceso."
+          "note": "No cerrar la sesión activa hasta validar el nuevo acceso.",
+          "evidence": "F7 (2026-12-16): sshd verificado: PermitRootLogin no, PasswordAuthentication no, KbdInteractiveAuthentication no, PubkeyAuthentication yes, AllowUsers isaac, Port 22; acceso isaac solo llave OK."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1203-02",
           "title": "Firewall: solo SSH, 80 y 443",
           "owner": "Infra/Developer",
@@ -386,10 +390,11 @@
           ],
           "expect": "UFW activo; expuestos solo 80/443/SSH; 3306 y 9000 sin publicar.",
           "rollback": "sudo ufw disable y revisar reglas.",
-          "note": "Docker puede saltarse UFW: publicar únicamente 80/443 en el edge y verificar con ss."
+          "note": "Docker puede saltarse UFW: publicar únicamente 80/443 en el edge y verificar con ss.",
+          "evidence": "F7 (2026-12-16): ufw active (deny incoming; allow 22/80/443 tcp v4/v6); ss -lntp solo 22/80/443 expuestos (puerto 53 solo loopback de systemd-resolved)."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1203-03",
           "title": "Swap de 2 GB",
           "owner": "Infra/Developer",
@@ -404,10 +409,11 @@
           ],
           "expect": "Swap 2G activa y persistente tras reboot; swappiness=10.",
           "rollback": "swapoff /swapfile y quitar la línea de fstab.",
-          "note": "Colchón ante picos; no sustituye RAM."
+          "note": "Colchón ante picos; no sustituye RAM.",
+          "evidence": "F7 (2026-12-16): swap 2047 MB activo (/swapfile) y swappiness=10; free -m: 1967 MB RAM, 1293 MB disponibles."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1203-04",
           "title": "MariaDB 11.4 con límites",
           "owner": "Developer",
@@ -425,10 +431,10 @@
           "expect": "134217728 y 0; sin puerto 3306 publicado; memoria del contenedor bajo 300 MB en reposo.",
           "rollback": "Restaurar my.cnf anterior y reiniciar mariadb.",
           "note": "Base y usuario por tenant; sin credenciales compartidas.",
-          "evidence": "F3 (2026-12-16): docker-compose.prod.yml con mariadb:11.4, mem_limit 450m, flags --innodb-buffer-pool-size=128M, --performance-schema=OFF, --max-connections=30, healthcheck healthcheck.sh y sin bind de my.cnf; pendiente ejecución/verificación en VPS (F2/F8)."
+          "evidence": "F7 (2026-12-16): mariadb:11.4 healthy con mem_limit 450M, flags --innodb-buffer-pool-size=128M --performance-schema=OFF --max-connections=30; consumo preview 110.9 MiB; BD con 33 productos y 0 pedidos/clientes."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1203-05",
           "title": "PHP-FPM: pool ondemand y límites por tenant",
           "owner": "Developer",
@@ -448,10 +454,10 @@
           "expect": "Pool válido; max_children 2-3; memory_limit 256M; php-fpm -t OK.",
           "rollback": "Restaurar el pool anterior y recargar php-fpm.",
           "note": "opcache.memory_consumption=64M fijo en la imagen; mem_limit ~900M para el servicio.",
-          "evidence": "F3 (2026-12-16): pool PHP-FPM ondemand max_children=3, ping.path=/ping (docker/php/php-fpm.conf) y healthcheck FastCGI cgi-fcgi en compose prod; pendiente php-fpm -tt y verificación en VPS (F2/F4)."
+          "evidence": "F7 (2026-12-16): PHP-FPM ondemand max_children=3 (mem_limit 900M) healthy con healthcheck FastCGI /ping; consumo preview 132.7 MiB."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1203-06",
           "title": "OPcache y flags de producción",
           "owner": "Developer",
@@ -467,10 +473,10 @@
           "expect": "production nodebug; opcache sin validación de timestamps.",
           "rollback": "Reconstruir imagen con los valores anteriores.",
           "note": "Cierra D-51 (jQuery Migrate en logging por WP_DEBUG/SCRIPT_DEBUG).",
-          "evidence": "F3 (2026-12-16): docker/php/php-prod.ini con opcache.validate_timestamps=0 y revalidate_freq=0; production.php con WP_DEBUG=false, WP_CACHE=false, DISALLOW_FILE_MODS/EDIT y sin DISALLOW_INDEXING; DISABLE_WP_CRON=true en .env.production.example; pendiente wp eval en producción (F5/F9)."
+          "evidence": "F7 (2026-12-16): wp eval en preview: WP_ENV=production, WP_DEBUG=0, WP_CACHE=0, DISALLOW_FILE_MODS=1, DISALLOW_INDEXING=0, DISABLE_WP_CRON=true; opcache.validate_timestamps=0 en imagen F3."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1203-07",
           "title": "fail2ban y higiene de logs",
           "owner": "Infra/Developer",
@@ -486,10 +492,10 @@
           "expect": "Jail sshd activa; logs de contenedor rotados (sin agente de monitorización).",
           "rollback": "systemctl disable --now fail2ban.",
           "note": "Monitorización real y backups son de DigitalOcean, no locales.",
-          "evidence": "F3 (2026-12-16): logging json-file max-size=10m/max-file=3 en docker-compose.prod.yml; pendiente fail2ban en VPS (F2)."
+          "evidence": "F7 (2026-12-16): fail2ban active (jail sshd); logging json-file 10m x3; php-fpm solo NOTICEs de arranque; nginx sin errores de aplicación en la ventana de verificación (403 de bloqueo a escaneos /.env son esperados)."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1203-08",
           "title": "Verificar presupuesto de memoria y CPU del VPS",
           "owner": "Developer",
@@ -504,7 +510,8 @@
           ],
           "expect": "RAM total usada <80% con tenant 1; sin OOM; MariaDB <300 MB, PHP-FPM <350 MB, NGINX <20 MB en reposo.",
           "rollback": "Bajar max_children o aplicar D-10 (4 GB).",
-          "note": "Trigger de D-10: RAM sostenida por encima del 80%."
+          "note": "Trigger de D-10: RAM sostenida por encima del 80%.",
+          "evidence": "F7 (2026-12-16): free -m 674 MB usados / 1293 disponibles de 1967; docker stats mariadb 110.9/450 MiB, php 132.7/900 MiB, nginx 4.6/64 MiB (medición inicial de preview; tenant 2 en C-12-07)."
         }
       ]
     },
@@ -514,7 +521,7 @@
       "intro": "Sin bind mounts ni edición en caliente: imágenes taggeadas, env en runtime y volúmenes nombrados.",
       "tasks": [
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1204-01",
           "title": "Crear .env.production fuera de la imagen",
           "owner": "Developer + cliente",
@@ -534,10 +541,10 @@
           "expect": "Permisos 600, propietario del deploy; WP_HOME/WP_SITEURL https; salts nuevas; sin secretos en git.",
           "rollback": "Conservar copia del env anterior fuera del repo; restaurar y recrear contenedores.",
           "note": "No se define DISALLOW_INDEXING en producción.",
-          "evidence": "F3 (2026-12-16): .env.production.example actualizado (ruta canónica /srv/crayon/napt/.env.production, DB/MARIADB, WP_ENV/HOME/SITEURL, DISABLE_WP_CRON, WPMS_*, sin DISALLOW_INDEXING); env_file required:true en compose prod; pendiente crear .env.production real con secretos en F5."
+          "evidence": "F5 (2026-12-16): /srv/crayon/napt/.env.production real (chmod 600, dueño isaac) cargado con --env-file; variables WP_ENV/WP_HOME/WP_SITEURL/DISALLOW_INDEXING verificadas por wp eval sin imprimir secretos."
         },
         {
-          "status": "in_progress",
+          "status": "done",
           "id": "C1204-02",
           "title": "Crear config/environments/production.php (no existe hoy)",
           "owner": "Developer",
@@ -552,7 +559,7 @@
           "expect": "string(10) \"production\"; bool(false) en DISALLOW_INDEXING.",
           "rollback": "Retirar el archivo y reconstruir la imagen del commit anterior.",
           "note": "Hoy solo existen development.php y staging.php; staging define DISALLOW_INDEXING=true.",
-          "evidence": "F3 (2026-12-16): config/environments/production.php actualizado (WP_DEBUG=false, DISALLOW_FILE_MODS/EDIT, WP_CACHE=false, sin DISALLOW_INDEXING); verificado en local; pendiente wp eval en prod (F5/F9)."
+          "evidence": "F5/F7 (2026-12-16): production.php activo en preview: WP_ENV=production, WP_DEBUG=0, DISALLOW_FILE_MODS=1, WP_CACHE=0, DISALLOW_INDEXING=0."
         },
         {
           "status": "done",
@@ -576,7 +583,7 @@
           "evidence": "F3 (2026-12-16): docker-compose.prod.yml proyecto crayon-napt-prod, imágenes crayon-napt-php/nginx:${IMAGE_TAG}, sin build/latest ni bind de código/config, solo nginx publica 80/443, healthchecks, mem_limit 900/450/64m, volúmenes crayon-napt-{db,uploads,certs,acme}, env_file required:true; compose config build:0/bind:0/latest:0."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1204-04",
           "title": "Migrar la BD final al VPS",
           "owner": "Developer",
@@ -595,10 +602,11 @@
           ],
           "expect": "BD importada; core is-installed OK; dump con SHA-256 registrado.",
           "rollback": "Restaurar el dump anterior verificado o el snapshot de DO; nunca improvisar datos.",
-          "note": "La BD de C no tiene pedidos, clientes ni PII legacy; verificar 0 filas en wc_orders y 0 clientes."
+          "note": "La BD de C no tiene pedidos, clientes ni PII legacy; verificar 0 filas en wc_orders y 0 clientes.",
+          "evidence": "F6 (2026-12-16): dump c-preview-2026-12-16.sql importado y borrado; SHA-256 a64f860397a69fd7a13db6345a09e027049b509e757af8eb7207c87d46470aad; preview con 33 productos, wp_wc_orders 0, 0 clientes y Polylang EN/ES."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1204-05",
           "title": "Arrancar el stack de producción",
           "owner": "Developer",
@@ -614,10 +622,11 @@
           ],
           "expect": "Contenedores up; healthchecks OK; sin fatales en php-fpm.",
           "rollback": "IMAGE_TAG=prod-<sha-anterior> ... up -d.",
-          "note": "Sin `down -v`: los volúmenes son datos."
+          "note": "Sin `down -v`: los volúmenes son datos.",
+          "evidence": "F6 (2026-12-16): stack prod levantado en el droplet con tag prod-33044f2f4614 (proyecto crayon-napt-prod); contenedores mariadb/php/nginx healthy; D-82 activo y smoke verde (rc=0)."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1204-06",
           "title": "Post-deploy de WordPress",
           "owner": "Developer",
@@ -634,10 +643,11 @@
           ],
           "expect": "home/siteurl = https://{{DOMAIN}} (/wp); plugins activos esperados: LayerSlider, napt-core, ninja-forms, polylang-pro, polylang-wc, woocommerce.",
           "rollback": "Re-desplegar el tag anterior.",
-          "note": "home/siteurl se leen de env (WP_HOME/WP_SITEURL); la BD puede conservar valores locales y se ignoran."
+          "note": "home/siteurl se leen de env (WP_HOME/WP_SITEURL); la BD puede conservar valores locales y se ignoran.",
+          "evidence": "F7 (2026-12-16): home https://preview.nutritionandpersonaltraining.com, siteurl .../wp; 12 plugins activos; Polylang EN/ES; admin_email redactado (dominio crayon.com.mx); 0 opciones/posts/postmeta con localhost."
         },
         {
-          "status": "pending",
+          "status": "done",
           "id": "C1204-07",
           "title": "Limpiar URLs y correos locales del contenido migrado",
           "owner": "Developer",
@@ -652,7 +662,8 @@
           ],
           "expect": "Sin URLs locales productivas; siteurl/home transitorios ignorados; correos operativos definidos.",
           "rollback": "Restaurar la BD del dump previo.",
-          "note": "En QA hay 2 páginas default (Sample/Privacy) y opciones transitorias con localhost; no migrar defaults como contenido publicable."
+          "note": "En QA hay 2 páginas default (Sample/Privacy) y opciones transitorias con localhost; no migrar defaults como contenido publicable.",
+          "evidence": "F7 (2026-12-16): consultas BD en preview: 0 coincidencias localhost en wp_posts, wp_postmeta y wp_options; admin_email fuera de localhost."
         },
         {
           "status": "pending",
@@ -1058,9 +1069,9 @@
   ],
   "status_summary": {
     "total_tasks": 43,
-    "pending": 29,
-    "in_progress": 13,
-    "done": 1,
+    "pending": 18,
+    "in_progress": 4,
+    "done": 21,
     "blocking_publish": 4,
     "deferred": 8
   }

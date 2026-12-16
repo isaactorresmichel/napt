@@ -1262,7 +1262,7 @@
    "id": "C-12",
    "title": "Producción",
    "order": 12,
-   "intro": "<p class=\"small text-secondary\">Deploy en VPS de 2 GB: NGINX edge, PHP-FPM con pools, MariaDB por sitio y capacidad para 4 tenants.<\/p>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Checklist de producción (actualizado 2026-12-16):<\/strong> 43 tareas (29 pendientes, 13 en curso, 1 Hecho), 5 gates y 8 deferred en\n  <code>content\/qa\/deploy-checklist.md|json<\/code>; sin despliegue aplicado. Cubre build <code>prod-&lt;sha&gt;<\/code>,\n  <code>.env.production<\/code>, TLS, PHP-FPM\/MariaDB en 2 GB, swap, UFW\/fail2ban, sin backups ni monitorización local\n  (DO), smoke y rollback por tag. Bloqueantes de publish: G-01 PayPal (D-06 + buyer sandbox D-48), G-02 sitemap (AUD-01 + D-47),\n  G-03 shop mapping (D-23), G-04 checkout E2E (D-48); G-05 es gate de plan, no bloqueante.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F3 completada (2026-12-16):<\/strong> <code>docker-compose.prod.yml<\/code> con proyecto\n  <code>crayon-napt-prod<\/code>, imágenes <code>crayon-napt-php\/nginx:${IMAGE_TAG}<\/code> sin <code>build:<\/code> ni\n  <code>latest<\/code>, sin bind mounts de código, solo nginx publica 80\/443, healthchecks, <code>mem_limit<\/code>\n  900\/450\/64M, volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code> y <code>env_file<\/code> <code>required:true<\/code>.\n  Nginx prod con reglas D-79\/D-09-04, bloqueos, headers, rate-limit de login, TLS bootstrap HTTP-01 y\n  <code>docker-entrypoint-prod.sh<\/code>; PHP\/WP prod con <code>opcache.validate_timestamps=0<\/code>,\n  <code>WP_CACHE=false<\/code>, <code>DISABLE_WP_CRON=true<\/code>, packs de idioma vía <code>fetch-languages.sh<\/code>,\n  sin <code>DISALLOW_INDEXING<\/code>; <strong>WP Mail SMTP Lite 4.10.5<\/strong> (ZIP en <code>plugins\/free\/<\/code>,\n  SHA-256 <code>5c8b2b07…<\/code>, guard en Dockerfile\/<code>prepare-plugins.sh<\/code> y <code>WPMS_*<\/code> desde env);\n  <strong>DFI D-70<\/strong> migrado a featured image nativa (páginas 74\/84) y retirado de la imagen;\n  <code>scripts\/deploy-prod.sh<\/code> reescrito (tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto, rollback).\n  Verificación: <code>env-progressive up --build<\/code> + smoke OK, About EN\/ES 1:1 (diffPixels 0), compose config\n  build:0\/bind:0\/latest:0, <code>nginx -t<\/code> OK, imagen prod sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/\n  <code>password_reset<\/code>\/DFI y código read-only con solo uploads escribible. Siguen pendientes F4–F9\n  (build amd64 y transferencia, secretos reales, BD\/staging, gates, backups, TLS real y DNS\/cutover).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Esqueleto preparado (2026-12-14, sin desplegar):<\/strong> creados <code>production.php<\/code> (errores off,\n  <code>DISALLOW_FILE_MODS<\/code>, <code>WP_CACHE<\/code>, sin debug ni <code>DISALLOW_INDEXING<\/code>),\n  <code>docker-compose.prod.yml<\/code> (MariaDB 11.4\/PHP-FPM 8.4\/NGINX 1.27, 80\/443, volúmenes\n  <code>napt_progressive_prod_*<\/code>, <code>mem_limit<\/code> 900M\/450M\/64M, healthchecks, sin Adminer\/Mailpit),\n  <code>.env.production.example<\/code>, <code>docker\/mariadb\/my.cnf<\/code>, pool PHP-FPM\n  <code>ondemand\/max_children=3<\/code>, plantilla TLS\/Certbot con <code>__DOMAIN__<\/code> y\n  <code>scripts\/deploy-prod.sh<\/code> (build\/tag <code>prod-&lt;sha&gt;<\/code>, save\/load, smoke, rollback).\n  <code>docker compose -f docker-compose.prod.yml config<\/code> y <code>php -l<\/code> OK; nada desplegado.\n<\/div>",
+   "intro": "<p class=\"small text-secondary\">Deploy en VPS de 2 GB: NGINX edge, PHP-FPM con pools, MariaDB por sitio y capacidad para 4 tenants.<\/p>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Checklist de producción (actualizado 2026-12-16):<\/strong> 43 tareas (18 pendientes, 4 en curso, 21 Hecho), 5 gates y 8 deferred en\n  <code>content\/qa\/deploy-checklist.md|json<\/code>; preview desplegado en el droplet con D-82 (<code>PREVIEW_PROTECT=1<\/code>). Cubre build <code>prod-&lt;sha&gt;<\/code>,\n  <code>.env.production<\/code>, TLS, PHP-FPM\/MariaDB en 2 GB, swap, UFW\/fail2ban, sin backups ni monitorización local\n  (DO), smoke y rollback por tag. Bloqueantes de publish: G-01 PayPal (D-06 + buyer sandbox D-48), G-02 sitemap (AUD-01 + D-47),\n  G-03 shop mapping (D-23), G-04 checkout E2E (D-48); G-05 es gate de plan, no bloqueante.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F4–F6 completadas (2026-12-16):<\/strong> commit\/push en <code>develop<\/code>; imágenes\n  <code>crayon-napt-php\/nginx:prod-33044f2f4614<\/code> amd64 construidas y transferidas; contenedores\n  <code>crayon-napt-{mariadb,php,nginx}<\/code> healthy; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600)\n  con secretos fuera de git; D-82 preview con <code>PREVIEW_PROTECT=1<\/code> (basic auth + noindex + robots\n  <code>Disallow: \/<\/code>, exentos <code>\/nginx-health<\/code> y ACME; secretos de preview solo en el droplet) y\n  smoke con <code>SMOKE_AUTH_NETRC<\/code> (<code>--netrc-file<\/code>), 401 sin credenciales en 6 rutas; BD\n  importada y dump borrado (SHA-256 <code>a64f860397a6…<\/code>): 33 productos, 0 pedidos\/clientes, Polylang EN\/ES,\n  12 plugins activos; uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; TLS HTTP-01\n  Let's Encrypt válido para preview hasta 2027-03-16, 80→443 301, HSTS inactivo; smoke verde (rc=0). F7 en\n  verificación: gates G-02\/G-03\/G-04 abiertos o pendientes de cierre formal; F8\/F9 pendientes.\n<\/div>\n<div class=\"alert alert-success py-2 px-3 small mt-2 mb-3\">\n  <strong>F3 completada (2026-12-16):<\/strong> <code>docker-compose.prod.yml<\/code> con proyecto\n  <code>crayon-napt-prod<\/code>, imágenes <code>crayon-napt-php\/nginx:${IMAGE_TAG}<\/code> sin <code>build:<\/code> ni\n  <code>latest<\/code>, sin bind mounts de código, solo nginx publica 80\/443, healthchecks, <code>mem_limit<\/code>\n  900\/450\/64M, volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code> y <code>env_file<\/code> <code>required:true<\/code>.\n  Nginx prod con reglas D-79\/D-09-04, bloqueos, headers, rate-limit de login, TLS bootstrap HTTP-01 y\n  <code>docker-entrypoint-prod.sh<\/code>; PHP\/WP prod con <code>opcache.validate_timestamps=0<\/code>,\n  <code>WP_CACHE=false<\/code>, <code>DISABLE_WP_CRON=true<\/code>, packs de idioma vía <code>fetch-languages.sh<\/code>,\n  sin <code>DISALLOW_INDEXING<\/code>; <strong>WP Mail SMTP Lite 4.10.5<\/strong> (ZIP en <code>plugins\/free\/<\/code>,\n  SHA-256 <code>5c8b2b07…<\/code>, guard en Dockerfile\/<code>prepare-plugins.sh<\/code> y <code>WPMS_*<\/code> desde env);\n  <strong>DFI D-70<\/strong> migrado a featured image nativa (páginas 74\/84) y retirado de la imagen;\n  <code>scripts\/deploy-prod.sh<\/code> reescrito (tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto, rollback).\n  Verificación: <code>env-progressive up --build<\/code> + smoke OK, About EN\/ES 1:1 (diffPixels 0), compose config\n  build:0\/bind:0\/latest:0, <code>nginx -t<\/code> OK, imagen prod sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/\n  <code>password_reset<\/code>\/DFI y código read-only con solo uploads escribible. Siguen pendientes F4–F9\n  (build amd64 y transferencia, secretos reales, BD\/staging, gates, backups, TLS real y DNS\/cutover).\n<\/div>\n<div class=\"alert alert-warning py-2 px-3 small mt-2 mb-3\">\n  <strong>Esqueleto preparado (2026-12-14, sin desplegar):<\/strong> creados <code>production.php<\/code> (errores off,\n  <code>DISALLOW_FILE_MODS<\/code>, <code>WP_CACHE<\/code>, sin debug ni <code>DISALLOW_INDEXING<\/code>),\n  <code>docker-compose.prod.yml<\/code> (MariaDB 11.4\/PHP-FPM 8.4\/NGINX 1.27, 80\/443, volúmenes\n  <code>napt_progressive_prod_*<\/code>, <code>mem_limit<\/code> 900M\/450M\/64M, healthchecks, sin Adminer\/Mailpit),\n  <code>.env.production.example<\/code>, <code>docker\/mariadb\/my.cnf<\/code>, pool PHP-FPM\n  <code>ondemand\/max_children=3<\/code>, plantilla TLS\/Certbot con <code>__DOMAIN__<\/code> y\n  <code>scripts\/deploy-prod.sh<\/code> (build\/tag <code>prod-&lt;sha&gt;<\/code>, save\/load, smoke, rollback).\n  <code>docker compose -f docker-compose.prod.yml config<\/code> y <code>php -l<\/code> OK; nada desplegado.\n<\/div>",
    "tasks": [
     {
      "id": "C-12-01",
@@ -1270,10 +1270,10 @@
      "deliverable": "Imágenes con tag semver",
      "criteria": "Tag inmutable por release",
      "depends": "C-10-05",
-     "status": "En curso",
+     "status": "Hecho",
      "owner": "",
      "phase": "",
-     "evidence": "F3 (2026-12-16): <code>docker-compose.prod.yml<\/code> proyecto <code>crayon-napt-prod<\/code>; imágenes <code>crayon-napt-php\/nginx:${IMAGE_TAG}<\/code> sin <code>build:<\/code> ni <code>latest<\/code>; sin bind mounts de código; solo nginx publica 80\/443; healthchecks; <code>mem_limit<\/code> 900\/450\/64M; volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code>; <code>env_file required:true<\/code>. WP Mail SMTP Lite 4.10.5 (ZIP sha256 <code>5c8b2b07…<\/code>, guard Dockerfile\/<code>prepare-plugins.sh<\/code>, <code>WPMS_*<\/code> desde env); DFI D-70 migrado a featured nativa (74\/84) y retirado de la imagen; permisos read-only con solo uploads escribible. Verificado: compose config build:0\/bind:0\/latest:0 e imagen prod sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/<code>password_reset<\/code>\/DFI. Falta build amd64 reproducible, transferencia y publicación (F4).",
+     "evidence": "F3–F4 (2026-12-16): <code>docker-compose.prod.yml<\/code> proyecto <code>crayon-napt-prod<\/code>; imágenes <code>crayon-napt-php\/nginx:prod-33044f2f4614<\/code> amd64 construidas fuera del droplet y transferidas (sin <code>build:<\/code>, sin <code>latest<\/code> y sin bind mounts de código\/config); contenedores <code>mariadb\/php\/nginx<\/code> healthy en droplet; healthchecks, <code>mem_limit<\/code> 900\/450\/64M, volúmenes <code>crayon-napt-{db,uploads,certs,acme}<\/code>; WP Mail SMTP Lite 4.10.5 y DFI D-70 retirado (featured image nativa 74\/84). Verificado en imagen: sin <code>.env<\/code>\/ZIP\/<code>info.php<\/code>\/<code>password_reset<\/code>\/DFI y solo uploads escribible. Registro privado opcional (C1201-04) no usado; tag inmutable en imágenes.",
      "extra": {}
     },
     {
@@ -1285,7 +1285,7 @@
      "status": "En curso",
      "owner": "",
      "phase": "",
-     "evidence": "F3 (2026-12-16): nginx prod con <code>prod-http.conf<\/code> (bootstrap HTTP-01 sin 301 ni HSTS), <code>prod-https.conf<\/code> (TLS 1.2\/1.3, headers, HSTS condicional por <code>HSTS_MAX_AGE<\/code>), <code>napt-locations.conf<\/code> (D-79\/D-09-04, redirects, bloqueos 404, rate-limit de login) y <code>docker-entrypoint-prod.sh<\/code>; <code>nginx -t<\/code> OK. Falta emisión real de certificado, verificación TLS\/cadena en el droplet y activación de HSTS (F7\/F9).",
+     "evidence": "F3 + F6\/F7 (2026-12-16): nginx prod con reglas D-79\/D-09-04, redirects, bloqueos 404, headers, rate-limit de login (5r\/m burst=5, 429 verificado) y bootstrap HTTP-01; certificado preview emitido por HTTP-01 con Let's Encrypt (CN\/SAN <code>preview.nutritionandpersonaltraining.com<\/code>, válido 2026-12-16 → 2027-03-16, TLS 1.2\/1.3 OK); HTTP 80→443 301 verificado; HSTS inactivo (<code>HSTS_MAX_AGE<\/code> vacío) a la espera de apex+www; pendiente F9: re-emitir certificado para apex+www, activar HSTS con rampa y <code>PREVIEW_PROTECT=0<\/code>.",
      "extra": {}
     },
     {
@@ -1294,10 +1294,10 @@
      "deliverable": "Configuración del VPS",
      "criteria": "Pool 128M, swap 2 GB, solo 80\/443",
      "depends": "C-12-02",
-     "status": "En curso",
+     "status": "Hecho",
      "owner": "",
      "phase": "",
-     "evidence": "F3 (2026-12-16): compose prod con MariaDB 11.4 (<code>mem_limit 450m<\/code>, flags <code>--innodb-buffer-pool-size=128M<\/code>, <code>--performance-schema=OFF<\/code>, <code>--max-connections=30<\/code>, sin bind de <code>my.cnf<\/code>), PHP-FPM <code>mem_limit 900m<\/code> con pool ondemand <code>max_children=3<\/code> y ping FastCGI, nginx <code>mem_limit 64m<\/code>; healthchecks robustos y solo nginx publica 80\/443. Falta swap 2 GB, UFW\/fail2ban y verificación de memoria en el VPS (F2\/F8).",
+     "evidence": "F3 + verificación droplet F7 (2026-12-16): MariaDB 11.4 healthy (<code>mem_limit<\/code> 450M, <code>--innodb-buffer-pool-size=128M<\/code>, <code>--performance-schema=OFF<\/code>, <code>--max-connections=30<\/code>, consumo 110.9 MiB), PHP-FPM ondemand <code>max_children=3<\/code> healthy (900M, 132.7 MiB), nginx 64M (4.6 MiB); swap 2047 MB persistente (<code>\/swapfile<\/code>, swappiness 10); UFW activo (deny incoming; allow 22\/80\/443); <code>ss -lntp<\/code> solo 22\/80\/443 expuestos; SSH <code>isaac<\/code> solo llave, root sin login, password\/kbd-interactive off, <code>AllowUsers isaac<\/code>; fail2ban activo (jail sshd); Docker 29.10.2 \/ compose v5.8.1. RAM 1967 MB con 1293 MB disponibles.",
      "extra": {}
     },
     {
@@ -1309,7 +1309,7 @@
      "status": "En curso",
      "owner": "",
      "phase": "",
-     "evidence": "F3 (2026-12-16): <code>scripts\/deploy-prod.sh<\/code> reescrito (proyecto <code>crayon-napt-prod<\/code>, <code>--env-file \/srv\/crayon\/napt\/.env.production<\/code>, tags <code>prod-&lt;sha&gt;<\/code> inmutables, <code>previous_tag<\/code>, smoke exacto con <code>--resolve<\/code>, rollback sin <code>down -v<\/code>); compose prod sin build ni bind de código; <code>.env.production.example<\/code> y <code>production.php<\/code> actualizados (<code>WP_CACHE=false<\/code>, <code>DISABLE_WP_CRON=true<\/code>, sin <code>DISALLOW_INDEXING<\/code>); packs de idioma vía <code>fetch-languages.sh<\/code>. Falta crear <code>.env.production<\/code> real con secretos (F5), importar BD\/uploads (F6) y ejecutar deploy\/rollback en el droplet (F8\/F9).",
+     "evidence": "F3 + F5\/F6\/F7 (2026-12-16): <code>deploy-prod.sh<\/code> sin build, tags <code>prod-&lt;sha&gt;<\/code>, <code>previous_tag<\/code>, smoke exacto con <code>--resolve<\/code> y rama D-82 (<code>SMOKE_AUTH_NETRC<\/code>, 401 sin credenciales, noindex\/robots), rollback sin <code>down -v<\/code>; <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600, dueño isaac) cargado con <code>--env-file<\/code>; dump <code>c-preview-2026-12-16.sql<\/code> importado y borrado (SHA-256 <code>a64f860397a69fd7a13db6345a09e027049b509e757af8eb7207c87d46470aad<\/code>); preview con 33 productos, 0 pedidos, 0 clientes, Polylang EN\/ES, 12 plugins activos, uploads 203 archivos\/201 medios en volumen <code>crayon-napt-uploads<\/code>; bugs de upstream nginx y DB_HOST corregidos; smoke verde (rc=0). Pendiente cutover final F9 y nota de release\/rollback F8.",
      "extra": {}
     },
     {
@@ -1318,10 +1318,10 @@
      "deliverable": "Reporte de smoke prod",
      "criteria": "Smoke y compra sandbox OK",
      "depends": "C-12-04",
-     "status": "Pendiente",
+     "status": "En curso",
      "owner": "",
      "phase": "",
-     "evidence": "",
+     "evidence": "F6\/F7 (2026-12-16): smoke de preview protegido verde (rc=0); 401 + <code>WWW-Authenticate: Basic<\/code> sin credenciales en 6 rutas de contenido; <code>X-Robots-Tag: noindex, nofollow<\/code> y <code>\/robots.txt<\/code> con <code>Disallow: \/<\/code>; funcionalidad EN\/ES verificada en preview (home, 7 páginas ES, páginas EN, shop\/cart\/checkout\/account EN\/ES, 33 productos, GST, login 200, 404, sitemap). Pendiente: compra sandbox E2E no ejecutada en preview por auth\/IPN (bloqueada por D-82), cierre formal de G-02\/G-03\/G-04 y QA final en producción; G-05 y G-01 live diferidos.",
      "extra": {}
     },
     {
@@ -1333,7 +1333,7 @@
      "status": "Pendiente",
      "owner": "",
      "phase": "",
-     "evidence": "",
+     "evidence": "F8 pendiente: backups diarios DigitalOcean (único mecanismo, riesgo aceptado), restauración y rollback por tag ensayados en staging local con <code>previous_tag<\/code>; monitoreo DigitalOcean con alertas probadas.",
      "extra": {}
     },
     {
@@ -1345,7 +1345,7 @@
      "status": "Pendiente",
      "owner": "",
      "phase": "",
-     "evidence": "",
+     "evidence": "F9\/C-12-07 pendiente: tenant 2 con aislamiento, prueba de carga ligera e informe de capacidad.",
      "extra": {}
     }
    ]
@@ -3581,6 +3581,24 @@
    "date": "2026-12-16",
    "change": "C-12 F3: compose\/nginx\/PHP prod, WP Mail SMTP Lite 4.10.5, DFI D-70 a featured nativa, deploy-prod.sh con tags prod-&lt;sha&gt;, smoke exacto y rollback; verificación local smoke OK, About EN\/ES 1:1 (diffPixels 0), compose config build:0\/bind:0\/latest:0, nginx -t OK",
    "task": "C-12-01..C-12-04",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F4: build amd64 reproducible con tag inmutable <code>prod-33044f2f4614<\/code> (php\/nginx) y transferencia al droplet; imagen verificada sin <code>.env<\/code>\/ZIP\/scripts heredados\/DFI y política read-only; contenedores healthy",
+   "task": "C-12-01",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F5: <code>\/srv\/crayon\/napt\/.env.production<\/code> real (600, fuera de git), secretos nuevos y D-82 preview con <code>PREVIEW_PROTECT=1<\/code> (basic auth + noindex + robots Disallow, exentos <code>\/nginx-health<\/code> y ACME); smoke con <code>SMOKE_AUTH_NETRC<\/code> (401 sin credenciales en 6 rutas)",
+   "task": "C-12-04, C-12-05",
+   "author": "developer"
+  },
+  {
+   "date": "2026-12-16",
+   "change": "C-12 F6: dump <code>c-preview-2026-12-16.sql<\/code> importado y borrado (SHA-256 <code>a64f860397a6…<\/code>), 33 productos\/0 pedidos\/0 clientes, uploads 203 archivos\/201 medios en volumen, deploy preview <code>prod-33044f2f4614<\/code>, bugs nginx upstream y DB_HOST corregidos, TLS HTTP-01 Let's Encrypt válido hasta 2027-03-16, 80→443 301 y smoke verde (rc=0)",
+   "task": "C-12-04, C-12-05",
    "author": "developer"
   }
  ]
