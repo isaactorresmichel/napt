@@ -107,6 +107,8 @@ services:
       PAYPAL_SANDBOX_MODE: ${PAYPAL_SANDBOX_MODE:-}
     volumes:
       - crayon-napt-uploads:/var/www/html/web/app/uploads
+      # WP Super Cache + Autoptimize: único destino escribible de caché.
+      - crayon-napt-cache:/var/www/html/web/app/cache
     depends_on:
       crayon-napt-mariadb:
         condition: service_healthy
@@ -137,6 +139,8 @@ services:
       - "443:443"
     volumes:
       - crayon-napt-uploads:/var/www/html/web/app/uploads:ro
+      # Solo lectura: nginx sirve los .css estáticos de Autoptimize.
+      - crayon-napt-cache:/var/www/html/web/app/cache:ro
       - crayon-napt-certs:/etc/letsencrypt:ro
       - crayon-napt-acme:/var/www/certbot:ro
       # D-82: secreto de basic auth para preview (archivo, solo lectura; no es
@@ -188,6 +192,8 @@ volumes:
     name: crayon-napt-db
   crayon-napt-uploads:
     name: crayon-napt-uploads
+  crayon-napt-cache:
+    name: crayon-napt-cache
   crayon-napt-certs:
     name: crayon-napt-certs
   crayon-napt-acme:

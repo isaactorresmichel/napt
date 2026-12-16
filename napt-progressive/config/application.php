@@ -99,6 +99,12 @@ Config::define('WP_CONTENT_DIR', $webroot_dir . Config::get('CONTENT_DIR'));
 Config::define('WP_CONTENT_URL', Config::get('WP_HOME') . Config::get('CONTENT_DIR'));
 
 /**
+ * WP Super Cache: ruta del plugin para el drop-in advanced-cache.php
+ * (horneado en web/app/advanced-cache.php; ver config/cache/).
+ */
+Config::define('WPCACHEHOME', Config::get('WP_CONTENT_DIR') . '/plugins/wp-super-cache/');
+
+/**
  * DB settings
  */
 if (env('DB_SSL')) {

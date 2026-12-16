@@ -4,7 +4,9 @@
  * Configuración de producción — Plan C (napt-progressive).
  *
  * Errores apagados, edición/instalación desde el admin bloqueada y sin debug.
- * WP_CACHE=false: no se instala plugin de caché (decisión C-12; caché off).
+ * WP_CACHE=true: WP Super Cache 3.1.7 en modo simple (drop-in y config
+ * horneados en web/app; caché en volumen crayon-napt-cache). Autoptimize
+ * solo minifica CSS (config forzada en mu-plugins/napt-cache.php).
  * Indexación permitida (sin noindex): el sitemap debe servirse en producción (D-47).
  */
 
@@ -21,7 +23,7 @@ Config::define('WP_DISABLE_FATAL_ERROR_HANDLER', false);
 Config::define('DISALLOW_FILE_EDIT', true);
 Config::define('DISALLOW_FILE_MODS', true);
 
-// Caché de página desactivada: sin plugin de caché en producción (C-12).
-Config::define('WP_CACHE', false);
+// Caché de página activada: WP Super Cache modo simple (volumen crayon-napt-cache).
+Config::define('WP_CACHE', true);
 
 ini_set('display_errors', '0');

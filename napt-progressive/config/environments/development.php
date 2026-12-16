@@ -16,6 +16,10 @@ Config::define('WP_DISABLE_FATAL_ERROR_HANDLER', true);
 Config::define('SCRIPT_DEBUG', true);
 Config::define('DISALLOW_INDEXING', true);
 
+// Caché de página (WP Super Cache modo simple) activa por defecto en local para
+// verificación de QA; se puede desactivar con WP_CACHE=false en el entorno.
+Config::define('WP_CACHE', env('WP_CACHE') ?? true);
+
 ini_set('display_errors', '1');
 
 // Enable plugin and theme updates and installation from the admin (solo dev/QA)

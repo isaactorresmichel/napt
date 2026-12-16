@@ -20,7 +20,7 @@ RUN composer validate --strict --no-check-all --no-check-publish \
 COPY . .
 
 # Plugins que no vienen de Composer (premium + free: Ninja Forms, Rank Math,
-# WP Mail SMTP y PDF Invoices).
+# WP Mail SMTP, PDF Invoices, WP Super Cache y Autoptimize).
 # Se preparan en el host con ./scripts/prepare-plugins.sh antes del build;
 # si falta alguno, el build falla con un mensaje explícito.
 RUN for f in \
@@ -32,7 +32,9 @@ RUN for f in \
       web/app/plugins/polylang-pro/polylang.php \
       web/app/plugins/polylang-wc/polylang-wc.php \
       web/app/plugins/woocommerce-pdf-invoices-packing-slips/woocommerce-pdf-invoices-packingslips.php \
-      web/app/plugins/woocommerce-pdf-ips-pro/woocommerce-pdf-ips-pro.php; do \
+      web/app/plugins/woocommerce-pdf-ips-pro/woocommerce-pdf-ips-pro.php \
+      web/app/plugins/wp-super-cache/wp-cache.php \
+      web/app/plugins/autoptimize/autoptimize.php; do \
       test -f "$f" || { echo "Falta $f: ejecuta ./scripts/prepare-plugins.sh antes del build" >&2; exit 1; }; \
     done
 
@@ -98,20 +100,26 @@ RUN curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-
 WORKDIR /var/www/html
 COPY --from=builder /app /var/www/html
 
+# WP Super Cache: drop-in y configuración horneados como root legibles
+# (código read-only). La caché escribe solo en web/app/cache (volumen nombrado).
+COPY config/cache/advanced-cache.php /var/www/html/web/app/advanced-cache.php
+COPY config/cache/wp-cache-config.php /var/www/html/web/app/wp-cache-config.php
+
 # Política de permisos: código de solo lectura para www-data. Solo los
 # artefactos mutables concretos son escribibles:
 #   - web/app/uploads  (medios; volumen nombrado)
+#   - web/app/cache    (WP Super Cache + Autoptimize; volumen nombrado)
 #   - web/app/debug.log (log local de depuración)
 # `web/app/languages` queda root:root legible (D-64/D-67) y no es escribible.
-RUN mkdir -p web/app/uploads \
+RUN mkdir -p web/app/uploads web/app/cache \
     && touch web/app/debug.log \
     && chown -R root:root /var/www/html \
     && chmod -R a+rX /var/www/html \
     && chmod -R go-w /var/www/html \
     && chmod 755 /var/www/html web/app \
-    && chown -R www-data:www-data web/app/uploads \
+    && chown -R www-data:www-data web/app/uploads web/app/cache \
     && chown www-data:www-data web/app/debug.log \
-    && chmod 755 web/app/uploads \
+    && chmod 755 web/app/uploads web/app/cache \
     && chmod 644 web/app/debug.log
 
 EXPOSE 9000
@@ -132,7 +140,10 @@ FROM nginx:1.27-alpine AS nginx
 COPY --from=builder /app/web /var/www/html/web
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 
-RUN chmod -R a+rX /var/www/html/web
+RUN chmod -R a+rX /var/www/html/web \
+    && mkdir -p /var/www/html/web/app/cache \
+    && chown 33:33 /var/www/html/web/app/cache \
+    && chmod 775 /var/www/html/web/app/cache
 
 EXPOSE 80
 
@@ -150,6 +161,9 @@ COPY docker/nginx/robots-preview.conf /etc/nginx/napt-templates/robots-preview.c
 COPY docker/nginx/docker-entrypoint-prod.sh /usr/local/bin/napt-nginx-entrypoint.sh
 
 RUN chmod -R a+rX /var/www/html/web \
+    && mkdir -p /var/www/html/web/app/cache \
+    && chown 33:33 /var/www/html/web/app/cache \
+    && chmod 775 /var/www/html/web/app/cache \
     && chmod +x /usr/local/bin/napt-nginx-entrypoint.sh \
     && rm -f /etc/nginx/conf.d/default.conf \
     && mkdir -p /etc/nginx/napt-templates /etc/nginx/auth /var/www/certbot

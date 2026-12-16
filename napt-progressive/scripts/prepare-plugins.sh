@@ -12,6 +12,8 @@
 #       ../plugins/free/woocommerce-pdf-invoices-packing-slips.zip
 #   - PDF Invoices & Packing Slips PRO 2.29.0
 #       ../plugins/woocommerce-pdf-ips-pro.zip
+#   - WP Super Cache 3.1.7 (free)  ../plugins/free/wp-super-cache.3.1.7.zip
+#   - Autoptimize 3.1.18 (free)    ../plugins/free/autoptimize.3.1.18.zip
 #
 # Verifica la versión de cada ZIP antes de extraerlo y escribe un manifiesto
 # con versión y sha256 en web/app/plugins/.napt-plugins.txt (ignorado por git).
@@ -41,6 +43,8 @@ SPECS=(
   # guion entre "packing" y "slips": woocommerce-pdf-invoices-packingslips.php.
   "free/woocommerce-pdf-invoices-packing-slips.zip|woocommerce-pdf-invoices-packing-slips/woocommerce-pdf-invoices-packingslips.php|woocommerce-pdf-invoices-packing-slips|PDF Invoices & Packing Slips|6.0.1"
   "woocommerce-pdf-ips-pro.zip|woocommerce-pdf-ips-pro/woocommerce-pdf-ips-pro.php|woocommerce-pdf-ips-pro|PDF Invoices & Packing Slips PRO|2.29.0"
+  "free/wp-super-cache.3.1.7.zip|wp-super-cache/wp-cache.php|wp-super-cache|WP Super Cache|3.1.7"
+  "free/autoptimize.3.1.18.zip|autoptimize/autoptimize.php|autoptimize|Autoptimize|3.1.18"
 )
 
 if [[ ! -d "$SRC_DIR" ]]; then

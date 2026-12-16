@@ -35,6 +35,8 @@ services:
       DB_HOST: mariadb
     volumes:
       - uploads:/var/www/html/web/app/uploads
+      # WP Super Cache + Autoptimize: único destino escribible de caché.
+      - cache:/var/www/html/web/app/cache
     depends_on:
       mariadb:
         condition: service_healthy
@@ -49,8 +51,10 @@ services:
     ports:
       - "8100:80"
     volumes:
-      # NGINX solo lee uploads; PHP-FPM es el único que escribe.
+      # NGINX solo lee uploads y los estáticos de caché (Autoptimize);
+      # PHP-FPM es el único que escribe.
       - uploads:/var/www/html/web/app/uploads:ro
+      - cache:/var/www/html/web/app/cache:ro
     depends_on:
       php-fpm:
         condition: service_started
@@ -80,3 +84,5 @@ volumes:
     name: napt_progressive_dev_db
   uploads:
     name: napt_progressive_dev_uploads
+  cache:
+    name: napt_progressive_dev_cache

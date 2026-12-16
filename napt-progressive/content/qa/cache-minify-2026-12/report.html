@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAPT Plan C — Caché (WP Super Cache 3.1.7) + minificado CSS (Autoptimize 3.1.18) — 2026-12-16</title>
+<style>
+  :root {
+    --bg: #12141a;
+    --panel: #1a1d26;
+    --panel2: #20242f;
+    --border: #2c3240;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --accent: #7dd3fc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 22px 64px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 19px; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 15px; margin: 20px 0 8px; color: var(--accent); }
+  p { margin: 8px 0; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .kpi { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .kpi .v { font-size: 22px; font-weight: 650; color: var(--ok); }
+  .kpi .l { font-size: 12px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel2); color: var(--muted); font-weight: 600; }
+  tr:hover td { background: #1c2029; }
+  code, kbd { background: #0d0f14; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d7dce6; }
+  pre { background: #0d0f14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #d7dce6; }
+  ul, ol { margin: 8px 0 8px 20px; padding: 0; }
+  li { margin: 4px 0; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel2); color: var(--muted); }
+  .tag.ok { border-color: #245c3a; background: #12291c; color: var(--ok); }
+  .tag.warn { border-color: #5c4a1c; background: #2a2311; color: var(--warn); }
+  .small { font-size: 12.5px; color: var(--muted); }
+  hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>NAPT Plan C — Caché de página y minificado CSS</h1>
+  <div class="sub">WP Super Cache 3.1.7 + Autoptimize 3.1.18 · local <code>napt-progressive</code> (http://napt-progressive.localhost:8100) y configuración de producción en repo · 2026-12-16 · sin commit/push ni deploy</div>
+
+  <div class="card">
+    <p class="small">Resumen: WP Super Cache en modo simple (PHP sirve la caché, compatible con nginx) y Autoptimize solo minificando CSS, con caché en volumen nombrado y configuración horneada en imagen (código read-only). TTFB local pasa de ~128–154 ms (sin caché) a ~1.0–1.9 ms con caché; smoke rc=0; sin overflow ni errores de consola; 1:1 visual sin cambios atribuibles al minificado.</p>
+  </div>
+
+  <h2>1. Plugins oficiales y hashes</h2>
+  <table>
+    <tr><th>Archivo (plugins/free/, ignorado por git)</th><th>Plugin</th><th>Versión</th><th>Requisitos</th><th>SHA-256</th></tr>
+    <tr><td><code>wp-super-cache.3.1.7.zip</code></td><td>WP Super Cache</td><td>3.1.7</td><td>PHP 7.4 / WP 6.8</td><td><code>5625949208581a64fae7f7815983e1a94567b871dce62fed334f374fee8a3d45</code></td></tr>
+    <tr><td><code>autoptimize.3.1.18.zip</code></td><td>Autoptimize</td><td>3.1.18</td><td>PHP 7.4 / WP 5.3</td><td><code>c165b352314b3c6ec2b86d7e120e74c02dfdbe2aca8724c4372cb33ee5e7b023</code></td></tr>
+  </table>
+  <p class="small">Fuente: <code>https://downloads.wordpress.org/plugin/&lt;slug&gt;.&lt;version&gt;.zip</code>. Ambas versiones solicitadas existen y son las estables usadas. Alta en <code>docs/anexos/plugins-descargados.md</code>; extracción añadida a <code>scripts/prepare-plugins.sh</code> (SPECS) y guards en <code>docker/app/Dockerfile</code> (builder; los targets <code>php</code>, <code>php-prod</code> y <code>nginx*</code> heredan el contenido).</p>
+
+  <h2>2. Cambios en el repo</h2>
+  <table>
+    <tr><th>Archivo</th><th>Cambio</th></tr>
+    <tr><td><code>napt-progressive/config/cache/advanced-cache.php</code> <span class="tag">nuevo</span></td><td>Drop-in de WP Super Cache (copia literal del distribuido) horneado como <code>web/app/advanced-cache.php</code> (root, legible).</td></tr>
+    <tr><td><code>napt-progressive/config/cache/wp-cache-config.php</code> <span class="tag">nuevo</span></td><td>Config WP Super Cache modo simple (<code>cache_enabled=true</code>, <code>super_cache_enabled=true</code>, <code>wp_cache_mod_rewrite=0</code>), <code>cache_path=WP_CONTENT_DIR/cache/</code>, exclusiones de URI/cookies, <code>wp_cache_not_logged_in=2</code>, <code>wp_cache_no_cache_for_get=1</code>, <code>wp_cache_clear_on_post_edit=1</code>, <code>wpsc_served_header=true</code>, <code>sem_id</code> distinto del sample para evitar escrituras en config. Horneado como <code>web/app/wp-cache-config.php</code>.</td></tr>
+    <tr><td><code>napt-progressive/config/application.php</code></td><td>Define <code>WPCACHEHOME</code> (<code>Config::get('WP_CONTENT_DIR').'/plugins/wp-super-cache/'</code>).</td></tr>
+    <tr><td><code>napt-progressive/config/environments/production.php</code></td><td><code>WP_CACHE=true</code> (antes <code>false</code>); comentario actualizado.</td></tr>
+    <tr><td><code>napt-progressive/config/environments/development.php</code></td><td><code>WP_CACHE</code> desde env, por defecto <code>true</code> en local (desactivable con <code>WP_CACHE=false</code>).</td></tr>
+    <tr><td><code>napt-progressive/web/app/mu-plugins/napt-cache.php</code> <span class="tag">nuevo</span></td><td>Fuerza configuración de Autoptimize por código (<code>autoptimize_filter_get_config</code> + <code>pre_option_autoptimize_*</code>) y refuerza <code>DONOTCACHEPAGE</code> en carrito/checkout/mi cuenta, AJAX, <code>wc-ajax</code> y REST.</td></tr>
+    <tr><td><code>napt-progressive/docker/app/Dockerfile</code></td><td>Guards de ambos plugins; COPY del drop-in y config al <code>php</code>/<code>php-prod</code>; creación de <code>web/app/cache</code> propiedad <code>www-data</code> (único destino escribible de caché además de uploads/debug.log); mountpoint de caché en <code>nginx</code>/<code>nginx-prod</code> (uid 33).</td></tr>
+    <tr><td><code>napt-progressive/docker-compose.yml</code></td><td>Volumen nombrado <code>napt_progressive_dev_cache</code> montado rw en <code>php-fpm</code> y ro en <code>nginx</code>. No cambia nombre de proyecto ni volúmenes existentes.</td></tr>
+    <tr><td><code>napt-progressive/docker-compose.prod.yml</code></td><td>Volumen nombrado nuevo <code>crayon-napt-cache</code> montado rw en <code>crayon-napt-php</code> (<code>/var/www/html/web/app/cache</code>) y ro en <code>crayon-napt-nginx</code> (sirve los .css estáticos de Autoptimize).</td></tr>
+    <tr><td><code>napt-progressive/docker/nginx/default.conf</code><br><code>napt-progressive/docker/nginx/napt-locations.conf</code></td><td>Deny a <code>wp-cache-config.php</code> y <code>advanced-cache.php</code>; deny a PHP bajo <code>/app/cache/</code>; deny a la caché de página (<code>/app/cache/(?!autoptimize/)</code>) permitiendo solo estáticos de Autoptimize.</td></tr>
+    <tr><td><code>napt-progressive/docker/nginx/prod-http.conf</code><br><code>napt-progressive/docker/nginx/prod-https.conf</code></td><td><code>gzip on</code> + <code>gzip_types</code> texto/CSS/JS/JSON/XML/SVG (sin binarios), <code>gzip_vary on</code>, <code>gzip_proxied any</code>, <code>gzip_comp_level 5</code>, <code>gzip_min_length 1024</code>. Dev sin cambios de gzip.</td></tr>
+    <tr><td><code>napt-progressive/scripts/deploy-prod.sh</code></td><td><code>purge_cache()</code>: limpia el contenido del volumen <code>crayon-napt-cache</code> con <code>find … -exec rm -rf {} +</code> tras <code>up -d</code> y antes del smoke, en <code>deploy</code> y <code>rollback</code>.</td></tr>
+    <tr><td><code>napt-progressive/scripts/prepare-plugins.sh</code></td><td>SPECS para <code>wp-super-cache.3.1.7.zip</code> y <code>autoptimize.3.1.18.zip</code> con verificación de versión.</td></tr>
+    <tr><td><code>napt-progressive/.env.production.example</code></td><td>Comentario actualizado: WP_CACHE=true y config en <code>config/cache/</code> + volumen <code>crayon-napt-cache</code>; sin variables nuevas ni secretos.</td></tr>
+    <tr><td><code>docs/anexos/plugins-descargados.md</code></td><td>Alta de ambos ZIPs con versión, requisitos, SHA-256 y notas de configuración.</td></tr>
+    <tr><td><code>napt-progressive/content/qa/cache-minify-2026-12/report.html</code> <span class="tag">nuevo</span></td><td>Este reporte (HTML autocontenido).</td></tr>
+  </table>
+
+  <h2>3. WP Super Cache — configuración y exclusiones</h2>
+  <ul>
+    <li><strong>Modo simple:</strong> <code>wp_cache_mod_rewrite=0</code>; PHP sirve los archivos de caché (válido con nginx; no se necesitan reglas <code>.htaccess</code> ni nginx de supercache).</li>
+    <li><strong>Ruta de caché:</strong> <code>WP_CONTENT_DIR/cache/</code> = <code>/var/www/html/web/app/cache</code> (volumen nombrado). WP Super Cache escribe ahí <code>wp-cache-*.php</code> + <code>meta-*.php</code> y <code>supercache/&lt;host&gt;/…</code>; nada fuera del volumen.</li>
+    <li><strong>Drop-in/config en imagen:</strong> <code>web/app/advanced-cache.php</code> y <code>web/app/wp-cache-config.php</code> se hornean root:root 644 (código read-only). <code>WPCACHEHOME</code> se define en <code>config/application.php</code>; <code>WP_CACHE=true</code> en <code>production.php</code> (local en <code>development.php</code>). La UI del admin no puede guardar cambios de config (documentado; la config se gestiona por código + rebuild).</li>
+    <li><strong>Exclusiones URI</strong> (<code>cache_rejected_uri</code>): default <code>wp-.*\.php</code>, <code>index\.php</code>, más <code>^/cart(/|$)</code>, <code>^/checkout(/|$)</code>, <code>^/my-account(/|$)</code>, <code>^/es/carrito-de-compras(/|$)</code>, <code>^/es/caja(/|$)</code>, <code>^/es/mi-cuenta(/|$)</code>, <code>wc-ajax=</code>.</li>
+    <li><strong>Exclusiones cookie</strong> (<code>wpsc_rejected_cookies</code>): <code>woocommerce_</code>, <code>wp_woocommerce_session_</code>, <code>pll_language</code>. Usuarios logueados: <code>wp_cache_not_logged_in=2</code> (cookies de autenticación) y <code>wp_cache_make_known_anon=0</code> (no se sirve caché a logueados).</li>
+    <li><strong>Query strings:</strong> <code>wp_cache_no_cache_for_get=1</code> (no cachea ni sirve con query string: <code>?add-to-cart</code>, <code>?wc-ajax</code>, <code>?nocache</code>…).</li>
+    <li><strong>Defensa en profundidad (mu-plugin):</strong> <code>DONOTCACHEPAGE</code> en AJAX/WP, <code>wc-ajax</code>, REST y en <code>is_cart()</code>, <code>is_checkout()</code>, <code>is_account_page()</code>.</li>
+    <li><strong>Purga:</strong> <code>wp_cache_clear_on_post_edit=1</code> (limpieza al editar contenido) y purga explícita del volumen en deploy y rollback (<code>deploy-prod.sh</code>). No existe comando WP-CLI de borrado en 3.1.7; se limpia el volumen.</li>
+    <li><strong>Redirect /es/:</strong> lo resuelve nginx con <code>return 301 /es/inicio/</code> antes de PHP; nunca entra en caché.</li>
+  </ul>
+
+  <h2>4. Autoptimize — solo minificar CSS</h2>
+  <table>
+    <tr><th>Opción forzada (mu-plugin)</th><th>Valor</th><th>Efecto</th></tr>
+    <tr><td><code>autoptimize_css</code></td><td><code>on</code></td><td>Minifica cada hoja de estilos por separado.</td></tr>
+    <tr><td><code>autoptimize_css_aggregate</code></td><td><code>0</code></td><td>No agrega ni combina CSS.</td></tr>
+    <tr><td><code>autoptimize_css_defer</code> / <code>_inline</code> / <code>_include_inline</code> / <code>_datauris</code></td><td><code>0</code></td><td>Sin defer/async, sin inline, sin data URIs.</td></tr>
+    <tr><td><code>autoptimize_js*</code></td><td><code>0</code></td><td>Sin optimizar JS (ni agregar/defer/async/inline).</td></tr>
+    <tr><td><code>autoptimize_html</code></td><td><code>0</code></td><td>Sin minificar HTML.</td></tr>
+    <tr><td><code>autoptimize_cache_nogzip</code></td><td><code>on</code></td><td>Escribe archivos estáticos <code>.css</code> (no PHP con gzip propio): nginx los sirve y el gzip lo hace nginx en prod.</td></tr>
+    <tr><td><code>autoptimize_optimize_checkout</code></td><td><code>0</code></td><td>No se aplica a carrito/checkout/mi cuenta (se sirven CSS originales).</td></tr>
+  </table>
+  <ul>
+    <li><strong>Dónde escribe:</strong> <code>AUTOPTIMIZE_CACHE_DIR</code> = <code>/var/www/html/web/app/cache/autoptimize/</code> (dentro del mismo volumen de caché; <code>css/autoptimize_single_&lt;md5&gt;.css</code>). Verificado en read-only: el único directorio escribible por <code>www-data</code> es <code>web/app/cache</code>.</li>
+    <li><strong>URLs resultantes:</strong> <code>/app/cache/autoptimize/css/autoptimize_single_&lt;md5&gt;.css</code>, servidas por nginx (volumen montado ro); en prod/dev se deniega PHP y cualquier otra ruta bajo <code>/app/cache/</code>.</li>
+    <li><strong>Excepción observada:</strong> <code>napt-child/assets/css/main.css</code> no se minifica porque declara <code>@import</code> (Autoptimize lo omite por seguridad); se sirve el archivo original. El resto de CSS en home (LayerSlider, WooCommerce, PayPal, child style) sí se minifica.</li>
+  </ul>
+
+  <h2>5. Producción — compose, nginx, deploy</h2>
+  <ul>
+    <li><code>docker-compose.prod.yml</code>: volumen <code>crayon-napt-cache</code> (nombre explícito) montado rw en <code>crayon-napt-php</code> y ro en <code>crayon-napt-nginx</code>; el resto de servicios sin cambios. Validado con <code>IMAGE_TAG=prod-check docker compose -f docker-compose.prod.yml --env-file .env.production.example config</code> → rc=0 (sin secretos).</li>
+    <li>Targets <code>php-prod</code> y <code>nginx-prod</code> construidos en local (sin push): OK; <code>php -l</code> sobre configs/drop-in/mu-plugin: sin errores; <code>web/app/cache</code> en imagen prod: <code>www-data:www-data</code>; drop-in/config root:root 644.</li>
+    <li>nginx prod validado en contenedor temporal (sin publicar puertos): <code>nginx -t</code> OK; <code>/nginx-health</code> → <code>ok</code>; CSS con <code>Accept-Encoding: gzip</code> → <code>Content-Encoding: gzip</code>; denies 403 en <code>/app/advanced-cache.php</code>, <code>/app/wp-cache-config.php</code>, <code>/app/cache/supercache/x/index.html</code>, <code>/app/cache/x.php</code>.</li>
+    <li><code>deploy-prod.sh</code>: <code>deploy</code> y <code>rollback</code> ejecutan <code>purge_cache()</code> (limpia <code>crayon-napt-cache</code>) tras <code>up -d</code> y antes del smoke; no toca BD ni uploads; <code>bash -n</code> OK.</li>
+    <li><strong>Preview/basic auth:</strong> el 401 de <code>PREVIEW_PROTECT=1</code> lo genera nginx (auth_basic) antes de FastCGI/PHP; no pasa por WP Super Cache y no se cachea.</li>
+    <li><strong>Pendiente al desplegar (no ejecutado aquí):</strong> activar ambos plugins en la BD de staging/producción (<code>wp plugin activate wp-super-cache autoptimize</code> como <code>www-data</code>) si la BD no viene ya con <code>active_plugins</code>; las opciones de Autoptimize no dependen de BD (forzadas por mu-plugin) y la config de WP Super Cache va horneada.</li>
+  </ul>
+
+  <h2>6. Verificación local — caché y TTFB</h2>
+  <p>Build y arranque: <code>./scripts/env-progressive.sh up --build</code> → OK (<code>Volume "napt_progressive_dev_cache" Created</code>; HTTP 200). Plugins activos (<code>wp plugin list --status=active</code>): <code>wp-super-cache 3.1.7</code> y <code>autoptimize 3.1.18</code>. Constantes: <code>WP_CACHE=true</code>, <code>WPCACHEHOME=/var/www/html/web/app/plugins/wp-super-cache/</code>, drop-in y config presentes (<code>file_exists=true</code>), <code>cache_enabled=true</code>, <code>super_cache_enabled=true</code>, <code>wp_cache_mod_rewrite=0</code>, <code>wp_cache_not_logged_in=2</code>.</p>
+
+  <div class="grid">
+    <div class="kpi"><div class="v">~1.0–1.9 ms</div><div class="l">TTFB con caché (mediana local)</div></div>
+    <div class="kpi"><div class="v">~203–223 ms</div><div class="l">TTFB sin caché (<code>?nocache=1</code>, mismo build)</div></div>
+    <div class="kpi"><div class="v">~128–154 ms</div><div class="l">TTFB baseline previo (sin plugins, n=5)</div></div>
+    <div class="kpi"><div class="v">6 archivos CSS</div><div class="l">minificados a <code>cache/autoptimize/css/</code></div></div>
+  </div>
+
+  <h3>TTFB (<code>time_starttransfer</code>, milisegundos)</h3>
+  <table>
+    <tr><th>Escenario</th><th>Ruta</th><th>n</th><th>Media</th><th>Mediana</th><th>Mín</th><th>Máx</th></tr>
+    <tr><td>Antes (baseline, sin WP Super Cache/Autoptimize, 23:16 UTC)</td><td><code>/</code></td><td>5</td><td>153.5</td><td>142.0</td><td>137.6</td><td>196.8</td></tr>
+    <tr><td>Antes (baseline)</td><td><code>/es/inicio/</code></td><td>5</td><td>147.9</td><td>146.7</td><td>145.5</td><td>153.8</td></tr>
+    <tr><td>Antes (baseline)</td><td><code>/shop/</code></td><td>5</td><td>127.8</td><td>126.9</td><td>126.1</td><td>130.7</td></tr>
+    <tr><td>Después con caché (anónimo, sin cookies)</td><td><code>/</code></td><td>10</td><td>1.1</td><td>1.1</td><td>1.0</td><td>1.4</td></tr>
+    <tr><td>Después con caché</td><td><code>/es/inicio/</code></td><td>10</td><td>1.0</td><td>1.0</td><td>0.8</td><td>1.3</td></tr>
+    <tr><td>Después con caché</td><td><code>/shop/</code></td><td>10</td><td>1.9</td><td>2.2</td><td>1.0</td><td>2.8</td></tr>
+    <tr><td>Después sin caché (<code>?nocache=1</code>, mismo build)</td><td><code>/</code></td><td>10</td><td>220.0</td><td>214.7</td><td>211.3</td><td>255.9</td></tr>
+    <tr><td>Después sin caché</td><td><code>/es/inicio/</code></td><td>10</td><td>222.9</td><td>222.7</td><td>220.7</td><td>225.9</td></tr>
+    <tr><td>Después sin caché</td><td><code>/shop/</code></td><td>10</td><td>203.1</td><td>203.2</td><td>201.0</td><td>206.2</td></tr>
+  </table>
+  <p class="small">Comando: <code>curl -s -o /dev/null -w "%{http_code} %{time_starttransfer} %{time_total} %{size_download}\n" http://napt-progressive.localhost:8100&lt;ruta&gt;</code> repetido n veces; con caché sobre páginas precalentadas con 2 peticiones anónimas previas. Reducción de TTFB con caché vs mismo build sin caché: ~99.5%.</p>
+
+  <h3>Cómo se comprobó la caché</h3>
+  <ul>
+    <li>Cabecera en 2ª petición anónima: <code>X-WP-Super-Cache: Served WPCache cache file</code> (y <code>Vary: Accept-Encoding, Cookie</code>); la 1ª petición (miss) no la lleva.</li>
+    <li>Archivos generados en el volumen (mtime/size): <code>web/app/cache/supercache/napt-progressive.localhost/wp-cache-7b27f6…php</code> (68,978 B) + <code>meta-wp-cache-…php</code>; equivalentes para <code>/es/inicio/</code> (69,123 B) y <code>/shop/</code> (56,436 B); <code>/contact/</code> (82,661 B). El HTML cacheado contiene los enlaces a CSS minificados de Autoptimize.</li>
+    <li>Purga y regeneración: vaciado de <code>web/app/cache</code> → 1ª petición sin <code>X-WP-Super-Cache</code>, 2ª con cabecera; se regeneran los archivos de WSC (y los CSS de Autoptimize).</li>
+    <li>Autoptimize: HTML con <code>/app/cache/autoptimize/css/autoptimize_single_…css</code>; petición directa al CSS por nginx → HTTP 200 <code>content-type: text/css</code>, <code>expires max</code>; archivos escritos por <code>www-data</code> en <code>web/app/cache/autoptimize/css/</code>.</li>
+    <li>Propiedad: 0 archivos en <code>web/app/cache</code> fuera de <code>www-data</code>.</li>
+  </ul>
+
+  <h2>7. Coherencia y seguridad (local)</h2>
+  <table>
+    <tr><th>Comprobación</th><th>Resultado</th></tr>
+    <tr><td><code>/</code> y <code>/es/inicio/</code> cacheadas; idioma/título correctos (<code>lang="en-US"</code> Home / <code>lang="es-ES"</code> Inicio)</td><td class="ok">OK — sin mezcla EN/ES</td></tr>
+    <tr><td>Carrito/checkout/mi cuenta EN y ES (<code>/cart/</code>, <code>/checkout/</code>, <code>/my-account/</code>, <code>/es/carrito-de-compras/</code>, <code>/es/caja/</code>, <code>/es/mi-cuenta/</code>)</td><td class="ok">OK — 0 cabeceras de caché (200/302)</td></tr>
+    <tr><td>Cookies <code>woocommerce_items_in_cart</code>, <code>wp_woocommerce_session_*</code>, <code>pll_language</code>, <code>wordpress_logged_in_*</code> sobre <code>/</code></td><td class="ok">OK — 0 cabeceras de caché en los 4 casos</td></tr>
+    <tr><td>Carrito real con sesión (add-to-cart producto 13): <code>/cart/</code> muestra <code>woocommerce-cart-form</code> y producto; <code>/</code> con cookie de carrito no sirve caché; <code>?wc-ajax=get_refreshed_fragments</code> → JSON 200 sin caché; <code>?add-to-cart=13</code> 200 sin caché</td><td class="ok">OK</td></tr>
+    <tr><td><code>/es/</code> → 301 <code>/es/inicio/</code>; <code>/wp-sitemap.xml</code> → 301 <code>/sitemap_index.xml</code>; <code>/robots.txt</code> 200; <code>/sitemap_index.xml</code> 200; <code>/wp-json/</code> 200; <code>/wp/wp-admin/admin-ajax.php</code> 400</td><td class="ok">OK</td></tr>
+    <tr><td>Login admin (usuario de <code>.local-admin</code>, sin imprimir credenciales): 302 → <code>/wp/wp-admin/</code>, dashboard 200; frontend logueado con <code>wpadminbar</code> y <code>Cache-Control: no-cache… private</code>, sin <code>X-WP-Super-Cache</code></td><td class="ok">OK</td></tr>
+    <tr><td>Ninja Forms: formulario <code>nf-form-1-cont</code> en <code>/contact/</code> cacheado; nonce <code>ajaxNonce</code> verificado con <code>wp_verify_nonce(..., 'ninja_forms_display_nonce')</code> → <code>1</code> (válido); endpoint <code>nf_ajax_get_new_nonce</code> devuelve JSON con <code>new_nonce</code></td><td class="ok">OK</td></tr>
+    <tr><td>Carrito/mi cuenta no pasan por Autoptimize (CSS originales); checkout no cacheado</td><td class="ok">OK</td></tr>
+    <tr><td>Deny directo: <code>/app/advanced-cache.php</code>, <code>/app/wp-cache-config.php</code>, <code>/app/cache/supercache/…</code>, <code>/app/cache/x.php</code>, <code>/wp-config.php</code></td><td class="ok">OK — 403</td></tr>
+    <tr><td>Caché de página no crece al visitar páginas excluidas (solo se crean CSS de Autoptimize en páginas públicas como <code>/contact/</code>)</td><td class="ok">OK</td></tr>
+  </table>
+
+  <h2>8. Verificación visual 1:1 (antes vs después)</h2>
+  <p>Capturas Playwright fullPage, deviceScaleFactor 1, 2000 ms tras load, <code>animations: disabled</code>, en <code>/</code>, <code>/es/inicio/</code> y <code>/shop/</code> × 1440/1024/768/390. Diff con <code>pixelmatch</code> (threshold 0.1).</p>
+  <table>
+    <tr><th>Página</th><th>1440</th><th>1024</th><th>768</th><th>390</th></tr>
+    <tr><td>home-en (<code>/</code>)</td><td>8,828 px (0.1426%)</td><td>0</td><td>10,933 px (0.3341%)</td><td>0</td></tr>
+    <tr><td>home-es (<code>/es/inicio/</code>)</td><td>0</td><td>12,478 px (0.2795%)</td><td>0</td><td>12,101 px (0.5658%)</td></tr>
+    <tr><td>shop-en (<code>/shop/</code>)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  </table>
+  <ul>
+    <li>Dimensiones idénticas antes/después en las 12 vistas (misma altura de página); <code>scrollWidth == innerWidth</code> en todas; <strong>0 overflow</strong>; <strong>0 errores de consola</strong> antes y después (12 vistas cada uno).</li>
+    <li>Las diferencias de home (0.14–0.57%) están localizadas en la banda del slider de servicios (coordenadas y ≈ 2920–3140 px), que rota por JS: dos capturas consecutivas del mismo sitio separadas 3.5 s difieren 17.62% en esa misma zona. No provienen del minificado CSS (shop = 0 px en los 4 viewports).</li>
+  </ul>
+
+  <h2>9. Smoke y build</h2>
+  <pre>./scripts/env-progressive.sh up --build   → OK (Plan C arriba, HTTP 200)
+./scripts/env-progressive.sh smoke        → rc=0
+  ✓ Home EN HTTP 200 68961B · Home ES (alias) 301 → /es/inicio/ · Home ES HTTP 200 69108B
+  ✓ Admin redirect 302 · Login 200 · REST API 200 · Feed RSS 200 · Shop 200 · ES shop 404
+docker compose config -q (dev)            → OK
+IMAGE_TAG=prod-check docker compose -f docker-compose.prod.yml --env-file .env.production.example config → rc=0
+docker build -f docker/app/Dockerfile --target php-prod / nginx-prod → OK
+nginx -t (prod, HTTP-only temporal)       → syntax ok / test is successful; gzip CSS → Content-Encoding: gzip</pre>
+
+  <h2>10. Observaciones y pendientes</h2>
+  <ul>
+    <li><strong>Cookie <code>pll_language</code>:</strong> Polylang emite <code>Set-Cookie: pll_language</code> en respuestas no cacheadas. Excluir esa cookie (según instrucción) hace que un visitante que la reciba no reciba/sirva caché en peticiones posteriores; las respuestas servidas desde caché no emiten la cookie, así que un visitante nuevo que solo recibe caché no la adquiere. Queda documentado para decisión del arquitecto si desea ajustar el equilibrio cobertura/idioma.</li>
+    <li><strong>WP Super Cache read-only:</strong> la pantalla de ajustes del plugin no podrá guardar cambios en <code>wp-cache-config.php</code>/<code>advanced-cache.php</code> en prod (root 644); la configuración se cambia en <code>config/cache/</code> + rebuild. La activación/lectura normal y el frontend funcionan sin escrituras fuera del volumen.</li>
+    <li><strong>Deprecaciones PHP 8.4 en dev:</strong> el minificador CSS de Autoptimize 3.1.18 emite <code>preg_replace_callback(): Passing null…</code> en <code>Minifier.php:322</code> al minificar (solo con <code>WP_DEBUG=true</code> en local; el resultado minificado es válido y coincide en tamaño con el esperado). En producción <code>WP_DEBUG=false</code> suprime <code>E_DEPRECATED</code>; no hay errores PHP ni de consola en frontend.</li>
+    <li><strong>main.css</strong> no se minifica por contener <code>@import</code>; comportamiento esperado de Autoptimize.</li>
+    <li><strong>Pendiente en prod:</strong> activar plugins en la BD de staging/producción si no están en <code>active_plugins</code>; primer deploy creará el volumen <code>crayon-napt-cache</code>; <code>deploy-prod.sh</code> purga caché en deploy/rollback.</li>
+    <li><strong>Sin commit/push, sin deploy a preview/droplet, sin tocar A/archived/main/DNS.</strong> Cambios locales quedan para revisión; ZIPs en <code>plugins/free/</code> ignorados por git.</li>
+  </ul>
+
+  <h2>11. Estado de git (sin commit)</h2>
+  <p>Rama <code>develop</code> (seguimiento <code>origin/develop</code>), sin commit ni push. Modificados (14) y nuevos (3) para esta tarea:</p>
+  <pre>M docs/anexos/plugins-descargados.md
+M napt-progressive/.env.production.example
+M napt-progressive/config/application.php
+M napt-progressive/config/environments/development.php
+M napt-progressive/config/environments/production.php
+M napt-progressive/docker-compose.prod.yml
+M napt-progressive/docker-compose.yml
+M napt-progressive/docker/app/Dockerfile
+M napt-progressive/docker/nginx/default.conf
+M napt-progressive/docker/nginx/napt-locations.conf
+M napt-progressive/docker/nginx/prod-http.conf
+M napt-progressive/docker/nginx/prod-https.conf
+M napt-progressive/scripts/deploy-prod.sh
+M napt-progressive/scripts/prepare-plugins.sh
+?? napt-progressive/config/cache/advanced-cache.php
+?? napt-progressive/config/cache/wp-cache-config.php
+?? napt-progressive/web/app/mu-plugins/napt-cache.php
+?? napt-progressive/content/qa/cache-minify-2026-12/report.html</pre>
+  <p class="small">Ignorados/untracked previos a esta tarea (no son parte del cambio): capturas de <code>content/qa/photos-2026-12/</code>. ZIPs nuevos en <code>plugins/free/</code> no aparecen en git (<code>*.zip</code> ignorado).</p>
+</main>
+</body>
+</html>

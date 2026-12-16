@@ -9,8 +9,10 @@
 #   2) guarda `previous_tag` (contenedor activo o archivo de estado);
 #   3) levanta el compose con `--env-file /srv/crayon/napt/.env.production`
 #      sin `build:` y sin `down -v`;
-#   4) ejecuta smoke exacto por ruta/estado/Location con `curl --resolve`;
-#   5) permite rollback por tag inmutable sin tocar volúmenes.
+#   4) purga la caché de página/CSS (volumen crayon-napt-cache) antes del smoke;
+#   5) ejecuta smoke exacto por ruta/estado/Location con `curl --resolve`;
+#   6) permite rollback por tag inmutable sin tocar volúmenes (purga la caché
+#      antes del smoke).
 #
 # Preview protegido (D-82): si PREVIEW_PROTECT=1 en el env file, el smoke
 # exige `SMOKE_AUTH_NETRC`, ejecuta la matriz autenticada con
@@ -219,6 +221,19 @@ smoke_public_checks() {
   printf '  ✓ Rama pública: / sin auth HTTP 200 y sin X-Robots-Tag noindex\n'
 }
 
+# Purga la caché de WP Super Cache y Autoptimize (volumen crayon-napt-cache)
+# tras cambiar de tag y antes del smoke: evita servir HTML/CSS de la versión
+# anterior. No toca BD ni uploads.
+purge_cache() {
+  local tag="$1"
+  echo "→ Purga de caché (volumen crayon-napt-cache)"
+  if ! compose "$tag" exec -T crayon-napt-php \
+      sh -lc 'find /var/www/html/web/app/cache -mindepth 1 -maxdepth 1 -exec rm -rf {} +'; then
+    die "No se pudo purgar la caché (crayon-napt-cache); se aborta antes del smoke."
+  fi
+  echo "  ✓ caché purgada"
+}
+
 # smoke_request <scheme> <port> <path> <expect_status> [expect_location]
 # Valida status exacto y, si aplica, Location exacto; resuelve el dominio a
 # SMOKE_IP con --resolve para probar el vhost y TLS sin depender del DNS.
@@ -338,6 +353,7 @@ deploy() {
   echo "→ Deploy $tag (proyecto $PROJECT, sin build)"
   compose "$tag" up -d --no-build --remove-orphans
   save_previous_tag "${prev:-}"
+  purge_cache "$tag"
 
   if (( DRAIN_TIMEOUT > 0 )); then
     sleep "$DRAIN_TIMEOUT"
@@ -355,6 +371,7 @@ rollback() {
 
   echo "→ Rollback a $target (sin down -v; volúmenes y datos intactos)"
   compose "$target" up -d --no-build --remove-orphans
+  purge_cache "$target"
   if (( DRAIN_TIMEOUT > 0 )); then
     sleep "$DRAIN_TIMEOUT"
   fi

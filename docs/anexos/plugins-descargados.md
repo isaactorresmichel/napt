@@ -21,6 +21,7 @@
 
 | Archivo | Plugin/Tema | Versión | Requisitos | SHA-256 |
 |---|---|---:|---|---|
+| `autoptimize.3.1.18.zip` | Autoptimize | 3.1.18 | PHP 7.4 / WP 5.3 | `c165b352314b3c6ec2b86d7e120e74c02dfdbe2aca8724c4372cb33ee5e7b023` |
 | `complianz-gdpr.zip` | Complianz \| GDPR/CCPA Cookie Consent | 7.5.9 | PHP 7.4 / WP 5.9 | `94df004d8de3cbdfeed523cf28a091ad9ce3690e2f7fa75b937ed1dd6b92ccc9` |
 | `connect-polylang-elementor.zip` | Connect Polylang for Elementor | 2.6.0 | PHP 5.6 / WP — | `97ad7aac7bf4af9d88d64c30c0541cd34d2af9c300093bca2de8a98e57cc99dd` |
 | `dynamic-featured-image-3.7.0.zip` | Dynamic Featured Image | 3.7.0 | PHP 5.4 / WP 5.6 | `915ebc3e0329afad533d47d7b817e414852ddd7ff1ccc3c1698af702c6310d94` |
@@ -30,6 +31,7 @@
 | `seo-by-rank-math.zip` | Rank Math SEO | 1.0.284 | PHP — / WP — | `dc007614914c91bd929328fb654e6d4590174dceb6be25324fa599ddb88d44c1` |
 | `webp-converter-for-media.zip` | Converter for Media | 6.7.5 | PHP — / WP — | `5d2c51acbdf9d5f9e1baaf5d9dec5ec71f6b4e9e72540905cfaf0c0275f96a3e` |
 | `wp-mail-smtp.4.10.5.zip` | WP Mail SMTP (Lite) | 4.10.5 | PHP 7.4 / WP 5.5 | `5c8b2b07a7eda08b55ffaa1f1b685105d6a17a86f47cb597017896e828d4ce46` |
+| `wp-super-cache.3.1.7.zip` | WP Super Cache | 3.1.7 | PHP 7.4 / WP 6.8 | `5625949208581a64fae7f7815983e1a94567b871dce62fed334f374fee8a3d45` |
 | `woocommerce-paypal-payments.zip` | WooCommerce PayPal Payments | 4.2.3 | PHP 7.4 / WP 6.5 | `980c90cca48817696e2c45b7f55dccc10db9fd37e256a88a48097c5e15120e8e` |
 | `woocommerce-pdf-invoices-packing-slips.zip` | PDF Invoices & Packing Slips for WooCommerce | 6.0.1 | PHP 8.1 / WP — | `2cc5bb4c3027c449c5c7cbdedd0d3e3df57d201e04811eb515cd1eab6a32031b` |
 | `woocommerce.zip` | WooCommerce | 11.3.1 | PHP 7.4 / WP 7.0 | `1502600c738840f7f9ebfa2f11e1aaff087221a5fc5a2006c51be2d874ae2a09` |
@@ -46,6 +48,8 @@
 - **Complianz**: instalar la versión free actual (7.5.9). El paquete del club está archivado en 6.1.3.1 y no se usa.
 - **Hello Elementor**: tema base; el tema hijo propio de B (archivado 2026-12-16) está en `archived/napt-next/web/app/themes/hello-elementor-napt`.
 - **WP Mail SMTP Lite 4.10.5**: standalone; elegido en F3 (C-12) para C (`napt-progressive`), configurado por constantes `WPMS_*` desde entorno (credenciales solo en `.env.production`). Clave `wp-mail-smtp`; no convive con Pro.
+- **WP Super Cache 3.1.7**: caché de página en modo simple (PHP sirve la caché; válido con nginx). Configuración y drop-in `advanced-cache.php` horneados desde `napt-progressive/config/cache/`; directorio de caché en volumen nombrado (`crayon-napt-cache` en prod, `napt_progressive_dev_cache` en local). Exclusiones de carrito/checkout/mi cuenta EN/ES, `wc-ajax`, cookies WooCommerce/`pll_language` y usuarios logueados.
+- **Autoptimize 3.1.18**: solo minifica CSS (`autoptimize_css=on`; agregar/combinar, defer, async, inline y optimizar JS/HTML desactivados). Configuración forzada por código en el mu-plugin `napt-cache.php`; caché en `web/app/cache/autoptimize/` (mismo volumen que WP Super Cache).
 - **Dynamic Featured Image 3.7.0**: retirado en F3 (D-70/S-01). WordPress.org lo cerró el 2024-09-02 por **security issue**; C migró las 4 imágenes de About EN/ES a featured image nativa (`_thumbnail_id` + `_napt_featured_images` de `napt-core`). El ZIP permanece en `plugins/free/` solo como referencia histórica y **no** se instala en C.
 
 ## Licencias y actualizaciones
