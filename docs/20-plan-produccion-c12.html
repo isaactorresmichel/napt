@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Plan de producción — C-12 (Plan C / napt-progressive)</title>
+<meta name="description" content="Plan comprensivo de producción C-12 del Plan C (napt-progressive): diagnóstico, arquitectura, fases F0–F9, gates, riesgos, decisiones, timeline y checklists. Documento autocontenido.">
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #1f2933;
+    --muted: #52606d;
+    --line: #d9e2ec;
+    --accent: #1d4ed8;
+    --accent-soft: #e8efff;
+    --ok-bg: #e3f6ec; --ok-ink: #0f6b3a;
+    --warn-bg: #fff4d6; --warn-ink: #8a5a00;
+    --bad-bg: #fde8ea; --bad-ink: #a11b2b;
+    --info-bg: #e6f2fb; --info-ink: #0b5a86;
+    --code-bg: #eef2f7;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .87em; word-break: break-word; }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: var(--radius);
+    overflow-x: auto; font-size: .8rem; line-height: 1.45; margin: .75rem 0;
+  }
+  pre code { background: transparent; padding: 0; color: inherit; word-break: normal; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; }
+  h4 { font-size: .95rem; margin: .9rem 0 .4rem; }
+  p { margin: .5rem 0; }
+  ul, ol { margin: .4rem 0 .6rem; padding-left: 1.35rem; }
+  li { margin-bottom: .3rem; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem 3rem; }
+  header.top {
+    background: linear-gradient(135deg, #0f2747, #1d4ed8);
+    color: #fff; padding: 1.6rem 0 1.4rem; margin-bottom: 1.25rem;
+  }
+  header.top .wrap { padding-bottom: 0; }
+  header.top h1 { color: #fff; }
+  header.top .sub { color: #d6e2ff; margin: 0 0 .6rem; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85rem; color: #e4ecff; margin-bottom: .9rem; }
+  .lights { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .light {
+    display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem;
+    border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid transparent;
+  }
+  .light .dot { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; }
+  .light.bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .light.bad .dot { background: #d92d3e; }
+  .light.warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .light.warn .dot { background: #d99a00; }
+  .light.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .light.ok .dot { background: #17924f; }
+  .light.info { background: var(--info-bg); color: var(--info-ink); }
+  .light.info .dot { background: #0b78b2; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; }
+  .kpi { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: var(--radius); padding: .65rem .8rem; }
+  .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #c9d8ff; }
+  .kpi .value { font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.25; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin-bottom: 1.25rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 0; margin: 0 0 .4rem; padding: 0; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: inline-block; padding: .2rem .55rem; background: var(--accent-soft); border-radius: 6px; font-size: .82rem; font-weight: 500; }
+  section.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.2rem; margin-bottom: 1.25rem;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .6rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 620px; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: #f0f4f8; font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); position: sticky; top: 0; }
+  tbody tr:nth-child(even) { background: #fafbfd; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .b-info { background: var(--info-bg); color: var(--info-ink); }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; font-size: .9rem; }
+  .callout.warn { border-color: #d99a00; background: var(--warn-bg); color: #5c3d00; }
+  .callout.bad { border-color: #d92d3e; background: var(--bad-bg); color: #6c101c; }
+  details.fase { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; background: #fff; }
+  details.fase[open] { box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  details.fase > summary {
+    cursor: pointer; padding: .65rem .85rem; font-weight: 600; display: flex; flex-wrap: wrap;
+    align-items: baseline; gap: .4rem .7rem; list-style: none; background: #f7f9fc; border-radius: 8px;
+  }
+  details.fase > summary::-webkit-details-marker { display: none; }
+  details.fase > summary::before { content: "▸"; color: var(--accent); font-size: .85em; }
+  details.fase[open] > summary::before { content: "▾"; }
+  details.fase > .body { padding: .3rem .95rem .85rem; border-top: 1px solid var(--line); }
+  .fase-tag { font-size: .75rem; color: var(--muted); font-weight: 500; }
+  .aceptacion { background: var(--ok-bg); color: #164e2c; border-radius: 8px; padding: .55rem .75rem; font-size: .87rem; margin-top: .6rem; }
+  .aceptacion strong { color: #0f6b3a; }
+  .check-list { list-style: none; padding: 0; margin: .4rem 0; }
+  .check-list li { display: flex; gap: .55rem; align-items: flex-start; padding: .32rem .45rem; border-bottom: 1px dashed var(--line); font-size: .88rem; }
+  .check-list li:last-child { border-bottom: 0; }
+  .check-list input[type="checkbox"] { margin-top: .28rem; width: 1rem; height: 1rem; accent-color: var(--accent); flex: 0 0 auto; }
+  .check-list label { cursor: pointer; }
+  details.checklist { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; }
+  details.checklist > summary { cursor: pointer; padding: .6rem .85rem; font-weight: 600; background: #f7f9fc; border-radius: 8px; }
+  details.checklist > .body { padding: .2rem .85rem .7rem; }
+  .kv { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: .35rem .8rem; font-size: .88rem; }
+  .kv dt { font-weight: 600; color: var(--muted); }
+  .kv dd { margin: 0; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1rem 0 2rem; }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.3rem; }
+    section.card { padding: .9rem .85rem; }
+    .kv { grid-template-columns: 1fr; gap: .1rem; }
+    .kv dd { margin-bottom: .45rem; }
+    th, td { padding: .45rem .45rem; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11px; color: #000; }
+    header.top { background: #fff; color: #000; padding: .5rem 0; border-bottom: 2px solid #000; }
+    header.top h1, header.top .sub, .meta { color: #000; }
+    .lights, .kpis { display: block; }
+    .kpi { border: 1px solid #999; background: #fff; margin-bottom: .3rem; }
+    .kpi .label, .kpi .value { color: #000; }
+    nav.toc { display: none; }
+    section.card, details.fase, details.checklist { break-inside: avoid; border-color: #999; box-shadow: none; }
+    details > summary { background: #fff !important; }
+    details > .body { display: block !important; }
+    details:not([open]) > .body { display: block; }
+    pre { background: #fff; color: #000; border: 1px solid #999; white-space: pre-wrap; }
+    .table-wrap { overflow: visible; border-color: #999; }
+    table { min-width: 0; font-size: 9.5px; }
+    a { color: #000; text-decoration: none; }
+    a[href^="#"]::after { content: ""; }
+    .badge, .light, .aceptacion, .callout { background: #fff !important; color: #000 !important; border: 1px solid #666 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="cabecera">
+  <div class="wrap">
+    <h1>Plan de producción — C-12 (Plan C / napt-progressive)</h1>
+    <p class="sub">NAPT · nutrición y entrenamiento personal · Plan comprensivo de producción, cutover y operación</p>
+    <div class="meta">
+      <span><strong>Versión:</strong> v1.3</span>
+      <span><strong>Fecha:</strong> 2026-12-15</span>
+      <span><strong>Estado:</strong> Convención de nombres crayon-&lt;proyecto&gt; aplicada · decisiones del usuario incorporadas · diferidos explícitos (G-05 correo, G-01 PayPal live) · pendiente de ejecución F0/F1</span>
+      <span><strong>Alcance:</strong> C-12 (F0–F9) sobre Plan C</span>
+    </div>
+    <div class="lights" aria-label="Semáforo y resumen de estado">
+      <span class="light bad"><span class="dot"></span>NO LISTO para cutover</span>
+      <span class="light warn"><span class="dot"></span>Repo GitHub privado existente · SSH configurado</span>
+      <span class="light warn"><span class="dot"></span>0 tareas C-12 ejecutadas</span>
+      <span class="light info"><span class="dot"></span>G-05 correo real y G-01 PayPal live diferidos por decisión</span>
+      <span class="light info"><span class="dot"></span>Backups solo DigitalOcean diarios · riesgo aceptado (sin dump offsite)</span>
+      <span class="light info"><span class="dot"></span>Esfuerzo estimado 6–10 días + esperas + 48 h monitoreo</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">Semáforo</div><div class="value">NO LISTO</div></div>
+      <div class="kpi"><div class="label">Gates abiertos</div><div class="value">G-01 sandbox verde/live diferido · G-05 diferido · S-01…S-10</div></div>
+      <div class="kpi"><div class="label">Esfuerzo estimado</div><div class="value">6–10 días</div></div>
+      <div class="kpi"><div class="label">Tareas ejecutadas</div><div class="value">0</div></div>
+      <div class="kpi"><div class="label">Repo GitHub</div><div class="value">Privado · repo existente · SSH configurado</div></div>
+      <div class="kpi"><div class="label">Dominio (preview)</div><div class="value">preview.nutritionandpersonaltraining.com</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc" aria-label="Índice del documento">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#resumen-ejecutivo">Resumen ejecutivo</a></li>
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+      <li><a href="#arquitectura">Arquitectura</a></li>
+      <li><a href="#fases">Fases</a></li>
+      <li><a href="#f0">F0</a> · <a href="#f1">F1</a> · <a href="#f2">F2</a> · <a href="#f3">F3</a> · <a href="#f4">F4</a> · <a href="#f5">F5</a> · <a href="#f6">F6</a> · <a href="#f7">F7</a> · <a href="#f8">F8</a> · <a href="#f9">F9</a></li>
+      <li><a href="#gates">Gates</a></li>
+      <li><a href="#riesgos">Riesgos</a></li>
+      <li><a href="#decisiones">Decisiones</a></li>
+      <li><a href="#bloqueos">Bloqueos</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#checklists">Checklists</a></li>
+      <li><a href="#cloudflare-cutover">Cutover Cloudflare</a></li>
+      <li><a href="#evidencias">Evidencias</a></li>
+      <li><a href="#contexto-cambios">Contexto y cambios</a></li>
+      <li><a href="#revision-independiente">Revisión independiente</a></li>
+    </ul>
+  </nav>
+
+  <section class="card" id="resumen-ejecutivo">
+    <h2>Resumen ejecutivo</h2>
+    <div class="callout bad"><strong>C-12 no está listo para cutover.</strong> El esqueleto de producción existe, pero requiere correcciones antes de construir imágenes y tocar el droplet.</div>
+    <p>El Plan C (<code>napt-progressive</code>, Bedrock + GeneratePress) cuenta con un esqueleto de producción que debe corregirse en estos puntos críticos:</p>
+    <ul>
+      <li><strong>Ubicación y carga de <code>.env.production</code></strong>: un solo archivo canónico (<code>/srv/crayon/napt/.env.production</code>, <code>chmod 600</code>) con <code>env_file</code> <code>required:true</code>, <code>--env-file</code> en el script y variables separadas por servicio.</li>
+      <li><strong>Inicialización de MariaDB</strong>: faltan las variables <code>MARIADB_*</code> en el compose de producción; sustituir el bind de <code>my.cnf</code> por flags en <code>command:</code> o imagen MariaDB propia.</li>
+      <li><strong>TLS/DNS</strong>: <code>preview.nutritionandpersonaltraining.com</code> ya apunta al droplet y es el entorno de preview hasta el cutover; emisión <strong>HTTP-01 dentro de la ventana de mantenimiento</strong> con servidor bootstrap HTTP sin 301/HSTS hasta obtener certificado; el certificado cubre el dominio configurado (preview) y, en cutover, apex+www; el dominio final se decide al cutover.</li>
+      <li><strong>Imagen nginx de producción</strong>: debe incluir las reglas D-79/D-09-04, redirects <code>wp-login.php</code>→<code>/wp/wp-login.php</code>, bloqueos, rate-limit de login y el bootstrap TLS, en lugar de copiar la configuración de desarrollo.</li>
+      <li><strong>Correo</strong>: se elige <strong>WP Mail SMTP Lite 4.10.5</strong> (gratuito de WP.org, ZIP pineado con SHA-256 en <code>plugins/free/</code>, entrada en <code>docs/anexos/plugins-descargados.md</code> y <code>SPECS</code> de <code>prepare-plugins.sh</code>/Dockerfile), configurado por constantes <code>WPMS_*</code> desde el entorno (credenciales solo en <code>.env.production</code>, nunca en imagen ni BD). No existe cuenta Resend: provisión de credenciales y prueba de entrega real (G-05/B-05) quedan <strong>diferidas</strong> y no bloquean el resto del plan.</li>
+      <li><strong>Permisos read-only frente a <code>WP_CACHE</code> y plugins</strong>: fijar <code>WP_CACHE=false</code> hasta decidir plugin de caché; no se instalará plugin de caché por ahora. <code>DISABLE_WP_CRON=true</code> con cron del host (wp-cli como <code>www-data</code>).</li>
+      <li><strong>Deploy por imagen</strong>: <code>image:</code> con tag inmutable <code>prod-&lt;sha&gt;</code>, sin <code>build:</code> en producción y build solo en estación autorizada con manifiesto/hashes (ZIPs en <code>plugins/</code>, fuera de git).</li>
+      <li><strong>Legacy</strong>: separar credenciales nuevas de C (nunca reutilizar legacy) de la revocación/rotación legacy y scripts heredados, que solo se ejecuta tras cutover/decommission con autorización escrita; A (backup local inmutable) es distinto del hosting legacy productivo.</li>
+    </ul>
+    <p>El <strong>droplet 2 GB (DigitalOcean)</strong> ya está creado con <code>preview.nutritionandpersonaltraining.com</code> apuntando a él: Ubuntu 24.04 LTS, SSH puerto 22, sin firewall configurado (lo configura F2), backups diarios de DigitalOcean activos y solo root con llaves registradas en el equipo; F2 confirma <code>uname -m</code> y snapshot. Las <strong>imágenes se construyen fuera</strong> del droplet, en estación autorizada con manifiesto/hashes (ZIPs premium en <code>plugins/</code>, fuera de git), con digests fijados de imágenes base (<code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>) y <code>composer.lock</code> validado.</p>
+    <p>Los <strong>datos de C son editoriales</strong>: sin pedidos ni clientes reales, sin PII legacy; existen pedidos sandbox 159/160 y submissions 161/162 que deben purgarse antes del dump. Los uploads son 29 medios (adjuntos + derivados) y requieren dump verificado con SHA-256, migración a volumen nombrado, prueba de restauración en staging local y rollback ensayado. El <strong>staging es local</strong> en el equipo del proyecto (misma imagen prod); el droplet no aloja dos stacks. Los <strong>backups son solo los diarios de DigitalOcean</strong> (sin dump offsite cifrado): riesgo aceptado por el usuario, sin dump diario offsite salvo aprobación posterior.</p>
+    <p><strong>Gates:</strong> la fuente canónica es <code>content/qa/deploy-checklist.json</code> con <strong>G-01..G-05</strong> (G-01..G-04 bloquean publish; G-05 no bloqueante) y gates de producción <strong>S-01..S-10</strong> en este plan. Por decisión del usuario quedan <strong>diferidos</strong> G-05 (no existe cuenta Resend/SMTP; SMTP Lite ya elegido) y la parte live de G-01 (solo sandbox hasta cutover). Abiertos o pendientes: sitemap/robots (G-02), shop/terms mapping (G-03), DFI D-70 (S-01, ya decidido: featured image nativa, ejecutar en F3), TLS/backups/monitoreo (S-05/S-06/S-07), legal/contacto/GA (diferidos; G-14 al publicar), autorizaciones de push/DNS Cloudflare manual/revocación legacy post-cutover con hosting legacy aún público. Multitenant confirmado; monitoreo solo DigitalOcean.</p>
+    <p><strong>Esfuerzo:</strong> 6–10 días de trabajo efectivo + esperas externas (propagación DNS, aprobaciones) + 48 h de monitoreo post-cutover. La operación continua pasa a C-13.</p>
+  </section>
+
+  <section class="card" id="diagnostico">
+    <h2>Diagnóstico</h2>
+    <p>Estado verificado de los artefactos actuales del Plan C y acciones derivadas.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Área</th><th>Evidencia</th><th>Estado / acción</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Repo / publicación</strong></td>
+            <td><code>.gitignore</code> raíz ignora <code>.env*</code>, <code>*.sql</code>, <code>*.zip</code>, <code>/plugins/</code>, <code>napt-legacy/</code>, <code>napt-next/</code> y capturas <code>visual-third-pass</code>; <code>napt-progressive/.gitignore</code> ignora <code>.local-admin</code>, <code>.env.*</code>, ZIPs y <code>vendor</code>.</td>
+            <td><span class="badge b-warn">Acción F1</span> Repo privado existente <code>https://github.com/isaactorresmichel/napt</code> limpio con conexión SSH configurada; rama <code>main</code>. Auditar antes de push y subir tras F1 con confirmación previa del push; excluir capturas QA con PII (<code>content/qa/ui-es-final</code>, <code>visual-first-pass</code>, <code>visual-second-pass</code>) y auditar historial git por capturas QA con PII ya commiteadas.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>docker-compose.prod.yml</code>: MariaDB sin <code>MARIADB_*</code>; <code>env_file</code> <code>required:false</code>; bind de <code>my.cnf</code>; <code>build:</code> en php-fpm y nginx; solo nginx publica 80/443; certbot placeholder; healthchecks básicos.</td>
+            <td><span class="badge b-bad">Corregir en F3</span> Variables DB/init (<code>MARIADB_*</code> vs <code>DB_*</code> vs <code>MYSQL_ROOT_PASSWORD</code>), <code>env_file</code> obligatorio, flags en <code>command:</code> o imagen MariaDB propia en vez de bind de <code>my.cnf</code>, sin <code>build:</code>, certbot/TLS bootstrap, healthchecks robustos y env por servicio.</td>
+          </tr>
+          <tr>
+            <td><strong>Nginx</strong></td>
+            <td>Dockerfile copia <code>default.conf</code> (dev); <code>prod.conf</code> carece de redirects, bloqueos y headers de <code>default.conf</code>; <code>default.conf</code> implementa D-79, bloquea <code>/info.php</code>, <code>/dev/</code>, <code>/xmlrpc.php</code> (404) y redirige <code>/wp-login.php</code> y <code>/app/wp-login.php</code> 301→<code>/wp/wp-login.php</code>.</td>
+            <td><span class="badge b-bad">Corregir en F3</span> Config prod completa derivada de <code>default.conf</code> + bootstrap TLS sin bind mounts; imagen nginx alpine corre master como root (workers <code>nginx</code>), corregir afirmación «no root»; rate-limit de login en nginx (sin Wordfence).</td>
+          </tr>
+          <tr>
+            <td><strong>Correo / SMTP</strong></td>
+            <td>No hay implementación de correo en la imagen: <code>prepare-plugins.sh</code> y <code>composer.json</code> no incluyen WP Mail SMTP ni <code>WPMS_*</code>. Decisión v1.2: WP Mail SMTP Lite 4.10.5 (WP.org) pineado en <code>plugins/free/</code> con SHA-256; no existe cuenta Resend.</td>
+            <td><span class="badge b-warn">Añadir en F3 · entrega diferida</span> Incorporar WP Mail SMTP Lite 4.10.5 al ZIP pineado, <code>docs/anexos/plugins-descargados.md</code> y <code>SPECS</code> de <code>prepare-plugins.sh</code>/Dockerfile; configurar por constantes <code>WPMS_*</code> desde el entorno (credenciales solo en <code>.env.production</code>). Provisión de cuenta/credenciales SMTP y prueba de entrega real (G-05/B-05) <strong>diferidas</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>PHP / WordPress</strong></td>
+            <td><code>config/environments/production.php</code> existe (errores off, <code>DISALLOW_FILE_MODS</code>, sin <code>DISALLOW_INDEXING</code>, <code>WP_CACHE=true</code>); <code>php.ini</code> con <code>opcache.validate_timestamps=1</code>; solo <code>uploads</code> y <code>debug.log</code> escribibles. Decisión v1.2: <code>WP_CACHE=false</code> y <code>DISABLE_WP_CRON=true</code> + cron del host.</td>
+            <td><span class="badge b-warn">Acción F3</span> Fijar <code>WP_CACHE=false</code> (sin plugin de caché por ahora) y cron del host con wp-cli como <code>www-data</code>; resolver opcache/permisos; horneado de packs D-64/D-67; no indexar en prod solo si corresponde.</td>
+          </tr>
+          <tr>
+            <td><strong>Env / secretos</strong></td>
+            <td><code>config/application.php</code> solo carga <code>.env</code>/<code>.env.local</code>; prod inyecta por compose; <code>.env.production.example</code> con comillas simples en <code>WP_SITEURL</code>; faltan <code>MARIADB_*</code>, <code>WPMS_*</code> y PayPal (sandbox hasta cutover).</td>
+            <td><span class="badge b-warn">Acción F3/F5</span> Ruta y formato únicos; variables <code>WPMS_*</code> desde entorno; validar carga sin imprimir secretos.</td>
+          </tr>
+          <tr>
+            <td><strong>Deploy script</strong></td>
+            <td><code>scripts/deploy-prod.sh</code> usa <code>compose build</code>, tags sin plataforma, smoke laxo (200/301/302 sin <code>Location</code>) y rollback por tag.</td>
+            <td><span class="badge b-bad">Reescribir en F3</span> Sin build en prod, tags <code>prod-&lt;sha&gt;</code> inmutables, smoke exacto con <code>--resolve</code>, rollback real.</td>
+          </tr>
+          <tr>
+            <td><strong>Plugins / stack</strong></td>
+            <td><code>prepare-plugins.sh</code> y <code>composer.json</code> sin WP Rocket, Wordfence, UpdraftPlus, Complianz ni WP Mail SMTP; sin implementación de correo. Decisión v1.2: plugin WP Mail SMTP Lite 4.10.5; plugins de infraestructura delegados.</td>
+            <td><span class="badge b-ok">Decidido v1.2</span> NO instalar WP Rocket, Wordfence, UpdraftPlus ni Complianz: caché off (<code>WP_CACHE=false</code>), backups/monitoreo en infraestructura (DigitalOcean) y rate-limit de login en nginx. Añadir WP Mail SMTP Lite 4.10.5.</td>
+          </tr>
+          <tr>
+            <td><strong>Estado QA / decisiones</strong></td>
+            <td>C-10 8/8 Hecho; C-07 8 Hecho + C-07-07 En curso (D-44); D-48 Hecho (E2E EN/ES, pedidos 159/160, sin email en el criterio); D-82 Diferido→C-12 (staging local); D-83/D-84 Hecho; D-85 Diferido→C-16; V-04 Parcial; AUD-03 Diferido; C-11 se salta; D-70 DFI 3.7.0 cerrado por WordPress.org y sostiene 4 imágenes de About (V-11), decisión v1.2: migrar a featured image nativa y retirar DFI en F3.</td>
+            <td><span class="badge b-warn">Acción F0/F7</span> Evidencia final y cierre de gates.</td>
+          </tr>
+          <tr>
+            <td><strong>Datos</strong></td>
+            <td>Pedidos y clientes legacy están archivados; C tiene 33 productos y ningún pedido real, pero existen pedidos sandbox 159/160 y submissions 161/162 que deben purgarse; restauración obligatoria en staging local.</td>
+            <td><span class="badge b-info">Acción F6</span> Purga de datos sandbox antes del dump; dump C verificado, uploads 29 medios (adjuntos + derivados), conteos cero pedidos/clientes/PII, prueba de restauración en staging local.</td>
+          </tr>
+          <tr>
+            <td><strong>Seguridad legacy</strong></td>
+            <td>Producción heredada (hosting legacy productivo, si sigue público) con PayPal, salts, SMTP y scripts heredados (<code>/dev/password_reset.php</code>, <code>info.php</code>) que siguen siendo riesgo. A (<code>napt-legacy</code>) es solo un backup local inmutable.</td>
+            <td><span class="badge b-bad">Acción F5/F7/F9</span> En F5 crear credenciales NUEVAS de C (nunca reutilizar legacy); revocación/rotación de credenciales legacy y retiro de scripts heredados solo tras cutover/decommission, con autorización escrita y responsable explícito; no se edita A.</td>
+          </tr>
+          <tr>
+            <td><strong>D-82 (staging)</strong></td>
+            <td><code>staging.php</code> solo aplica <code>DISALLOW_INDEXING</code>; falta protección de acceso (basic auth) y cabecera <code>X-Robots-Tag: noindex</code>. Decisión v1.2: staging local en el equipo (misma imagen prod); el droplet no aloja dos stacks.</td>
+            <td><span class="badge b-warn">Acción F6</span> Basic auth + noindex solo en staging local; secreto fuera de git; prod sin auth.</td>
+          </tr>
+          <tr>
+            <td><strong>Supuestos pendientes</strong></td>
+            <td>Resueltos en v1.2: droplet DigitalOcean (Ubuntu 24.04 LTS, SSH 22, solo root con llaves, backups diarios DO activos, sin firewall inicial), convención de nombres compartida crayon-&lt;proyecto&gt; confirmada en v1.3 (proyecto <code>crayon-napt-prod</code>, rutas <code>/srv/crayon/napt/</code>), dominio preview <code>preview.nutritionandpersonaltraining.com</code> apuntando al droplet, TLS HTTP-01 en ventana, staging local, backups solo DO, ZIPs en estación autorizada, cron/caché, plugins, DFI, repo GitHub existente con SSH, <code>${ADMIN_EMAIL}</code> confirmado fuera del repo (se mantiene placeholder). Pendientes: arquitectura <code>uname -m</code>/snapshot (F2), acceso/panel DNS Cloudflare para cutover (cambios manuales del usuario, sin API), dominio final al cutover, cuenta Resend/SMTP diferida, PayPal live diferido hasta cutover, texto legal/contacto/footer/GA diferido (D-05/D-14/D-09; G-14 al publicar), hosting legacy vivo y autorización de revocación post-cutover. Multitenant confirmado; monitoreo solo DigitalOcean.</td>
+            <td><span class="badge b-warn">Pendientes acotados</span> Confirmar lo pendiente en F0/F2/F9; usar placeholders (<code>${DOMAIN}</code>, <code>${IP}</code>, <code>${ADMIN_EMAIL}</code>) hasta confirmación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="arquitectura">
+    <h2>Arquitectura objetivo</h2>
+    <p>Flujo de publicación y topología del droplet. Sin bind mounts de código, sin <code>build:</code> en producción, sin Adminer/Mailpit en prod.</p>
+    <div class="callout"><strong>Convención de nombres (v1.3):</strong> El droplet pertenece a <strong>crayon.com.mx</strong> (emprendimiento); los nombres de contenedores, volúmenes, proyecto compose y rutas de servidor usan el prefijo <code>crayon-&lt;proyecto&gt;</code>. NAPT es el cliente/proyecto <code>napt</code>: proyecto compose <code>crayon-napt-prod</code>; contenedores <code>crayon-napt-php</code>, <code>crayon-napt-nginx</code>, <code>crayon-napt-mariadb</code> y <code>crayon-napt-certbot</code>; volúmenes <code>crayon-napt-db</code>, <code>crayon-napt-uploads</code>, <code>crayon-napt-certs</code>, <code>crayon-napt-acme</code>; directorio base <code>/srv/crayon/</code> con subruta <code>/srv/crayon/napt/</code> (p. ej. <code>compose</code>, <code>secrets</code>, <code>backups</code>, <code>tls</code>) y entorno <code>/srv/crayon/napt/.env.production</code>; imágenes <code>crayon-napt-php:prod-&lt;sha&gt;</code> / <code>crayon-napt-nginx:prod-&lt;sha&gt;</code>. Futuros clientes usan <code>crayon-&lt;cliente&gt;-*</code> y <code>/srv/crayon/&lt;cliente&gt;/</code>.</div>
+    <pre><code>┌──────────────────────────────────────────────────────────────────────────────┐
+│  REPO PRIVADO GITHUB (solo código/config/docs)                               │
+│  sin ZIPs · sin dumps · sin .env · sin PII · sin capturas QA               │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │ clonar/build fuera del droplet (CI/local)
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  BUILD OFF-DROPLET · linux/amd64                                             │
+│  · php-fpm 8.4 + plugins horneados read-only                                 │
+│  · nginx 1.27 + config prod horneada (TLS/redirects/headers/D-79/rate)       │
+└───────────────────────────────────┬──────────────────────────────────────────┘
+                                    │ docker save | gzip | ssh docker load
+                                    │   o registro privado (tag prod-&lt;sha&gt;)
+                                    ▼
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  DROPLET 2 GB DigitalOcean · Ubuntu 24.04 LTS · amd64                        │
+│  actual: SSH 22, solo root con llaves · sin firewall (F2 configura)         │
+│  F2: usuario isaac (sudo, solo llave SSH) · UFW · fail2ban · swap 2 GB       │
+│  Docker fijo · backups diarios DigitalOcean activos (sin dump offsite)       │
+│  preview.nutritionandpersonaltraining.com ya apunta al droplet               │
+│                                                                              │
+│  Compose/scripts llegan a /srv/crayon/napt/compose por scp/rsync o           │
+│  tarball de release desde la estación autorizada (checksum verificado);      │
+│  nunca bind mount.                                                           │
+│  Compose prod: crayon-napt-prod · contenedores crayon-napt-nginx/php/        │
+│  mariadb/certbot · imágenes crayon-napt-php/nginx:prod-&lt;sha&gt;           │
+│                                                                              │
+│  ┌────────────────────┐   :80/:443   ┌────────────────────────────────────┐ │
+│  │ nginx / edge       │◄─────────────┤ TLS Let's Encrypt                   │ │
+│  │ prod.conf horneado │              │ HTTP-01 en ventana de mantenimiento  │ │
+│  │ + rate-limit login │              │ (preview ya apunta al droplet)       │ │
+│  │ master root,       │              │ bootstrap HTTP sin 301/HSTS hasta    │ │
+│  │ workers nginx      │              │ cert preview; cutover → apex+www     │ │
+│  └─────────┬──────────┘              │ luego redirect/HSTS con rampa        │ │
+│            │                         └────────────────────────────────────┘ │
+│            │ red interna                                                    │
+│  ┌─────────▼──────────┐  ┌─────────────────────┐  ┌───────────────────────┐ │
+│  │ php-fpm 8.4        │  │ mariadb 11.4        │  │ límites               │ │
+│  │ ondemand max_children=3│ │ buffer 128M          │  │ mem_limit 900M         │ │
+│  │ memory_limit 256M  │  │ performance_schema=OFF│ │ 450M / 64M            │ │
+│  │ mem_limit 900M     │  │ mem_limit 450M      │  │ sin 3306 público      │ │
+│  └─────────┬──────────┘  └──────────┬──────────┘  └───────────────────────┘ │
+│            │                        │                                        │
+│  volúmenes nombrados: crayon-napt-db · crayon-napt-uploads ·                 │
+│  crayon-napt-certs · crayon-napt-acme                                        │
+│  sin bind mounts de código · sin build: en prod · sin Adminer/Mailpit       │
+│  backups diarios DigitalOcean (único mecanismo; riesgo aceptado)             │
+│  monitoreo en infraestructura · sin dump offsite cifrado                     │
+│                                                                              │
+│  staging LOCAL en equipo (D-82): basic auth + noindex · PayPal sandbox ·    │
+│  misma imagen prod, BD/uploads propios · el droplet no aloja dos stacks      │
+│                                                                              │
+│  multitenant futuro C-12-07: edge compartido + BD/usuario/uploads/pool/     │
+│  vhost por tenant · umbral RAM&gt;80% → D-10 (4 GB)                           │
+└──────────────────────────────────────────────────────────────────────────────┘</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Componente</th><th>Imagen / recurso</th><th>Límite</th><th>Red / puertos</th><th>Volumen</th><th>Permisos</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>nginx / edge</strong> (<code>crayon-napt-nginx</code>)</td>
+            <td><code>crayon-napt-nginx:${IMAGE_TAG}</code> (tag <code>prod-&lt;sha&gt;</code>)</td>
+            <td><code>mem_limit 64M</code></td>
+            <td>Publica 80/443; red interna</td>
+            <td><code>crayon-napt-certs</code>, <code>crayon-napt-acme</code>, <code>crayon-napt-uploads</code> (solo lectura)</td>
+            <td>Master root (necesario para bind 80/443 en nginx alpine); workers como usuario <code>nginx</code>; config horneada read-only</td>
+          </tr>
+          <tr>
+            <td><strong>php-fpm</strong> (<code>crayon-napt-php</code>)</td>
+            <td><code>crayon-napt-php:${IMAGE_TAG}</code> · PHP 8.4 + WP + plugins horneados</td>
+            <td><code>mem_limit 900M</code> · <code>memory_limit 256M</code> · pool <code>ondemand</code> <code>max_children=3</code></td>
+            <td>Solo red interna (9000)</td>
+            <td><code>crayon-napt-uploads</code> (rw) · sin bind de código</td>
+            <td><code>www-data</code>; solo <code>uploads</code> escribible; código read-only</td>
+          </tr>
+          <tr>
+            <td><strong>mariadb</strong> (<code>crayon-napt-mariadb</code>)</td>
+            <td>MariaDB 11.4 LTS (imagen fija con digest; o imagen propia con config horneada)</td>
+            <td><code>mem_limit 450M</code> · <code>innodb_buffer_pool_size=128M</code> · <code>performance_schema=OFF</code> (flags en <code>command:</code> o imagen propia, sin bind de <code>my.cnf</code>)</td>
+            <td>Solo red interna (3306; sin 3306 público)</td>
+            <td><code>crayon-napt-db</code></td>
+            <td>Usuario dedicado de BD; sin root remoto; env DB solo a mariadb/php</td>
+          </tr>
+          <tr>
+            <td><strong>certbot / TLS</strong> (<code>crayon-napt-certbot</code>)</td>
+            <td>Certbot (o servicio equivalente en host/contenedor); webroot HTTP-01 en ventana de mantenimiento (preview ya apunta al droplet)</td>
+            <td><code>mem_limit 64M</code></td>
+            <td>Solo salida a Internet; sin puertos públicos</td>
+            <td><code>crayon-napt-certs</code>, <code>crayon-napt-acme</code></td>
+            <td>Certificado cubre el dominio configurado (preview) y en cutover apex+www; renovación por timer; recarga nginx tras emisión/renovación</td>
+          </tr>
+          <tr>
+            <td><strong>Edge compartido futuro</strong> (C-12-07)</td>
+            <td>nginx por tenant + pool php-fpm por tenant + vhost</td>
+            <td>Umbral RAM&gt;80% → D-10 (4 GB)</td>
+            <td>80/443 compartidos por vhost</td>
+            <td>BD/usuario/uploads por tenant (<code>crayon-&lt;cliente&gt;-*</code>)</td>
+            <td>Aislamiento por tenant; tenant 2 solo tras estabilizar tenant 1; futuros clientes usan <code>crayon-&lt;cliente&gt;-*</code> y <code>/srv/crayon/&lt;cliente&gt;/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Host (seguridad)</strong></td>
+            <td>Droplet 2 GB DigitalOcean · Ubuntu 24.04 LTS amd64; backups diarios DO activos</td>
+            <td>swap 2 GB, <code>swappiness=10</code></td>
+            <td>Actual: SSH 22 solo root con llaves, sin firewall; F2 configura UFW (SSH/80/443)</td>
+            <td><code>/srv/crayon/napt/{compose,secrets,backups,tls}</code>; env canónico <code>/srv/crayon/napt/.env.production</code></td>
+            <td>F2: usuario <code>isaac</code> con sudo/docker, SSH solo llave (<code>crayon.pub</code>), root sin login; aviso: grupo <code>docker</code> ≈ root</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Env por servicio:</strong> <code>MARIADB_*</code> y <code>MYSQL_ROOT_PASSWORD</code> solo en mariadb; <code>DB_*</code>, salts, <code>WPMS_*</code> (WP Mail SMTP Lite), PayPal (sandbox hasta cutover) y <code>WP_*</code> solo en php-fpm; nginx sin env de aplicación. Una sola matriz de variables y ruta. Credenciales SMTP solo en <code>.env.production</code>, nunca en imagen ni BD.</li>
+      <li><strong>Healthchecks:</strong> mariadb con <code>healthcheck.sh --connect --innodb_initialized</code>; php-fpm con ping FastCGI/estado real (no solo <code>php-fpm -t</code>); nginx con petición HTTP local a un endpoint interno (no solo <code>nginx -t</code>).</li>
+      <li><strong>Higiene del host:</strong> usuario <code>isaac</code> en grupo <code>docker</code> equivale a root; limitar acceso; rate-limit de login en nginx (<code>limit_req</code> sobre <code>/wp/wp-login.php</code>), sin Wordfence; CSP evaluada y documentada; HSTS con rampa (<code>max-age</code> creciente) tras validar el dominio configurado (preview) y en cutover apex+www.</li>
+      <li><strong>Staging (D-82):</strong> local en el equipo del proyecto con la misma imagen prod; el droplet no aloja dos stacks; basic auth + <code>X-Robots-Tag: noindex</code>.</li>
+      <li><strong>Proveedor y backups:</strong> DigitalOcean confirmado; backups diarios del proveedor activos como único mecanismo (sin dump offsite cifrado; riesgo aceptado por el usuario, opción futura sujeta a aprobación). Monitoreo solo DigitalOcean (sin UptimeRobot ni plugins de WordPress); sin WP Rocket/Wordfence/UpdraftPlus/Complianz.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="fases">
+    <h2>Fases de ejecución</h2>
+    <p>Cada fase incluye objetivo, pasos y criterio de aceptación. Ninguna fase autoriza por sí misma push, DNS, cutover ni borrado de respaldos: eso requiere autorización explícita del usuario.</p>
+
+    <h3>Mapeo Fase ↔ C-12 (fuente: <code>content/qa/deploy-checklist.json</code> y <code>docs/19-plan-c.html</code>)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>Tareas C-12</th><th>Pasos de checklist</th><th>Notas</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>F0</td><td>Decisiones y bloqueos</td><td>G-01..G-05 (referencia)</td><td>Sin ejecución; consolida decisiones v1.2 y autorizaciones; abiertos acotados.</td></tr>
+          <tr><td>F1</td><td>C-12-01 (preparación)</td><td>C1201-01</td><td>Repo GitHub existente privado con SSH; auditoría de historial QA y ZIPs; push tras F1 con confirmación previa.</td></tr>
+          <tr><td>F2</td><td>C-12-03</td><td>C1203-01..C1203-08</td><td>Droplet confirmado (Ubuntu 24.04, SSH 22, DO backups); SSH, firewall, swap, Docker, higiene y directorios.</td></tr>
+          <tr><td>F3</td><td>C-12-01, C-12-02, C-12-03, C-12-04</td><td>C1201-01..C1204-03 (config), C1202-01..C1202-06 (config)</td><td>Compose, nginx (rate-limit, HTTP-01), PHP/WP, WP Mail SMTP Lite, DFI nativa, deploy script.</td></tr>
+          <tr><td>F4</td><td>C-12-01</td><td>C1201-02..C1201-05</td><td>Build amd64 reproducible en estación autorizada, verificación de imagen y transferencia.</td></tr>
+          <tr><td>F5</td><td>C-12-04</td><td>C1204-01, C1204-02</td><td>Env y credenciales nuevas; PayPal sandbox; Resend/SMTP y PayPal live diferidos; revocación legacy separada.</td></tr>
+          <tr><td>F6</td><td>C-12-04</td><td>C1204-04..C1204-07</td><td>Importación de BD, uploads, purga sandbox, C1204-07 y staging local.</td></tr>
+          <tr><td>F7</td><td>C-12-02, C-12-05</td><td>C1202-02..C1202-06 (verificación), C1205-01..C1205-08, G-01..G-05</td><td>Gates aplicables; G-05 y G-01 live diferidos; TLS preview HTTP-01; DFI 1:1.</td></tr>
+          <tr><td>F8</td><td>C-12-06</td><td>C1206-01..C1206-04, C1204-08 (nota de release)</td><td>Backups diarios DO (únicos), restauración/rollback ensayados en staging local.</td></tr>
+          <tr><td>F9</td><td>C-12-02, C-12-04, C-12-05, C-12-07</td><td>C1202-01..C1202-05, C1204-05, C1204-06, C1204-08, C1205-01..C1205-08, C1207-01..C1207-04</td><td>Preview hasta cutover, HTTP-01 en ventana, dominio final al cutover, monitoreo 48 h y tenant 2.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Sincronización de estados:</strong> al cerrar cada fase, actualizar el estado de las tareas en <code>content/qa/deploy-checklist.json</code> y en el JSON embebido de <code>docs/19-plan-c.html</code> (C-12-01..C-12-07), sin marcar como hechas tareas no ejecutadas; registrar evidencia y fecha.</p>
+
+    <details class="fase" id="f0" open>
+      <summary>F0 · Gobernanza, decisiones y bloqueos <span class="fase-tag">0.5–1 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> cerrar decisiones y bloqueos antes de tocar infraestructura o código.</p>
+        <ol>
+          <li>Revisar la matriz de decisiones y bloqueos (<a href="#decisiones">Decisiones</a> / <a href="#bloqueos">Bloqueos</a>) actualizada en v1.2: cerradas TLS HTTP-01 en ventana, SMTP Lite 4.10.5, staging local, backups solo DO, ZIPs en estación autorizada, cron del host/<code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured image nativa, repo GitHub existente con SSH, dominio preview y <code>${ADMIN_EMAIL}</code> confirmado fuera del repo.</li>
+          <li>Confirmar que los diferidos explícitos (G-05 correo real por falta de cuenta Resend/SMTP; G-01 live PayPal hasta cutover/merchant) no bloquean el resto del plan.</li>
+          <li>Registrar cierre paralelo de C-07 (8 Hecho + C-07-07 En curso por D-44) y C-10 (8/8 Hecho); confirmar C-11 saltada.</li>
+          <li>Identificar autorizaciones requeridas por escrito (push GitHub tras F1, cambio DNS/cutover manual en Cloudflare, revocación legacy post-cutover) y responsable explícito; dejar como abiertos solo: acceso/panel DNS Cloudflare para cutover (manual por el usuario), legal/contacto/GA (D-05/D-14/D-09, diferidos; G-14 al publicar), hosting legacy vivo y autorización de revocación post-cutover, y cuentas diferidas (Resend, PayPal live). Multitenant queda confirmado.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> decisiones v1.2 registradas; pendientes acotados con responsable; autorizaciones identificadas; sin cambios ejecutados.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f1">
+      <summary>F1 · Repositorio GitHub privado <span class="fase-tag">0.5–1 día · solo planificar/publicar tras autorización</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> dejar auditable el repositorio antes de cualquier publicación remota.</p>
+        <ol>
+          <li>Verificar topología: <code>git -C napt-progressive rev-parse --show-toplevel</code>, <code>git status --short --ignored</code>, <code>git ls-files</code> filtrado, <code>git check-ignore -v</code> de <code>.env</code>, <code>.env.paypal-sandbox</code>, <code>.local-admin</code>, ZIPs y plugins.</li>
+          <li>Escanear secretos con gitleaks/trufflehog con reporte redactado (sin valores).</li>
+          <li>Excluir del índice e historial: plugins/ZIPs, dumps, <code>.env</code>, <code>.local-admin</code>, <code>auth.json</code>, PDFs, backups, capturas QA con PII (<code>content/qa/ui-es-final</code>, <code>visual-first-pass</code>, <code>visual-second-pass</code>), <code>napt-legacy/</code> y <code>napt-next/</code>.</li>
+          <li>Auditar el historial git por capturas QA con PII ya commiteadas y documentar resultado; si hay secretos o PII en historial: repo limpio u orphan solo con autorización.</li>
+          <li>Verificar repo GitHub existente <code>https://github.com/isaactorresmichel/napt</code> (privado, limpio) y conexión SSH configurada; estrategia de ramas <strong><code>main</code> + <code>develop</code></strong> (push a <code>develop</code> primero; <code>main</code> protegida), 2FA, secret scanning, push protection, PR obligatorio y tags <code>prod-&lt;sha&gt;</code> cuando el usuario lo autorice. <strong>Auditar y subir tras F1 con confirmación previa del push.</strong></li>
+          <li>Reproducibilidad del build (decisión v1.2): ZIPs premium viven en <code>plugins/</code> fuera de git; build solo en estación autorizada con manifiesto/hashes; fijar digests de imágenes base (<code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>); validar <code>composer.lock</code>.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> auditoría lista, 0 secretos/PII/ZIPs/dumps previstos, historial QA auditado, estrategia de build reproducible definida; push ejecutado solo tras confirmación previa explícita.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f2">
+      <summary>F2 · Aprovisionamiento droplet 2 GB <span class="fase-tag">0.5–1 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> droplet endurecido y listo para recibir imágenes, sin ejecutar builds.</p>
+        <ol>
+          <li>Datos confirmados del droplet (decisión v1.2): DigitalOcean, IP (<code>${IP}</code>), Ubuntu 24.04 LTS, SSH puerto 22, sin firewall configurado inicialmente (F2 lo configura), backups diarios de DigitalOcean activos, solo root con llaves registradas en el equipo, <code>preview.nutritionandpersonaltraining.com</code> ya apunta al droplet. Confirmar <code>uname -m</code> (<code>x86_64</code>/amd64) y tomar snapshot inicial.</li>
+          <li>Crear usuario <code>isaac</code> con sudo y grupo <code>docker</code> (aviso: grupo <code>docker</code> ≈ root); instalar <strong>solo llave SSH</strong> (<code>crayon.pub</code>) sin imprimir la privada; sin contraseñas en el plan ni en el repo (el usuario rotará cualquier contraseña compartida).</li>
+          <li>Endurecer SSH (hoy solo root con llaves): <code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code>, <code>KbdInteractiveAuthentication no</code>, <code>PubkeyAuthentication yes</code>, <code>AllowUsers isaac</code>, <code>Port ${SSH_PORT}</code> (actual 22). Probar nueva sesión sin cerrar la sesión root actual.</li>
+          <li>Configurar firewall (hoy no hay firewall): UFW deny incoming; allow SSH (<code>${SSH_PORT}</code>), 80 y 443. Swap 2 GB persistente + <code>swappiness=10</code>. Auto-updates de seguridad, zona horaria UTC, fail2ban (sshd), logrotate/journald.</li>
+          <li>Docker Engine + compose plugin desde repo oficial con versión fija; <code>daemon.json</code> con rotación de logs 10m × 3.</li>
+          <li>Crear <code>/srv/crayon/napt/{compose,secrets,backups,tls}</code> (base <code>/srv/crayon/</code>; futuros clientes en <code>/srv/crayon/&lt;cliente&gt;/</code>) con permisos restringidos; definir el mecanismo de entrega de compose/scripts a <code>/srv/crayon/napt/compose</code> (scp/rsync o tarball de release desde la estación autorizada con checksum verificado; nunca bind mount).</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> solo SSH/80/443 expuestos, root sin login, login <code>isaac</code> por llave SSH verificado, swap persistente, Docker operativo, logs rotados, <code>uname -m</code> confirmado, snapshot inicial y backups diarios de DigitalOcean activos, mecanismo de entrega verificado.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f3">
+      <summary>F3 · Correcciones de código/config previas al build <span class="fase-tag">1–2 días · dominio preview confirmado</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> que el compose, nginx, PHP/WP, permisos, correo, DFI y script de deploy sean correctos y reproducibles antes de construir imágenes.</p>
+        <p><strong>Dependencia:</strong> el dominio configurado para F3/F4 es <code>preview.nutritionandpersonaltraining.com</code> (ya apunta al droplet); el dominio final (apex+www) se decide al cutover. Configuración TLS, vhosts, <code>WP_HOME</code>/<code>WP_SITEURL</code> y smoke se cierran contra el dominio preview; en cutover se ajustan a apex+www.</p>
+        <ol>
+          <li><strong>Env único y matriz de variables:</strong> ruta canónica única <code>/srv/crayon/napt/.env.production</code> (<code>chmod 600</code>, dueño <code>isaac</code>), coherente con el script (<code>--env-file /srv/crayon/napt/.env.production</code>) y con <code>deploy-checklist.json</code> (C1204-01); <code>env_file</code> <code>required:true</code>; <code>WP_SITEURL</code> explícito o con comillas dobles. Matriz: <code>MARIADB_ROOT_PASSWORD</code>, <code>MARIADB_DATABASE</code>, <code>MARIADB_USER</code>, <code>MARIADB_PASSWORD</code> (inicialización MariaDB) frente a <code>DB_*</code> (WordPress/Bedrock) frente a <code>MYSQL_ROOT_PASSWORD</code> (solo si se usa imagen/herramienta que lo exige; documentar equivalencia y no duplicar valores); <code>WP_ENV</code>/<code>WP_HOME</code>/<code>WP_SITEURL</code>, salts, <code>DISABLE_WP_CRON</code>, <code>WPMS_*</code> (SMTP), PayPal sandbox; sin <code>DISALLOW_INDEXING</code> en producción. Cada servicio recibe solo sus variables.</li>
+          <li><strong>Compose prod:</strong> proyecto <code>crayon-napt-prod</code> con contenedores <code>crayon-napt-php</code>, <code>crayon-napt-nginx</code>, <code>crayon-napt-mariadb</code> y <code>crayon-napt-certbot</code>, volúmenes <code>crayon-napt-db</code>, <code>crayon-napt-uploads</code>, <code>crayon-napt-certs</code> y <code>crayon-napt-acme</code>; <code>image: crayon-napt-php:${IMAGE_TAG}</code> y <code>crayon-napt-nginx:${IMAGE_TAG}</code>, sin <code>latest</code> y sin <code>build:</code>; sustituir el bind de <code>my.cnf</code> por flags en <code>command:</code> o imagen MariaDB propia con config horneada; solo nginx publica 80/443; healthchecks robustos (MariaDB <code>healthcheck.sh</code>; php-fpm ping/estado FastCGI, no solo <code>php-fpm -t</code>; nginx petición HTTP local); red interna; sin Adminer/Mailpit; <code>mem_limit</code> 900/450/64 MB; <code>certbot</code> con webroot <strong>HTTP-01 en ventana de mantenimiento</strong>.</li>
+          <li><strong>Nginx prod:</strong> conservar todas las reglas de <code>default.conf</code> (D-79: <code>wc-ajax</code>, <code>/es/</code> 301, <code>/content/*</code>→<code>/app/*</code>, <code>/app/wp-admin/*</code>, bloqueos 404 <code>/info.php</code>, <code>/dev/</code>, <code>/xmlrpc.php</code> y <code>/app/xmlrpc.php</code>); <code>wp-login.php</code> y <code>/app/wp-login.php</code> son <strong>301 a <code>/wp/wp-login.php</code></strong> (no bloqueo 404); robots por WordPress; <code>server_tokens off</code>; <code>client_max_body_size</code>; TLS 1.2/1.3; headers <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>X-Frame-Options</code>, <code>Permissions-Policy</code>, CSP evaluada; HSTS con rampa (<code>max-age</code> creciente) solo tras validar el dominio configurado; <strong>servidor bootstrap escucha HTTP sin 301 ni HSTS hasta tener certificado</strong> que cubra el dominio configurado (preview) y en cutover apex+www; recarga tras emisión/renovación; <strong>rate-limit de login en nginx</strong> (<code>limit_req</code> sobre <code>/wp/wp-login.php</code>) sin Wordfence; decidir nombre <code>nginx</code> vs <code>edge</code>.</li>
+          <li><strong>PHP/WP/correo/DFI:</strong> <code>opcache.validate_timestamps=0</code> y <code>revalidate_freq=0</code>; fijar <code>WP_CACHE=false</code> hasta decidir plugin de caché (no se instalará por ahora); horneado de packs de idioma y permisos D-64/D-67; sin <code>DISALLOW_INDEXING</code> en prod. <strong>Cron:</strong> <code>DISABLE_WP_CRON=true</code> + cron del host con wp-cli como <code>www-data</code> y verificación de ejecución. <strong>Correo:</strong> añadir <strong>WP Mail SMTP Lite 4.10.5</strong> (plugin gratuito de WP.org) con ZIP pineado y SHA-256 en <code>plugins/free/</code>, entrada en <code>docs/anexos/plugins-descargados.md</code> y en <code>SPECS</code> de <code>prepare-plugins.sh</code>/Dockerfile; configurar por constantes <code>WPMS_*</code> desde el entorno (credenciales solo en <code>.env.production</code>, nunca en imagen ni BD). <strong>DFI D-70/S-01 (decisión v1.2):</strong> migrar las 4 imágenes de About EN/ES a featured image nativa/core, prueba 1:1 y retirar Dynamic Featured Image 3.7.0 de la imagen.</li>
+          <li><strong>Dockerfile/permisos/reproducibilidad:</strong> sistema read-only con rutas escribibles documentadas; sin <code>.env</code>, ZIPs, licencias ni scripts heredados; sin WP Rocket, Wordfence, UpdraftPlus ni Complianz (plugins delegados a infraestructura); fijar digests de imágenes base (<code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>); build solo en estación autorizada con manifiesto/hashes de ZIPs (ZIPs en <code>plugins/</code>, fuera de git); validar <code>composer.lock</code> (<code>composer validate --strict</code>, sin update en build).</li>
+          <li><strong>Deploy script:</strong> <code>deploy-prod.sh</code> sin <code>build</code> en prod, proyecto compose <code>crayon-napt-prod</code>, <code>--env-file /srv/crayon/napt/.env.production</code>, tags <code>prod-&lt;sha&gt;</code> inmutables, <code>previous_tag</code>, smoke exacto por ruta/estado/<code>Location</code>, rollback real; <code>curl --resolve ${DOMAIN}:443:${IP}</code> solo aplica tras emitir certificado válido, o contra HTTP interno antes; el script debe fallar con código claro si el certificado aún no existe.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> compose sin <code>build:</code> ni bind de código/config; env único en ruta canónica con <code>required:true</code>; nginx prod conserva D-79/D-09-04, redirects, bloqueos, headers y rate-limit de login; permisos compatibles con los plugins decididos; TLS HTTP-01 con bootstrap HTTP sin 301/HSTS validado en config (<code>nginx -t</code>); WP Mail SMTP Lite 4.10.5 y DFI a featured image nativa implementados/probados en local; script actualizado con <code>--env-file</code> y guarda de certificado. La emisión/verificación TLS real ocurre en F7/F9 y la entrega real de correo queda diferida (G-05).</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f4">
+      <summary>F4 · Build amd64 y transferencia <span class="fase-tag">0.5 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> imágenes reproducibles construidas fuera del droplet y transferidas verificadas. Depende de F3 y del dominio preview confirmado (<code>preview.nutritionandpersonaltraining.com</code>); en cutover se re-configura apex+www.</p>
+        <ol>
+          <li>Confirmar arquitectura (<code>uname -m</code>) del droplet y del host de build; verificar que el build corre solo en estación autorizada con manifiesto/hashes (ZIPs premium en <code>plugins/</code>, fuera del repo).</li>
+          <li>Ejecutar <code>./scripts/prepare-plugins.sh</code> con ZIPs privados fuera del repo (incluido ZIP pineado de WP Mail SMTP Lite 4.10.5 con SHA-256 en <code>plugins/free/</code>); verificar manifiesto y hashes (<code>web/app/plugins/.napt-plugins.txt</code>) y <code>composer validate --strict</code>/<code>composer.lock</code> sin cambios pendientes.</li>
+          <li>Build con buildx: <code>--platform linux/amd64 --load</code> para targets <code>php</code> y <code>nginx</code> con tag <code>prod-$SHA</code> (imágenes <code>crayon-napt-php:prod-$SHA</code> y <code>crayon-napt-nginx:prod-$SHA</code>); digests de imágenes base (<code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>) fijados en Dockerfile.</li>
+          <li>Verificar imagen: sin <code>.env</code>, sin ZIPs, sin <code>info.php</code> ni <code>password_reset.php</code>; registrar IDs/digests y hash del manifiesto de plugins en la nota de release.</li>
+          <li>Transferir con <code>docker save | gzip | ssh docker load</code> o registro privado; cargar también el tag anterior para rollback.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> dos imágenes amd64 reproducibles (base digests fijados, <code>composer.lock</code> validado, manifiesto/hashes de ZIPs registrado) verificadas y cargadas en el droplet, 0 secretos/ZIPs/scripts heredados, build no ejecutado en el droplet.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f5">
+      <summary>F5 · Secretos y configuración de producción <span class="fase-tag">0.5 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> credenciales nuevas y distintas de C, fuera de git/imagen; plan de revocación legacy separado y autorizado. La provisión de cuenta/credenciales SMTP (Resend) y la prueba de entrega real (G-05/B-05) quedan diferidas hasta que exista cuenta de correo; no bloquean el resto del plan. PayPal queda en sandbox hasta el cutover.</p>
+        <ol>
+          <li>Crear <code>/srv/crayon/napt/.env.production</code> con <code>chmod 600</code>, dueño <code>isaac</code>: BD nueva, root DB (<code>MARIADB_*</code>/<code>DB_*</code> según matriz F3), salts nuevos, <code>WP_HOME</code>/<code>WP_SITEURL</code> https del dominio preview, PayPal sandbox, variables <code>WPMS_*</code> (credenciales SMTP solo aquí, nunca en imagen ni BD; si la cuenta de correo no existe, dejar placeholder y documentar el diferido), <code>${ADMIN_EMAIL}</code> (decisión cerrada; el correo real no se escribe en el repo).</li>
+          <li><strong>Credenciales NUEVAS de C (nunca reutilizar legacy):</strong> generar secreto OAuth de Ninja Forms nuevo, salts nuevos, contraseñas admin nuevas, credenciales DB nuevas y PayPal sandbox nuevas; las credenciales live de PayPal y las SMTP/Resend quedan <strong>diferidas</strong> (cutover/cuenta de correo). Documentar que no provienen de A ni del hosting legacy.</li>
+          <li><strong>Revocación/rotación legacy (separada):</strong> el hosting legacy de producción <strong>sigue público</strong>. Planificar revocación de PayPal legacy (<code>api_password</code>/<code>api_signature</code>/<code>identity_token</code>), secreto OAuth legacy, salts, contraseñas admin, SMTP y retiro de scripts heredados (<code>/dev/password_reset.php</code>, <code>info.php</code>). Se ejecuta <strong>solo tras cutover/decommission</strong> del hosting legacy productivo, con autorización escrita y responsable explícito; no se edita A (backup local inmutable).</li>
+          <li>DNS de correo: cuando exista cuenta de correo, registrar SPF/DKIM/DMARC del dominio remitente en Cloudflare sin tocar MX existentes; diferido junto con G-05.</li>
+          <li>Licencias/plugins fuera de imagen y repo (en <code>/srv/crayon/napt/secrets</code> o gestor acordado).</li>
+          <li>Verificar carga real del env sin imprimir secretos: <code>docker compose -p crayon-napt-prod --env-file /srv/crayon/napt/.env.production config</code> y <code>wp eval</code> para <code>WP_ENV</code>, <code>WP_HOME</code>, <code>WP_SITEURL</code>, <code>DISALLOW_INDEXING</code>; confirmar <code>.env</code> no está en la imagen.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> credenciales nuevas de C aisladas de legacy y env fuera de git/imagen; carga verificada; licencias no versionadas; PayPal sandbox operativo; cuenta/credenciales SMTP y PayPal live documentados como diferidos; plan de revocación legacy con responsable y autorización pendiente de cutover (no ejecutado en F5).</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f6">
+      <summary>F6 · Datos, staging y restauración <span class="fase-tag">1 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> datos de C limpios y verificados en el droplet, con staging local aislado probado. Backups: solo los diarios de DigitalOcean activos (sin dump offsite cifrado; riesgo aceptado por el usuario); el ensayo de restauración/rollback se realiza en F8.</p>
+        <ol>
+          <li>Confirmar backups diarios de DigitalOcean activos (único mecanismo; sin dump offsite cifrado salvo aprobación posterior) y snapshot inicial del droplet antes de cualquier dato.</li>
+          <li><strong>Purgar datos sandbox locales antes del dump:</strong> pedidos 159/160, submissions 161/162, sample data, privacy requests, transitorios, sesiones y envíos de prueba; dejar 0 pedidos, 0 clientes y 0 PII.</li>
+          <li>Exportar solo BD local de C con <code>mariadb-dump --single-transaction --routines --triggers</code> (utf8mb4) usando <code>MYSQL_PWD</code> en el contenedor (no contraseña en argumentos); guardar fuera del repo y registrar SHA-256.</li>
+          <li><code>db-init.sql</code> con <code>chmod 600</code> y borrar tras importar.</li>
+          <li>Post-deploy con WP-CLI: <code>core is-installed</code>, <code>rewrite flush --hard</code>, cache flush, <code>option get home/siteurl</code>, 33 productos, <code>COUNT wp_wc_orders = 0</code>, <code>pll language list</code>, <code>plugin list</code> activo; configurar <code>admin_email</code> con el valor confirmado (placeholder <code>${ADMIN_EMAIL}</code> en el repo) y correos Woo; limpiar URLs/correos <code>localhost</code> (C1204-07).</li>
+          <li>Migrar uploads a volumen nombrado con tar/contenedor temporal (nunca bind mount), permisos <code>www-data</code>, excluir logs/Sucuri/wc-logs/PDF/GeoIP; verificar 29 medios (adjuntos + derivados).</li>
+          <li><strong>Staging local</strong> (decisión v1.2): en el equipo del proyecto con la misma imagen prod y BD/uploads propios; basic auth + noindex (D-82); SMTP de prueba solo si existe cuenta (diferido) y PayPal sandbox; <strong>el droplet no aloja dos stacks</strong>. DNS de correo (SPF/DKIM/DMARC) diferido junto con G-05.</li>
+          <li>Comparación visual 1440/1024/768/390 en staging local. La restauración completa y el rollback se ensayan y registran en F8 sobre staging local.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> datos sandbox purgados; BD prod solo con datos C verificados; 33 productos / 29 medios (adjuntos + derivados) / Polylang / Woo / Rank Math OK; uploads en volumen; staging local D-82 aislado y sin dos stacks en el droplet; sin PII ni scripts heredados. Restauración/rollback queda para F8.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f7">
+      <summary>F7 · Gates de seguridad y calidad <span class="fase-tag">1–2 días · en paralelo al cierre C-07/C-10</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> evidenciar y cerrar los gates de la checklist (G-01..G-05) y los gates de producción (S-01..S-10) según la tabla de <a href="#gates">Gates</a>. Por decisión v1.2, G-05 (correo real) y la parte live de G-01 (PayPal) quedan <strong>diferidos</strong> y no bloquean el resto del plan.</p>
+        <ol>
+          <li>Cerrar y evidenciar los gates aplicables: G-01 en sandbox (live diferido hasta cutover/cuenta merchant), G-02, G-03, G-04 y S-01..S-10 (S-09 legal/contacto/GA diferido, G-14 al publicar). G-05 queda diferido por falta de cuenta Resend/SMTP.</li>
+          <li>Seguridad: HTTPS del dominio configurado (preview) con TLS válido emitido por HTTP-01 en ventana; HSTS con rampa tras validación (y apex+www en cutover); headers y CSP evaluada; SSH solo clave/root off, firewall, fail2ban, swap; <code>.env</code>/logs/SQL inaccesibles; XML-RPC 404 y scripts heredados fuera de C; <code>wp-login.php</code> 301 a <code>/wp/wp-login.php</code>; login admin y roles mínimos; sin auth en prod y con auth en staging local; rate-limit de login en nginx (sin Wordfence).</li>
+          <li>Funcionalidad: E2E PayPal EN/ES en sandbox (pedidos 159/160, 200 <code>order-received</code>; sin email en el criterio; <strong>pago live diferido</strong> y sin bloquear hasta cutover); formulario Ninja Forms (la prueba de entrega real por SMTP/Resend, G-05, queda <strong>diferida</strong>); PDF factura; Polylang EN/ES; Rank Math sitemap/robots/canonical (G-02); Woo USD/CA:AB/GST 5%/33 productos/shop-terms (G-03); redirects 7/7 y <code>/es/</code>→<code>/es/inicio/</code>; 404 controlados; consola sin errores propios (los errores de externos bloqueados D-49/D-50/D-51 quedan diferidos); visual 1:1; DFI sustituido por featured image nativa (S-01) con About EN/ES 1:1.</li>
+          <li>Legacy: verificar que A sigue aislado y sin exposición; el hosting legacy de producción <strong>sigue público</strong> y la revocación/rotación legacy y retiro de scripts heredados se ejecuta solo tras cutover/decommission con autorización escrita y responsable explícito (no se edita A).</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> gates aplicables en verde (G-01 sandbox, G-02, G-03, G-04, S-01..S-10 con S-09 diferido); G-05 y G-01 live documentados como diferidos con aceptación explícita; pendientes/diferidos con aceptación explícita; ningún crítico/alto sin mitigación.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f8">
+      <summary>F8 · Backup, rollback y ensayo <span class="fase-tag">0.5 día</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> capacidad probada de recuperar servicio y datos con el mecanismo de backup aprobado (backups diarios de DigitalOcean, únicos).</p>
+        <ol>
+          <li>Backups diarios de DigitalOcean activos y verificados (decisión v1.2: único mecanismo; sin dump offsite cifrado) y snapshot pre-cutover.</li>
+          <li><strong>Riesgo aceptado por el usuario:</strong> no existe dump diario offsite cifrado; el único respaldo son los backups diarios de DigitalOcean. Dejar constancia documentada de que no habrá dump offsite diario salvo aprobación posterior.</li>
+          <li>Monitoreo: solo DigitalOcean (sin UptimeRobot ni plugins de WordPress); alertas del proveedor probadas y destinatario/responsable identificado; logs con rotación. Sin UpdraftPlus.</li>
+          <li>Guardar <code>/srv/crayon/napt/previous_tag</code> y cargar el tag anterior en el droplet.</li>
+          <li>Runbook de rollback: <code>IMAGE_TAG=prod-&lt;anterior&gt; docker compose -p crayon-napt-prod --env-file /srv/crayon/napt/.env.production up -d</code> (nunca <code>down -v</code>); restaurar datos solo desde backup/snapshot de DigitalOcean o dump con SHA-256 verificado.</li>
+          <li>Disparadores: 5xx sostenidos, checkout/TLS roto, fatal PHP, regresión visual grave, corrupción de datos. <strong>Ensayar restauración completa y rollback en staging local</strong> (objetivo &lt;10 min) y registrar fecha, rol, origen, alcance, SHA-256, resultado y tiempo en <code>docs/10-staging-y-despliegue.md</code>.</li>
+        </ol>
+        <div class="aceptacion"><strong>Aceptación:</strong> backups diarios de DigitalOcean activos y monitoreo del proveedor con alertas probadas; riesgo de no tener dump offsite registrado como aceptado; restauración y rollback ensayados en staging local y registrados en <code>docs/10-staging-y-despliegue.md</code>; dump pre-cutover verificado; RPO/RTO y criterios documentados según DigitalOcean.</div>
+      </div>
+    </details>
+
+    <details class="fase" id="f9">
+      <summary>F9 · DNS (Cloudflare manual), cutover, monitoreo y operación <span class="fase-tag">0.5–1 día + 48 h · C-13 continuo</span></summary>
+      <div class="body">
+        <p><strong>Objetivo:</strong> pasar a producción con autorización explícita y operar con monitoreo y rollback disponibles. <code>preview.nutritionandpersonaltraining.com</code> es el entorno de preview hasta el cutover; el dominio final se decide al cutover. El DNS vive en <strong>Cloudflare</strong> y lo opera <strong>manualmente el usuario</strong>: el plan solo genera instrucciones precisas; no hay credenciales, API tokens ni cambios DNS automatizados.</p>
+        <ol>
+          <li><strong>Preparar DNS/TLS (manual en Cloudflare):</strong> documentar registro previo de <code>preview.</code> (A → <code>${IP}</code>, TTL y estado de proxy Cloudflare encendido o DNS only); para <strong>HTTP-01</strong> el registro debe estar en <strong>DNS only (nube gris)</strong> o modo compatible; bajar TTL a 300 s 24–48 h antes; apex y www del dominio final según decisión de cutover; SPF/DKIM/DMARC sin tocar MX. Estrategia TLS: <strong>HTTP-01 dentro de la ventana de mantenimiento</strong> con bootstrap HTTP sin 301/HSTS hasta obtener certificado; el certificado cubre el dominio configurado (preview) y en cutover apex+www.</li>
+          <li><strong>Pre-cutover técnico:</strong> imágenes cargadas, env validado, BD/uploads listos (purga sandbox y limpieza C1204-07 aplicadas), stack arriba con servidor bootstrap HTTP sin 301/HSTS; smoke interno contra HTTP interno antes de certificado, o con <code>curl --resolve ${DOMAIN}:443:${IP}</code> <strong>solo después</strong> de emitir certificado válido que cubra el dominio configurado; snapshot/backup final de DigitalOcean, <code>previous_tag</code> registrado.</li>
+          <li><strong>Ventana de mantenimiento:</strong> congelar contenido, avisar a la clienta, no exponer A; emitir/instalar certificado del dominio configurado (preview) por HTTP-01 y activar redirect 301 HTTPS + HSTS con rampa; en cutover, cambiar DNS a apex+www del dominio final <strong>SOLO con autorización y manualmente en Cloudflare</strong>; verificar propagación; TLS/redirects.</li>
+          <li><strong>Verificación post-cutover:</strong> home EN/ES, 7 páginas ES, páginas EN, shop/cart/checkout/account EN/ES, 33 productos/precios/GST, login, 404/redirects legacy, <code>/es/</code> 301, sitemap/robots/feed, formulario (correo real diferido hasta existir cuenta SMTP/Resend), PayPal sandbox (live diferido), PDF, TLS/headers/redirects de Cloudflare, consola sin errores propios, logs php-fpm sin fatales ni 5xx; monitoreo 24–48 h con alertas de DigitalOcean.</li>
+          <li><strong>Aislamiento de A/hosting legacy:</strong> sin DNS ni subdominio; no exponer A; revisar logs de acceso. El hosting legacy de producción <strong>sigue público</strong>; la revocación/rotación de credenciales legacy y el retiro de scripts heredados se ejecutan <strong>solo tras cutover/decommission</strong>, con autorización escrita y responsable explícito; A (backup local inmutable) no se edita.</li>
+          <li><strong>Operación C-13 mensual:</strong> backups diarios de DigitalOcean + snapshot (sin dump offsite; riesgo aceptado); staging local primero; ZIPs GPL Club + <code>prepare-plugins.sh</code> + rebuild en estación autorizada; smoke/visual/idiomas/checkout/forms/PDF; deploy con tag aprobado; monitoreo 24–48 h; registrar versión/fecha/responsable; rollback disponible; parches críticos ≤7 días; renovación TLS y restauración periódica; RAM&gt;80% → D-10.</li>
+          <li><strong>C-12-07 tenant 2:</strong> arquitectura multitenant confirmada (edge compartido + MariaDB única con BD/usuario por tenant + pool/vhost/uploads por tenant); tenant 2 solo tras estabilizar tenant 1 y prueba de capacidad.</li>
+        </ol>
+
+        <h4 id="cloudflare-cutover">Instrucciones manuales de cutover en Cloudflare (sin credenciales ni API)</h4>
+        <div class="callout warn"><strong>Manual por el usuario:</strong> todos los cambios de DNS en Cloudflare los ejecuta el usuario en su panel. El plan no guarda API tokens, credenciales ni ejecuta cambios DNS.</div>
+        <ol>
+          <li><strong>Registro actual de <code>preview.</code>:</strong> confirmar que existe <code>A preview → ${IP}</code> y anotar TTL y si el proxy de Cloudflare está encendido (nube naranja) o <strong>DNS only</strong> (nube gris).</li>
+          <li><strong>HTTP-01 con Let's Encrypt:</strong> el registro del dominio a validar debe estar en <strong>DNS only (nube gris)</strong> o en modo compatible que permita servir <code>/.well-known/acme-challenge/</code> desde el droplet. <strong>Evitar</strong> proxy naranja con HTTP-01 si no está garantizado el bypass del challenge, y evitar redirects forzados «Always Use HTTPS»/HSTS delante del challenge mientras se emite el certificado. Riesgo de proxy naranja: el challenge puede fallar o ser interceptado por Cloudflare y la emisión HTTP-01 no completarse.</li>
+          <li><strong>Cutover del dominio final:</strong> con el dominio final decidido, definir registros A/AAAA/CNAME para apex y <code>www</code> apuntando al droplet (<code>${IP}</code>), bajar TTL a 300 s 24–48 h antes, activar proxy Cloudflare si se decide, fijar modo SSL/TLS <strong>Full (strict)</strong> cuando Let's Encrypt esté emitido, definir redirección <code>www→apex</code> o <code>apex→www</code> (una sola), y <strong>no tocar</strong> registros MX, SPF, DKIM ni DMARC.</li>
+          <li><strong>Orden manual:</strong> bajar TTL → esperar propagación (24–48 h) → cambiar registro A/AAAA/CNAME → esperar propagación → emitir certificado HTTP-01 → activar HTTPS/redirect 301 y HSTS con rampa → verificar → subir TTL. <strong>Rollback:</strong> restaurar los registros previos documentados de Cloudflare.</li>
+        </ol>
+        <p><strong>Verificación (sin credenciales):</strong></p>
+        <pre><code>dig +short preview.nutritionandpersonaltraining.com
+dig +short nutritionandpersonaltraining.com
+dig +short www.nutritionandpersonaltraining.com
+curl -sI --resolve preview.nutritionandpersonaltraining.com:443:${IP} https://preview.nutritionandpersonaltraining.com
+curl -sI --resolve nutritionandpersonaltraining.com:443:${IP} https://nutritionandpersonaltraining.com
+curl -sI http://nutritionandpersonaltraining.com
+openssl s_client -servername preview.nutritionandpersonaltraining.com -connect ${IP}:443 &lt;/dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates
+# comprobar SAN/certificado del dominio, redirect 301 a HTTPS y HTTPS válido</code></pre>
+
+        <div class="aceptacion"><strong>Aceptación:</strong> DNS de cutover aplicado manualmente en Cloudflare según instrucciones, HTTPS válido del dominio configurado (y apex+www en cutover) con HSTS en rampa, smoke verde, 0 5xx/fatales, A sin exposición con hosting legacy aún público y plan de revocación legacy autorizado/ejecutado solo post-cutover, backups diarios DigitalOcean y monitoreo del proveedor activos, documentación operativa entregada.</div>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="gates">
+    <h2>Gates</h2>
+    <p><strong>Fuente canónica de gates de publicación:</strong> <code>content/qa/deploy-checklist.json</code> con <strong>G-01..G-05</strong> (G-01..G-04 bloquean publish; G-05 no bloqueante). Los gates propios de producción de este plan se renombran <strong>S-01..S-10</strong> para no colisionar con la checklist.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Gate</th><th>Referencia</th><th>Bloqueante</th><th>Verificación</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>G-01</strong> PayPal: pasarela configurada en C y credenciales live fuera de git</td>
+            <td>D-46, D-06</td>
+            <td>Sí (bloquea publish)</td>
+            <td>Compra sandbox completa EN/ES; credenciales live y pago real <strong>diferidos por decisión</strong> hasta cutover/disponibilidad de cuenta merchant (nunca en git).</td>
+            <td><span class="badge b-warn">Sandbox verde; live diferido</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-02</strong> Sitemap: decidir <code>/sitemap.xml</code> y verificar <code>/wp-sitemap.xml</code> 200 en producción</td>
+            <td>D-47, AUD-01</td>
+            <td>Sí (bloquea publish)</td>
+            <td><code>/wp-sitemap.xml</code> 200 en prod e incluido en robots; <code>/sitemap.xml</code> con el comportamiento decidido.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-03</strong> Shop mapping: <code>woocommerce_shop_page_id</code> y terms page</td>
+            <td>D-23, PM-01/PM-02</td>
+            <td>Sí (bloquea publish)</td>
+            <td><code>/services/</code> renderiza el archivo de producto como A; terms enlazada en checkout.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-04</strong> Checkout E2E con gateway de prueba</td>
+            <td>D-48</td>
+            <td>Sí (bloquea publish)</td>
+            <td>Compra sandbox completa EN/ES (pedidos 159/160, 200 <code>order-received</code>); correo real se evidencia en G-05; purgar pedidos 159/160 y submissions 161/162 antes del dump.</td>
+            <td><span class="badge b-warn">Sandbox verde; cierre y limpieza pendientes</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-05</strong> Formularios: envío y correo recibidos</td>
+            <td>C-10-05 + C-12</td>
+            <td>No (checklist); recomendado cerrar antes de publish</td>
+            <td>Envío Ninja Forms en staging y correo recibido por SMTP real a buzón aprobado; <strong>diferido por decisión</strong> hasta que exista cuenta Resend/SMTP (submissions 161/162 con <code>email.sent=false</code> son referencia). WP Mail SMTP Lite 4.10.5 ya elegido en F3.</td>
+            <td><span class="badge b-warn">Diferido · cuenta SMTP/Resend</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-01</strong> DFI D-70</td>
+            <td>D-70, V-11</td>
+            <td>Sí</td>
+            <td>Decisión v1.2: migrar las 4 imágenes de About EN/ES a <strong>featured image nativa/core</strong>, prueba 1:1 y retirar DFI 3.7.0 de la imagen (F3).</td>
+            <td><span class="badge b-warn">Decidido · ejecutar F3</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-02</strong> Cierre C-10</td>
+            <td>C-10-02/03/07/08</td>
+            <td>Sí</td>
+            <td>Acta final: diff textual, visual 92/92 (96 vistas, 92 pares, 4 no comparables), headers, deferred; D-83/D-84 Hecho, D-85 diferido, V-04 parcial.</td>
+            <td><span class="badge b-ok">Verde</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-03</strong> Imágenes/config prod reproducibles</td>
+            <td>C-12-01, C1204-03</td>
+            <td>Sí</td>
+            <td>Compose sin <code>build:</code>/bind code/config; nginx prod con D-79/D-09-04, redirects, bloqueos y rate-limit de login; env ruta única <code>/srv/crayon/napt/.env.production</code> <code>required:true</code> con <code>WPMS_*</code>; DB env/init; permisos/caché (<code>WP_CACHE=false</code>)/opcache/packs/SMTP Lite/DFI nativa resueltos; sin WP Rocket/Wordfence/UpdraftPlus/Complianz; build reproducible en estación autorizada (base digests, <code>composer.lock</code>, manifiesto ZIPs).</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-04</strong> Secretos nuevos, datos y legacy</td>
+            <td>docs/04, anexos</td>
+            <td>Sí</td>
+            <td>Credenciales NUEVAS de C (PayPal/DB/salts/SMTP) nunca reutilizadas de legacy; BD C sin pedidos/clientes/PII (sandbox purgado); scripts heredados ausentes/404 en C; hosting legacy aislado; revocación legacy planificada con responsable y autorización post-cutover.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-05</strong> Infra/TLS</td>
+            <td>C-12-02/03</td>
+            <td>Sí</td>
+            <td>SSH root off, usuario <code>isaac</code> solo llave, UFW configurado en F2 (droplet inicia sin firewall), fail2ban, swap, Docker, TLS HTTP-01 del dominio preview (Cloudflare DNS only para el challenge) y apex+www en cutover, bootstrap HTTP sin 301/HSTS hasta cert, HSTS en rampa tras validación, headers/CSP evaluada, solo 80/443.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-06</strong> Backup + restauración</td>
+            <td>docs/10</td>
+            <td>Sí</td>
+            <td><strong>Backups diarios de DigitalOcean activos como único mecanismo</strong> (sin dump offsite cifrado; riesgo aceptado por decisión v1.2), snapshots del proveedor; restauración ensayada en staging local y registrada en <code>docs/10-staging-y-despliegue.md</code> con SHA-256 y tiempos. No existe dump offsite heredado.</td>
+            <td><span class="badge b-warn">DO-only · riesgo aceptado</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-07</strong> Monitoreo/logs</td>
+            <td>C-12-03</td>
+            <td>Sí</td>
+            <td>Monitoreo <strong>solo DigitalOcean</strong> (sin UptimeRobot ni plugins de WordPress): alertas probadas (entrega verificada), destinatario/responsable definido, rotación de logs; rate-limit de login en nginx.</td>
+            <td><span class="badge b-warn">Pendiente · solo DO</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-08</strong> D-82 staging</td>
+            <td>D-82</td>
+            <td>No para prod; sí para staging</td>
+            <td>Basic auth + noindex solo en staging local (misma imagen prod); prod sin auth; secreto fuera de git; el droplet no aloja dos stacks.</td>
+            <td><span class="badge b-warn">Pendiente · staging local</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-09</strong> Legal/contacto</td>
+            <td>D-05, D-14</td>
+            <td>Sí (cliente)</td>
+            <td>Terms aprobado; contacto/firma footer; GA opcional con consentimiento. <strong>Diferido por decisión v1.2</strong> (D-05/D-14/D-09): no bloquea F1–F8; G-14 al publicar.</td>
+            <td><span class="badge b-warn">Diferido</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-10</strong> Aislamiento legacy</td>
+            <td>docs/04, docs/10</td>
+            <td>Sí</td>
+            <td>A (backup local inmutable) sin DNS ni subdominio; hosting legacy de producción <strong>sigue público</strong> y aislado de C; revocación/rotación legacy y retiro de scripts heredados solo tras cutover/decommission con autorización escrita y responsable explícito; logs revisados.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>Equivalencia v1.0 → v1.1:</strong> los antiguos G-06..G-15 pasan a S-01..S-10 en el mismo orden; G-01..G-05 se mantienen alineados a la checklist canónica.</p>
+    <p class="callout"><strong>Nota v1.2:</strong> G-05 (correo real) y la parte live de G-01 (PayPal) son <strong>diferidos explícitos</strong>; backups solo DigitalOcean (sin dump offsite; riesgo aceptado); S-09 legal/contacto/GA diferido (G-14 al publicar); monitoreo solo DigitalOcean; DNS Cloudflare manual por el usuario.</p>
+  </section>
+
+  <section class="card" id="riesgos">
+    <h2>Riesgos y mitigaciones</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Riesgo</th><th>Impacto</th><th>Mitigación / disparador</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Build o multitenant excede 2 GB</td>
+            <td>OOM, caída de servicios</td>
+            <td>Build fuera del droplet; swap 2 GB; límites 900/450/64 MB; pool <code>max_children=3</code>; disparador RAM&gt;80% → D-10 (4 GB).</td>
+          </tr>
+          <tr>
+            <td>Bloqueo SSH al endurecer acceso (hoy solo root)</td>
+            <td>Pérdida de acceso al droplet</td>
+            <td>Mantener sesión abierta, probar <code>isaac</code> con llave SSH (<code>crayon.pub</code>) antes de cerrar, <code>sshd -t</code>, consola del proveedor como rescate; sin contraseñas en el repo.</td>
+          </tr>
+          <tr>
+            <td>Docker expone puertos pese a UFW</td>
+            <td>Servicios internos accesibles</td>
+            <td>Solo nginx publica 80/443; verificar <code>ss -lntp</code> y firewall del proveedor.</td>
+          </tr>
+          <tr>
+            <td>Imagen arm64 en droplet amd64</td>
+            <td>Contenedores no arrancan</td>
+            <td><code>--platform linux/amd64</code>; verificar <code>uname -m</code>; registrar digests.</td>
+          </tr>
+          <tr>
+            <td>Fuga de secretos/PII/ZIPs/dumps a GitHub</td>
+            <td>Exposición de credenciales y datos</td>
+            <td>Repo privado, escaneo (gitleaks/trufflehog), auditar historial git por capturas QA con PII ya commiteadas, historial limpio u orphan autorizado, excluir capturas QA con PII.</td>
+          </tr>
+          <tr>
+            <td>Env mal ubicado o comillas simples en <code>WP_SITEURL</code></td>
+            <td>DB/URLs rotas</td>
+            <td>Ruta canónica única <code>/srv/crayon/napt/.env.production</code> (script con <code>--env-file</code>, <code>env_file required:true</code>), matriz <code>MARIADB_*</code>/<code>DB_*</code>/<code>MYSQL_ROOT_PASSWORD</code> documentada, <code>WP_SITEURL</code> explícito o comillas dobles, validar carga sin imprimir secretos.</td>
+          </tr>
+          <tr>
+            <td>Nginx prod pierde D-79/redirects o bloquea login</td>
+            <td>Checkout ES roto, URLs legacy 404, login roto</td>
+            <td>Config prod derivada de <code>default.conf</code>; <code>wp-login.php</code> 301 a <code>/wp/wp-login.php</code> (no 404); bloqueos <code>/info.php</code>, <code>/dev/</code>, <code>xmlrpc.php</code>; matriz de redirects 7/7 y <code>/es/</code>→<code>/es/inicio/</code>; smoke exacto con <code>--resolve</code> solo tras certificado válido o HTTP interno antes.</td>
+          </tr>
+          <tr>
+            <td>Bootstrap TLS falla o impide smoke pre-cutover</td>
+            <td>Caída o sitio sin HTTPS; smoke imposible</td>
+            <td>Dominio preview con DNS Cloudflare manual: HTTP-01 en ventana requiere <strong>DNS only (nube gris)</strong> o modo compatible; evitar proxy naranja/redirect forzado que rompan el challenge; servidor bootstrap HTTP sin 301/HSTS hasta cert del dominio configurado y apex+www en cutover; smoke HTTP interno o <code>--resolve</code> solo tras certificado; volúmenes certs/acme; renovación por timer y <code>dry-run</code>; rollback = restaurar registros previos documentados.</td>
+          </tr>
+          <tr>
+            <td>Correo real diferido (sin cuenta Resend/SMTP)</td>
+            <td>Formularios/notificaciones sin entrega hasta provisión</td>
+            <td>WP Mail SMTP Lite 4.10.5 pineado (ZIP/SHA-256, <code>WPMS_*</code> desde env) en F3; G-05 y B-05 diferidos explícitamente hasta que exista cuenta de correo; no bloquea el resto del plan. Riesgo aceptado.</td>
+          </tr>
+          <tr>
+            <td>Build no reproducible por ZIPs premium fuera del repo</td>
+            <td>Imagen distinta o no reconstruible</td>
+            <td>Build solo en estación autorizada con manifiesto/hashes (ZIPs en <code>plugins/</code>, fuera de git); digests fijados de <code>php:8.4-fpm</code>, <code>nginx:1.27-alpine</code>, <code>composer:2</code>; <code>composer.lock</code> validado.</td>
+          </tr>
+          <tr>
+            <td>Reutilizar credenciales legacy o tocar A/hosting sin autorización</td>
+            <td>Exposición o incumplimiento de reglas</td>
+            <td>Credenciales nuevas de C en F5; revocación legacy separada solo tras cutover/decommission con autorización escrita y responsable; A no se edita (backup local inmutable).</td>
+          </tr>
+          <tr>
+            <td>Permisos read-only vs caché/plugins</td>
+            <td>Fatal por escritura denegada</td>
+            <td><code>WP_CACHE=false</code> y sin plugin de caché por ahora; <code>DISABLE_WP_CRON=true</code> + cron del host (wp-cli como <code>www-data</code>); rutas escribibles documentadas; rebuild probado.</td>
+          </tr>
+          <tr>
+            <td>DFI vulnerable (plugin cerrado)</td>
+            <td>Riesgo de seguridad y visual roto</td>
+            <td>Gate S-01 (decisión v1.2): migrar las 4 imágenes de About EN/ES a featured image nativa/core, validar 1:1 en F3 y retirar DFI 3.7.0 de la imagen.</td>
+          </tr>
+          <tr>
+            <td>Datos/PII legacy, sandbox o import equivocado</td>
+            <td>Contaminación de producción</td>
+            <td>Purgar pedidos 159/160 y submissions 161/162 antes del dump; solo dump local de C verificado; 0 pedidos/clientes/PII; SHA-256; snapshot inicial; no importar A; limpiar URLs/correos <code>localhost</code> (C1204-07).</td>
+          </tr>
+          <tr>
+            <td>Pérdida de datos en deploy/rollback</td>
+            <td>Destrucción de BD/uploads</td>
+            <td>Prohibido <code>down -v</code>; backups diarios de DigitalOcean activos como único mecanismo (sin dump offsite; riesgo aceptado); restauración ensayada en staging local y registrada en <code>docs/10-staging-y-despliegue.md</code>; <code>previous_tag</code>.</td>
+          </tr>
+          <tr>
+            <td>Certificado no cubre www / HSTS prematuro</td>
+            <td>Advertencia TLS o bloqueo difícil de revertir</td>
+            <td>Emitir cert apex+www; bootstrap HTTP sin 301/HSTS hasta tener certificado; HSTS con rampa tras validación de apex+www.</td>
+          </tr>
+          <tr>
+            <td>Correo en spam / fallo SMTP</td>
+            <td>Formularios y notificaciones perdidos</td>
+            <td>WP Mail SMTP Lite 4.10.5 con <code>WPMS_*</code> desde env en F3; SPF/DKIM/DMARC en Cloudflare sin tocar MX cuando exista cuenta; prueba real G-05 al provisionar cuenta (diferida).</td>
+          </tr>
+          <tr>
+            <td>Staging y prod simultáneos en 2 GB</td>
+            <td>OOM</td>
+            <td>Staging local en el equipo (misma imagen prod, BD/uploads propios); el droplet nunca aloja dos stacks.</td>
+          </tr>
+          <tr>
+            <td>Cierre C-07/C-10 incompleto</td>
+            <td>Gate S-02 no verde</td>
+            <td>Acta final con evidencia; C-07-07 En curso por D-44, D-85 diferido y V-04 parcial aceptados explícitamente.</td>
+          </tr>
+          <tr>
+            <td>DNS/cutover sin autorización o sin rollback</td>
+            <td>Cambios no aprobados, sin vuelta atrás</td>
+            <td>DNS en Cloudflare manual por el usuario, solo con autorización escrita; documentar registros previos y restaurarlos en rollback; snapshot final + monitoreo solo DigitalOcean con alertas; <code>previous_tag</code>; runbook de rollback ensayado.</td>
+          </tr>
+          <tr>
+            <td>Higiene del host / privilegios</td>
+            <td>Escalada o acceso indebido</td>
+            <td>Usuario <code>isaac</code> en grupo <code>docker</code> ≈ root (documentado y acceso restringido); SSH solo llave (<code>crayon.pub</code>), root sin login, contraseñas rotadas por el usuario; nginx master root con workers <code>nginx</code>; rate-limit de login en nginx (sin Wordfence); healthchecks robustos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="decisiones">
+    <h2>Decisiones</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tema</th><th>Estado / recomendación</th><th>Responsable / bloqueo</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Repo GitHub</strong></td>
+            <td><strong>Cerrada v1.2:</strong> repo privado existente <code>https://github.com/isaactorresmichel/napt</code> limpio, conexión SSH configurada; estrategia de ramas <code>main</code> + <code>develop</code> (push a <code>develop</code> primero; <code>main</code> protegida); auditar y subir tras F1 con confirmación previa del push.</td>
+            <td>Usuario / F1 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Dominio / DNS Cloudflare</strong></td>
+            <td><strong>Cerrada parcialmente:</strong> <code>preview.nutritionandpersonaltraining.com</code> es el entorno de preview hasta el cutover y su registro ya apunta al droplet; el dominio final se decide al cutover. DNS en <strong>Cloudflare</strong>, cambios <strong>manuales por el usuario</strong> (sin API tokens). <code>${ADMIN_EMAIL}</code> confirmado fuera del repo (se mantiene placeholder).</td>
+            <td>Usuario / D-58 <span class="badge b-info">Preview cerrado · cutover futuro</span></td>
+          </tr>
+          <tr>
+            <td><strong>Estrategia TLS</strong></td>
+            <td><strong>Cerrada v1.2:</strong> emisión <strong>HTTP-01 dentro de la ventana de mantenimiento</strong>; <code>preview.</code> ya apunta al droplet y es viable; servidor bootstrap HTTP sin 301/HSTS hasta obtener certificado; el certificado cubre el dominio configurado (preview) y en cutover apex+www. En Cloudflare, registro en <strong>DNS only (nube gris)</strong> o modo compatible durante el challenge; evitar proxy naranja/redirect forzado.</td>
+            <td>Usuario/arquitecto / F3·F9 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Droplet</strong></td>
+            <td><strong>Cerrada v1.2:</strong> DigitalOcean, IP (<code>${IP}</code>), Ubuntu 24.04 LTS, SSH puerto 22, sin firewall configurado inicialmente (F2 lo configura), backups diarios de DigitalOcean activos, solo root con llaves registradas en el equipo; F2 confirma <code>uname -m</code> y snapshot; crea usuario <code>isaac</code> con sudo y solo llave SSH (<code>crayon.pub</code>).</td>
+            <td>Usuario / F2 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>PayPal</strong></td>
+            <td><strong>Cerrada (sandbox):</strong> solo se valida sandbox hasta el cutover; credenciales live NUEVAS y pago real (G-01) quedan <strong>diferidos</strong> hasta cutover/disponibilidad de cuenta merchant. Credenciales legacy se revocan solo post-cutover autorizado.</td>
+            <td>Cliente/usuario / G-01 <span class="badge b-warn">Live diferido</span></td>
+          </tr>
+          <tr>
+            <td><strong>SMTP / Resend</strong></td>
+            <td><strong>Cerrada (diferido):</strong> no existe cuenta Resend todavía; provisión de cuenta/credenciales SMTP y prueba de entrega real (G-05/B-05) quedan <strong>diferidas</strong> hasta que exista cuenta de correo y no bloquean el resto del plan. SPF/DKIM/DMARC en Cloudflare sin tocar MX cuando se provisione.</td>
+            <td>Cliente/usuario / G-05 <span class="badge b-warn">Cuenta diferida</span></td>
+          </tr>
+          <tr>
+            <td><strong>Mecanismo SMTP</strong></td>
+            <td><strong>Cerrada v1.2:</strong> <strong>WP Mail SMTP Lite 4.10.5</strong> (plugin gratuito de WP.org), ZIP pineado en <code>plugins/free/</code> con SHA-256, entrada en <code>docs/anexos/plugins-descargados.md</code> y <code>SPECS</code> de <code>prepare-plugins.sh</code>/Dockerfile; configurado por constantes <code>WPMS_*</code> desde el entorno (credenciales solo en <code>.env.production</code>, nunca en imagen ni BD). Recomendación del arquitecto: Lite sobre mu-plugin o Pro.</td>
+            <td>Usuario/arquitecto / F3 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Revocación legacy</strong></td>
+            <td><strong>Abierta:</strong> el hosting legacy de producción <strong>sigue público</strong>; la revocación/rotación de credenciales legacy (PayPal, salts, SMTP, admin) y el retiro de scripts heredados se ejecutan <strong>solo post-cutover/decommission</strong> con autorización escrita y responsable explícito; A no se edita.</td>
+            <td>Usuario/cliente / F5·F9 <span class="badge b-bad">Abierta</span></td>
+          </tr>
+          <tr>
+            <td><strong>Ubicación de staging</strong></td>
+            <td><strong>Cerrada v1.2:</strong> staging <strong>local en el equipo</strong> (misma imagen prod); el droplet no aloja dos stacks. D-82: basic auth + <code>X-Robots-Tag: noindex</code> solo en staging; secreto fuera de git.</td>
+            <td>Usuario / F0·F6 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Política de backups</strong></td>
+            <td><strong>Cerrada v1.2:</strong> solo backups diarios de DigitalOcean; sin dump offsite cifrado. Riesgo aceptado por el usuario: no habrá dump diario offsite ni dump offsite heredado salvo que se apruebe después.</td>
+            <td>Usuario / F6·F8 <span class="badge b-info">DO-only · riesgo aceptado</span></td>
+          </tr>
+          <tr>
+            <td><strong>ZIPs premium / build</strong></td>
+            <td><strong>Cerrada v1.2:</strong> build solo en estación autorizada con manifiesto/hashes; los ZIPs viven en <code>plugins/</code>, fuera de git (incluido el ZIP de WP Mail SMTP Lite en <code>plugins/free/</code> con SHA-256).</td>
+            <td>Usuario/arquitecto / F1·F4 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cron del host y caché</strong></td>
+            <td><strong>Cerrada v1.2:</strong> <code>DISABLE_WP_CRON=true</code> con cron del host (wp-cli como <code>www-data</code>) y <code>WP_CACHE=false</code> hasta decidir plugin de caché; no se instalará plugin de caché por ahora.</td>
+            <td>Usuario/arquitecto / F3 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Plugins / stack C</strong></td>
+            <td><strong>Cerrada v1.2:</strong> delegados a infraestructura; NO instalar WP Rocket, Wordfence, UpdraftPlus ni Complianz. Caché off, backups/monitoreo en DigitalOcean, rate-limit de login en nginx. Sí se añade WP Mail SMTP Lite 4.10.5.</td>
+            <td>Arquitecto/usuario / F0 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>DFI D-70</strong></td>
+            <td><strong>Cerrada v1.2:</strong> migrar las 4 imágenes de About EN/ES a <strong>featured image nativa/core</strong> y retirar Dynamic Featured Image 3.7.0 de la imagen (tarea F3, gate S-01).</td>
+            <td>Arquitecto / S-01 <span class="badge b-ok">Cerrada · ejecutar F3</span></td>
+          </tr>
+          <tr>
+            <td><strong>Caché</strong></td>
+            <td><strong>Cerrada:</strong> <code>WP_CACHE=false</code>; sin plugin de caché por ahora (consistente con permisos read-only).</td>
+            <td>Arquitecto / F3 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Monitoreo</strong></td>
+            <td><strong>Cerrada v1.2:</strong> solo DigitalOcean (sin UptimeRobot ni plugins de WordPress); alertas del proveedor probadas.</td>
+            <td>Usuario / F8·F9 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Arquitectura multitenant</strong></td>
+            <td><strong>Confirmada v1.2:</strong> edge compartido + MariaDB única con BD/usuario por tenant + pool/vhost/uploads por tenant; tenant 2 solo tras estabilizar tenant 1 y prueba de capacidad.</td>
+            <td>Arquitecto / C-12-07 <span class="badge b-ok">Confirmada</span></td>
+          </tr>
+          <tr>
+            <td><strong>Staging / D-82</strong></td>
+            <td><strong>Cerrada (ubicación):</strong> staging local; basic auth + noindex solo en staging; prod sin auth; nunca dos stacks en el droplet; secreto fuera de git.</td>
+            <td>Arquitecto / F6 <span class="badge b-ok">Cerrada</span></td>
+          </tr>
+          <tr>
+            <td><strong>C-10 / C-07</strong></td>
+            <td>Cerrados: C-10 8/8; C-07 8 Hecho + C-07-07 En curso (D-44); D-82→C-12; D-83/D-84 Hecho; D-85 diferido; V-04 parcial; C-11 saltada.</td>
+            <td>Orquestador <span class="badge b-ok">Registrado</span></td>
+          </tr>
+          <tr>
+            <td><strong>Legal / contacto / GA</strong></td>
+            <td><strong>Diferidos v1.2</strong> (D-05, D-14, D-09): no bloquean F1–F8; G-14 al publicar. Terms, contacto/firma footer y GA opcional con consentimiento.</td>
+            <td>Cliente / S-09 <span class="badge b-warn">Diferido</span></td>
+          </tr>
+          <tr>
+            <td><strong>Autorizaciones</strong></td>
+            <td>Push GitHub (develop primero, main protegida), cambio DNS/cutover manual en Cloudflare y revocación legacy post-cutover: requeridas por escrito antes de ejecutar. Sin contraseñas en el plan ni en el repo; el usuario rotará cualquier contraseña compartida.</td>
+            <td>Usuario <span class="badge b-warn">Pendiente</span></td>
+          </tr>
+          <tr>
+            <td><strong>Convención de nombres crayon-&lt;proyecto&gt;</strong></td>
+            <td><strong>Confirmada 2026-12-15 (v1.3):</strong> el droplet pertenece a <strong>crayon.com.mx</strong> (emprendimiento); NAPT es el cliente/proyecto <code>napt</code>. Proyecto compose <code>crayon-napt-prod</code>; contenedores <code>crayon-napt-php</code>, <code>crayon-napt-nginx</code>, <code>crayon-napt-mariadb</code> y <code>crayon-napt-certbot</code>; volúmenes <code>crayon-napt-db</code>, <code>crayon-napt-uploads</code>, <code>crayon-napt-certs</code>, <code>crayon-napt-acme</code>; rutas <code>/srv/crayon/napt/</code> y <code>/srv/crayon/napt/.env.production</code>; imágenes <code>crayon-napt-php:prod-&lt;sha&gt;</code> / <code>crayon-napt-nginx:prod-&lt;sha&gt;</code>. Futuros clientes usan <code>crayon-&lt;cliente&gt;-*</code> y <code>/srv/crayon/&lt;cliente&gt;/</code>.</td>
+            <td>Arquitecto/usuario / F2·F3 <span class="badge b-ok">Confirmada</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="bloqueos">
+    <h2>Bloqueos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloqueo</th><th>Qué falta</th><th>Desbloquea</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B-01 Dominio preview / DNS Cloudflare / TLS (D-58)</strong></td>
+            <td><strong>Cerrado para F3/F4:</strong> <code>preview.nutritionandpersonaltraining.com</code> existe y apunta al droplet; TLS HTTP-01 en ventana con bootstrap HTTP sin 301/HSTS. Pendiente solo para cutover: acceso/panel DNS <strong>Cloudflare</strong> (cambios <strong>manuales por el usuario</strong>, sin API tokens), dominio final, apex+www al cutover, TTL y ventana. En Cloudflare usar DNS only (nube gris) o modo compatible durante HTTP-01; evitar proxy naranja/redirect forzado en el challenge; rollback = restaurar registros previos documentados.</td>
+            <td>F9, S-05 <span class="badge b-info">Preview cerrado · cutover manual futuro</span></td>
+            <td>Parcial (cutover)</td>
+          </tr>
+          <tr>
+            <td><strong>B-02 Datos operativos del droplet</strong></td>
+            <td><strong>Cerrado v1.2:</strong> DigitalOcean, Ubuntu 24.04 LTS, SSH puerto 22, sin firewall inicial (F2 lo configura), backups diarios de DigitalOcean activos, solo root con llaves registradas (<code>crayon.pub</code>); F2 confirma <code>uname -m</code> y snapshot, crea usuario <code>isaac</code> con sudo y solo llave SSH.</td>
+            <td>F2, S-05 <span class="badge b-ok">Cerrado</span></td>
+            <td>Confirmado</td>
+          </tr>
+          <tr>
+            <td><strong>B-03 DFI D-70</strong></td>
+            <td><strong>Cerrado v1.2:</strong> migrar las 4 imágenes de About EN/ES a featured image nativa/core, validar 1:1 y retirar DFI 3.7.0 de la imagen en F3.</td>
+            <td>S-01, F3/F7 <span class="badge b-ok">Decidido · ejecutar F3</span></td>
+            <td>Cerrado</td>
+          </tr>
+          <tr>
+            <td><strong>B-04 Credenciales live PayPal</strong></td>
+            <td><strong>Diferido por decisión:</strong> solo se valida sandbox hasta cutover; credenciales live NUEVAS, merchant y pago real (G-01) quedan diferidos hasta cutover/disponibilidad de cuenta merchant. No bloquea el resto del plan.</td>
+            <td>G-01 live <span class="badge b-warn">Diferido</span></td>
+            <td>Sandbox verde; live diferido</td>
+          </tr>
+          <tr>
+            <td><strong>B-05 Correo real SMTP/Resend</strong></td>
+            <td><strong>Diferido por decisión:</strong> no existe cuenta Resend; provisión de cuenta/credenciales SMTP y prueba de entrega real (G-05/B-05) diferidas hasta que exista cuenta de correo. Mecanismo ya elegido: WP Mail SMTP Lite 4.10.5 con <code>WPMS_*</code> desde env. No bloquea F1–F8 ni el resto del plan.</td>
+            <td>G-05 (diferido) <span class="badge b-warn">Diferido</span></td>
+            <td>Cuenta pendiente (diferido)</td>
+          </tr>
+          <tr>
+            <td><strong>B-06 Legal/contacto/GA</strong></td>
+            <td><strong>Diferido v1.2</strong> (D-05, D-14, D-09): Terms, contacto/firma footer, decisión GA; no bloquea F1–F8; G-14 al publicar.</td>
+            <td>S-09 / G-14 <span class="badge b-warn">Diferido</span></td>
+            <td>Pendiente cliente (diferido)</td>
+          </tr>
+          <tr>
+            <td><strong>B-07 Sitemap/robots y shop mapping</strong></td>
+            <td>Decidir <code>/sitemap.xml</code>; <code>/services/</code> archivo producto y terms en checkout.</td>
+            <td>G-02, G-03 <span class="badge b-warn">Pendiente</span></td>
+            <td>Pendiente</td>
+          </tr>
+          <tr>
+            <td><strong>B-08 Autorizaciones</strong></td>
+            <td>Autorización escrita para push GitHub (a <code>develop</code> primero; <code>main</code> protegida), cambio DNS/cutover manual en Cloudflare y revocación/retiro de legacy post-cutover (con responsable explícito).</td>
+            <td>F1, F9 <span class="badge b-warn">Pendiente</span></td>
+            <td>Requerida</td>
+          </tr>
+          <tr>
+            <td><strong>B-09 Cierre C-07</strong></td>
+            <td>C-07-07 En curso (D-44); D-85 diferido; V-04 parcial; acta final S-02.</td>
+            <td>S-02, F7 <span class="badge b-warn">Parcial</span></td>
+            <td>En curso</td>
+          </tr>
+          <tr>
+            <td><strong>B-10 Decisiones v1.1</strong></td>
+            <td><strong>Cerradas en v1.2:</strong> TLS (HTTP-01 en ventana), SMTP Lite 4.10.5, staging local, backups solo DigitalOcean, ZIPs en estación autorizada, cron del host/<code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente, dominio preview y PayPal sandbox. Multitenant confirmado; monitoreo solo DigitalOcean.</td>
+            <td>F0/F1/F3/F4/F6/F8 <span class="badge b-ok">Cerrado</span></td>
+            <td>Cerrado</td>
+          </tr>
+          <tr>
+            <td><strong>B-11 Hosting legacy vivo y revocación post-cutover</strong></td>
+            <td>El hosting legacy de producción <strong>sigue público</strong>; autorización escrita y decommission/cutover completado para revocar/rotar credenciales legacy y retirar scripts heredados. A (backup local inmutable) no se edita. No bloquea F1–F8.</td>
+            <td>F9 / S-10 <span class="badge b-warn">Abierto</span></td>
+            <td>Pendiente post-cutover</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="timeline">
+    <h2>Timeline</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hito</th><th>Duración</th><th>Dependencias</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>F0 Gobernanza y decisiones</td><td>0.5–1 día</td><td>Decisiones v1.2 incorporadas; pendientes acotados (Cloudflare/DNS cutover, legal diferido, cuentas Resend/PayPal live)</td></tr>
+          <tr><td>F1 Auditoría del repo y push a <code>develop</code> tras confirmación</td><td>0.5–1 día</td><td>F0; repo GitHub existente con SSH; confirmación previa del push; <code>main</code> protegida</td></tr>
+          <tr><td>F2 Aprovisionamiento droplet</td><td>0.5–1 día</td><td>F0; datos confirmados (Ubuntu 24.04, SSH 22, DO backups activos, sin firewall inicial); autorización SSH; usuario <code>isaac</code> solo llave</td></tr>
+          <tr><td>F3 Correcciones código/config</td><td>1–2 días</td><td>Dominio preview; decisiones v1.2 (TLS HTTP-01, WP Mail SMTP Lite 4.10.5, caché/cron, DFI nativa, plugins delegados)</td></tr>
+          <tr><td>F4 Build y transferencia amd64</td><td>0.5 día</td><td>F3; F2 operativo; dominio preview; ZIPs en estación autorizada con manifiesto/hashes</td></tr>
+          <tr><td>F5 Secretos y configuración</td><td>0.5 día</td><td>F4; credenciales nuevas de C; PayPal sandbox; Resend/SMTP diferido; DNS Cloudflare manual sin tocar MX</td></tr>
+          <tr><td>F6 Datos y staging local</td><td>1 día</td><td>F5; dump C verificado con sandbox purgado; backups diarios DO activos; staging local (misma imagen prod)</td></tr>
+          <tr><td>F7 Gates</td><td>1–2 días</td><td>F6; certificado preview HTTP-01 en ventana (Cloudflare DNS only); G-05 y G-01 live diferidos; en paralelo al cierre C-07/C-10</td></tr>
+          <tr><td>F8 Backup, restauración y rollback</td><td>0.5 día</td><td>F6/F7; backups diarios DigitalOcean (únicos; riesgo aceptado); restauración/rollback en staging local</td></tr>
+          <tr><td>F9 DNS (Cloudflare manual)/cutover y monitoreo</td><td>0.5–1 día + 48 h</td><td>F7/F8 en verde; B-01; autorización de cutover; DNS manual por el usuario; HTTP-01 en ventana; preview hasta cutover</td></tr>
+          <tr><td>C-13 Operación mensual</td><td>2–4 h/mes + 1–2 días setup</td><td>F9 completado; backups solo DO; monitoreo solo DigitalOcean</td></tr>
+          <tr><td>C-12-07 Tenant 2</td><td>1–2 días post-lanzamiento</td><td>Multitenant confirmado; tenant 1 estabilizado; prueba de capacidad</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="aceptacion"><strong>Total estimado:</strong> 6–10 días de trabajo efectivo + esperas + 48 h de monitoreo post-cutover.</p>
+  </section>
+
+  <section class="card" id="checklists">
+    <h2>Checklists</h2>
+    <p>Listas marcables para ejecución y verificación. Las casillas son locales al navegador y no guardan estado.</p>
+
+    <details class="checklist" id="checklist-pre-cutover" open>
+      <summary>Checklist pre-cutover</summary>
+      <div class="body">
+        <ul class="check-list">
+          <li><input type="checkbox" id="pc-01"><label for="pc-01">Decisiones v1.2 registradas y pendientes acotados con responsable (Cloudflare DNS manual al cutover, legal/contacto/GA diferido, hosting legacy vivo/revocación, cuentas Resend/PayPal live diferidas).</label></li>
+          <li><input type="checkbox" id="pc-02"><label for="pc-02">Repo GitHub privado existente <code>https://github.com/isaactorresmichel/napt</code> con SSH configurado, ramas <code>main</code> + <code>develop</code> (push a <code>develop</code> primero, <code>main</code> protegida), escaneo limpio, push con confirmación previa.</label></li>
+          <li><input type="checkbox" id="pc-03"><label for="pc-03">Droplet provisionado desde estado actual (Ubuntu 24.04 LTS, SSH 22, solo root con llaves, sin firewall, backups diarios DigitalOcean activos): usuario <code>isaac</code> con sudo y solo llave SSH (<code>crayon.pub</code>), <code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code>, <code>KbdInteractiveAuthentication no</code>, <code>PubkeyAuthentication yes</code>, <code>AllowUsers isaac</code>, UFW 80/443/SSH, fail2ban, swap 2 GB, Docker fijo, logs rotados, directorios <code>/srv/crayon/napt/{compose,secrets,backups,tls}</code>, <code>uname -m</code> y snapshot.</label></li>
+          <li><input type="checkbox" id="pc-04"><label for="pc-04">Imágenes <code>crayon-napt-php:prod-&lt;sha&gt;</code> y <code>crayon-napt-nginx:prod-&lt;sha&gt;</code> amd64 reproducibles (base digests fijados, <code>composer.lock</code> validado, manifiesto/hashes de ZIPs) construidas fuera del droplet en estación autorizada, sin <code>.env</code>/ZIPs/scripts heredados, sin WP Rocket/Wordfence/UpdraftPlus/Complianz y con digest registrado.</label></li>
+          <li><input type="checkbox" id="pc-05"><label for="pc-05">Compose prod proyecto <code>crayon-napt-prod</code> (contenedores <code>crayon-napt-*</code>, volúmenes <code>crayon-napt-db/uploads/certs/acme</code>) sin <code>build:</code> ni bind de código/config; env único <code>/srv/crayon/napt/.env.production</code> (dueño <code>isaac</code>, <code>chmod 600</code>, <code>required:true</code>); <code>WP_SITEURL</code> correcto (preview); matriz <code>MARIADB_*</code>/<code>DB_*</code>/<code>MYSQL_ROOT_PASSWORD</code>, <code>WPMS_*</code> y DB init presentes; <code>--env-file</code> en script.</label></li>
+          <li><input type="checkbox" id="pc-06"><label for="pc-06">Nginx prod con TLS HTTP-01 en ventana (dominio preview; en Cloudflare DNS only/nube gris para el challenge, evitar proxy naranja/redirect forzado), bootstrap HTTP sin 301/HSTS hasta certificado, headers/CSP evaluada, rate-limit de login en nginx, D-79, <code>/es/</code>→<code>/es/inicio/</code>, redirects legacy, <code>wp-login.php</code> 301 a <code>/wp/wp-login.php</code>, bloqueos <code>/info.php</code>, <code>/dev/</code>, <code>xmlrpc.php</code> y robots.</label></li>
+          <li><input type="checkbox" id="pc-07"><label for="pc-07">Permisos, caché (<code>WP_CACHE=false</code>, sin plugin de caché por ahora), opcache, packs de idioma, cron del host (<code>DISABLE_WP_CRON=true</code>, wp-cli como <code>www-data</code>), WP Mail SMTP Lite 4.10.5 (ZIP pineado SHA-256 en <code>plugins/free/</code>) y DFI sustituido por featured image nativa resueltos.</label></li>
+          <li><input type="checkbox" id="pc-08"><label for="pc-08">Credenciales NUEVAS de C (nunca reutilizadas de legacy): DB, salts, admins, secreto Ninja Forms y PayPal sandbox; <code>WPMS_*</code> solo en <code>.env.production</code> (cuenta SMTP/Resend y PayPal live diferidos); plan de revocación legacy separado y autorizado post-cutover con hosting legacy aún público.</label></li>
+          <li><input type="checkbox" id="pc-09"><label for="pc-09">Licencias y plugins fuera de git y de la imagen; ZIPs en <code>plugins/</code>.</label></li>
+          <li><input type="checkbox" id="pc-10"><label for="pc-10">Datos sandbox purgados (pedidos 159/160, submissions 161/162); dump de C con SHA-256 verificado, 0 pedidos/clientes/PII, sample y transitorios limpiados, URLs/correos <code>localhost</code> corregidos (C1204-07), <code>admin_email</code> configurado con valor confirmado (placeholder en repo), uploads (29 medios = adjuntos + derivados) en volumen.</label></li>
+          <li><input type="checkbox" id="pc-11"><label for="pc-11">Staging local (misma imagen prod, BD/uploads propios; el droplet no aloja dos stacks) con basic auth + noindex (D-82); restauración completa y rollback ensayados en staging local y registrados en <code>docs/10-staging-y-despliegue.md</code>.</label></li>
+          <li><input type="checkbox" id="pc-12"><label for="pc-12">Gates aplicables G-01 sandbox, G-02, G-03, G-04 y S-01..S-10 en verde o diferidos con aceptación explícita; G-05 y G-01 live diferidos; DFI resuelto (S-01); legal/contacto/GA diferido (G-14 al publicar).</label></li>
+          <li><input type="checkbox" id="pc-13"><label for="pc-13">Backups diarios de DigitalOcean activos como único mecanismo (sin dump offsite; riesgo aceptado) + snapshot pre-cutover + monitoreo solo DigitalOcean con alertas probadas; <code>previous_tag</code> guardado; A sin exposición y hosting legacy aún público aislado con revocación solo tras cutover autorizado.</label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="checklist" id="checklist-cutover">
+      <summary>Checklist de cutover</summary>
+      <div class="body">
+        <ul class="check-list">
+          <li><input type="checkbox" id="co-01"><label for="co-01">Ventana acordada; dominio final decidido; TTL reducido a 300 s 24–48 h antes; registros previos de Cloudflare documentados (incluido <code>preview.</code> A → <code>${IP}</code>, TTL y proxy/DNS only).</label></li>
+          <li><input type="checkbox" id="co-02"><label for="co-02">Snapshot/backup final de DigitalOcean tomado (único mecanismo de backup; sin dump offsite).</label></li>
+          <li><input type="checkbox" id="co-03"><label for="co-03">Imágenes, BD y uploads listos; preview operativo con bootstrap HTTP sin 301/HSTS; smoke interno por HTTP antes de certificado o con <code>--resolve ${DOMAIN}:443:${IP}</code> solo tras emitir certificado válido.</label></li>
+          <li><input type="checkbox" id="co-04"><label for="co-04">Autorización explícita de cambio DNS/cutover recibida; cambio DNS <strong>manual en Cloudflare por el usuario</strong> (sin API tokens).</label></li>
+          <li><input type="checkbox" id="co-05"><label for="co-05">En Cloudflare: registro en DNS only (nube gris) durante HTTP-01; certificado emitido (preview y en cutover apex+www); A/AAAA/CNAME de apex y <code>www</code> según dominio final; SSL/TLS Full (strict); redirect www→apex o apex→www; sin tocar MX/SPF/DKIM/DMARC; 301 HTTPS y HSTS con rampa activos; TTL subido tras verificar.</label></li>
+          <li><input type="checkbox" id="co-06"><label for="co-06">Smoke post-cutover: home EN/ES, 7 páginas ES, páginas EN, Woo shop/cart/checkout/account EN/ES, 33 productos/GST, login/logout, <code>/es/</code> 301, 404/redirects legacy, sitemap/robots/feed, formulario (correo real diferido), PayPal sandbox (live diferido), PDF, headers/TLS/redirects Cloudflare, <code>dig</code>/<code>openssl s_client</code>, consola sin errores propios (D-49/D-50/D-51 diferidos).</label></li>
+          <li><input type="checkbox" id="co-07"><label for="co-07">Logs sin fatales ni 5xx sostenidos; RAM/swap/certificado bajo control; monitoreo 24–48 h iniciado con alertas de DigitalOcean probadas y destinatario verificado.</label></li>
+          <li><input type="checkbox" id="co-08"><label for="co-08">A sin DNS, subdominio ni acceso público; hosting legacy de producción aún público aislado y logs revisados; revocación legacy solo si hay autorización escrita post-cutover.</label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="checklist" id="checklist-rollback">
+      <summary>Checklist de rollback</summary>
+      <div class="body">
+        <ul class="check-list">
+          <li><input type="checkbox" id="rb-01"><label for="rb-01">Disparador confirmado (5xx sostenidos, checkout/TLS roto, fatal PHP, regresión visual grave o corrupción).</label></li>
+          <li><input type="checkbox" id="rb-02"><label for="rb-02">Hora y causa documentadas; cambios congelados; no usar <code>down -v</code> ni editar contenedores.</label></li>
+          <li><input type="checkbox" id="rb-03"><label for="rb-03">Si cambió el DNS en Cloudflare, revertir manualmente al valor previo documentado.</label></li>
+          <li><input type="checkbox" id="rb-04"><label for="rb-04">Código revertido con <code>IMAGE_TAG=prod-&lt;anterior&gt; docker compose -p crayon-napt-prod --env-file /srv/crayon/napt/.env.production up -d</code> y verificación de home, <code>/es/inicio/</code>, login, carrito, checkout y logs.</label></li>
+          <li><input type="checkbox" id="rb-05"><label for="rb-05">Datos restaurados solo desde backup/snapshot de DigitalOcean o dump con SHA-256 verificado.</label></li>
+          <li><input type="checkbox" id="rb-06"><label for="rb-06">Causa, ventana, tag y evidencia registrados; A nunca se usa como rollback.</label></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="checklist" id="checklist-c13">
+      <summary>Checklist C-13 (operación mensual)</summary>
+      <div class="body">
+        <ul class="check-list">
+          <li><input type="checkbox" id="c13-01"><label for="c13-01">Verificar backups diarios de DigitalOcean activos (único mecanismo; sin dump offsite; riesgo aceptado), snapshot del proveedor y verificación periódica de restauración en staging local registrada en <code>docs/10-staging-y-despliegue.md</code>.</label></li>
+          <li><input type="checkbox" id="c13-02"><label for="c13-02">Revisar changelogs y versiones de plugins/tema.</label></li>
+          <li><input type="checkbox" id="c13-03"><label for="c13-03">Actualizar ZIPs del club/WP.org y hashes en <code>docs/anexos/plugins-descargados.md</code>.</label></li>
+          <li><input type="checkbox" id="c13-04"><label for="c13-04">Actualizar en staging local con <code>prepare-plugins.sh</code> + rebuild en estación autorizada.</label></li>
+          <li><input type="checkbox" id="c13-05"><label for="c13-05">Smoke + visual 1:1 + idiomas + checkout + formularios + PDF + logs/consola.</label></li>
+          <li><input type="checkbox" id="c13-06"><label for="c13-06">Desplegar tag aprobado, monitorear 24–48 h (solo DigitalOcean), registrar versión/fecha/responsable, con rollback disponible.</label></li>
+          <li><input type="checkbox" id="c13-07"><label for="c13-07">Parches críticos ≤7 días; revisar RAM&gt;80% (D-10), renovación TLS y logs.</label></li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="card" id="evidencias">
+    <h2>Evidencias</h2>
+    <p>Evidencia mínima por fase. Lo marcado como «No versionar» vive fuera de git (capturas, reportes, actas y secretos redactados).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Evidencia</th><th>Formato</th><th>Ubicación</th><th>No versionar</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nota de release (C1204-08: commit, tag, digests, versiones, fecha, responsable)</td><td>Markdown</td><td><code>docs/</code></td><td>—</td></tr>
+          <tr><td>Limpieza de URLs/correos <code>localhost</code> (C1204-07: consultas y opciones corregidas, <code>admin_email</code>, correos Woo)</td><td>Salida WP-CLI/SQL redactada</td><td>Reporte de fase</td><td>Sí (correos reales)</td></tr>
+          <tr><td>Purga de datos sandbox (pedidos 159/160, submissions 161/162)</td><td>Salida WP-CLI/conteos</td><td>Reporte F6</td><td>—</td></tr>
+          <tr><td>Sincronización de estados C-12 (<code>deploy-checklist.json</code> y <code>docs/19-plan-c.html</code>)</td><td>Diff/JSON validado</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>Manifiesto/hashes de plugins + digests de imágenes base y de release</td><td>Texto/hash</td><td>Nota de release</td><td>—</td></tr>
+          <tr><td>Prueba de entrega real de correo SMTP/Resend (diferida hasta existir cuenta; WP Mail SMTP Lite 4.10.5 configurado con <code>WPMS_*</code>)</td><td>Captura/acta</td><td>Staging local (cuando aplique)</td><td>Sí (direcciones/capturas)</td></tr>
+          <tr><td>Prueba de alertas de monitoreo solo DigitalOcean (entrega y destinatario)</td><td>Captura/acta</td><td>Reporte F8</td><td>—</td></tr>
+          <tr><td>Backups diarios de DigitalOcean activos (único mecanismo; sin dump offsite; riesgo aceptado)</td><td>Captura/acta</td><td>Reporte F8</td><td>—</td></tr>
+          <tr><td>Registro de restauración/rollback en staging local</td><td>Markdown</td><td><code>docs/10-staging-y-despliegue.md</code></td><td>—</td></tr>
+          <tr><td><code>docker compose config</code></td><td>Texto redactado</td><td>Reporte de fase</td><td>Sí (contiene variables)</td></tr>
+          <tr><td><code>nginx -t</code> / <code>php-fpm -t</code></td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td><code>compose ps</code></td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td><code>free -m</code> / <code>docker stats</code></td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td><code>ss -lntp</code> / <code>ufw status</code> / <code>fail2ban-client status</code></td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>SHA-256 del dump</td><td>Hash</td><td>Actas de F6</td><td>—</td></tr>
+          <tr><td>Conteos (productos, pedidos, medios, idiomas)</td><td>Salida WP-CLI</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>Inventario de uploads</td><td>Listado</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>Matriz HTTP (rutas, códigos, redirects)</td><td>Tabla</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td><code>openssl s_client</code> / headers / DNS Cloudflare (<code>dig +short</code>, <code>curl -sI --resolve</code>, cert, 301, HTTPS)</td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>E2E PayPal EN/ES</td><td>Log/acta</td><td>Reporte de fase</td><td>Pedidos de prueba limpiados</td></tr>
+          <tr><td>PDF factura</td><td>Archivo de muestra</td><td>Staging local</td><td>Sí (datos de prueba)</td></tr>
+          <tr><td>Correo real (diferido hasta cuenta SMTP/Resend)</td><td>Captura/acta</td><td>Staging local</td><td>Sí (direcciones/capturas)</td></tr>
+          <tr><td>Capturas visuales</td><td>PNG</td><td>Almacenamiento local/QA</td><td>Sí (fuera de git)</td></tr>
+          <tr><td>Acta de restauración/rollback</td><td>Markdown</td><td><code>docs/qa/</code> o reporte</td><td>—</td></tr>
+          <tr><td>Matriz de gates</td><td>Tabla</td><td>Reporte de fase</td><td>—</td></tr>
+          <tr><td>Reporte de escaneo de secretos y auditoría de historial git por capturas QA con PII</td><td>Texto redactado</td><td>Reporte de fase</td><td>Sí (valores redactados)</td></tr>
+          <tr><td>Evidencia de healthchecks, entrega de compose/scripts y rate-limit de login</td><td>Texto</td><td>Reporte de fase</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><strong>Nunca versionar:</strong> dumps <code>.sql</code>, <code>.env</code>, ZIPs, licencias, credenciales <code>WPMS_*</code>, tokens/API de Cloudflare, contraseñas, PII ni capturas sensibles. Las instrucciones DNS de Cloudflare son manuales y sin credenciales.</div>
+  </section>
+
+  <section class="card" id="contexto-cambios">
+    <h2>Contexto y cambios recientes</h2>
+    <h3>v1.3 (2026-12-15) — convención de nombres compartidos de crayon</h3>
+    <ul>
+      <li><strong>Convención de nombres:</strong> el droplet es de <strong>crayon.com.mx</strong> (emprendimiento); NAPT es el cliente/proyecto <code>napt</code>. Se aplica el prefijo <code>crayon-&lt;proyecto&gt;</code> en todo el plan: proyecto compose <code>crayon-napt-prod</code>; contenedores <code>crayon-napt-php</code>, <code>crayon-napt-nginx</code>, <code>crayon-napt-mariadb</code> y <code>crayon-napt-certbot</code>; volúmenes <code>crayon-napt-db</code>, <code>crayon-napt-uploads</code>, <code>crayon-napt-certs</code>, <code>crayon-napt-acme</code>; directorio base <code>/srv/crayon/</code> con subruta <code>/srv/crayon/napt/</code> (p. ej. <code>compose</code>, <code>secrets</code>, <code>backups</code>, <code>tls</code>) y entorno <code>/srv/crayon/napt/.env.production</code>; imágenes <code>crayon-napt-php:prod-&lt;sha&gt;</code> y <code>crayon-napt-nginx:prod-&lt;sha&gt;</code>.</li>
+      <li><strong>Escalado:</strong> futuros clientes usan <code>crayon-&lt;cliente&gt;-*</code> y <code>/srv/crayon/&lt;cliente&gt;/</code>. Los nombres de desarrollo local no cambian.</li>
+      <li><strong>Alcance:</strong> solo actualización documental de este plan; sin cambios en código, compose, nginx, A ni droplet.</li>
+    </ul>
+    <h3>v1.2 (2026-12-15) — decisiones del usuario incorporadas</h3>
+    <ul>
+      <li><strong>Droplet, DNS y TLS:</strong> <code>preview.nutritionandpersonaltraining.com</code> apunta al droplet y es el entorno de preview hasta el cutover; DNS en Cloudflare con cambios <strong>manuales del usuario</strong> (sin API tokens) e instrucciones de cutover en F9; Ubuntu 24.04 LTS, SSH 22, sin firewall inicial (lo configura F2), backups diarios de DigitalOcean activos, solo root con llaves; F2 crea usuario <code>isaac</code> con sudo y solo llave SSH; TLS HTTP-01 en ventana con bootstrap HTTP sin 301/HSTS, certificado preview y en cutover apex+www; dominio final al cutover.</li>
+      <li><strong>Correo y pagos:</strong> WP Mail SMTP Lite 4.10.5 pineado (ZIP/SHA-256 en <code>plugins/free/</code>, <code>WPMS_*</code> desde entorno); no existe cuenta Resend → G-05/B-05 diferidos; PayPal solo sandbox hasta cutover → G-01 live diferido.</li>
+      <li><strong>Operación:</strong> staging local (misma imagen prod); backups solo diarios de DigitalOcean sin dump offsite (riesgo aceptado); ZIPs en estación autorizada; <code>DISABLE_WP_CRON=true</code> + cron del host y <code>WP_CACHE=false</code>; plugins delegados a infraestructura (sin WP Rocket/Wordfence/UpdraftPlus/Complianz); DFI → featured image nativa (F3); monitoreo solo DigitalOcean.</li>
+      <li><strong>Gobierno:</strong> repo GitHub privado existente <code>https://github.com/isaactorresmichel/napt</code> con SSH y ramas <code>main</code> + <code>develop</code> (push a <code>develop</code> primero, <code>main</code> protegida, confirmación previa del push); legal/contacto/GA diferidos (D-05/D-14/D-09, G-14 al publicar); hosting legacy sigue público con revocación solo post-cutover y autorización escrita; multitenant confirmado.</li>
+    </ul>
+    <h3>v1.1 (2026-12-14) — hallazgos de la revisión independiente incorporados</h3>
+    <ul>
+      <li><strong>Críticos:</strong> <code>${DOMAIN}</code> como dependencia de F3/F4; estrategia TLS DNS-01/HTTP-01, bootstrap HTTP sin 301/HSTS y certificado apex+www; implementación SMTP explícita en F3 (plugin vs mu-plugin) con prueba real en F7; separación credenciales nuevas de C vs revocación legacy post-cutover autorizada (A no se edita).</li>
+      <li><strong>Altos:</strong> gates canónicos G-01..G-05 + S-01..S-10; tabla Fase↔C-12 y pasos C1201–C1204 (incluye C1204-07 y C1204-08) con sincronización de <code>docs/19-plan-c.html</code>; ubicación de staging y política de backups antes de F6, restauración/rollback en F8; backup diario obligatorio y monitoreo con alertas probadas; reproducibilidad de build (ZIPs, digests base, <code>composer.lock</code>); corrección nginx (<code>wp-login.php</code> 301, bloqueos); DFI dimensionado en F3.</li>
+      <li><strong>Medios:</strong> matriz env y ruta canónica <code>/srv/crayon/napt/.env.production</code>, sin bind de <code>my.cnf</code>; SPF/DKIM/DMARC sin tocar MX y purga sandbox previa al dump; cron concreto y <code>WP_CACHE=false</code>; higiene operativa (entrega de compose/scripts, nginx root, healthchecks, env por servicio, <code>docker</code>≈root, rate-limit login, auditoría de PII en historial git); precisión de repo/medios/HSTS/CSP/proveedor.</li>
+    </ul>
+    <p><strong>Mapeo C-12:</strong> ver tabla Fase ↔ C-12-01..C-12-07 en <a href="#fases">Fases</a>, con los pasos C1201..C1204 de <code>content/qa/deploy-checklist.json</code> (incluidos C1204-07 limpieza de URLs/correos <code>localhost</code> y C1204-08 nota de release). Al cerrar cada fase se sincronizan estados en <code>deploy-checklist.json</code> y en el JSON de <code>docs/19-plan-c.html</code>.</p>
+    <dl class="kv">
+      <dt>D-82</dt><dd>Diferido → C-12 (basic auth + noindex en staging local, misma imagen prod; el droplet no aloja dos stacks).</dd>
+      <dt>D-83 / D-84</dt><dd>Hecho.</dd>
+      <dt>D-85</dt><dd>Diferido → C-16.</dd>
+      <dt>V-04</dt><dd>Parcial.</dd>
+      <dt>C-10</dt><dd>8/8 Hecho.</dd>
+      <dt>C-07</dt><dd>8 Hecho + C-07-07 En curso (D-44).</dd>
+      <dt>C-11</dt><dd>Saltada.</dd>
+      <dt>D-48</dt><dd>Hecho: E2E EN/ES, pedidos 159/160, sin email en el criterio.</dd>
+      <dt>D-70 / V-11</dt><dd>DFI 3.7.0 cerrado por WordPress.org; sostiene 4 imágenes de About; decisión v1.2: migrar a featured image nativa/core y retirar DFI en F3 (S-01).</dd>
+      <dt>D-05 / D-14 / D-09</dt><dd>Diferidos v1.2 (legal/contacto/GA); no bloquean F1–F8; G-14 al publicar.</dd>
+      <dt>G-01 / G-05</dt><dd>G-01 sandbox verde, live diferido hasta cutover; G-05 diferido hasta existir cuenta Resend/SMTP.</dd>
+      <dt>D-49 / D-50 / D-51</dt><dd>Diferidos: errores de consola/externos bloqueados (Google Fonts, s.w.org) no cuentan como errores propios del sitio en los gates.</dd>
+    </dl>
+  </section>
+
+  <section class="card" id="revision-independiente">
+    <h2>Revisión independiente</h2>
+    <p><strong>Revisión independiente de un pase</strong> realizada por el arquitecto (<code>plan-reviewer</code>) sobre v1.0. <strong>Veredicto: NO-GO para F2–F9 / GO condicionado para F0–F1.</strong> Calidad: <strong>7/10</strong>.</p>
+    <div class="callout"><strong>Nota v1.2:</strong> v1.2 incorpora las decisiones del usuario sobre droplet, dominio preview y DNS Cloudflare manual, TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron/caché, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente (<code>main</code>+<code>develop</code>), multitenant confirmado y monitoreo solo DigitalOcean. Los diferidos son explícitos: G-05 y cuenta SMTP/Resend, G-01 live PayPal hasta cutover, legal/contacto/GA (D-05/D-14/D-09; G-14 al publicar), y revocación legacy solo post-cutover con autorización escrita (hosting legacy aún público). No hay hallazgos nuevos de revisión en v1.2.</div>
+    <div class="callout"><strong>Nota v1.3:</strong> actualización documental de la convención de nombres compartida de crayon (<code>crayon-napt-*</code> y <code>/srv/crayon/napt/</code>) en todo el plan; sin cambios de alcance ni hallazgos nuevos de revisión.</div>
+    <ul>
+      <li><strong>Críticos corregidos en v1.1:</strong> orden TLS/DNS imposible para smoke pre-cutover (DOMAIN como dependencia F3/F4, estrategia DNS-01/HTTP-01, bootstrap HTTP sin 301/HSTS, certificado apex+www, alcance de <code>--resolve</code>); ausencia de implementación SMTP (tarea F3 plugin vs mu-plugin + prueba real F7); mezcla de credenciales nuevas de C con revocación legacy (separadas, revocación solo post-cutover con autorización escrita; A no se edita).</li>
+      <li><strong>Altos corregidos en v1.1:</strong> gates reconciliados con la checklist canónica (G-01..G-05 + S-01..S-10) y KPI de cabecera; tabla Fase↔C-12 y pasos C1201–C1204 (C1204-07/C1204-08) + sincronización con <code>docs/19-plan-c.html</code>; ubicación de staging y política de backups antes de F6, ensayo de restauración/rollback en F8 sin dos stacks en 2 GB; backup diario obligatorio y monitoreo con alertas probadas (S-06/S-07); reproducibilidad de build con ZIPs fuera del repo (manifiesto/hashes o almacén privado, digests base, <code>composer.lock</code>); corrección de nginx (<code>wp-login.php</code> 301, bloqueos <code>/info.php</code>, <code>/dev/</code>, <code>xmlrpc.php</code>); DFI D-70 dimensionado como tarea de F3 con prueba About EN/ES 1:1.</li>
+      <li><strong>Medios corregidos en v1.1:</strong> matriz/env único en ruta canónica, sin bind de <code>my.cnf</code>; SPF/DKIM/DMARC sin tocar MX y purga de datos sandbox antes del dump; cron del host concreto, <code>WP_CACHE=false</code> recomendado, consola acotada a errores propios con D-49/D-50/D-51 diferidos; higiene operativa (entrega de compose/scripts, nginx root, healthchecks, env por servicio, <code>docker</code>≈root, rate-limit login, auditoría de capturas QA con PII en historial git); precisión de repo/cuenta-org, 29 medios (adjuntos + derivados), HSTS con rampa, CSP y proveedor genérico vs DigitalOcean de la checklist.</li>
+    </ul>
+    <p><strong>Decisiones cerradas en v1.2:</strong> TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron del host y <code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente con SSH (<code>main</code>+<code>develop</code>), dominio preview <code>preview.nutritionandpersonaltraining.com</code>, Cloudflare manual, PayPal sandbox, multitenant confirmado y monitoreo solo DigitalOcean.</p>
+    <p><strong>Abiertos acotados tras v1.2:</strong> acceso/panel DNS Cloudflare para el cutover (manual por el usuario, sin API), dominio final al cutover, hosting legacy aún público y autorización escrita de revocación post-cutover, legales/contacto/GA diferidos (D-05/D-14/D-09; G-14 al publicar), y cuentas diferidas (Resend/SMTP para G-05, PayPal live para G-01). No bloquean F1–F8. Ver <a href="#decisiones">Decisiones</a> y <a href="#bloqueos">Bloqueos</a>.</p>
+    <p class="aceptacion"><strong>Estado:</strong> hallazgos de la revisión independiente incorporados en v1.1; decisiones del usuario incorporadas en v1.2 con diferidos explícitos; queda ejecutar F0/F1 y confirmar los pendientes acotados antes de F9.</p>
+  </section>
+
+  <footer>
+    Plan de producción C-12 · v1.3 · 2026-12-15 · Documento autocontenido sin dependencias externas · Placeholders: <code>${DOMAIN}</code>, <code>${IP}</code>, <code>${SSH_PORT}</code>, <code>${ADMIN_EMAIL}</code>, <code>${SHA}</code>, <code>${IMAGE_TAG}</code> · Preview: <code>preview.nutritionandpersonaltraining.com</code>
+  </footer>
+
+</div>
+</body>
+</html>

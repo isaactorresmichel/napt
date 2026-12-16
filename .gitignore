@@ -33,6 +33,12 @@ docs/visual-baseline-b/
 /docs/visual-baseline/768/
 /docs/visual-baseline/390/
 
+# Capturas de la tercera pasada visual A↔C (C-10-03): ~200 MB; se versionan
+# solo manifest.json y deviations.md.
+/napt-progressive/content/qa/visual-third-pass/a/
+/napt-progressive/content/qa/visual-third-pass/c/
+/napt-progressive/content/qa/visual-third-pass/diff/
+
 # Evidencia QA: se versionan solo report.md y manifest.json (ver docs/qa/evidencia/README.md)
 docs/qa/evidencia/**
 !docs/qa/evidencia/**/
@@ -49,3 +55,12 @@ docs/qa/evidencia/**
 tmp/
 node_modules/
 vendor/
+
+# F1: higiene para publicación del repo (2026-12-15)
+.local-admin
+auth.json
+/napt-progressive/web/app/languages/
+/napt-progressive/content/qa/ui-es-final/*.png
+/napt-progressive/content/qa/visual-first-pass/**/*.png
+/napt-progressive/content/qa/visual-second-pass/**/*.png
+/napt-progressive/content/qa/v01-flags/*.png

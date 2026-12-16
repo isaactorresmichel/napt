@@ -58,8 +58,8 @@ Implicación para Docker: el `.env` actual tiene `DB_HOST="localhost:3306"` y `D
 
 | Servicio | Imagen / build | Puertos host | Notas |
 |---|---|---|---|
-| `mariadb` | `mariadb` (sin pin) | `3306` | Solo define `MYSQL_ROOT_PASSWORD=root`; no crea base ni usuario |
-| `phpmyadmin` | `phpmyadmin/phpmyadmin` | `8080` | root/root |
+| `mariadb` | `mariadb` (sin pin) | `3306` | Solo define `MYSQL_ROOT_PASSWORD=<redactado>`; no crea base ni usuario |
+| `phpmyadmin` | `phpmyadmin/phpmyadmin` | `8080` | <redactado> |
 | `nginx` | `nginx:alpine` | `80` | root `/application/public`, `fastcgi_pass php-fpm:9000` |
 | `php-fpm` | build `php:7.2-fpm` | — | Extensiones: mysqli, zip, xmlrpc, xsl, opcache, xdebug, bz2, imap, intl, yaml. **Falta gd** |
 

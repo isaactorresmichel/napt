@@ -1,5 +1,9 @@
 # 15 — Ajustes finales del Home
 
+> **Congelado / diferido (2026-12-13).** Los AJ pendientes de B no se corrigen en B:
+> B está congelado y su ambiente local detenido. Quedan como referencia para el
+> Plan C ([`19-plan-c.html`](19-plan-c.html)), que asume la paridad 1:1 en su etapa C-10.
+
 Pendientes del Home que quedan para una **fase final de ajustes**, una vez
 cerrada la revisión visual de esta fase.
 

@@ -1,5 +1,10 @@
 # 06 — Plan de migración a Elementor Pro
 
+> **Diferido / congelado (2026-12-13).** El plan B con Elementor Pro queda pausado;
+> la vía activa es el Plan C (GeneratePress free + tema hijo + Gutenberg), documentado
+> en [`19-plan-c.html`](19-plan-c.html). Este documento se conserva como referencia
+> histórica y no guía cambios nuevos.
+
 ## Principio
 
 La migración es **reconstrucción asistida con paridad visual 1:1**, no conversión automática:

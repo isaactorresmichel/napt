@@ -23,6 +23,7 @@
 |---|---|---:|---|---|
 | `complianz-gdpr.zip` | Complianz \| GDPR/CCPA Cookie Consent | 7.5.9 | PHP 7.4 / WP 5.9 | `94df004d8de3cbdfeed523cf28a091ad9ce3690e2f7fa75b937ed1dd6b92ccc9` |
 | `connect-polylang-elementor.zip` | Connect Polylang for Elementor | 2.6.0 | PHP 5.6 / WP — | `97ad7aac7bf4af9d88d64c30c0541cd34d2af9c300093bca2de8a98e57cc99dd` |
+| `dynamic-featured-image-3.7.0.zip` | Dynamic Featured Image | 3.7.0 | PHP 5.4 / WP 5.6 | `915ebc3e0329afad533d47d7b817e414852ddd7ff1ccc3c1698af702c6310d94` |
 | `elementor.zip` | Elementor | 4.4.3 | PHP 7.4 / WP 6.8 | `f4132615ab68a50dcda3f00cbb0bde8b14e4fa70928710765b98bc1a5b0443fb` |
 | `hello-elementor.zip` | Hello Elementor | 3.5.2 | PHP 7.4 / WP 6.0 | `f3f8b0f8503c46af264bfe5a1079836ee9d8eb18c34ddef47ed7b053e2b1d4c8` |
 | `query-monitor.zip` | Query Monitor | 4.1.2 | PHP 7.4 / WP 6.3 | `012ffdf607618a90ae7b344e5cd20c54d48e8d200790763c948af50d094c9440` |
@@ -43,6 +44,7 @@
 - **WP Mail SMTP Pro**: standalone; soporta **Resend** (también en la versión free).
 - **Complianz**: instalar la versión free actual (7.5.9). El paquete del club está archivado en 6.1.3.1 y no se usa.
 - **Hello Elementor**: tema base; el tema hijo propio se versiona en `napt-next/web/app/themes/hello-elementor-napt`.
+- **Dynamic Featured Image 3.7.0**: usado solo en C (`napt-progressive`) para paridad de About. WordPress.org lo cerró el 2024-09-02 por **security issue**; la última versión libre es 3.7.0 (probada hasta WP 5.6). No llevar a producción sin revisión de seguridad o fork mantenido (Deferred V-11).
 
 ## Licencias y actualizaciones
 

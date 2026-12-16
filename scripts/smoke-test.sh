@@ -92,9 +92,13 @@ check_page() {
   ok "$label" "HTTP $FETCH_CODE ${FETCH_SIZE}B"
 }
 
-# check_redirect <path> <expect> <location-suffix> <label>
+# check_redirect <path> <expect> <location-suffix> <label> [body]
+#   body: empty|any (default empty). `empty` exige body 0 B (nginx `return 301`
+#   emite ~169 B); `any` no compara tamaño y aplica NOTICE_RE al body para no
+#   dejar pasar un 301 con avisos PHP.
 check_redirect() {
-  local path="$1" expect="$2" suffix="$3" label="$4" location loc_base
+  local path="$1" expect="$2" suffix="$3" label="$4" body="${5:-empty}"
+  local location loc_base
 
   fetch "$path"
   location="$(header_location)"
@@ -104,8 +108,13 @@ check_redirect() {
     bad "$label" "HTTP $FETCH_CODE (esperado $expect)"
     return
   fi
-  if [[ "$FETCH_SIZE" != "0" ]]; then
-    bad "$label" "HTTP $FETCH_CODE con body de ${FETCH_SIZE}B (esperado 0)"
+  if [[ "$body" == "empty" ]]; then
+    if [[ "$FETCH_SIZE" != "0" ]]; then
+      bad "$label" "HTTP $FETCH_CODE con body de ${FETCH_SIZE}B (esperado 0)"
+      return
+    fi
+  elif grep -qE "$NOTICE_RE" "$BODY_FILE"; then
+    bad "$label" "avisos PHP en body: $(grep -oE "$NOTICE_RE" "$BODY_FILE" | head -1)"
     return
   fi
   if [[ "$loc_base" != *"$suffix" ]]; then
@@ -125,7 +134,9 @@ echo
 echo "· Páginas"
 check_page "/" "200" "Home EN"
 # Regla única en A y B: /es/ nunca sirve 200, redirige con 301 a /es/inicio/.
-check_redirect "/es/" "301" "/es/inicio/" "Home ES (alias)"
+# body=any: el 301 de nginx (return) lleva HTML de ~169 B, no 0 B; en A lo
+# produce PHP. Se valida status + Location y se descartan avisos PHP.
+check_redirect "/es/" "301" "/es/inicio/" "Home ES (alias)" "any"
 check_page "/es/inicio/" "200" "Home ES"
 
 echo

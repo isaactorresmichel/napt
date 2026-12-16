@@ -1,5 +1,9 @@
 # 13 — Actualizaciones mensuales
 
+> **B pausado (2026-12-13).** Mientras B esté congelado no se actualizan sus
+> plugins ni su tema. Las actualizaciones del foco activo (C: GeneratePress free +
+> plugins GPL Club) siguen su propio plan en [`19-plan-c.html`](19-plan-c.html).
+
 ## Política
 
 Usamos **GPL Plugins Club** con actualizaciones **manuales mensuales**. No hay auto-updates en producción.

@@ -1,6 +1,10 @@
 # 08 — Entorno local B (next)
 
-**Estado:** B instalado y operativo tras `./scripts/env-b-up.sh`; WordPress 7.1.5 con WP-CLI como `www-data`, Elementor Pro, Polylang EN/ES y la Home piloto construida (residuales en fase de ajustes).
+> **Congelado 2026-12-13. Ambiente local detenido. No se actualiza ni se usa como fuente de cambios.**
+> Contenedores retirados con `docker compose down` (sin `-v`); volúmenes e imágenes conservados.
+> El foco activo es el Plan C: [`19-plan-c.html`](19-plan-c.html).
+
+**Estado histórico (hasta 2026-12-13):** B instalado y operativo tras `./scripts/env-b-up.sh`; WordPress 7.1.5 con WP-CLI como `www-data`, Elementor Pro, Polylang EN/ES y la Home piloto construida (residuales en fase de ajustes).
 **Objetivo:** WordPress moderno, Bedrock, Elementor Pro y tema hijo con el Home piloto como referencia, listo para la migración 1:1.
 
 ---

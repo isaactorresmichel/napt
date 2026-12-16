@@ -2,6 +2,10 @@
 
 Registro operativo del workspace. Cada tarea es un archivo Markdown con contexto, pasos, criterios de aceptación y evidencia.
 
+> **Plan C:** el seguimiento de etapas, tareas y deferred se lleva en [`../docs/19-plan-c.html`](../docs/19-plan-c.html).
+
+> **B congelado (2026-12-13):** no abrir tareas nuevas de B. Su ambiente local está detenido; volúmenes e imágenes se conservan. El trabajo activo es C.
+
 ## Estados
 
 | Estado | Significado |

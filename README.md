@@ -1,10 +1,13 @@
 # NAPT Workspace — Migración de nutritionandpersonaltraining.com
 
-Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna con **Bedrock + Elementor Pro + tema hijo**.
+Workspace de migración del sitio **Nutrition & Personal Training** desde un WordPress heredado (2019) hacia una instancia moderna. La ruta B (Bedrock + Elementor Pro + tema hijo) está congelada; el foco activo es el **Plan C** (Bedrock + GeneratePress free + tema hijo + Gutenberg).
 
-> **Estado (2026-12-11):** legacy congelado en A y A levantado en local (93 tablas,
-> baseline 92/92); B instalado con WordPress 7.1.5, Elementor Pro, Polylang EN/ES y
-> la Home piloto construida (residuales en fase de ajustes). Tareas abiertas en
+> **Estado (2026-12-13):** legacy congelado en A y A levantado en local (93 tablas,
+> baseline 92/92). **B queda congelado y su ambiente local detenido desde el
+> 2026-12-13** (contenedores retirados, volúmenes e imágenes conservados).
+> **C es el foco activo:** GeneratePress free + tema hijo + Gutenberg sobre VPS de
+> 2 GB multitenant. Seguimiento único en
+> [`docs/19-plan-c.html`](docs/19-plan-c.html); tareas abiertas en
 > [`tasks/`](tasks/README.md).
 >
 > **Restricción de desarrollo:** sin bind mounts del código. El código se hornea en imágenes Docker; solo la BD y los uploads usan volúmenes nombrados. Ver [`docs/11-docker-sin-bind-mounts.md`](docs/11-docker-sin-bind-mounts.md).
@@ -25,13 +28,15 @@ napt-workspace/
 │   ├── *.zip                 # 10 premium de GPL Club
 │   └── free/*.zip            # 10 free de WordPress.org
 ├── napt-legacy/              # A: respaldo heredado congelado (repo git propio)
-└── napt-next/                # B: sitio nuevo Bedrock
+├── napt-next/                # B: sitio nuevo Bedrock + Elementor Pro
+└── napt-progressive/         # C: Plan C (Bedrock + GeneratePress free + tema hijo)
 ```
 
 | Directorio | Rol | Estado |
 |---|---|---|
 | `napt-legacy` (**A**) | Respaldo heredado: código 2019, dump 2026, uploads, Docker local. Solo lectura. | ✅ Congelado |
-| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🚧 Instalado y en migración |
+| `napt-next` (**B**) | Nuevo WordPress Bedrock + Elementor Pro + tema hijo. | 🧊 Congelado / detenido (2026-12-13) |
+| `napt-progressive` (**C**) | Plan C: Bedrock + GeneratePress free + tema hijo + Gutenberg, para VPS de 2 GB. | 🚧 Foco activo (local) |
 
 ---
 
@@ -80,28 +85,38 @@ Detalle en [`docs/00-resumen-ejecutivo.md`](docs/00-resumen-ejecutivo.md) y [`do
 
 ## Entornos locales
 
-| Entorno | Web | Adminer | MariaDB | Host local |
-|---|---:|---:|---:|---|
-| A legacy | `8080` | `8081` | `3307` | `napt-legacy.localhost` |
-| B next | `8090` | `8091` | `3308` | `napt-next.localhost` |
+| Entorno | Web | Adminer | MariaDB | Mailpit | Host local |
+|---|---:|---:|---:|---:|---|
+| A legacy | `8080` | `8081` | `3307` | — | `napt-legacy.localhost` |
+| B next (detenido) | `8090` | `8091` | `3308` | `8025`/`1025` | `napt-next.localhost` |
+| C progressive | `8100` | `8101` | `3309` | `8026`/`1026` | `napt-progressive.localhost` |
+
+B está **congelado y detenido desde 2026-12-13**: `docker compose down` sin `-v`,
+contenedores retirados y volúmenes `napt-next_napt_next_db` / `napt-next_napt_next_uploads`
+e imágenes conservados. No se rearma salvo decisión explícita.
 
 Sin montajes del código:
 
 - A: código legacy copiado a las imágenes `php-fpm` y `nginx`.
 - B: código Bedrock copiado a las imágenes; `vendor` y `web/wp` se generan en build.
-- Volúmenes nombrados solo para `mariadb` y (en B) `uploads`.
+- C: código Bedrock copiado a las imágenes; GeneratePress free y plugins vía Composer/WPackagist en build.
+- Volúmenes nombrados solo para `mariadb` y, en B y C, `uploads`.
 - Cambios de código requieren rebuild: `docker compose build && docker compose up -d`.
 
 Arranque con los scripts del workspace (no tocan el código de A):
 
 ```bash
-./scripts/env-a-up.sh   # A: build + up + verificación HTTP
-./scripts/env-b-up.sh   # B: build + up + verificación HTTP
+./scripts/env-a-up.sh             # A: build + up + verificación HTTP
+./scripts/env-b-up.sh             # B: build + up + verificación HTTP
+./scripts/env-progressive.sh up   # C: up sin build + verificación HTTP
+./scripts/env-progressive.sh status|smoke|down
 ```
 
 Flags (`--no-build`, `--rebuild`, `--down`, `--url`, `--help`) y variables en
-[`scripts/README.md`](scripts/README.md). Skills de OpenCode: `napt-env-a` y
-`napt-env-b`.
+[`scripts/README.md`](scripts/README.md). El Plan C usa subcomandos
+(`up [--build]`, `down`, `status`, `smoke`, `url`, `help`): `up` no construye
+salvo `--build` y `down` nunca usa `-v`. Skills de OpenCode: `napt-env-a`,
+`napt-env-b`, `napt-env-progressive` y `napt-plan-c`.
 
 Runbooks:
 
@@ -143,6 +158,7 @@ Los 10 premium del club y los 10 gratuitos de WP.org están en `plugins/` (ignor
 | [`docs/14-orquestacion.md`](docs/14-orquestacion.md) | Perfiles y protocolo de orquestación |
 | [`docs/15-ajustes-finales.md`](docs/15-ajustes-finales.md) | Residuales diferidos de la fase de ajustes |
 | [`docs/16-propuesta-terms.md`](docs/16-propuesta-terms.md) | Borrador de Términos y Condiciones (datos redactados) |
+| [`docs/19-plan-c.html`](docs/19-plan-c.html) | Plan C — seguimiento y documentación única |
 | [`docs/anexos/esquema-bd.md`](docs/anexos/esquema-bd.md) | 93 tablas y filas |
 | [`docs/anexos/matriz-plugins.md`](docs/anexos/matriz-plugins.md) | Plugins y decisiones |
 | [`docs/anexos/plugins-descargados.md`](docs/anexos/plugins-descargados.md) | Versiones y hashes |

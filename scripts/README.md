@@ -6,12 +6,15 @@ Utilidades del workspace. No modifican el legacy salvo la importación/sanitizac
 |---|---|---|
 | `env-a-up.sh` | `./scripts/env-a-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta A (build + up), espera ≤120 s y reporta HTTP; `--down` conserva la BD |
 | `env-b-up.sh` | `./scripts/env-b-up.sh [--no-build\|--rebuild\|--down\|--url]` | Levanta B (build + up), espera ≤120 s y reporta HTTP; exige `.env` sin leerlo |
+| `env-progressive.sh` | `./scripts/env-progressive.sh <up [--build]\|down\|status\|smoke\|url\|help>` | Plan C: `up` sin build por defecto; `down` sin `-v`; `status` solo lectura (HTTP, servicios y binds); `smoke` delega en `smoke-test.sh`; nunca toca A |
 | `db-import.sh` | `./scripts/db-import.sh legacy <dump.sql>` · `./scripts/db-import.sh next <dump.sql>` | Pide confirmación; verifica tablas; usa `mariadb` si no hay `mysql` |
 | `db-export.sh` | `./scripts/db-export.sh legacy` · `./scripts/db-export.sh next` | Genera dump con fecha y SHA-256; usa `mariadb-dump` si no hay `mysqldump` |
 | `db-sanitize.sh` | `./scripts/db-sanitize.sh legacy https://staging...` | Reemplaza dominio y limpia datos básicos; en `next`, WP-CLI corre como `www-data` |
 | `smoke-test.sh` | `./scripts/smoke-test.sh http://napt-legacy.localhost:8080` | Valida HTML, `<title>`, avisos, redirects EN/ES y admin |
 | `visual-baseline.mjs` | `node scripts/visual-baseline.mjs <url> docs/visual-baseline` | Screenshots 4 breakpoints + `manifest.json`; controla estado de checkout/cuenta |
 | `visual-qa-woo.mjs` | `node scripts/visual-qa-woo.mjs <urlA> <urlB> <dir-salida> [dir-capturas]` | QA 1:1 de las 5 plantillas Woo (shop, producto, carrito, checkout, cuenta) EN/ES × 4 breakpoints; mide geometría A vs B y genera `manifest.json` |
+| `text-parity.mjs` | `node scripts/text-parity.mjs` | C-10-02: diff textual A↔C de 96 vistas por secciones (`header`/`main`/`footer`); emite `content/qa/text-parity/{report.md,manifest.json}` |
+| `visual-parity.mjs` | `node scripts/visual-parity.mjs [--classify-only]` | C-10-03: captura A y C de 96 vistas y compara con pixelmatch+pngjs; emite `content/qa/visual-third-pass/{manifest.json,deviations.md}` y capturas |
 | `wp-migrate-woo-catalog.php` | `wp eval-file scripts/wp-migrate-woo-catalog.php <inventario.json>` dentro de B | Migra categorías y productos EN/ES de A; idempotente por slug; no toca A |
 
 ### `visual-qa-woo.mjs`
@@ -98,6 +101,39 @@ Las capturas (`1440/`, `1024/`, `768/`, `390/`) no se versionan; solo el
 manifiesto.
 
 Requiere `npm install` y `npx playwright install chromium`.
+
+### `text-parity.mjs`
+
+- C-10-02: compara el texto renderizado de **96 vistas** (23 páginas A↔C × 4
+  viewports + 4 de `/es/tienda/`, AUD-03).
+- Extrae `innerText` por secciones (`header#main-header`, `main.main`,
+  `footer#main-footer`), quita zonas volátiles (selector de idioma, cookies,
+  barra de admin, `.screen-reader-text`, inputs ocultos) y descarta líneas con
+  nonces, hashes hexadecimales y horas.
+- Normaliza entidades, comillas tipográficas, guiones, elipsis, NBSP y espacios;
+  los saltos son fronteras de bloque, nunca wrapping de layout.
+- Salida: `napt-progressive/content/qa/text-parity/report.md` y `manifest.json`
+  con la matriz por página/viewport, el diff concreto por sección y la
+  clasificación (`esperada`, `esperada + defecto`, `revisar`, `no comparable`).
+- `NAPT_A_BASE` / `NAPT_C_BASE` sobrescriben las URLs. El carrito usa el producto
+  `137` en A y `13` en C.
+
+### `visual-parity.mjs`
+
+- C-10-03: captura **A y C** de las mismas 96 vistas y compara cada par con
+  `pixelmatch` 7 + `pngjs` 7.
+- Capturas `fullPage` (deviceScaleFactor 1, 2000 ms tras `load`, animaciones
+  desactivadas) en `content/qa/visual-third-pass/{a,c}/{viewport}/{page}.png`;
+  los diffs van a `diff/{viewport}/{page}.png`.
+- Mide `header#main-header`, `main.main`, `footer#main-footer` y `h1` (x, top,
+  width, height) en ambos sitios y calcula deltas (tolerancia 5 px de docs/12).
+- El diff de píxeles se hace sobre la región de contenido (`main`) para aislar
+  el footer global; la gravedad combina ratio, delta de alto de `main` y
+  overflow horizontal.
+- Salida: `manifest.json` + `deviations.md` con la tabla de desviaciones,
+  gravedad y causa. `--classify-only` recalcula sin volver a capturar.
+- `NAPT_ONLY` / `NAPT_VIEWPORT` limitan páginas o viewports (depuración).
+- Requiere `pixelmatch` y `pngjs` como devDependencies (ya en `package.json`).
 
 ## Requisitos
 
