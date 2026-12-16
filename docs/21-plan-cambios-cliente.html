@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Plan de cambios del sitio — documento cliente 2026</title>
+<meta name="description" content="Transcripción literal del documento del cliente (254 párrafos), fragmentos con acciones, dudas a confirmar y fotografías aplazadas. Borrador para revisión." />
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #161a1f;
+    --surface: #212529;
+    --surface-2: #2b3035;
+    --ink: #e6edf3;
+    --muted: #adb5bd;
+    --line: #495057;
+    --accent: #9ec5fe;
+    --accent-soft: #1c2a44;
+    --ok-bg: #16352a; --ok-ink: #8ee0b8; --ok-line: #245c45;
+    --warn-bg: #3a2f12; --warn-ink: #ffd968; --warn-line: #6b551c;
+    --bad-bg: #3a1f24; --bad-ink: #ff9aa4; --bad-line: #6e3138;
+    --info-bg: #132c3a; --info-ink: #8fe3f5; --info-line: #1f556b;
+    --code-bg: #10161d;
+    --hl-bg: #ffe066; --hl-ink: #1f2933;
+    --red-ink: #ff8080;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  a { color: var(--accent); }
+  a:hover { text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); color: #e6edf3; padding: .1em .35em; border-radius: 4px;
+    font-size: .87em; word-break: break-word;
+    border: 1px solid #2b323b;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  header.top {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    padding: 1.4rem 1rem 1.2rem;
+  }
+  header.top .inner { max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .55rem; color: #f1f5f9; }
+  h2 { font-size: 1.35rem; margin: 1.9rem 0 .8rem; padding-bottom: .4rem; border-bottom: 2px solid var(--line); color: #f1f5f9; }
+  h3 { font-size: 1.08rem; margin: .2rem 0 .5rem; color: #e9eef3; }
+  h4 { font-size: .95rem; margin: 1rem 0 .4rem; color: #c2cbd5; }
+  p { margin: .5rem 0; }
+  ul { margin: .4rem 0 .7rem; padding-left: 1.3rem; }
+  li { margin: .25rem 0; }
+  strong { color: #f1f5f9; }
+  .muted { color: var(--muted); }
+  .lead { font-size: 1rem; color: #c2cbd5; margin: .3rem 0 .8rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
+  .chip {
+    display: inline-block; background: var(--accent-soft); color: #b9d4fe;
+    border: 1px solid #33527d; border-radius: 999px; padding: .16rem .65rem;
+    font-size: .8rem; font-weight: 600;
+  }
+  .chip.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .chip.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+  .banner {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: .8rem 1rem; margin: .8rem 0;
+  }
+  .banner.warn { border-left-color: #e0a800; background: #2b2412; }
+  .banner.ok { border-left-color: #2f9e5f; background: #16281f; }
+  nav.toc {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: .8rem 1rem; margin: 1rem 0;
+  }
+  nav.toc h2 { margin: 0 0 .4rem; border: 0; padding: 0; font-size: 1rem; }
+  nav.toc ol { margin: .2rem 0; padding-left: 1.4rem; }
+  nav.toc li { margin: .15rem 0; }
+  details { color: var(--ink); }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem 1.1rem; margin: .9rem 0; box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  }
+  .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: .8rem 0; }
+  .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: .7rem .8rem; }
+  .stat .num { display: block; font-size: 1.45rem; font-weight: 700; line-height: 1.15; color: #f1f5f9; }
+  .stat .lbl { color: var(--muted); font-size: .8rem; }
+  table { width: 100%; border-collapse: collapse; margin: .6rem 0; font-size: .88rem; }
+  .table-wrap { overflow-x: auto; }
+  th, td { border: 1px solid var(--line); padding: .4rem .55rem; text-align: left; vertical-align: top; }
+  th { background: #343a40; font-weight: 600; color: #f1f5f9; }
+  tbody tr:nth-child(even) td { background: #252a30; }
+  .legend { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: .5rem 0 .8rem; font-size: .85rem; }
+  .swatch { display: inline-block; padding: 0 .3em; border-radius: 3px; }
+  .swatch.hl { background: var(--hl-bg); color: var(--hl-ink); }
+  .swatch.red { color: var(--red-ink); font-weight: 700; }
+  .transcript, .frag-text {
+    font-size: .88rem; line-height: 1.5;
+    border: 1px solid var(--line); border-radius: 8px; background: #1b1f24;
+  }
+  .transcript { max-height: 72vh; overflow: auto; }
+  .tr-p, .frag-p {
+    display: grid; grid-template-columns: 3.6rem 1fr; gap: .45rem;
+    padding: .22rem .5rem; border-bottom: 1px dashed #343a40;
+    align-items: start;
+  }
+  .tr-p:last-child, .frag-p:last-child { border-bottom: 0; }
+  .tr-p:hover, .frag-p:hover { background: #2c3a4d; }
+  .tr-p:target, .frag-p:target { background: #4a3f1a; outline: 2px solid #ffc107; }
+  .plabel {
+    color: #8b949e; font-size: .72rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    padding-top: .18rem; user-select: all;
+  }
+  .ptext { white-space: pre-wrap; word-break: break-word; min-height: 1.2em; }
+  .tr-p:has(.ptext:empty) .ptext { display: inline-block; min-width: .1rem; }
+  .empty-tag {
+    display: inline-block; font-size: .68rem; color: #8b949e; border: 1px dashed #495057;
+    border-radius: 999px; padding: 0 .4rem; margin-left: .35rem; vertical-align: middle;
+  }
+  .hl { background: var(--hl-bg); color: var(--hl-ink); border-radius: 2px; padding: 0 .05em; }
+  .red { color: var(--red-ink); font-weight: 700; }
+  .hl.red { color: #b00000; background: var(--hl-bg); }
+  .badge {
+    display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px;
+    padding: .12rem .55rem; border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge.range { background: #343a40; color: #dee2e6; border-color: #495057; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 600; }
+  .tipo-texto { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-line); }
+  .tipo-servicio { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+  .tipo-precio { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .tipo-eliminar { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+  .tipo-aclarar { background: #2e2340; color: #d6b3ff; border-color: #5b3f85; }
+  .tipo-imagen { background: #12322f; color: #7fe0d6; border-color: #1f5c56; }
+  .est-pendiente { background: #343a40; color: #dee2e6; border-color: #495057; }
+  .est-bloqueado { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .est-aplazado { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
+  .est-open { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: .12rem .55rem; border: 1px solid var(--bad-line); white-space: nowrap; }
+  .badge.base { background: #343a40; color: #dee2e6; border-color: #495057; }
+  .badge.new { background: #2e2340; color: #d6b3ff; border-color: #5b3f85; }
+  .frag-head, .doubt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+  .fid, .did { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); }
+  .meta-line { font-size: .84rem; }
+  .sep { color: #6c757d; }
+  .chk-inline { display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: .25rem .55rem; cursor: pointer; }
+  input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: #4dabf7; cursor: pointer; }
+  ul.actions { margin: .4rem 0 .2rem; }
+  ul.actions li { margin: .32rem 0; }
+  .frag-notes, .doubt-meta { font-size: .84rem; color: var(--muted); margin-top: .5rem; }
+  .doubt .doubt-badges { display: inline-flex; align-items: center; gap: .35rem; }
+  .doubt p { font-size: .92rem; }
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { display: flex; gap: .55rem; align-items: flex-start; padding: .35rem .2rem; border-bottom: 1px dashed #343a40; }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; gap: .55rem; align-items: flex-start; cursor: pointer; }
+  .notes-box {
+    border: 1px solid var(--line); border-radius: var(--radius); background: #1b1f24;
+    padding: .8rem 1rem; min-height: 7rem; color: var(--ink);
+    background-image: repeating-linear-gradient(transparent, transparent 1.55rem, #343a40 1.55rem, #343a40 calc(1.55rem + 1px));
+  }
+  .notes-box .ph { color: #8b949e; font-style: italic; margin: .1rem 0; }
+  footer.foot { color: var(--muted); font-size: .8rem; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.18rem; }
+    .wrap { padding: .9rem .65rem 2rem; }
+    header.top { padding: 1rem .65rem .9rem; }
+    .tr-p, .frag-p { grid-template-columns: 3.1rem 1fr; padding: .2rem .35rem; }
+    .card { padding: .85rem .8rem; }
+    .transcript { max-height: 60vh; }
+  }
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #fff; --surface: #fff; --surface-2: #fff;
+      --ink: #000; --muted: #212529; --line: #6c757d;
+      --accent: #000; --accent-soft: #fff;
+      --ok-bg: #fff; --ok-ink: #000; --ok-line: #6c757d;
+      --warn-bg: #fff; --warn-ink: #000; --warn-line: #6c757d;
+      --bad-bg: #fff; --bad-ink: #000; --bad-line: #6c757d;
+      --info-bg: #fff; --info-ink: #000; --info-line: #6c757d;
+      --code-bg: #fff; --red-ink: #a11b2b;
+    }
+    body, header.top, .card, .stat, .banner, nav.toc, .chk-inline, .transcript, .frag-text, .notes-box, th, tbody tr:nth-child(even) td { background: #fff !important; color: #000 !important; }
+    .badge, .chip, .est-open { background: #fff !important; color: #000 !important; border: 1px solid #6c757d !important; }
+    .hl { background: var(--hl-bg) !important; color: var(--hl-ink) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: #000; }
+    a[href]::after { content: " (" attr(href) ")"; font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <h1>Plan de cambios del sitio — documento cliente 2026</h1>
+    <p class="lead">Transcripción literal del documento del cliente, fragmentada con acciones necesarias, dudas a confirmar y tema de fotografías aplazado.</p>
+    <div class="chips">
+      <span class="chip">Versión: borrador para revisión</span>
+      <span class="chip">Fecha: 2026-12-16</span>
+      <span class="chip warn">Estado: Pendiente de revisión y confirmación</span>
+      <span class="chip ok">Moneda del sitio ya en USD (EN/ES)</span>
+      <span class="chip">Fotografías: se harán al final</span>
+    </div>
+    <div class="banner ok">
+      <strong>Moneda:</strong> el sitio ya usa <code>woocommerce_currency=USD</code> para todo el sitio y ambos idiomas (Polylang EN/ES, sin plugin multicurrency; símbolo <code>$</code>; JSON-LD y PayPal en USD). El documento confirma que los precios se quedan en USD; no solicita cambio de moneda. Solo queda decidir si se publica el aviso visible «PRICES ARE IN USD» (ver D-04 y D-09).
+    </div>
+    <div class="banner warn">
+      <strong>Fotografías:</strong> el documento solo pide 2 imágenes en natación EN y anota que las fotos están bien; el cambio de 12 fotografías proviene de un mensaje del cliente (31/10/2026) fuera del documento y queda <strong>aplazado al final</strong> (ver <a href="#fotos">Fotografías (aplazadas)</a> y <a href="#d-03">D-03</a>).
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Índice">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#resumen">Resumen ejecutivo</a></li>
+    <li><a href="#transcripcion">Transcripción completa literal (P-001 – P-254)</a></li>
+    <li><a href="#fragmentos">Fragmentos y acciones necesarias (F-01 – F-14)</a></li>
+    <li><a href="#dudas">Dudas a confirmar (D-01 – D-15)</a></li>
+    <li><a href="#fotos">Fotografías (aplazadas)</a></li>
+    <li><a href="#checklist">Checklist final de revisión</a></li>
+    <li><a href="#verificacion">Verificación del documento</a></li>
+  </ol>
+  <details>
+    <summary>Accesos directos a fragmentos</summary>
+    <p><a href="#f-01">F-01</a> · <a href="#f-02">F-02</a> · <a href="#f-03">F-03</a> · <a href="#f-04">F-04</a> · <a href="#f-05">F-05</a> · <a href="#f-06">F-06</a> · <a href="#f-07">F-07</a> · <a href="#f-08">F-08</a> · <a href="#f-09">F-09</a> · <a href="#f-10">F-10</a> · <a href="#f-11">F-11</a> · <a href="#f-12">F-12</a> · <a href="#f-13">F-13</a> · <a href="#f-14">F-14</a></p>
+  </details>
+</nav>
+
+<section id="resumen">
+<h2>1. Resumen ejecutivo</h2>
+
+  <div class="grid-stats">
+    <div class="stat"><span class="num">254</span><span class="lbl">párrafos del documento (190 con texto, 63 vacíos, 1 con espacio)</span></div>
+    <div class="stat"><span class="num">14</span><span class="lbl">fragmentos: 13 temáticos (F-01–F-13) + 1 transversal de fotografías (F-14, aplazado)</span></div>
+    <div class="stat"><span class="num">60</span><span class="lbl">acciones concretas listadas en los fragmentos</span></div>
+    <div class="stat"><span class="num">15</span><span class="lbl">dudas a confirmar (6 nuevas detectadas al transcribir)</span></div>
+    <div class="stat"><span class="num">33</span><span class="lbl">productos publicados (EN/ES) en el catálogo actual de referencia</span></div>
+  </div>
+  <p>El documento del cliente pide <strong>cambios de textos, servicios y precios</strong> en Home EN/ES, About EN/ES y los servicios de entrenamiento personal, running, multisport, nutrición y consulta nutricional. Incluye altas de servicios nuevos (entrenamiento online de fuerza, natación, análisis de running, consulta metabólica, consulta exprés, cursos online), bajas (programas online de 6/8 semanas y plan de 1 carrera) y cambios de precios.</p>
+  <p><strong>Lo que no cambia:</strong> la moneda ya está configurada en USD para todo el sitio y ambos idiomas; el documento pide que los precios se queden en USD y sugiere, de forma opcional, mostrar «PRICES ARE IN USD». Tampoco hay imágenes embebidas: solo 2 referencias de imagen en natación EN y la nota «las fotos están bien». El cambio de <strong>12 fotografías</strong> es externo al documento (mensaje del cliente, 31/10/2026) y se hará <strong>al final</strong>.</p>
+  <p><strong>Pendiente de confirmar:</strong> 15 dudas (9 base y 6 nuevas): diferencias de precio de natación EN/ES, variantes de fuerza solo EN, lista de 12 fotografías, aviso de USD, montos sin <code>$</code>, alcance por idioma y contenido/links de cursos, nota de P-072, coherencia con el catálogo actual, y nuevas observaciones de paridad EN/ES, plantilla y erratas.</p>
+  <p class="muted">Este documento es solo de revisión y confirmación: no modifica el sitio, productos, precios, base de datos, tema, compose, droplet ni el archivo .docx original.</p>
+</section>
+
+<section id="transcripcion">
+<h2>2. Transcripción completa, literal y en orden (P-001 – P-254)</h2>
+<p class="lead">Todos los párrafos del documento original en su orden, sin corregir ortografía, mayúsculas, espacios ni signos. Los resaltados amarillos y las anotaciones en rojo del original se muestran con formato visual.</p>
+  <div class="legend">
+    <span><span class="swatch hl">texto resaltado en amarillo</span> en el original</span>
+    <span><span class="swatch red">texto en rojo</span> (anotación del cliente) en el original</span>
+    <span>Párrafos vacíos o con solo espacio se marcan como etiqueta fuera del texto original.</span>
+  </div>
+  <p class="muted">Numeración: P-001 a P-254. Los saltos de línea internos y espacios se conservan con <code>white-space: pre-wrap</code>. Total en el original: 254 párrafos; 63 con resaltado amarillo; 12 con texto rojo; 0 tablas; 0 imágenes embebidas. Cada párrafo tiene ancla propia para referencias internas.</p>
+  <div class="transcript" aria-label="Transcripción completa del documento">
+<div class="tr-p" id="p-001" data-p="P-001"><span class="plabel">P-001</span><span class="ptext">HOME (Ingles)</span></div>
+<div class="tr-p" id="p-002" data-p="P-002"><span class="plabel">P-002</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-003" data-p="P-003"><span class="plabel">P-003</span><span class="ptext">“The difference between a goal and a dream is a deadline”-Steve Smith</span></div>
+<div class="tr-p" id="p-004" data-p="P-004"><span class="plabel">P-004</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-005" data-p="P-005"><span class="plabel">P-005</span><span class="ptext">Nutrition and Personal training by Carla Rodríguez Dimitrescu specializes in effective personal training as well as healthy nutrition to help you to perform better.</span></div>
+<div class="tr-p" id="p-006" data-p="P-006"><span class="plabel">P-006</span><span class="ptext">No tricks, no “magic pills” just real knowledge about the right training and healthy food to fuel your body <span class="hl">an</span><span class="hl">d</span> help you to reach whatever goal <span class="hl">you</span> have in mind.</span></div>
+<div class="tr-p" id="p-007" data-p="P-007"><span class="plabel">P-007</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-008" data-p="P-008"><span class="plabel">P-008</span><span class="ptext">Services available</span></div>
+<div class="tr-p" id="p-009" data-p="P-009"><span class="plabel">P-009</span><span class="ptext">Personal training (one on one, group and online training)</span></div>
+<div class="tr-p" id="p-010" data-p="P-010"><span class="plabel">P-010</span><span class="ptext"><span class="hl">Swimming one on one coaching</span></span></div>
+<div class="tr-p" id="p-011" data-p="P-011"><span class="plabel">P-011</span><span class="ptext">Running coaching (online and in person)</span></div>
+<div class="tr-p" id="p-012" data-p="P-012"><span class="plabel">P-012</span><span class="ptext">Sports nutrition (online option available)</span></div>
+<div class="tr-p" id="p-013" data-p="P-013"><span class="plabel">P-013</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-014" data-p="P-014"><span class="plabel">P-014</span><span class="ptext">Nutrition coaching (online option available)</span></div>
+<div class="tr-p" id="p-015" data-p="P-015"><span class="plabel">P-015</span><span class="ptext">Nutrition and training bundles</span></div>
+<div class="tr-p" id="p-016" data-p="P-016"><span class="plabel">P-016</span><span class="ptext"><span class="hl">Online educational courses</span></span></div>
+<div class="tr-p" id="p-017" data-p="P-017"><span class="plabel">P-017</span><span class="ptext">Group Nutrition and education speaking</span></div>
+<div class="tr-p" id="p-018" data-p="P-018"><span class="plabel">P-018</span><span class="ptext">Race nutrition support</span></div>
+<div class="tr-p" id="p-019" data-p="P-019"><span class="plabel">P-019</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-020" data-p="P-020"><span class="plabel">P-020</span><span class="ptext">ABOUT US</span></div>
+<div class="tr-p" id="p-021" data-p="P-021"><span class="plabel">P-021</span><span class="ptext">Professionally, I have over <span class="hl">15</span> years of experience in the human nutrition field. I have a Doctorate degree (PhD) in nutrition and metabolism (CAN), I am a certified sports nutrition coach (USA) and a Licenciado in Nutricion (MEX; Nutrition degree 5 years length) as well as a personal trainer specialist (CAN) with numerous specialities. I have worked in hospitals, clinics, and in multiple athletic and fitness centres. Last but not least, I am a competitive athlete. Few in the fitness and nutrition industry can match my education and hands on experience not just professionally but also as an athlete.</span></div>
+<div class="tr-p" id="p-022" data-p="P-022"><span class="plabel">P-022</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-023" data-p="P-023"><span class="plabel">P-023</span><span class="ptext"><span class="hl">Brief </span><span class="hl">Athletic Resume</span></span></div>
+<div class="tr-p" id="p-024" data-p="P-024"><span class="plabel">P-024</span><span class="ptext"><span class="hl">2</span><span class="hl">nd</span><span class="hl">-24h Canadian National championship</span><span class="hl">-</span><span class="hl">2026</span></span></div>
+<div class="tr-p" id="p-025" data-p="P-025"><span class="plabel">P-025</span><span class="ptext"><span class="hl">Canadian AG team</span><span class="hl"> in multisport disciplines</span><span class="hl">-</span><span class="hl">2023, 2025</span><span class="hl">.</span></span></div>
+<div class="tr-p" id="p-026" data-p="P-026"><span class="plabel">P-026</span><span class="ptext"><span class="hl">Mexican National Team membe</span><span class="hl">r-</span><span class="hl">2019, 2022</span></span></div>
+<div class="tr-p" id="p-027" data-p="P-027"><span class="plabel">P-027</span><span class="ptext"><span class="hl">6h &amp; 12h overall Mexican record holder.</span></span></div>
+<div class="tr-p" id="p-028" data-p="P-028"><span class="plabel">P-028</span><span class="ptext"><span class="hl">National Champion (Mexico)-100Km road-2018. </span></span></div>
+<div class="tr-p" id="p-029" data-p="P-029"><span class="plabel">P-029</span><span class="ptext"><span class="hl">3rd-50km Canadian National Trail Championships-2017</span></span></div>
+<div class="tr-p" id="p-030" data-p="P-030"><span class="plabel">P-030</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-031" data-p="P-031"><span class="plabel">P-031</span><span class="ptext">Education &amp; Certifications</span></div>
+<div class="tr-p" id="p-032" data-p="P-032"><span class="plabel">P-032</span><span class="ptext">PhD Nutrition &amp; Metabolism (CAN)</span></div>
+<div class="tr-p" id="p-033" data-p="P-033"><span class="plabel">P-033</span><span class="ptext">Licenciado en Nutricion (MEX)</span></div>
+<div class="tr-p" id="p-034" data-p="P-034"><span class="plabel">P-034</span><span class="ptext">Certified Sports Nutrition Coach (USA)</span></div>
+<div class="tr-p" id="p-035" data-p="P-035"><span class="plabel">P-035</span><span class="ptext">Personal Trainer Specialist with several years of experience and specializations (CAN/USA)</span></div>
+<div class="tr-p" id="p-036" data-p="P-036"><span class="plabel">P-036</span><span class="ptext"><span class="hl">Certified running and swimming coach (UESCA)</span></span></div>
+<div class="tr-p" id="p-037" data-p="P-037"><span class="plabel">P-037</span><span class="ptext">Certified Anthropometrist and body composition specialist (MEX/CAN)</span></div>
+<div class="tr-p" id="p-038" data-p="P-038"><span class="plabel">P-038</span><span class="ptext">Over <span class="hl">1</span><span class="hl">5</span> years of experience in Sports &amp; Clinical Nutrition</span></div>
+<div class="tr-p" id="p-039" data-p="P-039"><span class="plabel">P-039</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-040" data-p="P-040"><span class="plabel">P-040</span><span class="ptext">Languages:</span></div>
+<div class="tr-p" id="p-041" data-p="P-041"><span class="plabel">P-041</span><span class="ptext">Spanish and English</span></div>
+<div class="tr-p" id="p-042" data-p="P-042"><span class="plabel">P-042</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-043" data-p="P-043"><span class="plabel">P-043</span><span class="ptext">SERVICES</span></div>
+<div class="tr-p" id="p-044" data-p="P-044"><span class="plabel">P-044</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-045" data-p="P-045"><span class="plabel">P-045</span><span class="ptext"><span class="hl red">LOS PRECIOS SE QUEDAN EN </span><span class="hl red">USD</span><span class="red"> </span><span class="red">pero podemos poner algo que diga PRICES ARE IN USD </span></span></div>
+<div class="tr-p" id="p-046" data-p="P-046"><span class="plabel">P-046</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-047" data-p="P-047"><span class="plabel">P-047</span><span class="ptext">Personal training</span></div>
+<div class="tr-p" id="p-048" data-p="P-048"><span class="plabel">P-048</span><span class="ptext">No matter what your goals are, whether it is getting in shape, losing some pounds or training for your next race I am here to help you to succeed!</span></div>
+<div class="tr-p" id="p-049" data-p="P-049"><span class="plabel">P-049</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-050" data-p="P-050"><span class="plabel">P-050</span><span class="ptext"><span class="red">LA DESCRIPCION DE LOS SERVICIOS SE QUEDA IGUAL</span><span class="red"> y las fotos están bien</span></span></div>
+<div class="tr-p" id="p-051" data-p="P-051"><span class="plabel">P-051</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-052" data-p="P-052"><span class="plabel">P-052</span><span class="ptext">Group Max 2 people (10 sessions): <span class="hl">350 per person</span></span></div>
+<div class="tr-p" id="p-053" data-p="P-053"><span class="plabel">P-053</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-054" data-p="P-054"><span class="plabel">P-054</span><span class="ptext">Group max 2 people 1 session: <span class="hl">38 per person</span></span></div>
+<div class="tr-p" id="p-055" data-p="P-055"><span class="plabel">P-055</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-056" data-p="P-056"><span class="plabel">P-056</span><span class="ptext">One on one (10 sessions): $<span class="hl">4</span><span class="hl">20</span> </span></div>
+<div class="tr-p" id="p-057" data-p="P-057"><span class="plabel">P-057</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-058" data-p="P-058"><span class="plabel">P-058</span><span class="ptext">One on one 1 session: <span class="hl">$50</span></span></div>
+<div class="tr-p" id="p-059" data-p="P-059"><span class="plabel">P-059</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-060" data-p="P-060"><span class="plabel">P-060</span><span class="ptext"><span class="red">NOTA: </span><span class="red">Quitar</span><span class="red"> online </span><span class="red">8-week</span><span class="red"> program</span></span></div>
+<div class="tr-p" id="p-061" data-p="P-061"><span class="plabel">P-061</span><span class="ptext"><span class="red">Quitar</span><span class="red"> online training (6 weeks)</span></span></div>
+<div class="tr-p" id="p-062" data-p="P-062"><span class="plabel">P-062</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-063" data-p="P-063"><span class="plabel">P-063</span><span class="ptext"><span class="hl">Agregar</span><span class="hl">:</span> </span></div>
+<div class="tr-p" id="p-064" data-p="P-064"><span class="plabel">P-064</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-065" data-p="P-065"><span class="plabel">P-065</span><span class="ptext"><span class="hl">Monthly online strength training: </span><span class="hl">$</span><span class="hl">50</span></span></div>
+<div class="tr-p" id="p-066" data-p="P-066"><span class="plabel">P-066</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-067" data-p="P-067"><span class="plabel">P-067</span><span class="ptext"><span class="hl">Swimming coaching: 1 session</span> <span class="hl">$5</span><span class="hl">0</span> (Agregar Imagen)</span></div>
+<div class="tr-p" id="p-068" data-p="P-068"><span class="plabel">P-068</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-069" data-p="P-069"><span class="plabel">P-069</span><span class="ptext"><span class="hl">One on one swimming coaching (10 sessions): $4</span><span class="hl">2</span><span class="hl">0</span> (Agregar imagen)</span></div>
+<div class="tr-p" id="p-070" data-p="P-070"><span class="plabel">P-070</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-071" data-p="P-071"><span class="plabel">P-071</span><span class="ptext">Running coaching</span></div>
+<div class="tr-p" id="p-072" data-p="P-072"><span class="plabel">P-072</span><span class="ptext"><span class="hl">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal.</span> <span class="hl">NOTA:</span> <span class="hl">QUITÉ LA ULTIMA PARTE</span> </span></div>
+<div class="tr-p" id="p-073" data-p="P-073"><span class="plabel">P-073</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-074" data-p="P-074"><span class="plabel">P-074</span><span class="ptext"><span class="red">Quitar </span><span class="red">el in</span><span class="red"> </span><span class="red">person</span><span class="red"> (1 </span><span class="red">race</span><span class="red"> </span><span class="red">program</span><span class="red">)</span><span class="red"> y cambiar los títulos</span></span></div>
+<div class="tr-p" id="p-075" data-p="P-075"><span class="plabel">P-075</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-076" data-p="P-076"><span class="plabel">P-076</span><span class="ptext">Monthly fee running coaching: <span class="hl">$</span><span class="hl">5</span><span class="hl">5</span> </span></div>
+<div class="tr-p" id="p-077" data-p="P-077"><span class="plabel">P-077</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-078" data-p="P-078"><span class="plabel">P-078</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-079" data-p="P-079"><span class="plabel">P-079</span><span class="ptext">Running program tailored towards your goals</span></div>
+<div class="tr-p" id="p-080" data-p="P-080"><span class="plabel">P-080</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="tr-p" id="p-081" data-p="P-081"><span class="plabel">P-081</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-082" data-p="P-082"><span class="plabel">P-082</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-083" data-p="P-083"><span class="plabel">P-083</span><span class="ptext">Monthly fee running coaching paired with nutrition: <span class="hl">$90</span></span></div>
+<div class="tr-p" id="p-084" data-p="P-084"><span class="plabel">P-084</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-085" data-p="P-085"><span class="plabel">P-085</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-086" data-p="P-086"><span class="plabel">P-086</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-087" data-p="P-087"><span class="plabel">P-087</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="tr-p" id="p-088" data-p="P-088"><span class="plabel">P-088</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="tr-p" id="p-089" data-p="P-089"><span class="plabel">P-089</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-090" data-p="P-090"><span class="plabel">P-090</span><span class="ptext">Monthly fee running coaching paired with strength training: <span class="hl">$90</span></span></div>
+<div class="tr-p" id="p-091" data-p="P-091"><span class="plabel">P-091</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-092" data-p="P-092"><span class="plabel">P-092</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-093" data-p="P-093"><span class="plabel">P-093</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-094" data-p="P-094"><span class="plabel">P-094</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="tr-p" id="p-095" data-p="P-095"><span class="plabel">P-095</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-096" data-p="P-096"><span class="plabel">P-096</span><span class="ptext">Monthly fee running coaching complete bundle (running, strength &amp; nutrition): <span class="hl">$130</span></span></div>
+<div class="tr-p" id="p-097" data-p="P-097"><span class="plabel">P-097</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-098" data-p="P-098"><span class="plabel">P-098</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-099" data-p="P-099"><span class="plabel">P-099</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-100" data-p="P-100"><span class="plabel">P-100</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="tr-p" id="p-101" data-p="P-101"><span class="plabel">P-101</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="tr-p" id="p-102" data-p="P-102"><span class="plabel">P-102</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-103" data-p="P-103"><span class="plabel">P-103</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-104" data-p="P-104"><span class="plabel">P-104</span><span class="ptext"><span class="red">Agregar</span><span class="red">:</span></span></div>
+<div class="tr-p" id="p-105" data-p="P-105"><span class="plabel">P-105</span><span class="ptext">Running analysis (55 minutes). Includes: suggested exercises and drills. Coaching NOT included<span class="hl">. $60</span></span></div>
+<div class="tr-p" id="p-106" data-p="P-106"><span class="plabel">P-106</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-107" data-p="P-107"><span class="plabel">P-107</span><span class="ptext">Multisport coaching</span></div>
+<div class="tr-p" id="p-108" data-p="P-108"><span class="plabel">P-108</span><span class="ptext">Triathlon, duathlon or aquathlon? This is the right option for you. We will plan a design a strategy based on your strengths and weaknesses.</span></div>
+<div class="tr-p" id="p-109" data-p="P-109"><span class="plabel">P-109</span><span class="ptext"> </span><span class="empty-tag">espacio en blanco</span></div>
+<div class="tr-p" id="p-110" data-p="P-110"><span class="plabel">P-110</span><span class="ptext">Monthly fee multisport coaching: <span class="hl">$60</span></span></div>
+<div class="tr-p" id="p-111" data-p="P-111"><span class="plabel">P-111</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-112" data-p="P-112"><span class="plabel">P-112</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-113" data-p="P-113"><span class="plabel">P-113</span><span class="ptext">Program tailored towards your goals</span></div>
+<div class="tr-p" id="p-114" data-p="P-114"><span class="plabel">P-114</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="tr-p" id="p-115" data-p="P-115"><span class="plabel">P-115</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-116" data-p="P-116"><span class="plabel">P-116</span><span class="ptext">Monthly fee multisport coaching paired with nutrition: <span class="hl">$95</span></span></div>
+<div class="tr-p" id="p-117" data-p="P-117"><span class="plabel">P-117</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-118" data-p="P-118"><span class="plabel">P-118</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-119" data-p="P-119"><span class="plabel">P-119</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-120" data-p="P-120"><span class="plabel">P-120</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="tr-p" id="p-121" data-p="P-121"><span class="plabel">P-121</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="tr-p" id="p-122" data-p="P-122"><span class="plabel">P-122</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-123" data-p="P-123"><span class="plabel">P-123</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-124" data-p="P-124"><span class="plabel">P-124</span><span class="ptext">Monthly fee multisport coaching paired with strength training: <span class="hl">$9</span>5</span></div>
+<div class="tr-p" id="p-125" data-p="P-125"><span class="plabel">P-125</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-126" data-p="P-126"><span class="plabel">P-126</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-127" data-p="P-127"><span class="plabel">P-127</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="tr-p" id="p-128" data-p="P-128"><span class="plabel">P-128</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-129" data-p="P-129"><span class="plabel">P-129</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-130" data-p="P-130"><span class="plabel">P-130</span><span class="ptext">Monthly fee multisport coaching complete bundle: <span class="hl">$13</span>5</span></div>
+<div class="tr-p" id="p-131" data-p="P-131"><span class="plabel">P-131</span><span class="ptext">Includes:</span></div>
+<div class="tr-p" id="p-132" data-p="P-132"><span class="plabel">P-132</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="tr-p" id="p-133" data-p="P-133"><span class="plabel">P-133</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="tr-p" id="p-134" data-p="P-134"><span class="plabel">P-134</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="tr-p" id="p-135" data-p="P-135"><span class="plabel">P-135</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="tr-p" id="p-136" data-p="P-136"><span class="plabel">P-136</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="tr-p" id="p-137" data-p="P-137"><span class="plabel">P-137</span><span class="ptext">Nutrition coaching</span></div>
+<div class="tr-p" id="p-138" data-p="P-138"><span class="plabel">P-138</span><span class="ptext"><span class="red">TODO se queda igual</span><span class="red"> y agregamos el siguiente servicio</span></span></div>
+<div class="tr-p" id="p-139" data-p="P-139"><span class="plabel">P-139</span><span class="ptext"><span class="hl">Metabolic consultation: Enquire for more information and price</span></span></div>
+<div class="tr-p" id="p-140" data-p="P-140"><span class="plabel">P-140</span><span class="ptext"><span class="red">Y esto también lo agregamos </span></span></div>
+<div class="tr-p" id="p-141" data-p="P-141"><span class="plabel">P-141</span><span class="ptext"><span class="hl">Online </span><span class="hl">courses</span>: $40 (esto solo lo voy a tener en inglés) </span></div>
+<div class="tr-p" id="p-142" data-p="P-142"><span class="plabel">P-142</span><span class="ptext">Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos. </span></div>
+<div class="tr-p" id="p-143" data-p="P-143"><span class="plabel">P-143</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-144" data-p="P-144"><span class="plabel">P-144</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-145" data-p="P-145"><span class="plabel">P-145</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-146" data-p="P-146"><span class="plabel">P-146</span><span class="ptext">INICIO (español)</span></div>
+<div class="tr-p" id="p-147" data-p="P-147"><span class="plabel">P-147</span><span class="ptext">“La diferencia entre una meta y un sueño es una fecha”-Steve Smith</span></div>
+<div class="tr-p" id="p-148" data-p="P-148"><span class="plabel">P-148</span><span class="ptext">Nutrition and Personal training POR Carla Rodríguez Dimitrescu Se especializa en entrenamiento personalizado y eficaz, así como una alimentación saludable para ayudarte a mejorar tu desempeño.</span></div>
+<div class="tr-p" id="p-149" data-p="P-149"><span class="plabel">P-149</span><span class="ptext">Sin trucos, sin “píldoras mágicas” sólo conocimiento real sobre sistemas de entrenamiento y nutrición saludable con el objetivo de proporcionar energía apropiada a tu cuerpo y ayudarte a alcanzar cualquier meta que te propongas.</span></div>
+<div class="tr-p" id="p-150" data-p="P-150"><span class="plabel">P-150</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-151" data-p="P-151"><span class="plabel">P-151</span><span class="ptext">Servicios Disponibles</span></div>
+<div class="tr-p" id="p-152" data-p="P-152"><span class="plabel">P-152</span><span class="ptext">Entrenamiento personalizado (personal, pareja y opción en línea)</span></div>
+<div class="tr-p" id="p-153" data-p="P-153"><span class="plabel">P-153</span><span class="ptext">Sesiones de natación personalizadas</span></div>
+<div class="tr-p" id="p-154" data-p="P-154"><span class="plabel">P-154</span><span class="ptext">Running Coaching (online y presencial)</span></div>
+<div class="tr-p" id="p-155" data-p="P-155"><span class="plabel">P-155</span><span class="ptext">Nutrición deportiva (opción online disponible)</span></div>
+<div class="tr-p" id="p-156" data-p="P-156"><span class="plabel">P-156</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-157" data-p="P-157"><span class="plabel">P-157</span><span class="ptext">Consulta de Nutrición simple (opción online disponible)</span></div>
+<div class="tr-p" id="p-158" data-p="P-158"><span class="plabel">P-158</span><span class="ptext">Paquetes de nutrición y entrenamiento</span></div>
+<div class="tr-p" id="p-159" data-p="P-159"><span class="plabel">P-159</span><span class="ptext"><span class="hl">Cursos educativos (online)</span></span></div>
+<div class="tr-p" id="p-160" data-p="P-160"><span class="plabel">P-160</span><span class="ptext">Educación a grupos (corporativo)</span></div>
+<div class="tr-p" id="p-161" data-p="P-161"><span class="plabel">P-161</span><span class="ptext">Apoyo nutricional durante la competencia</span></div>
+<div class="tr-p" id="p-162" data-p="P-162"><span class="plabel">P-162</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-163" data-p="P-163"><span class="plabel">P-163</span><span class="ptext">Nutrition &amp; Personal training aborda tanto, el entrenamiento personal como la nutrición saludable. ¡Vamos a pasar al siguiente nivel! Estoy aquí para ayudarte a alcanzar cualquier meta que tengas en mente.</span></div>
+<div class="tr-p" id="p-164" data-p="P-164"><span class="plabel">P-164</span><span class="ptext"><span class="hl">Quién soy?</span></span></div>
+<div class="tr-p" id="p-165" data-p="P-165"><span class="plabel">P-165</span><span class="ptext">Profesionalmente, tengo más de 15 años de experiencia en el campo de la nutrición humana. Tengo un doctorado en nutrición y metabolismo (CAN), soy nutriólogo deportivo certificado (EUA) y Licenciado en Nutrición (MEX). Aunado a lo anterior soy especialista en entrenamiento personalizado (CAN) con numerosas especialidades. He trabajado en hospitales, clínicas y en múltiples centros atléticos y de alto rendimiento. Por último, soy un atleta competitivo. Pocos en la industria del fitness y nutrición pueden igual mi educación y experiencia tanto aplicada como profesional.</span></div>
+<div class="tr-p" id="p-166" data-p="P-166"><span class="plabel">P-166</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-167" data-p="P-167"><span class="plabel">P-167</span><span class="ptext"><span class="hl">Logros más destacados</span></span></div>
+<div class="tr-p" id="p-168" data-p="P-168"><span class="plabel">P-168</span><span class="ptext"><span class="hl">2do -Nacional Canadiense de 24 horas-2026</span></span></div>
+<div class="tr-p" id="p-169" data-p="P-169"><span class="plabel">P-169</span><span class="ptext"><span class="hl">Miembro del equipo nacional canadiense (grupos de edad) en </span><span class="hl">multisports</span></span></div>
+<div class="tr-p" id="p-170" data-p="P-170"><span class="plabel">P-170</span><span class="ptext"><span class="hl">Miembro del equipo nacional mexicano-2019, 2022</span></span></div>
+<div class="tr-p" id="p-171" data-p="P-171"><span class="plabel">P-171</span><span class="ptext"><span class="hl">Poseedora del récord nacional de 6h &amp; 12 h</span></span></div>
+<div class="tr-p" id="p-172" data-p="P-172"><span class="plabel">P-172</span><span class="ptext"><span class="hl">Campeón nacional (México)-100Km pavimento-2018</span></span></div>
+<div class="tr-p" id="p-173" data-p="P-173"><span class="plabel">P-173</span><span class="ptext"><span class="hl">3er-50KM Campeonato Nacional Canadiense de Trail-2017</span></span></div>
+<div class="tr-p" id="p-174" data-p="P-174"><span class="plabel">P-174</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-175" data-p="P-175"><span class="plabel">P-175</span><span class="ptext">Educación y certificaciones</span></div>
+<div class="tr-p" id="p-176" data-p="P-176"><span class="plabel">P-176</span><span class="ptext">PhD, Doctorado en Nutrición y Metabolismo (CAN)</span></div>
+<div class="tr-p" id="p-177" data-p="P-177"><span class="plabel">P-177</span><span class="ptext">Licenciado en Nutrición (Mex)</span></div>
+<div class="tr-p" id="p-178" data-p="P-178"><span class="plabel">P-178</span><span class="ptext">Certificación en Nutrición deportiva (EUA, Medicina Deportiva en Alberta, CAN)</span></div>
+<div class="tr-p" id="p-179" data-p="P-179"><span class="plabel">P-179</span><span class="ptext">Especialista en entrenamiento personalizado con múltiples años de experiencia y diversas especializaciones (CAN/USA)</span></div>
+<div class="tr-p" id="p-180" data-p="P-180"><span class="plabel">P-180</span><span class="ptext"><span class="hl">Entrenador certificado en atletismo y natación. </span></span></div>
+<div class="tr-p" id="p-181" data-p="P-181"><span class="plabel">P-181</span><span class="ptext">Certificado Antropometrista y especialista en composición corporal (MEX/CAN)</span></div>
+<div class="tr-p" id="p-182" data-p="P-182"><span class="plabel">P-182</span><span class="ptext">Más de <span class="hl">15</span> años de experiencia en nutrición deportiva y clínica</span></div>
+<div class="tr-p" id="p-183" data-p="P-183"><span class="plabel">P-183</span><span class="ptext">Idiomas:</span></div>
+<div class="tr-p" id="p-184" data-p="P-184"><span class="plabel">P-184</span><span class="ptext">Español e inglés</span></div>
+<div class="tr-p" id="p-185" data-p="P-185"><span class="plabel">P-185</span><span class="ptext">SERVICIOS</span></div>
+<div class="tr-p" id="p-186" data-p="P-186"><span class="plabel">P-186</span><span class="ptext">Entrenamiento personal</span></div>
+<div class="tr-p" id="p-187" data-p="P-187"><span class="plabel">P-187</span><span class="ptext">Sin importar cuáles sean tus objetivos, ya sea que te quieras <span class="hl">ponerte</span> en forma, <span class="hl">quieras perder un poco de peso, tonificar, fortalecer</span> o estés entrenando para tu siguiente <span class="hl">carrera</span>; estoy aquí para ayudarte a que tengas el mayor de los éxitos</span></div>
+<div class="tr-p" id="p-188" data-p="P-188"><span class="plabel">P-188</span><span class="ptext"><span class="red">Quitar el online de 6 semanas y el de 8 semanas</span></span></div>
+<div class="tr-p" id="p-189" data-p="P-189"><span class="plabel">P-189</span><span class="ptext"><span class="red">LA DESCRIPCION DE LOS SERVICIOS SE QUEDA IGUAL</span></span></div>
+<div class="tr-p" id="p-190" data-p="P-190"><span class="plabel">P-190</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-191" data-p="P-191"><span class="plabel">P-191</span><span class="ptext">Grupo (max 2 personas) – 10 Sesiones<span class="hl">: $350 por persona</span></span></div>
+<div class="tr-p" id="p-192" data-p="P-192"><span class="plabel">P-192</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-193" data-p="P-193"><span class="plabel">P-193</span><span class="ptext">Grupo (max 2 personas) – Sesión única: <span class="hl">$38 por persona</span></span></div>
+<div class="tr-p" id="p-194" data-p="P-194"><span class="plabel">P-194</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-195" data-p="P-195"><span class="plabel">P-195</span><span class="ptext">Una persona-10 sesiones: <span class="hl">$420</span></span></div>
+<div class="tr-p" id="p-196" data-p="P-196"><span class="plabel">P-196</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-197" data-p="P-197"><span class="plabel">P-197</span><span class="ptext">Una persona 1 sesión: <span class="hl">$50</span></span></div>
+<div class="tr-p" id="p-198" data-p="P-198"><span class="plabel">P-198</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-199" data-p="P-199"><span class="plabel">P-199</span><span class="ptext"><span class="hl">Entrenamiento mensual de fuerza: $50</span> </span></div>
+<div class="tr-p" id="p-200" data-p="P-200"><span class="plabel">P-200</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-201" data-p="P-201"><span class="plabel">P-201</span><span class="ptext"><span class="hl">Agregar:</span></span></div>
+<div class="tr-p" id="p-202" data-p="P-202"><span class="plabel">P-202</span><span class="ptext"><span class="hl">Sesión personalizada de natación: $55</span></span></div>
+<div class="tr-p" id="p-203" data-p="P-203"><span class="plabel">P-203</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-204" data-p="P-204"><span class="plabel">P-204</span><span class="ptext"><span class="hl">Sesión personalizada de natación-10 sesiones:</span> <span class="hl">$450</span></span></div>
+<div class="tr-p" id="p-205" data-p="P-205"><span class="plabel">P-205</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-206" data-p="P-206"><span class="plabel">P-206</span><span class="ptext">Coaching de running</span></div>
+<div class="tr-p" id="p-207" data-p="P-207"><span class="plabel">P-207</span><span class="ptext">Descripción: </span></div>
+<div class="tr-p" id="p-208" data-p="P-208"><span class="plabel">P-208</span><span class="ptext">Ya sea que quieras completar tus primeros 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. </span></div>
+<div class="tr-p" id="p-209" data-p="P-209"><span class="plabel">P-209</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-210" data-p="P-210"><span class="plabel">P-210</span><span class="ptext"><span class="red">Quitar el servicio de plan para 1 carrera</span><span class="red"> y cambiamos los títulos y agregamos servicios</span></span></div>
+<div class="tr-p" id="p-211" data-p="P-211"><span class="plabel">P-211</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-212" data-p="P-212"><span class="plabel">P-212</span><span class="ptext">Programa mensual: <span class="hl">$55</span></span></div>
+<div class="tr-p" id="p-213" data-p="P-213"><span class="plabel">P-213</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-214" data-p="P-214"><span class="plabel">P-214</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-215" data-p="P-215"><span class="plabel">P-215</span><span class="ptext">Programa mensual acompañado de nutrición<span class="hl">: $90</span></span></div>
+<div class="tr-p" id="p-216" data-p="P-216"><span class="plabel">P-216</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-217" data-p="P-217"><span class="plabel">P-217</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-218" data-p="P-218"><span class="plabel">P-218</span><span class="ptext">Programa mensual paquete completo (entrenamiento, ejercicios fuerza específicos y nutrición) <span class="hl">$130</span></span></div>
+<div class="tr-p" id="p-219" data-p="P-219"><span class="plabel">P-219</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios específicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-220" data-p="P-220"><span class="plabel">P-220</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-221" data-p="P-221"><span class="plabel">P-221</span><span class="ptext">Análisis de técnica de carrera (55 minutos). Incluye ejercicios de fuerza y técnica. El entrenamiento NO está incluido. <span class="hl">$60</span>  </span></div>
+<div class="tr-p" id="p-222" data-p="P-222"><span class="plabel">P-222</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-223" data-p="P-223"><span class="plabel">P-223</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-224" data-p="P-224"><span class="plabel">P-224</span><span class="ptext">Multisport coaching (triatlón, duatlón, acuatlón, etc)</span></div>
+<div class="tr-p" id="p-225" data-p="P-225"><span class="plabel">P-225</span><span class="ptext">Descripción: </span></div>
+<div class="tr-p" id="p-226" data-p="P-226"><span class="plabel">P-226</span><span class="ptext">¿Entrenas más de un deporte? Esta es la opción perfecta para ti. La estrategia de entrenamiento dependerá de tus fortalezas y debilidades en cada deporte</span></div>
+<div class="tr-p" id="p-227" data-p="P-227"><span class="plabel">P-227</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-228" data-p="P-228"><span class="plabel">P-228</span><span class="ptext">Programa mensual: <span class="hl">$60</span></span></div>
+<div class="tr-p" id="p-229" data-p="P-229"><span class="plabel">P-229</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-230" data-p="P-230"><span class="plabel">P-230</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-231" data-p="P-231"><span class="plabel">P-231</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-232" data-p="P-232"><span class="plabel">P-232</span><span class="ptext">Programa mensual acompañado de nutrición<span class="hl">: $95</span></span></div>
+<div class="tr-p" id="p-233" data-p="P-233"><span class="plabel">P-233</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-234" data-p="P-234"><span class="plabel">P-234</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-235" data-p="P-235"><span class="plabel">P-235</span><span class="ptext">Programa mensual paquete completo (carrera, ejercicios fuerza específicos y nutrición<span class="hl">) $135</span></span></div>
+<div class="tr-p" id="p-236" data-p="P-236"><span class="plabel">P-236</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios específicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="tr-p" id="p-237" data-p="P-237"><span class="plabel">P-237</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-238" data-p="P-238"><span class="plabel">P-238</span><span class="ptext">Consulta de nutrición</span></div>
+<div class="tr-p" id="p-239" data-p="P-239"><span class="plabel">P-239</span><span class="ptext">Los tres servicios se quedan igual como están en la página, pero agregamos estos dos servicios:</span></div>
+<div class="tr-p" id="p-240" data-p="P-240"><span class="plabel">P-240</span><span class="ptext"><span class="red">NOTA: estos solo los voy a tener en español porque son solo para personas que están en </span><span class="red">Mexico</span><span class="red"> </span></span></div>
+<div class="tr-p" id="p-241" data-p="P-241"><span class="plabel">P-241</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-242" data-p="P-242"><span class="plabel">P-242</span><span class="ptext"><span class="hl">Consulta metabólica</span><span class="hl"> (optimización)</span><span class="hl">: $50</span></span></div>
+<div class="tr-p" id="p-243" data-p="P-243"><span class="plabel">P-243</span><span class="ptext">Chequeo a profundidad de análisis de laboratorio y sugerencia de futuros análisis para que tengas una conversación con tu médico o tengas una idea muy certera de como sentirte mejor.</span></div>
+<div class="tr-p" id="p-244" data-p="P-244"><span class="plabel">P-244</span><span class="ptext">La idea es guiarte hacia tu optimización metabólica y no solamente sentirte “NORMAL”</span></div>
+<div class="tr-p" id="p-245" data-p="P-245"><span class="plabel">P-245</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-246" data-p="P-246"><span class="plabel">P-246</span><span class="ptext">Duración: 60 min. </span></div>
+<div class="tr-p" id="p-247" data-p="P-247"><span class="plabel">P-247</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-248" data-p="P-248"><span class="plabel">P-248</span><span class="ptext"><span class="hl">Consulta exprés</span><span class="hl"> de nutrición</span><span class="hl">:</span><span class="hl"> $40</span></span></div>
+<div class="tr-p" id="p-249" data-p="P-249"><span class="plabel">P-249</span><span class="ptext">45 minutos de consulta
+Folletos, material educativo y mucho más
+NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
+<div class="tr-p" id="p-250" data-p="P-250"><span class="plabel">P-250</span><span class="ptext">En este paquete, se discutirán tus principales preocupaciones y objetivos y/o metas. </span></div>
+<div class="tr-p" id="p-251" data-p="P-251"><span class="plabel">P-251</span><span class="ptext">Con la información obtenida desarrollo tu plan de acción. NO hay seguimiento</span></div>
+<div class="tr-p" id="p-252" data-p="P-252"><span class="plabel">P-252</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-253" data-p="P-253"><span class="plabel">P-253</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="tr-p" id="p-254" data-p="P-254"><span class="plabel">P-254</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+  </div>
+</section>
+
+<section id="fragmentos">
+<h2>3. Fragmentos y acciones necesarias</h2>
+<p class="lead">El documento se agrupa en 13 fragmentos temáticos contiguos que cubren P-001–P-254, más F-14 transversal para fotografías (aplazado). Cada fragmento incluye texto literal, acciones concretas, tipo, estado y casilla de revisión.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fragmento</th><th>Título</th><th>Párrafos</th><th>Tipo</th><th>Estado</th></tr></thead>
+      <tbody>
+<tr><td><a href="#f-01">F-01</a></td><td>Home EN</td><td>P-001 – P-019</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-02">F-02</a></td><td>About EN</td><td>P-020 – P-042</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-03">F-03</a></td><td>Services EN — encabezado y nota de moneda</td><td>P-043 – P-046</td><td>aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-04">F-04</a></td><td>Services EN — Personal training</td><td>P-047 – P-069</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-05">F-05</a></td><td>Services EN — Running coaching</td><td>P-070 – P-106</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-06">F-06</a></td><td>Services EN — Multisport coaching</td><td>P-107 – P-136</td><td>texto robusto, cambio precio</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-07">F-07</a></td><td>Services EN — Nutrition coaching y Online courses</td><td>P-137 – P-145</td><td>servicio nuevo, aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-08">F-08</a></td><td>Inicio ES</td><td>P-146 – P-162</td><td>texto robusto</td><td><span class="badge est-pendiente">Pendiente de confirmación</span></td></tr>
+<tr><td><a href="#f-09">F-09</a></td><td>About ES — Quién soy</td><td>P-163 – P-184</td><td>texto robusto</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-10">F-10</a></td><td>Servicios ES — Entrenamiento personal</td><td>P-185 – P-205</td><td>cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-11">F-11</a></td><td>Servicios ES — Coaching de running</td><td>P-206 – P-223</td><td>texto robusto, cambio precio, servicio nuevo, eliminar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-12">F-12</a></td><td>Servicios ES — Multisport coaching</td><td>P-224 – P-237</td><td>texto robusto, cambio precio</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-13">F-13</a></td><td>Servicios ES — Consulta de nutrición</td><td>P-238 – P-254</td><td>servicio nuevo, aclarar</td><td><span class="badge est-bloqueado">Bloqueado por duda</span></td></tr>
+<tr><td><a href="#f-14">F-14</a></td><td>Fotografías (aplazado)</td><td>Transversal (P-050, P-067, P-069)</td><td>imagen</td><td><span class="badge est-aplazado">Aplazado-fotos</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+    <article class="card frag" id="f-01">
+      <div class="frag-head">
+        <h3><span class="fid">F-01</span> Home EN</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-01" name="chk-f-01" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-001">P-001</a> – <a href="#p-019">P-019</a></span> <span class="muted">(19 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-001" data-frag="F-01"><span class="plabel">P-001</span><span class="ptext">HOME (Ingles)</span></div>
+<div class="frag-p" data-p="P-002" data-frag="F-01"><span class="plabel">P-002</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-003" data-frag="F-01"><span class="plabel">P-003</span><span class="ptext">“The difference between a goal and a dream is a deadline”-Steve Smith</span></div>
+<div class="frag-p" data-p="P-004" data-frag="F-01"><span class="plabel">P-004</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-005" data-frag="F-01"><span class="plabel">P-005</span><span class="ptext">Nutrition and Personal training by Carla Rodríguez Dimitrescu specializes in effective personal training as well as healthy nutrition to help you to perform better.</span></div>
+<div class="frag-p" data-p="P-006" data-frag="F-01"><span class="plabel">P-006</span><span class="ptext">No tricks, no “magic pills” just real knowledge about the right training and healthy food to fuel your body <span class="hl">an</span><span class="hl">d</span> help you to reach whatever goal <span class="hl">you</span> have in mind.</span></div>
+<div class="frag-p" data-p="P-007" data-frag="F-01"><span class="plabel">P-007</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-008" data-frag="F-01"><span class="plabel">P-008</span><span class="ptext">Services available</span></div>
+<div class="frag-p" data-p="P-009" data-frag="F-01"><span class="plabel">P-009</span><span class="ptext">Personal training (one on one, group and online training)</span></div>
+<div class="frag-p" data-p="P-010" data-frag="F-01"><span class="plabel">P-010</span><span class="ptext"><span class="hl">Swimming one on one coaching</span></span></div>
+<div class="frag-p" data-p="P-011" data-frag="F-01"><span class="plabel">P-011</span><span class="ptext">Running coaching (online and in person)</span></div>
+<div class="frag-p" data-p="P-012" data-frag="F-01"><span class="plabel">P-012</span><span class="ptext">Sports nutrition (online option available)</span></div>
+<div class="frag-p" data-p="P-013" data-frag="F-01"><span class="plabel">P-013</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-014" data-frag="F-01"><span class="plabel">P-014</span><span class="ptext">Nutrition coaching (online option available)</span></div>
+<div class="frag-p" data-p="P-015" data-frag="F-01"><span class="plabel">P-015</span><span class="ptext">Nutrition and training bundles</span></div>
+<div class="frag-p" data-p="P-016" data-frag="F-01"><span class="plabel">P-016</span><span class="ptext"><span class="hl">Online educational courses</span></span></div>
+<div class="frag-p" data-p="P-017" data-frag="F-01"><span class="plabel">P-017</span><span class="ptext">Group Nutrition and education speaking</span></div>
+<div class="frag-p" data-p="P-018" data-frag="F-01"><span class="plabel">P-018</span><span class="ptext">Race nutrition support</span></div>
+<div class="frag-p" data-p="P-019" data-frag="F-01"><span class="plabel">P-019</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la cita de portada y el párrafo introductorio de Home EN con el texto literal de P-003 y P-005–P-006 (conservar la redacción original).</li>
+          <li>Revisar la lista de servicios P-009–P-018; incorporar/confirmar los elementos resaltados en amarillo: «Swimming one on one coaching» (P-010) y «Online educational courses» (P-016).</li>
+          <li>No hay cambios de precio ni servicios nuevos con importe en este fragmento.</li>
+          <li>Sin fotografías asociadas en este fragmento.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-02">
+      <div class="frag-head">
+        <h3><span class="fid">F-02</span> About EN</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-02" name="chk-f-02" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-020">P-020</a> – <a href="#p-042">P-042</a></span> <span class="muted">(23 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-020" data-frag="F-02"><span class="plabel">P-020</span><span class="ptext">ABOUT US</span></div>
+<div class="frag-p" data-p="P-021" data-frag="F-02"><span class="plabel">P-021</span><span class="ptext">Professionally, I have over <span class="hl">15</span> years of experience in the human nutrition field. I have a Doctorate degree (PhD) in nutrition and metabolism (CAN), I am a certified sports nutrition coach (USA) and a Licenciado in Nutricion (MEX; Nutrition degree 5 years length) as well as a personal trainer specialist (CAN) with numerous specialities. I have worked in hospitals, clinics, and in multiple athletic and fitness centres. Last but not least, I am a competitive athlete. Few in the fitness and nutrition industry can match my education and hands on experience not just professionally but also as an athlete.</span></div>
+<div class="frag-p" data-p="P-022" data-frag="F-02"><span class="plabel">P-022</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-023" data-frag="F-02"><span class="plabel">P-023</span><span class="ptext"><span class="hl">Brief </span><span class="hl">Athletic Resume</span></span></div>
+<div class="frag-p" data-p="P-024" data-frag="F-02"><span class="plabel">P-024</span><span class="ptext"><span class="hl">2</span><span class="hl">nd</span><span class="hl">-24h Canadian National championship</span><span class="hl">-</span><span class="hl">2026</span></span></div>
+<div class="frag-p" data-p="P-025" data-frag="F-02"><span class="plabel">P-025</span><span class="ptext"><span class="hl">Canadian AG team</span><span class="hl"> in multisport disciplines</span><span class="hl">-</span><span class="hl">2023, 2025</span><span class="hl">.</span></span></div>
+<div class="frag-p" data-p="P-026" data-frag="F-02"><span class="plabel">P-026</span><span class="ptext"><span class="hl">Mexican National Team membe</span><span class="hl">r-</span><span class="hl">2019, 2022</span></span></div>
+<div class="frag-p" data-p="P-027" data-frag="F-02"><span class="plabel">P-027</span><span class="ptext"><span class="hl">6h &amp; 12h overall Mexican record holder.</span></span></div>
+<div class="frag-p" data-p="P-028" data-frag="F-02"><span class="plabel">P-028</span><span class="ptext"><span class="hl">National Champion (Mexico)-100Km road-2018. </span></span></div>
+<div class="frag-p" data-p="P-029" data-frag="F-02"><span class="plabel">P-029</span><span class="ptext"><span class="hl">3rd-50km Canadian National Trail Championships-2017</span></span></div>
+<div class="frag-p" data-p="P-030" data-frag="F-02"><span class="plabel">P-030</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-031" data-frag="F-02"><span class="plabel">P-031</span><span class="ptext">Education &amp; Certifications</span></div>
+<div class="frag-p" data-p="P-032" data-frag="F-02"><span class="plabel">P-032</span><span class="ptext">PhD Nutrition &amp; Metabolism (CAN)</span></div>
+<div class="frag-p" data-p="P-033" data-frag="F-02"><span class="plabel">P-033</span><span class="ptext">Licenciado en Nutricion (MEX)</span></div>
+<div class="frag-p" data-p="P-034" data-frag="F-02"><span class="plabel">P-034</span><span class="ptext">Certified Sports Nutrition Coach (USA)</span></div>
+<div class="frag-p" data-p="P-035" data-frag="F-02"><span class="plabel">P-035</span><span class="ptext">Personal Trainer Specialist with several years of experience and specializations (CAN/USA)</span></div>
+<div class="frag-p" data-p="P-036" data-frag="F-02"><span class="plabel">P-036</span><span class="ptext"><span class="hl">Certified running and swimming coach (UESCA)</span></span></div>
+<div class="frag-p" data-p="P-037" data-frag="F-02"><span class="plabel">P-037</span><span class="ptext">Certified Anthropometrist and body composition specialist (MEX/CAN)</span></div>
+<div class="frag-p" data-p="P-038" data-frag="F-02"><span class="plabel">P-038</span><span class="ptext">Over <span class="hl">1</span><span class="hl">5</span> years of experience in Sports &amp; Clinical Nutrition</span></div>
+<div class="frag-p" data-p="P-039" data-frag="F-02"><span class="plabel">P-039</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-040" data-frag="F-02"><span class="plabel">P-040</span><span class="ptext">Languages:</span></div>
+<div class="frag-p" data-p="P-041" data-frag="F-02"><span class="plabel">P-041</span><span class="ptext">Spanish and English</span></div>
+<div class="frag-p" data-p="P-042" data-frag="F-02"><span class="plabel">P-042</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la biografía EN con P-021 (resaltado: «over 15 years»).</li>
+          <li>Añadir la sección «Brief Athletic Resume» (P-023–P-029) con los 6 logros listados (P-024–P-029).</li>
+          <li>Education &amp; Certifications: incorporar «Certified running and swimming coach (UESCA)» (P-036) y «Over 15 years of experience in Sports &amp; Clinical Nutrition» (P-038); conservar P-032–P-035 y P-037.</li>
+          <li>Languages: «Spanish and English» (P-040–P-041) sin cambios.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-03">
+      <div class="frag-head">
+        <h3><span class="fid">F-03</span> Services EN — encabezado y nota de moneda</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-03" name="chk-f-03" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-043">P-043</a> – <a href="#p-046">P-046</a></span> <span class="muted">(4 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-043" data-frag="F-03"><span class="plabel">P-043</span><span class="ptext">SERVICES</span></div>
+<div class="frag-p" data-p="P-044" data-frag="F-03"><span class="plabel">P-044</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-045" data-frag="F-03"><span class="plabel">P-045</span><span class="ptext"><span class="hl red">LOS PRECIOS SE QUEDAN EN </span><span class="hl red">USD</span><span class="red"> </span><span class="red">pero podemos poner algo que diga PRICES ARE IN USD </span></span></div>
+<div class="frag-p" data-p="P-046" data-frag="F-03"><span class="plabel">P-046</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Confirmar que los precios se mantienen en USD: el sitio ya usa <code>woocommerce_currency=USD</code> para todo el sitio y ambos idiomas (Polylang EN/ES, sin plugin multicurrency). El documento no cambia la moneda.</li>
+          <li>Definir si se publica un aviso visible «PRICES ARE IN USD» y su texto exacto EN/ES, ubicación y alcance (incluidos «Enquire» y cursos).</li>
+          <li>P-045 es una anotación roja + amarilla del cliente; no es texto publicable.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-04">D-04</a>, <a href="#d-09">D-09</a></p>
+    </article>
+
+    <article class="card frag" id="f-04">
+      <div class="frag-head">
+        <h3><span class="fid">F-04</span> Services EN — Personal training</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-04" name="chk-f-04" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-047">P-047</a> – <a href="#p-069">P-069</a></span> <span class="muted">(23 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-047" data-frag="F-04"><span class="plabel">P-047</span><span class="ptext">Personal training</span></div>
+<div class="frag-p" data-p="P-048" data-frag="F-04"><span class="plabel">P-048</span><span class="ptext">No matter what your goals are, whether it is getting in shape, losing some pounds or training for your next race I am here to help you to succeed!</span></div>
+<div class="frag-p" data-p="P-049" data-frag="F-04"><span class="plabel">P-049</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-050" data-frag="F-04"><span class="plabel">P-050</span><span class="ptext"><span class="red">LA DESCRIPCION DE LOS SERVICIOS SE QUEDA IGUAL</span><span class="red"> y las fotos están bien</span></span></div>
+<div class="frag-p" data-p="P-051" data-frag="F-04"><span class="plabel">P-051</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-052" data-frag="F-04"><span class="plabel">P-052</span><span class="ptext">Group Max 2 people (10 sessions): <span class="hl">350 per person</span></span></div>
+<div class="frag-p" data-p="P-053" data-frag="F-04"><span class="plabel">P-053</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-054" data-frag="F-04"><span class="plabel">P-054</span><span class="ptext">Group max 2 people 1 session: <span class="hl">38 per person</span></span></div>
+<div class="frag-p" data-p="P-055" data-frag="F-04"><span class="plabel">P-055</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-056" data-frag="F-04"><span class="plabel">P-056</span><span class="ptext">One on one (10 sessions): $<span class="hl">4</span><span class="hl">20</span> </span></div>
+<div class="frag-p" data-p="P-057" data-frag="F-04"><span class="plabel">P-057</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-058" data-frag="F-04"><span class="plabel">P-058</span><span class="ptext">One on one 1 session: <span class="hl">$50</span></span></div>
+<div class="frag-p" data-p="P-059" data-frag="F-04"><span class="plabel">P-059</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-060" data-frag="F-04"><span class="plabel">P-060</span><span class="ptext"><span class="red">NOTA: </span><span class="red">Quitar</span><span class="red"> online </span><span class="red">8-week</span><span class="red"> program</span></span></div>
+<div class="frag-p" data-p="P-061" data-frag="F-04"><span class="plabel">P-061</span><span class="ptext"><span class="red">Quitar</span><span class="red"> online training (6 weeks)</span></span></div>
+<div class="frag-p" data-p="P-062" data-frag="F-04"><span class="plabel">P-062</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-063" data-frag="F-04"><span class="plabel">P-063</span><span class="ptext"><span class="hl">Agregar</span><span class="hl">:</span> </span></div>
+<div class="frag-p" data-p="P-064" data-frag="F-04"><span class="plabel">P-064</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-065" data-frag="F-04"><span class="plabel">P-065</span><span class="ptext"><span class="hl">Monthly online strength training: </span><span class="hl">$</span><span class="hl">50</span></span></div>
+<div class="frag-p" data-p="P-066" data-frag="F-04"><span class="plabel">P-066</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-067" data-frag="F-04"><span class="plabel">P-067</span><span class="ptext"><span class="hl">Swimming coaching: 1 session</span> <span class="hl">$5</span><span class="hl">0</span> (Agregar Imagen)</span></div>
+<div class="frag-p" data-p="P-068" data-frag="F-04"><span class="plabel">P-068</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-069" data-frag="F-04"><span class="plabel">P-069</span><span class="ptext"><span class="hl">One on one swimming coaching (10 sessions): $4</span><span class="hl">2</span><span class="hl">0</span> (Agregar imagen)</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Mantener la descripción P-048; la nota roja P-050 indica que la descripción de los servicios se queda igual y que «las fotos están bien» (fotos: ver sección Fotografías, aplazadas).</li>
+          <li>Actualizar precios existentes: <code>Group Max 2 people (10 sessions): 350 per person</code> → confirmar <code>$350 USD</code> por persona (P-052, sin <code>$</code> en el original); <code>Group max 2 people 1 session: 38 per person</code> → <code>$38 USD</code> (P-054, sin <code>$</code>); <code>One on one (10 sessions): $420</code> (P-056); <code>One on one 1 session: $50</code> (P-058).</li>
+          <li>Quitar los servicios online: <code>online 8-week program</code> (P-060) y <code>online training (6 weeks)</code> (P-061).</li>
+          <li>Agregar servicios: <code>Monthly online strength training: $50</code> (P-065); <code>Swimming coaching: 1 session $50</code> (P-067); <code>One on one swimming coaching (10 sessions): $420</code> (P-069).</li>
+          <li>Fotografías: P-067 y P-069 piden «(Agregar Imagen)/(Agregar imagen)»; quedan aplazadas al final (ver F-14 y sección Fotografías).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-01">D-01</a>, <a href="#d-05">D-05</a>, <a href="#d-03">D-03</a>, <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-05">
+      <div class="frag-head">
+        <h3><span class="fid">F-05</span> Services EN — Running coaching</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-05" name="chk-f-05" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-070">P-070</a> – <a href="#p-106">P-106</a></span> <span class="muted">(37 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-070" data-frag="F-05"><span class="plabel">P-070</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-071" data-frag="F-05"><span class="plabel">P-071</span><span class="ptext">Running coaching</span></div>
+<div class="frag-p" data-p="P-072" data-frag="F-05"><span class="plabel">P-072</span><span class="ptext"><span class="hl">Whether you are looking to complete your first 5km, set a new PB or run an ultramarathon, my running coaching plan will help you to reach your goal.</span> <span class="hl">NOTA:</span> <span class="hl">QUITÉ LA ULTIMA PARTE</span> </span></div>
+<div class="frag-p" data-p="P-073" data-frag="F-05"><span class="plabel">P-073</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-074" data-frag="F-05"><span class="plabel">P-074</span><span class="ptext"><span class="red">Quitar </span><span class="red">el in</span><span class="red"> </span><span class="red">person</span><span class="red"> (1 </span><span class="red">race</span><span class="red"> </span><span class="red">program</span><span class="red">)</span><span class="red"> y cambiar los títulos</span></span></div>
+<div class="frag-p" data-p="P-075" data-frag="F-05"><span class="plabel">P-075</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-076" data-frag="F-05"><span class="plabel">P-076</span><span class="ptext">Monthly fee running coaching: <span class="hl">$</span><span class="hl">5</span><span class="hl">5</span> </span></div>
+<div class="frag-p" data-p="P-077" data-frag="F-05"><span class="plabel">P-077</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-078" data-frag="F-05"><span class="plabel">P-078</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-079" data-frag="F-05"><span class="plabel">P-079</span><span class="ptext">Running program tailored towards your goals</span></div>
+<div class="frag-p" data-p="P-080" data-frag="F-05"><span class="plabel">P-080</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="frag-p" data-p="P-081" data-frag="F-05"><span class="plabel">P-081</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-082" data-frag="F-05"><span class="plabel">P-082</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-083" data-frag="F-05"><span class="plabel">P-083</span><span class="ptext">Monthly fee running coaching paired with nutrition: <span class="hl">$90</span></span></div>
+<div class="frag-p" data-p="P-084" data-frag="F-05"><span class="plabel">P-084</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-085" data-frag="F-05"><span class="plabel">P-085</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-086" data-frag="F-05"><span class="plabel">P-086</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-087" data-frag="F-05"><span class="plabel">P-087</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="frag-p" data-p="P-088" data-frag="F-05"><span class="plabel">P-088</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="frag-p" data-p="P-089" data-frag="F-05"><span class="plabel">P-089</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-090" data-frag="F-05"><span class="plabel">P-090</span><span class="ptext">Monthly fee running coaching paired with strength training: <span class="hl">$90</span></span></div>
+<div class="frag-p" data-p="P-091" data-frag="F-05"><span class="plabel">P-091</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-092" data-frag="F-05"><span class="plabel">P-092</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-093" data-frag="F-05"><span class="plabel">P-093</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-094" data-frag="F-05"><span class="plabel">P-094</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="frag-p" data-p="P-095" data-frag="F-05"><span class="plabel">P-095</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-096" data-frag="F-05"><span class="plabel">P-096</span><span class="ptext">Monthly fee running coaching complete bundle (running, strength &amp; nutrition): <span class="hl">$130</span></span></div>
+<div class="frag-p" data-p="P-097" data-frag="F-05"><span class="plabel">P-097</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-098" data-frag="F-05"><span class="plabel">P-098</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-099" data-frag="F-05"><span class="plabel">P-099</span><span class="ptext">Running program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-100" data-frag="F-05"><span class="plabel">P-100</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="frag-p" data-p="P-101" data-frag="F-05"><span class="plabel">P-101</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="frag-p" data-p="P-102" data-frag="F-05"><span class="plabel">P-102</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-103" data-frag="F-05"><span class="plabel">P-103</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-104" data-frag="F-05"><span class="plabel">P-104</span><span class="ptext"><span class="red">Agregar</span><span class="red">:</span></span></div>
+<div class="frag-p" data-p="P-105" data-frag="F-05"><span class="plabel">P-105</span><span class="ptext">Running analysis (55 minutes). Includes: suggested exercises and drills. Coaching NOT included<span class="hl">. $60</span></span></div>
+<div class="frag-p" data-p="P-106" data-frag="F-05"><span class="plabel">P-106</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la descripción P-072 quitando «la última parte» según la nota del cliente; confirmar primero cuál es el texto final (D-07).</li>
+          <li>Quitar el servicio <code>in person (1 race program)</code> (P-074) y cambiar los títulos de la sección.</li>
+          <li>Actualizar precios: <code>Monthly fee running coaching: $55</code> (P-076); <code>paired with nutrition: $90</code> (P-083); <code>paired with strength training: $90</code> (P-090); <code>complete bundle (running, strength &amp; nutrition): $130</code> (P-096).</li>
+          <li>Conservar/actualizar las listas «Includes»: P-077–P-081, P-084–P-089, P-091–P-095 y P-097–P-102.</li>
+          <li>Agregar el servicio <code>Running analysis (55 minutes). Includes: suggested exercises and drills. Coaching NOT included. $60</code> (P-105).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-07">D-07</a>, <a href="#d-02">D-02</a>, <a href="#d-10">D-10</a>, <a href="#d-14">D-14</a></p>
+    </article>
+
+    <article class="card frag" id="f-06">
+      <div class="frag-head">
+        <h3><span class="fid">F-06</span> Services EN — Multisport coaching</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-06" name="chk-f-06" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-107">P-107</a> – <a href="#p-136">P-136</a></span> <span class="muted">(30 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-107" data-frag="F-06"><span class="plabel">P-107</span><span class="ptext">Multisport coaching</span></div>
+<div class="frag-p" data-p="P-108" data-frag="F-06"><span class="plabel">P-108</span><span class="ptext">Triathlon, duathlon or aquathlon? This is the right option for you. We will plan a design a strategy based on your strengths and weaknesses.</span></div>
+<div class="frag-p" data-p="P-109" data-frag="F-06"><span class="plabel">P-109</span><span class="ptext"> </span><span class="empty-tag">espacio en blanco</span></div>
+<div class="frag-p" data-p="P-110" data-frag="F-06"><span class="plabel">P-110</span><span class="ptext">Monthly fee multisport coaching: <span class="hl">$60</span></span></div>
+<div class="frag-p" data-p="P-111" data-frag="F-06"><span class="plabel">P-111</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-112" data-frag="F-06"><span class="plabel">P-112</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-113" data-frag="F-06"><span class="plabel">P-113</span><span class="ptext">Program tailored towards your goals</span></div>
+<div class="frag-p" data-p="P-114" data-frag="F-06"><span class="plabel">P-114</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="frag-p" data-p="P-115" data-frag="F-06"><span class="plabel">P-115</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-116" data-frag="F-06"><span class="plabel">P-116</span><span class="ptext">Monthly fee multisport coaching paired with nutrition: <span class="hl">$95</span></span></div>
+<div class="frag-p" data-p="P-117" data-frag="F-06"><span class="plabel">P-117</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-118" data-frag="F-06"><span class="plabel">P-118</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-119" data-frag="F-06"><span class="plabel">P-119</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-120" data-frag="F-06"><span class="plabel">P-120</span><span class="ptext">Basic strength routine exercises</span></div>
+<div class="frag-p" data-p="P-121" data-frag="F-06"><span class="plabel">P-121</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="frag-p" data-p="P-122" data-frag="F-06"><span class="plabel">P-122</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-123" data-frag="F-06"><span class="plabel">P-123</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-124" data-frag="F-06"><span class="plabel">P-124</span><span class="ptext">Monthly fee multisport coaching paired with strength training: <span class="hl">$9</span>5</span></div>
+<div class="frag-p" data-p="P-125" data-frag="F-06"><span class="plabel">P-125</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-126" data-frag="F-06"><span class="plabel">P-126</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-127" data-frag="F-06"><span class="plabel">P-127</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="frag-p" data-p="P-128" data-frag="F-06"><span class="plabel">P-128</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+<div class="frag-p" data-p="P-129" data-frag="F-06"><span class="plabel">P-129</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-130" data-frag="F-06"><span class="plabel">P-130</span><span class="ptext">Monthly fee multisport coaching complete bundle: <span class="hl">$13</span>5</span></div>
+<div class="frag-p" data-p="P-131" data-frag="F-06"><span class="plabel">P-131</span><span class="ptext">Includes:</span></div>
+<div class="frag-p" data-p="P-132" data-frag="F-06"><span class="plabel">P-132</span><span class="ptext">Initial consultation (phone call, face time or similar)</span></div>
+<div class="frag-p" data-p="P-133" data-frag="F-06"><span class="plabel">P-133</span><span class="ptext">Program tailored towards your goal race</span></div>
+<div class="frag-p" data-p="P-134" data-frag="F-06"><span class="plabel">P-134</span><span class="ptext">Specific strength routine exercises</span></div>
+<div class="frag-p" data-p="P-135" data-frag="F-06"><span class="plabel">P-135</span><span class="ptext">Sports nutrition coaching</span></div>
+<div class="frag-p" data-p="P-136" data-frag="F-06"><span class="plabel">P-136</span><span class="ptext">Adjustments of your training program as needed (follow ups-phone call, email, face time, etc.)</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la descripción P-108 (revisar posible errata «plan a design a strategy», ver D-14).</li>
+          <li>Actualizar precios: <code>Monthly fee multisport coaching: $60</code> (P-110); <code>paired with nutrition: $95</code> (P-116); <code>paired with strength training: $95</code> (P-124); <code>complete bundle: $135</code> (P-130).</li>
+          <li>Conservar las listas «Includes» P-111–P-115, P-117–P-122 y P-131–P-136; la variante con fuerza (P-124) no trae renglón «Includes:» → confirmar si se añade (D-13).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-02">D-02</a>, <a href="#d-10">D-10</a>, <a href="#d-13">D-13</a>, <a href="#d-14">D-14</a></p>
+    </article>
+
+    <article class="card frag" id="f-07">
+      <div class="frag-head">
+        <h3><span class="fid">F-07</span> Services EN — Nutrition coaching y Online courses</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-07" name="chk-f-07" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-137">P-137</a> – <a href="#p-145">P-145</a></span> <span class="muted">(9 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-137" data-frag="F-07"><span class="plabel">P-137</span><span class="ptext">Nutrition coaching</span></div>
+<div class="frag-p" data-p="P-138" data-frag="F-07"><span class="plabel">P-138</span><span class="ptext"><span class="red">TODO se queda igual</span><span class="red"> y agregamos el siguiente servicio</span></span></div>
+<div class="frag-p" data-p="P-139" data-frag="F-07"><span class="plabel">P-139</span><span class="ptext"><span class="hl">Metabolic consultation: Enquire for more information and price</span></span></div>
+<div class="frag-p" data-p="P-140" data-frag="F-07"><span class="plabel">P-140</span><span class="ptext"><span class="red">Y esto también lo agregamos </span></span></div>
+<div class="frag-p" data-p="P-141" data-frag="F-07"><span class="plabel">P-141</span><span class="ptext"><span class="hl">Online </span><span class="hl">courses</span>: $40 (esto solo lo voy a tener en inglés) </span></div>
+<div class="frag-p" data-p="P-142" data-frag="F-07"><span class="plabel">P-142</span><span class="ptext">Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos. </span></div>
+<div class="frag-p" data-p="P-143" data-frag="F-07"><span class="plabel">P-143</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-144" data-frag="F-07"><span class="plabel">P-144</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-145" data-frag="F-07"><span class="plabel">P-145</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Mantener los servicios actuales de Nutrition coaching (nota roja P-138: «TODO se queda igual y agregamos el siguiente servicio»).</li>
+          <li>Agregar <code>Metabolic consultation: Enquire for more information and price</code> (P-139), sin precio visible.</li>
+          <li>Agregar <code>Online courses: $40</code> (P-141) solo en inglés, según indica el cliente; P-142 añade que quiere poner cursos y links más adelante.</li>
+          <li>Pendiente recibir contenido, precios por curso y URLs: el documento no incluye links ni descripciones de cursos.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-06">D-06</a>, <a href="#d-09">D-09</a>, <a href="#d-15">D-15</a></p>
+    </article>
+
+    <article class="card frag" id="f-08">
+      <div class="frag-head">
+        <h3><span class="fid">F-08</span> Inicio ES</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-08" name="chk-f-08" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-146">P-146</a> – <a href="#p-162">P-162</a></span> <span class="muted">(17 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-pendiente">Pendiente de confirmación</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-146" data-frag="F-08"><span class="plabel">P-146</span><span class="ptext">INICIO (español)</span></div>
+<div class="frag-p" data-p="P-147" data-frag="F-08"><span class="plabel">P-147</span><span class="ptext">“La diferencia entre una meta y un sueño es una fecha”-Steve Smith</span></div>
+<div class="frag-p" data-p="P-148" data-frag="F-08"><span class="plabel">P-148</span><span class="ptext">Nutrition and Personal training POR Carla Rodríguez Dimitrescu Se especializa en entrenamiento personalizado y eficaz, así como una alimentación saludable para ayudarte a mejorar tu desempeño.</span></div>
+<div class="frag-p" data-p="P-149" data-frag="F-08"><span class="plabel">P-149</span><span class="ptext">Sin trucos, sin “píldoras mágicas” sólo conocimiento real sobre sistemas de entrenamiento y nutrición saludable con el objetivo de proporcionar energía apropiada a tu cuerpo y ayudarte a alcanzar cualquier meta que te propongas.</span></div>
+<div class="frag-p" data-p="P-150" data-frag="F-08"><span class="plabel">P-150</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-151" data-frag="F-08"><span class="plabel">P-151</span><span class="ptext">Servicios Disponibles</span></div>
+<div class="frag-p" data-p="P-152" data-frag="F-08"><span class="plabel">P-152</span><span class="ptext">Entrenamiento personalizado (personal, pareja y opción en línea)</span></div>
+<div class="frag-p" data-p="P-153" data-frag="F-08"><span class="plabel">P-153</span><span class="ptext">Sesiones de natación personalizadas</span></div>
+<div class="frag-p" data-p="P-154" data-frag="F-08"><span class="plabel">P-154</span><span class="ptext">Running Coaching (online y presencial)</span></div>
+<div class="frag-p" data-p="P-155" data-frag="F-08"><span class="plabel">P-155</span><span class="ptext">Nutrición deportiva (opción online disponible)</span></div>
+<div class="frag-p" data-p="P-156" data-frag="F-08"><span class="plabel">P-156</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-157" data-frag="F-08"><span class="plabel">P-157</span><span class="ptext">Consulta de Nutrición simple (opción online disponible)</span></div>
+<div class="frag-p" data-p="P-158" data-frag="F-08"><span class="plabel">P-158</span><span class="ptext">Paquetes de nutrición y entrenamiento</span></div>
+<div class="frag-p" data-p="P-159" data-frag="F-08"><span class="plabel">P-159</span><span class="ptext"><span class="hl">Cursos educativos (online)</span></span></div>
+<div class="frag-p" data-p="P-160" data-frag="F-08"><span class="plabel">P-160</span><span class="ptext">Educación a grupos (corporativo)</span></div>
+<div class="frag-p" data-p="P-161" data-frag="F-08"><span class="plabel">P-161</span><span class="ptext">Apoyo nutricional durante la competencia</span></div>
+<div class="frag-p" data-p="P-162" data-frag="F-08"><span class="plabel">P-162</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar los textos de Inicio ES: cita (P-147), introducción (P-148), párrafo (P-149), encabezado y lista de servicios (P-151–P-161).</li>
+          <li>Incluir/confirmar en la lista «Cursos educativos (online)» (P-159, resaltado); su alcance en ES depende de D-15.</li>
+          <li>Revisar la redacción literal de P-148 («POR» en mayúscula y concordancia) según D-14.</li>
+          <li>Sin cambios de precio ni altas/bajas de servicios con importe en este fragmento.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-10">D-10</a>, <a href="#d-14">D-14</a>, <a href="#d-15">D-15</a></p>
+    </article>
+
+    <article class="card frag" id="f-09">
+      <div class="frag-head">
+        <h3><span class="fid">F-09</span> About ES — Quién soy</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-09" name="chk-f-09" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-163">P-163</a> – <a href="#p-184">P-184</a></span> <span class="muted">(22 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-163" data-frag="F-09"><span class="plabel">P-163</span><span class="ptext">Nutrition &amp; Personal training aborda tanto, el entrenamiento personal como la nutrición saludable. ¡Vamos a pasar al siguiente nivel! Estoy aquí para ayudarte a alcanzar cualquier meta que tengas en mente.</span></div>
+<div class="frag-p" data-p="P-164" data-frag="F-09"><span class="plabel">P-164</span><span class="ptext"><span class="hl">Quién soy?</span></span></div>
+<div class="frag-p" data-p="P-165" data-frag="F-09"><span class="plabel">P-165</span><span class="ptext">Profesionalmente, tengo más de 15 años de experiencia en el campo de la nutrición humana. Tengo un doctorado en nutrición y metabolismo (CAN), soy nutriólogo deportivo certificado (EUA) y Licenciado en Nutrición (MEX). Aunado a lo anterior soy especialista en entrenamiento personalizado (CAN) con numerosas especialidades. He trabajado en hospitales, clínicas y en múltiples centros atléticos y de alto rendimiento. Por último, soy un atleta competitivo. Pocos en la industria del fitness y nutrición pueden igual mi educación y experiencia tanto aplicada como profesional.</span></div>
+<div class="frag-p" data-p="P-166" data-frag="F-09"><span class="plabel">P-166</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-167" data-frag="F-09"><span class="plabel">P-167</span><span class="ptext"><span class="hl">Logros más destacados</span></span></div>
+<div class="frag-p" data-p="P-168" data-frag="F-09"><span class="plabel">P-168</span><span class="ptext"><span class="hl">2do -Nacional Canadiense de 24 horas-2026</span></span></div>
+<div class="frag-p" data-p="P-169" data-frag="F-09"><span class="plabel">P-169</span><span class="ptext"><span class="hl">Miembro del equipo nacional canadiense (grupos de edad) en </span><span class="hl">multisports</span></span></div>
+<div class="frag-p" data-p="P-170" data-frag="F-09"><span class="plabel">P-170</span><span class="ptext"><span class="hl">Miembro del equipo nacional mexicano-2019, 2022</span></span></div>
+<div class="frag-p" data-p="P-171" data-frag="F-09"><span class="plabel">P-171</span><span class="ptext"><span class="hl">Poseedora del récord nacional de 6h &amp; 12 h</span></span></div>
+<div class="frag-p" data-p="P-172" data-frag="F-09"><span class="plabel">P-172</span><span class="ptext"><span class="hl">Campeón nacional (México)-100Km pavimento-2018</span></span></div>
+<div class="frag-p" data-p="P-173" data-frag="F-09"><span class="plabel">P-173</span><span class="ptext"><span class="hl">3er-50KM Campeonato Nacional Canadiense de Trail-2017</span></span></div>
+<div class="frag-p" data-p="P-174" data-frag="F-09"><span class="plabel">P-174</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-175" data-frag="F-09"><span class="plabel">P-175</span><span class="ptext">Educación y certificaciones</span></div>
+<div class="frag-p" data-p="P-176" data-frag="F-09"><span class="plabel">P-176</span><span class="ptext">PhD, Doctorado en Nutrición y Metabolismo (CAN)</span></div>
+<div class="frag-p" data-p="P-177" data-frag="F-09"><span class="plabel">P-177</span><span class="ptext">Licenciado en Nutrición (Mex)</span></div>
+<div class="frag-p" data-p="P-178" data-frag="F-09"><span class="plabel">P-178</span><span class="ptext">Certificación en Nutrición deportiva (EUA, Medicina Deportiva en Alberta, CAN)</span></div>
+<div class="frag-p" data-p="P-179" data-frag="F-09"><span class="plabel">P-179</span><span class="ptext">Especialista en entrenamiento personalizado con múltiples años de experiencia y diversas especializaciones (CAN/USA)</span></div>
+<div class="frag-p" data-p="P-180" data-frag="F-09"><span class="plabel">P-180</span><span class="ptext"><span class="hl">Entrenador certificado en atletismo y natación. </span></span></div>
+<div class="frag-p" data-p="P-181" data-frag="F-09"><span class="plabel">P-181</span><span class="ptext">Certificado Antropometrista y especialista en composición corporal (MEX/CAN)</span></div>
+<div class="frag-p" data-p="P-182" data-frag="F-09"><span class="plabel">P-182</span><span class="ptext">Más de <span class="hl">15</span> años de experiencia en nutrición deportiva y clínica</span></div>
+<div class="frag-p" data-p="P-183" data-frag="F-09"><span class="plabel">P-183</span><span class="ptext">Idiomas:</span></div>
+<div class="frag-p" data-p="P-184" data-frag="F-09"><span class="plabel">P-184</span><span class="ptext">Español e inglés</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la biografía y encabezados: «Quién soy?» (P-164, resaltado), declaración P-163 y biografía P-165.</li>
+          <li>Añadir «Logros más destacados» (P-167, resaltado) con los 6 elementos P-168–P-173.</li>
+          <li>Educación y certificaciones: incorporar «Entrenador certificado en atletismo y natación.» (P-180, resaltado) y «Más de 15 años de experiencia en nutrición deportiva y clínica» (P-182, resaltado); conservar P-176–P-179 y P-181.</li>
+          <li>Confirmar paridad EN/ES: años del logro canadiense en P-169 y «(UESCA)» en P-180 (D-12); posibles erratas de género/redacción de P-165/P-172 (D-14).</li>
+          <li>Idiomas P-183–P-184: «Español e inglés», sin cambios.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-12">D-12</a>, <a href="#d-14">D-14</a>, <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-10">
+      <div class="frag-head">
+        <h3><span class="fid">F-10</span> Servicios ES — Entrenamiento personal</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-10" name="chk-f-10" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-185">P-185</a> – <a href="#p-205">P-205</a></span> <span class="muted">(21 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-185" data-frag="F-10"><span class="plabel">P-185</span><span class="ptext">SERVICIOS</span></div>
+<div class="frag-p" data-p="P-186" data-frag="F-10"><span class="plabel">P-186</span><span class="ptext">Entrenamiento personal</span></div>
+<div class="frag-p" data-p="P-187" data-frag="F-10"><span class="plabel">P-187</span><span class="ptext">Sin importar cuáles sean tus objetivos, ya sea que te quieras <span class="hl">ponerte</span> en forma, <span class="hl">quieras perder un poco de peso, tonificar, fortalecer</span> o estés entrenando para tu siguiente <span class="hl">carrera</span>; estoy aquí para ayudarte a que tengas el mayor de los éxitos</span></div>
+<div class="frag-p" data-p="P-188" data-frag="F-10"><span class="plabel">P-188</span><span class="ptext"><span class="red">Quitar el online de 6 semanas y el de 8 semanas</span></span></div>
+<div class="frag-p" data-p="P-189" data-frag="F-10"><span class="plabel">P-189</span><span class="ptext"><span class="red">LA DESCRIPCION DE LOS SERVICIOS SE QUEDA IGUAL</span></span></div>
+<div class="frag-p" data-p="P-190" data-frag="F-10"><span class="plabel">P-190</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-191" data-frag="F-10"><span class="plabel">P-191</span><span class="ptext">Grupo (max 2 personas) – 10 Sesiones<span class="hl">: $350 por persona</span></span></div>
+<div class="frag-p" data-p="P-192" data-frag="F-10"><span class="plabel">P-192</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-193" data-frag="F-10"><span class="plabel">P-193</span><span class="ptext">Grupo (max 2 personas) – Sesión única: <span class="hl">$38 por persona</span></span></div>
+<div class="frag-p" data-p="P-194" data-frag="F-10"><span class="plabel">P-194</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-195" data-frag="F-10"><span class="plabel">P-195</span><span class="ptext">Una persona-10 sesiones: <span class="hl">$420</span></span></div>
+<div class="frag-p" data-p="P-196" data-frag="F-10"><span class="plabel">P-196</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-197" data-frag="F-10"><span class="plabel">P-197</span><span class="ptext">Una persona 1 sesión: <span class="hl">$50</span></span></div>
+<div class="frag-p" data-p="P-198" data-frag="F-10"><span class="plabel">P-198</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-199" data-frag="F-10"><span class="plabel">P-199</span><span class="ptext"><span class="hl">Entrenamiento mensual de fuerza: $50</span> </span></div>
+<div class="frag-p" data-p="P-200" data-frag="F-10"><span class="plabel">P-200</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-201" data-frag="F-10"><span class="plabel">P-201</span><span class="ptext"><span class="hl">Agregar:</span></span></div>
+<div class="frag-p" data-p="P-202" data-frag="F-10"><span class="plabel">P-202</span><span class="ptext"><span class="hl">Sesión personalizada de natación: $55</span></span></div>
+<div class="frag-p" data-p="P-203" data-frag="F-10"><span class="plabel">P-203</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-204" data-frag="F-10"><span class="plabel">P-204</span><span class="ptext"><span class="hl">Sesión personalizada de natación-10 sesiones:</span> <span class="hl">$450</span></span></div>
+<div class="frag-p" data-p="P-205" data-frag="F-10"><span class="plabel">P-205</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la descripción introductoria P-187 (con tramos resaltados); la nota roja P-189 indica que la descripción de los servicios se queda igual.</li>
+          <li>Quitar los servicios online de 6 y 8 semanas (P-188).</li>
+          <li>Actualizar precios: <code>Grupo (max 2 personas) – 10 Sesiones: $350 por persona</code> (P-191); <code>Grupo (max 2 personas) – Sesión única: $38 por persona</code> (P-193); <code>Una persona-10 sesiones: $420</code> (P-195); <code>Una persona 1 sesión: $50</code> (P-197).</li>
+          <li>Agregar <code>Entrenamiento mensual de fuerza: $50</code> (P-199, resaltado); confirmar si es online como P-065 en EN (D-11).</li>
+          <li>Agregar natación ES: <code>Sesión personalizada de natación: $55</code> (P-202) y <code>Sesión personalizada de natación-10 sesiones: $450</code> (P-204); la diferencia con EN $50/$420 está en D-01.</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-01">D-01</a>, <a href="#d-11">D-11</a>, <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-11">
+      <div class="frag-head">
+        <h3><span class="fid">F-11</span> Servicios ES — Coaching de running</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-11" name="chk-f-11" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-206">P-206</a> – <a href="#p-223">P-223</a></span> <span class="muted">(18 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span><span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-eliminar">eliminar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-206" data-frag="F-11"><span class="plabel">P-206</span><span class="ptext">Coaching de running</span></div>
+<div class="frag-p" data-p="P-207" data-frag="F-11"><span class="plabel">P-207</span><span class="ptext">Descripción: </span></div>
+<div class="frag-p" data-p="P-208" data-frag="F-11"><span class="plabel">P-208</span><span class="ptext">Ya sea que quieras completar tus primeros 5km, establecer tu mejor marca o correr un ultra maratón, mi plan de entrenamiento diseñado específicamente a tus necesidades y objetivos te ayudará a lograr tu meta. </span></div>
+<div class="frag-p" data-p="P-209" data-frag="F-11"><span class="plabel">P-209</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-210" data-frag="F-11"><span class="plabel">P-210</span><span class="ptext"><span class="red">Quitar el servicio de plan para 1 carrera</span><span class="red"> y cambiamos los títulos y agregamos servicios</span></span></div>
+<div class="frag-p" data-p="P-211" data-frag="F-11"><span class="plabel">P-211</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-212" data-frag="F-11"><span class="plabel">P-212</span><span class="ptext">Programa mensual: <span class="hl">$55</span></span></div>
+<div class="frag-p" data-p="P-213" data-frag="F-11"><span class="plabel">P-213</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-214" data-frag="F-11"><span class="plabel">P-214</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-215" data-frag="F-11"><span class="plabel">P-215</span><span class="ptext">Programa mensual acompañado de nutrición<span class="hl">: $90</span></span></div>
+<div class="frag-p" data-p="P-216" data-frag="F-11"><span class="plabel">P-216</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-217" data-frag="F-11"><span class="plabel">P-217</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-218" data-frag="F-11"><span class="plabel">P-218</span><span class="ptext">Programa mensual paquete completo (entrenamiento, ejercicios fuerza específicos y nutrición) <span class="hl">$130</span></span></div>
+<div class="frag-p" data-p="P-219" data-frag="F-11"><span class="plabel">P-219</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios específicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-220" data-frag="F-11"><span class="plabel">P-220</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-221" data-frag="F-11"><span class="plabel">P-221</span><span class="ptext">Análisis de técnica de carrera (55 minutos). Incluye ejercicios de fuerza y técnica. El entrenamiento NO está incluido. <span class="hl">$60</span>  </span></div>
+<div class="frag-p" data-p="P-222" data-frag="F-11"><span class="plabel">P-222</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-223" data-frag="F-11"><span class="plabel">P-223</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la descripción con P-208 (precedida de P-207 «Descripción:»).</li>
+          <li>Quitar el servicio «plan para 1 carrera» (P-210) y cambiar los títulos y agregar servicios.</li>
+          <li>Actualizar precios: <code>Programa mensual: $55</code> (P-212); <code>Programa mensual acompañado de nutrición: $90</code> (P-215); <code>Programa mensual paquete completo (entrenamiento, ejercicios fuerza específicos y nutrición) $130</code> (P-218).</li>
+          <li>Agregar <code>Análisis de técnica de carrera (55 minutos). Incluye ejercicios de fuerza y técnica. El entrenamiento NO está incluido. $60</code> (P-221).</li>
+          <li>Conservar las listas «Incluye» P-213, P-216 y P-219.</li>
+          <li>No aparece en ES la variante «acompañado de ejercicios de fuerza» (sí en EN P-090) → confirmar si falta (D-02).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-02">D-02</a>, <a href="#d-10">D-10</a>, <a href="#d-13">D-13</a>, <a href="#d-14">D-14</a></p>
+    </article>
+
+    <article class="card frag" id="f-12">
+      <div class="frag-head">
+        <h3><span class="fid">F-12</span> Servicios ES — Multisport coaching</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-12" name="chk-f-12" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-224">P-224</a> – <a href="#p-237">P-237</a></span> <span class="muted">(14 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-texto">texto robusto</span><span class="badge tipo-precio">cambio precio</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-224" data-frag="F-12"><span class="plabel">P-224</span><span class="ptext">Multisport coaching (triatlón, duatlón, acuatlón, etc)</span></div>
+<div class="frag-p" data-p="P-225" data-frag="F-12"><span class="plabel">P-225</span><span class="ptext">Descripción: </span></div>
+<div class="frag-p" data-p="P-226" data-frag="F-12"><span class="plabel">P-226</span><span class="ptext">¿Entrenas más de un deporte? Esta es la opción perfecta para ti. La estrategia de entrenamiento dependerá de tus fortalezas y debilidades en cada deporte</span></div>
+<div class="frag-p" data-p="P-227" data-frag="F-12"><span class="plabel">P-227</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-228" data-frag="F-12"><span class="plabel">P-228</span><span class="ptext">Programa mensual: <span class="hl">$60</span></span></div>
+<div class="frag-p" data-p="P-229" data-frag="F-12"><span class="plabel">P-229</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-230" data-frag="F-12"><span class="plabel">P-230</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-231" data-frag="F-12"><span class="plabel">P-231</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-232" data-frag="F-12"><span class="plabel">P-232</span><span class="ptext">Programa mensual acompañado de nutrición<span class="hl">: $95</span></span></div>
+<div class="frag-p" data-p="P-233" data-frag="F-12"><span class="plabel">P-233</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios básicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-234" data-frag="F-12"><span class="plabel">P-234</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-235" data-frag="F-12"><span class="plabel">P-235</span><span class="ptext">Programa mensual paquete completo (carrera, ejercicios fuerza específicos y nutrición<span class="hl">) $135</span></span></div>
+<div class="frag-p" data-p="P-236" data-frag="F-12"><span class="plabel">P-236</span><span class="ptext">Incluye:
+Consulta inicial (llamada telefónica, Face time o similar)
+Programa de entrenamiento adaptado a tus objetivos, requerimientos y especificaciones
+Ejercicios específicos de rutina de fuerza
+Nutrición deportiva (especifica)
+Ajustes a tu programa de entrenamiento según sea necesario (seguimiento de llamadas telefónicas, correo electrónico, Face time, etc.)</span></div>
+<div class="frag-p" data-p="P-237" data-frag="F-12"><span class="plabel">P-237</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Actualizar la descripción con P-226 (precedida de P-225 «Descripción:»).</li>
+          <li>Actualizar precios: <code>Programa mensual: $60</code> (P-228); <code>Programa mensual acompañado de nutrición: $95</code> (P-232); <code>Programa mensual paquete completo (carrera, ejercicios fuerza específicos y nutrición) $135</code> (P-235).</li>
+          <li>Conservar las listas «Incluye» P-229, P-233 y P-236.</li>
+          <li>Confirmar si falta en ES la variante con fuerza (D-02) y revisar el texto del paquete completo P-235 que dice «carrera» (D-13).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-02">D-02</a>, <a href="#d-10">D-10</a>, <a href="#d-13">D-13</a></p>
+    </article>
+
+    <article class="card frag" id="f-13">
+      <div class="frag-head">
+        <h3><span class="fid">F-13</span> Servicios ES — Consulta de nutrición</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-13" name="chk-f-13" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range"><a href="#p-238">P-238</a> – <a href="#p-254">P-254</a></span> <span class="muted">(17 párrafos)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-servicio">servicio nuevo</span><span class="badge tipo-aclarar">aclarar</span> <span class="sep">·</span> Estado: <span class="badge est-bloqueado">Bloqueado por duda</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<div class="frag-p" data-p="P-238" data-frag="F-13"><span class="plabel">P-238</span><span class="ptext">Consulta de nutrición</span></div>
+<div class="frag-p" data-p="P-239" data-frag="F-13"><span class="plabel">P-239</span><span class="ptext">Los tres servicios se quedan igual como están en la página, pero agregamos estos dos servicios:</span></div>
+<div class="frag-p" data-p="P-240" data-frag="F-13"><span class="plabel">P-240</span><span class="ptext"><span class="red">NOTA: estos solo los voy a tener en español porque son solo para personas que están en </span><span class="red">Mexico</span><span class="red"> </span></span></div>
+<div class="frag-p" data-p="P-241" data-frag="F-13"><span class="plabel">P-241</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-242" data-frag="F-13"><span class="plabel">P-242</span><span class="ptext"><span class="hl">Consulta metabólica</span><span class="hl"> (optimización)</span><span class="hl">: $50</span></span></div>
+<div class="frag-p" data-p="P-243" data-frag="F-13"><span class="plabel">P-243</span><span class="ptext">Chequeo a profundidad de análisis de laboratorio y sugerencia de futuros análisis para que tengas una conversación con tu médico o tengas una idea muy certera de como sentirte mejor.</span></div>
+<div class="frag-p" data-p="P-244" data-frag="F-13"><span class="plabel">P-244</span><span class="ptext">La idea es guiarte hacia tu optimización metabólica y no solamente sentirte “NORMAL”</span></div>
+<div class="frag-p" data-p="P-245" data-frag="F-13"><span class="plabel">P-245</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-246" data-frag="F-13"><span class="plabel">P-246</span><span class="ptext">Duración: 60 min. </span></div>
+<div class="frag-p" data-p="P-247" data-frag="F-13"><span class="plabel">P-247</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-248" data-frag="F-13"><span class="plabel">P-248</span><span class="ptext"><span class="hl">Consulta exprés</span><span class="hl"> de nutrición</span><span class="hl">:</span><span class="hl"> $40</span></span></div>
+<div class="frag-p" data-p="P-249" data-frag="F-13"><span class="plabel">P-249</span><span class="ptext">45 minutos de consulta
+Folletos, material educativo y mucho más
+NO incluye plan de alimentación, pero sí recomendaciones.</span></div>
+<div class="frag-p" data-p="P-250" data-frag="F-13"><span class="plabel">P-250</span><span class="ptext">En este paquete, se discutirán tus principales preocupaciones y objetivos y/o metas. </span></div>
+<div class="frag-p" data-p="P-251" data-frag="F-13"><span class="plabel">P-251</span><span class="ptext">Con la información obtenida desarrollo tu plan de acción. NO hay seguimiento</span></div>
+<div class="frag-p" data-p="P-252" data-frag="F-13"><span class="plabel">P-252</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-253" data-frag="F-13"><span class="plabel">P-253</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+<div class="frag-p" data-p="P-254" data-frag="F-13"><span class="plabel">P-254</span><span class="ptext"></span><span class="empty-tag">párrafo vacío</span></div>
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>Mantener los tres servicios actuales de Consulta de nutrición (P-239: «Los tres servicios se quedan igual como están en la página, pero agregamos estos dos servicios»).</li>
+          <li>Agregar <code>Consulta metabólica (optimización): $50</code> (P-242) con su descripción y duración de 60 min (P-243–P-246).</li>
+          <li>Agregar <code>Consulta exprés de nutrición: $40</code> (P-248) con el detalle de P-249–P-251.</li>
+          <li>Respetar la nota roja P-240: estos dos servicios nuevos solo estarán en español, para personas en México (confirmar relación con EN P-139 en D-06).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-06">D-06</a>, <a href="#d-09">D-09</a>, <a href="#d-10">D-10</a></p>
+    </article>
+
+    <article class="card frag" id="f-14">
+      <div class="frag-head">
+        <h3><span class="fid">F-14</span> Fotografías (aplazado)</h3>
+        <label class="chk-inline"><input type="checkbox" id="chk-f-14" name="chk-f-14" /> Revisado / confirmado</label>
+      </div>
+      <p class="meta-line"><span class="badge range">Transversal · P-050, P-067, P-069</span> <span class="muted">(transversal)</span> <span class="sep">·</span> Tipo: <span class="badge tipo-imagen">imagen</span> <span class="sep">·</span> Estado: <span class="badge est-aplazado">Aplazado-fotos</span></p>
+      <h4>Texto literal del fragmento</h4>
+      <div class="frag-text">
+<p class="muted">Fragmento transversal: no tiene párrafos propios; sus referencias son <a href="#p-050">P-050</a>, <a href="#p-067">P-067</a>, <a href="#p-069">P-069</a>. Ver tabla de la sección <a href="#fotos">Fotografías (aplazadas)</a>.</p>
+
+      </div>
+      <h4>Acciones necesarias</h4>
+      <ul class="actions">
+          <li>P-067 y P-069 (natación EN) piden añadir imagen: «(Agregar Imagen)» y «(Agregar imagen)».</li>
+          <li>P-050 (nota roja) indica «... y las fotos están bien» para Personal training EN.</li>
+          <li>El cambio de 12 fotografías no aparece en el documento: proviene de un mensaje del cliente (31/10/2026), fuera del .docx, y queda aplazado al final.</li>
+          <li>No ejecutar hasta recibir la lista de imágenes y confirmación (D-03).</li>
+      </ul>
+      <p class="frag-notes"><strong>Dudas relacionadas:</strong> <a href="#d-03">D-03</a></p>
+    </article>
+</section>
+
+<section id="dudas">
+<h2>4. Dudas a confirmar</h2>
+<p class="lead">15 dudas abiertas: 9 detectadas en la revisión previa y 6 nuevas al revisar la transcripción completa. Ninguna se resuelve por cuenta propia; requieren confirmación del usuario/cliente.</p>
+
+    <article class="card doubt" id="d-01">
+      <div class="doubt-head">
+        <h3><span class="did">D-01</span> Natación EN $50/$420 vs ES $55/$450: ¿por idioma o error?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>El documento pide en Personal training EN <code>Swimming coaching: 1 session $50</code> (P-067) y <code>One on one swimming coaching (10 sessions): $420</code> (P-069), mientras en Entrenamiento personal ES pide <code>Sesión personalizada de natación: $55</code> (P-202) y <code>Sesión personalizada de natación-10 sesiones: $450</code> (P-204). ¿La diferencia es intencional por idioma/mercado o es un error? ¿Qué importes se publican en cada idioma?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-067">P-067</a>, <a href="#p-069">P-069</a>, <a href="#p-202">P-202</a>, <a href="#p-204">P-204</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
+    </article>
+    <article class="card doubt" id="d-02">
+      <div class="doubt-head">
+        <h3><span class="did">D-02</span> Variantes «Fuerza» solo en EN: ¿también en ES?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>EN incluye <code>Monthly fee running coaching paired with strength training: $90</code> (P-090) y <code>Monthly fee multisport coaching paired with strength training: $95</code> (P-124). ES no lista esas variantes ni en Running (P-206–P-223) ni en Multisport (P-224–P-237). ¿También se añaden en ES (con qué título y precio) o solo existen en EN?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-090">P-090</a>, <a href="#p-124">P-124</a> · Fragmentos: <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
+    </article>
+    <article class="card doubt" id="d-03">
+      <div class="doubt-head">
+        <h3><span class="did">D-03</span> Las «12 fotografías» no están listadas en el documento</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>El .docx solo contiene 2 referencias de imagen en natación EN (P-067, P-069: «(Agregar Imagen)» / «(Agregar imagen)») y la nota «... y las fotos están bien» (P-050); no hay 12 fotografías ni lista, ni imágenes embebidas (0 imágenes). El dato de 12 fotografías proviene de un mensaje del cliente (31/10/2026), fuera del documento. Se pide al cliente la lista completa: qué 12 fotografías, archivos, página/sección destino, orden y texto alternativo.</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-050">P-050</a>, <a href="#p-067">P-067</a>, <a href="#p-069">P-069</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-14">F-14</a></p>
+    </article>
+    <article class="card doubt" id="d-04">
+      <div class="doubt-head">
+        <h3><span class="did">D-04</span> Aviso «PRICES ARE IN USD»: ¿publicar?, ¿texto y ubicación?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>P-045 dice: «LOS PRECIOS SE QUEDAN EN USD pero podemos poner algo que diga PRICES ARE IN USD». La moneda del sitio ya está en USD para todo el sitio y ambos idiomas (<code>woocommerce_currency=USD</code>, sin plugin multicurrency). ¿Se publica un aviso visible? Si sí: ¿texto exacto en EN y ES («PRICES ARE IN USD» / «PRECIOS EN USD»), ubicación (home, tienda, servicios, ficha de producto, checkout) y formato? ¿O basta con el símbolo <code>$</code> como hasta ahora?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-045">P-045</a> · Fragmentos: <a href="#f-03">F-03</a></p>
+    </article>
+    <article class="card doubt" id="d-05">
+      <div class="doubt-head">
+        <h3><span class="did">D-05</span> EN «350 per person» y «38 per person» sin <code>$</code></h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>P-052 (<code>Group Max 2 people (10 sessions): 350 per person</code>) y P-054 (<code>Group max 2 people 1 session: 38 per person</code>) no llevan <code>$</code>, a diferencia del resto de importes. ¿Se asume que son <code>$350</code> y <code>$38</code> USD por persona, equivalentes a los <code>$350</code>/<code>$38</code> de ES (P-191, P-193)?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-052">P-052</a>, <a href="#p-054">P-054</a>, <a href="#p-191">P-191</a>, <a href="#p-193">P-193</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
+    </article>
+    <article class="card doubt" id="d-06">
+      <div class="doubt-head">
+        <h3><span class="did">D-06</span> Alcance por idioma: consulta metabólica ES-only, cursos EN-only y links pendientes</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>a) Consulta metabólica: ES la agrega a <code>$50</code> (P-242) con nota roja de que solo estará en español para personas en México (P-240); EN pide <code>Metabolic consultation: Enquire for more information and price</code> (P-139) sin precio. ¿Son dos servicios independientes (ES con precio, EN solo consulta) o el mismo? b) <code>Online courses: $40</code> solo estará en inglés (P-141); ¿se crea solo en EN? c) P-142 dice «Aquí Quisiera agregar cursos y links porque voy a estar diseñando cursos»: faltan títulos, contenido, precios por curso y URLs. Confirmar si los cursos se dejan fuera hasta recibirlos.</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a>, <a href="#p-240">P-240</a>, <a href="#p-242">P-242</a> · Fragmentos: <a href="#f-07">F-07</a>, <a href="#f-13">F-13</a></p>
+    </article>
+    <article class="card doubt" id="d-07">
+      <div class="doubt-head">
+        <h3><span class="did">D-07</span> EN P-072 «NOTA: QUITÉ LA ULTIMA PARTE»: ¿cuál es el texto final?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>P-072 contiene la descripción completa de Running y al final la nota «NOTA: QUITÉ LA ULTIMA PARTE», todo resaltado en amarillo. ¿El texto anterior a la nota es la versión final que debe publicarse? ¿Qué parte final exacta se debe quitar respecto del texto actual del sitio?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-072">P-072</a> · Fragmentos: <a href="#f-05">F-05</a></p>
+    </article>
+    <article class="card doubt" id="d-08">
+      <div class="doubt-head">
+        <h3><span class="did">D-08</span> Montos no coinciden con el catálogo actual: confirmar actualización de precios, no de moneda</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>Varios importes del documento no coinciden con el catálogo actual (33 productos publicados en EN y ES; ejemplo: 10 sesiones <code>$420</code> frente a <code>$400</code>/<code>$380</code> actuales). Confirmar que todos los cambios son actualización de catálogo/precios y que no implican cambio de moneda (la moneda ya es USD en todo el sitio). ¿Se actualizan productos/variaciones existentes además de los textos?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-056">P-056</a>, <a href="#p-195">P-195</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-10">F-10</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
+    </article>
+    <article class="card doubt" id="d-09">
+      <div class="doubt-head">
+        <h3><span class="did">D-09</span> ¿El aviso de USD aplica a servicios «Enquire» y cursos?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge base">base</span></span>
+      </div>
+      <p>Si se publica el aviso «PRICES ARE IN USD», ¿aplica también a <code>Metabolic consultation: Enquire for more information and price</code> (P-139, sin precio) y a <code>Online courses: $40</code> (P-141, que podría no ser un producto de WooCommerce)? ¿Debe aparecer junto a cada precio/servicio o como aviso global?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-139">P-139</a>, <a href="#p-141">P-141</a> · Fragmentos: <a href="#f-03">F-03</a>, <a href="#f-07">F-07</a></p>
+    </article>
+    <article class="card doubt" id="d-10">
+      <div class="doubt-head">
+        <h3><span class="did">D-10</span> Párrafos sin resaltar: ¿texto vigente de referencia o reemplazo completo?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>El documento copia páginas completas; solo algunos tramos están resaltados en amarillo y varios párrafos llevan notas rojas. ¿Los párrafos sin resaltar son el texto vigente que se conserva como referencia (aplicando solo resaltados y notas), o todo el texto del documento debe sustituir al actual? Confirmar el criterio global para evitar reemplazos no deseados.</p>
+      <p class="doubt-meta"> · Refs: documento completo · Fragmentos: <a href="#f-01">F-01</a>, <a href="#f-02">F-02</a>, <a href="#f-03">F-03</a>, <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-07">F-07</a>, <a href="#f-08">F-08</a>, <a href="#f-09">F-09</a>, <a href="#f-10">F-10</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a>, <a href="#f-13">F-13</a></p>
+    </article>
+    <article class="card doubt" id="d-11">
+      <div class="doubt-head">
+        <h3><span class="did">D-11</span> P-199 ES «Entrenamiento mensual de fuerza: $50» no dice «online»</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>En ES, P-199 resalta <code>Entrenamiento mensual de fuerza: $50</code> y no dice «online»; en EN, P-065 pide <code>Monthly online strength training: $50</code>. ¿Es el mismo servicio online en ambos idiomas o en ES es presencial?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-065">P-065</a>, <a href="#p-199">P-199</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-10">F-10</a></p>
+    </article>
+    <article class="card doubt" id="d-12">
+      <div class="doubt-head">
+        <h3><span class="did">D-12</span> Paridad EN/ES en logros y certificaciones: años y «(UESCA)»</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>EN P-025 dice <code>Canadian AG team in multisport disciplines-2023, 2025.</code> y P-036 <code>Certified running and swimming coach (UESCA)</code>. En ES, P-169 omite los años (<code>Miembro del equipo nacional canadiense (grupos de edad) en multisports</code>) y P-180 omite <code>(UESCA)</code> (<code>Entrenador certificado en atletismo y natación.</code>). ¿Se añaden los años y <code>(UESCA)</code> en ES para mantener paridad?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-025">P-025</a>, <a href="#p-036">P-036</a>, <a href="#p-169">P-169</a>, <a href="#p-180">P-180</a> · Fragmentos: <a href="#f-02">F-02</a>, <a href="#f-09">F-09</a></p>
+    </article>
+    <article class="card doubt" id="d-13">
+      <div class="doubt-head">
+        <h3><span class="did">D-13</span> Inconsistencias de plantilla/redacción en listas y paquetes</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>a) En Multisport EN, la variante con fuerza (P-124) no lleva el renglón <code>Includes:</code> que sí tienen las demás (P-111, P-117, P-131). b) P-235 (Multisport ES, paquete completo) dice <code>(carrera, ejercicios fuerza específicos y nutrición)</code> y P-218 (Running ES) dice <code>(entrenamiento, ejercicios fuerza específicos y nutrición)</code>; confirmar los textos finales (parecen copias de Running). ¿Se corrige o se mantiene?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-124">P-124</a>, <a href="#p-218">P-218</a>, <a href="#p-235">P-235</a> · Fragmentos: <a href="#f-06">F-06</a>, <a href="#f-11">F-11</a>, <a href="#f-12">F-12</a></p>
+    </article>
+    <article class="card doubt" id="d-14">
+      <div class="doubt-head">
+        <h3><span class="did">D-14</span> Erratas y estilo del original: ¿corregir al publicar o conservar literal?</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>El documento contiene erratas/estilo: P-108 <code>We will plan a design a strategy...</code>; P-148 <code>Nutrition and Personal training POR Carla Rodríguez Dimitrescu Se especializa...</code> (mayúsculas/concordancia); P-165/P-172 usan «Licenciado»/«Campeón» en masculino para Carla, entre otros. La transcripción de este plan es literal. ¿Al publicar se corrigen ortografía y estilo o se conserva el texto literal del cliente?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-108">P-108</a>, <a href="#p-148">P-148</a>, <a href="#p-165">P-165</a>, <a href="#p-172">P-172</a> · Fragmentos: <a href="#f-04">F-04</a>, <a href="#f-05">F-05</a>, <a href="#f-06">F-06</a>, <a href="#f-08">F-08</a>, <a href="#f-09">F-09</a></p>
+    </article>
+    <article class="card doubt" id="d-15">
+      <div class="doubt-head">
+        <h3><span class="did">D-15</span> «Cursos educativos (online)» en Home ES frente a cursos solo EN</h3>
+        <span class="doubt-badges"><span class="est-open">Abierta</span> <span class="badge new">nueva</span></span>
+      </div>
+      <p>Home ES resalta <code>Cursos educativos (online)</code> (P-159), pero P-141 dice que los cursos en línea solo estarán en inglés. ¿En ES se muestra el ítem con enlace a los cursos en EN, se oculta hasta tener contenido, o queda como texto sin enlace?</p>
+      <p class="doubt-meta"> · Refs: <a href="#p-159">P-159</a>, <a href="#p-141">P-141</a>, <a href="#p-142">P-142</a> · Fragmentos: <a href="#f-08">F-08</a>, <a href="#f-07">F-07</a></p>
+    </article>
+</section>
+
+<section id="fotos">
+<h2>5. Fotografías (aplazadas al final)</h2>
+<p class="lead">Sección separada. No ejecutar ahora: el cambio de imágenes y las 12 fotografías quedan para el final, tras recibir lista y archivos.</p>
+  <div class="banner warn"><strong>Estado: Aplazado-fotos.</strong> No ejecutar el cambio de fotografías ahora. El documento solo contiene 2 referencias de imagen en natación EN y la nota de que las fotos actuales de personal training están bien.</div>
+  <h3>Lo que pide el documento</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Referencia</th><th>Fragmento</th><th>Texto literal / indicación</th><th>Acción (aplazada)</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#p-050">P-050</a></td><td><a href="#f-04">F-04</a></td><td><span class="red">LA DESCRIPCION DE LOS SERVICIOS SE QUEDA IGUAL y las fotos están bien</span></td><td>Conservar las fotos actuales de Personal training EN; la nota indica que están bien.</td></tr>
+        <tr><td><a href="#p-067">P-067</a></td><td><a href="#f-04">F-04</a></td><td>Swimming coaching: 1 session $50 (Agregar Imagen)</td><td>Añadir 1 imagen al servicio de natación EN (aplazado).</td></tr>
+        <tr><td><a href="#p-069">P-069</a></td><td><a href="#f-04">F-04</a></td><td>One on one swimming coaching (10 sessions): $420 (Agregar imagen)</td><td>Añadir 1 imagen al servicio de natación EN de 10 sesiones (aplazado).</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Cambio de 12 fotografías (fuera del documento)</h3>
+  <p>El .docx <strong>no menciona «12 fotografías»</strong> ni incluye lista o imágenes embebidas (0 imágenes; solo las 2 referencias anteriores y la nota «las fotos están bien»). El dato de 12 fotografías proviene de un mensaje del cliente (31/10/2026), fuera del documento. Queda aplazado al final y requiere:</p>
+  <ul>
+    <li>Lista de las 12 fotografías (qué imagen va en qué página/sección, orden y texto alternativo).</li>
+    <li>Archivos originales o enlaces de descarga; confirmar si sustituyen a las actuales o se añaden.</li>
+    <li>Confirmar si la nota «las fotos están bien» (P-050) contradice o no el cambio de 12 fotografías (ver <a href="#d-03">D-03</a>).</li>
+    <li>Ejecución al final, después de confirmar textos, servicios y precios.</li>
+  </ul>
+  <div class="card">
+    <h3>Casillas de fotografías</h3>
+    <ul class="checklist">
+      <li><label><input type="checkbox" id="chk-fotos-doc" name="chk-fotos-doc" /> Confirmo que en el documento solo existen 2 referencias de imagen (P-067, P-069) y la nota «las fotos están bien» (P-050).</label></li>
+      <li><label><input type="checkbox" id="chk-fotos-no" name="chk-fotos-no" /> <strong>No ejecutar fotografías ahora:</strong> el cambio de 12 fotografías queda aplazado al final hasta recibir lista y archivos.</label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="checklist">
+<h2>6. Checklist final de revisión</h2>
+<p class="lead">Marcar manualmente al confirmar. Las casillas son nativas del navegador y no se guardan ni envían.</p>
+  <div class="card">
+    <ul class="checklist">
+      <li><label><input type="checkbox" id="chk-c1" name="chk-c1" /> Confirmo que la transcripción literal cubre los 254 párrafos (P-001–P-254), en orden y sin faltar ninguno, con resaltados amarillos y anotaciones rojas del original.</label></li>
+      <li><label><input type="checkbox" id="chk-c2" name="chk-c2" /> Revisé todos los fragmentos F-01–F-14 y marqué sus casillas de revisión.</label></li>
+      <li><label><input type="checkbox" id="chk-c3" name="chk-c3" /> Respondí las dudas D-01–D-15 (o indiqué cuáles quedan pendientes).</label></li>
+      <li><label><input type="checkbox" id="chk-c4" name="chk-c4" /> Confirmo que los precios se mantienen en USD en todo el sitio (EN/ES) y decidí si se publica un aviso visible «PRICES ARE IN USD» (D-04, D-09).</label></li>
+      <li><label><input type="checkbox" id="chk-c5" name="chk-c5" /> Confirmo las altas de servicios, bajas y cambios de precios de cada fragmento; ningún servicio del documento quedó fuera.</label></li>
+      <li><label><input type="checkbox" id="chk-c6" name="chk-c6" /> Confirmo los textos EN/ES y si se corrigen erratas/estilo del original o se conserva el texto literal (D-14).</label></li>
+      <li><label><input type="checkbox" id="chk-c7" name="chk-c7" /> Confirmo el alcance por idioma: natación (D-01), variantes de fuerza (D-02), consulta metabólica ES vs EN, cursos online EN y links pendientes (D-06), y curso en Home ES (D-15).</label></li>
+      <li><label><input type="checkbox" id="chk-c8" name="chk-c8" /> Confirmo el criterio sobre párrafos sin resaltar (D-10) y las diferencias de paridad/plantilla detectadas (D-11, D-12, D-13).</label></li>
+      <li><label><input type="checkbox" id="chk-c9" name="chk-c9" /> Confirmo que las fotografías no se ejecutan ahora y quedan aplazadas al final (D-03), o entrego la lista de 12 imágenes.</label></li>
+      <li><label><input type="checkbox" id="chk-c10" name="chk-c10" /> Confirmo que el .docx original y el sitio (productos, precios, BD, tema, compose, droplet) no se modificaron en esta revisión documental.</label></li>
+      <li><label><input type="checkbox" id="chk-c11" name="chk-c11" /> No falta ningún requisito del documento respecto de este plan y autorizo pasar a la implementación cuando corresponda.</label></li>
+    </ul>
+  </div>
+  <h3>Notas de revisión (espacio reservado, solo texto estático)</h3>
+  <div class="notes-box" aria-label="Espacio de notas estático">
+    <p class="ph">Espacio reservado para anotaciones del usuario durante la revisión. Este borrador es autocontenido y sin JavaScript: las notas no se capturan ni se envían desde el HTML.</p>
+  </div>
+</section>
+
+<section id="verificacion">
+<h2>7. Verificación del documento</h2>
+
+  <div class="card">
+    <ul>
+      <li><strong>Documento original:</strong> 254 párrafos (190 con texto, 63 vacíos, 1 con solo espacio); 63 párrafos con resaltado amarillo; 12 con texto rojo; 0 tablas; 0 imágenes embebidas.</li>
+      <li><strong>Transcripción literal:</strong> 254/254 párrafos (P-001–P-254) en el bloque continuo; comparación del texto normalizado de cada párrafo del XML contra el texto incluido en el HTML: 254 coincidencias, 0 diferencias.</li>
+      <li><strong>Fragmentos:</strong> 254/254 párrafos repetidos dentro de F-01–F-13 (coincidencias, 0 diferencias); F-14 es transversal y no tiene párrafos propios.</li>
+      <li><strong>Estructura HTML:</strong> 0 ids duplicados; 0 anclas internas rotas; etiquetas balanceadas; navegación con índice de anclas; casillas nativas; sin JavaScript obligatorio; sin recursos externos (0 URLs externas, 0 CDN, 0 fuentes externas).</li>
+      <li><strong>Privacidad:</strong> 0 correos, 0 teléfonos, 0 secretos/tokens; solo nombres públicos presentes en el documento y la referencia «mensaje del cliente (31/10/2026)».</li>
+      <li><strong>Archivos:</strong> solo se creó <code>docs/21-plan-cambios-cliente.html</code>; sin otros cambios en el repositorio; el .docx original no se modificó (lectura en solo lectura). Sin commit ni push.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Plan de cambios del sitio — documento cliente 2026 · Versión borrador para revisión · Fecha 2026-12-16 · Estado: Pendiente de revisión y confirmación · Documento HTML autocontenido, sin recursos externos ni JavaScript.</p>
+</footer>
+</div>
+</body>
+</html>
