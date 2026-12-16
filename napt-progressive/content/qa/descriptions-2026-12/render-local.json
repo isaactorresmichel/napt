@@ -1,0 +1,37 @@
+{
+  "167": {
+    "url": "http://napt-progressive.localhost:8100/product/monthly-online-strength-training/",
+    "http": 200,
+    "text_found": true
+  },
+  "168": {
+    "url": "http://napt-progressive.localhost:8100/es/product/entrenamiento-mensual-de-fuerza/",
+    "http": 200,
+    "text_found": true
+  },
+  "169": {
+    "url": "http://napt-progressive.localhost:8100/product/swimming-coaching-1-session/",
+    "http": 200,
+    "text_found": true
+  },
+  "170": {
+    "url": "http://napt-progressive.localhost:8100/es/product/sesion-personalizada-de-natacion/",
+    "http": 200,
+    "text_found": true
+  },
+  "171": {
+    "url": "http://napt-progressive.localhost:8100/product/one-on-one-swimming-coaching-10-sessions/",
+    "http": 200,
+    "text_found": true
+  },
+  "172": {
+    "url": "http://napt-progressive.localhost:8100/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+    "http": 200,
+    "text_found": true
+  },
+  "187": {
+    "url": "http://napt-progressive.localhost:8100/product/metabolic-consultation/",
+    "http": 200,
+    "enquire_visible": true
+  }
+}

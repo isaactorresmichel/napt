@@ -1,0 +1,72 @@
+[
+    {
+        "id": 167,
+        "slug": "monthly-online-strength-training",
+        "lang": "en",
+        "raw": "<p>A monthly online strength training program designed to help you get stronger, whether your goal is getting in shape, toning up or preparing for your next race.</p>\n<p>The program is adapted to your level and goals, and I am here to help you succeed!</p>",
+        "plain": "A monthly online strength training program designed to help you get stronger, whether your goal is getting in shape, toning up or preparing for your next race.\nThe program is adapted to your level and goals, and I am here to help you succeed!",
+        "price": "50",
+        "regular_price": "50",
+        "thumb": 0
+    },
+    {
+        "id": 168,
+        "slug": "entrenamiento-mensual-de-fuerza",
+        "lang": "es",
+        "raw": "<p>Entrenamiento mensual de fuerza en línea diseñado para ayudarte a fortalecer tu cuerpo, ya sea que quieras ponerte en forma, tonificar o prepararte para tu siguiente carrera.</p>\n<p>El programa se adapta a tu nivel y objetivos, y estoy aquí para ayudarte a que tengas el mayor de los éxitos.</p>",
+        "plain": "Entrenamiento mensual de fuerza en línea diseñado para ayudarte a fortalecer tu cuerpo, ya sea que quieras ponerte en forma, tonificar o prepararte para tu siguiente carrera.\nEl programa se adapta a tu nivel y objetivos, y estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+        "price": "50",
+        "regular_price": "50",
+        "thumb": 0
+    },
+    {
+        "id": 169,
+        "slug": "swimming-coaching-1-session",
+        "lang": "en",
+        "raw": "<p>One on one swimming coaching focused on improving your technique and working towards your goals in the water, adapted to your level and needs.</p>\n<p>Whether you are just starting out or preparing for your next race, I am here to help you succeed!</p>",
+        "plain": "One on one swimming coaching focused on improving your technique and working towards your goals in the water, adapted to your level and needs.\nWhether you are just starting out or preparing for your next race, I am here to help you succeed!",
+        "price": "50",
+        "regular_price": "50",
+        "thumb": 200
+    },
+    {
+        "id": 170,
+        "slug": "sesion-personalizada-de-natacion",
+        "lang": "es",
+        "raw": "<p>Sesión personalizada de natación enfocada en mejorar tu técnica y trabajar hacia tus objetivos en el agua, adaptada a tu nivel y necesidades.</p>\n<p>Ya sea que estés empezando o preparándote para tu siguiente competencia, estoy aquí para ayudarte a que tengas el mayor de los éxitos.</p>",
+        "plain": "Sesión personalizada de natación enfocada en mejorar tu técnica y trabajar hacia tus objetivos en el agua, adaptada a tu nivel y necesidades.\nYa sea que estés empezando o preparándote para tu siguiente competencia, estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+        "price": "55",
+        "regular_price": "55",
+        "thumb": 200
+    },
+    {
+        "id": 171,
+        "slug": "one-on-one-swimming-coaching-10-sessions",
+        "lang": "en",
+        "raw": "<p>Ten one-on-one swimming coaching sessions to work consistently on your technique and build towards your goals in the water, at your own level and pace.</p>\n<p>Each session is tailored to you, whether you are just starting out or preparing for your next race. I am here to help you succeed!</p>",
+        "plain": "Ten one-on-one swimming coaching sessions to work consistently on your technique and build towards your goals in the water, at your own level and pace.\nEach session is tailored to you, whether you are just starting out or preparing for your next race. I am here to help you succeed!",
+        "price": "420",
+        "regular_price": "420",
+        "thumb": 192
+    },
+    {
+        "id": 172,
+        "slug": "sesion-personalizada-de-natacion-10-sesiones",
+        "lang": "es",
+        "raw": "<p>Diez sesiones personalizadas de natación para trabajar de forma constante tu técnica y avanzar hacia tus objetivos en el agua, a tu propio nivel y ritmo.</p>\n<p>Cada sesión está adaptada a ti, ya sea que estés empezando o preparándote para tu siguiente competencia. Estoy aquí para ayudarte a que tengas el mayor de los éxitos.</p>",
+        "plain": "Diez sesiones personalizadas de natación para trabajar de forma constante tu técnica y avanzar hacia tus objetivos en el agua, a tu propio nivel y ritmo.\nCada sesión está adaptada a ti, ya sea que estés empezando o preparándote para tu siguiente competencia. Estoy aquí para ayudarte a que tengas el mayor de los éxitos.",
+        "price": "450",
+        "regular_price": "450",
+        "thumb": 192
+    },
+    {
+        "id": 187,
+        "slug": "metabolic-consultation",
+        "lang": "en",
+        "raw": "",
+        "plain": "",
+        "price": "",
+        "regular_price": "",
+        "thumb": 0
+    }
+]

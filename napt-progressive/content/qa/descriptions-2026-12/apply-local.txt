@@ -1,0 +1,10 @@
+== Descripciones aprobadas 2026-12 -> productos locales C ==
+  ✓ producto #167 monthly-online-strength-training (en): descripción aplicada
+  ✓ producto #168 entrenamiento-mensual-de-fuerza (es): descripción aplicada
+  ✓ producto #169 swimming-coaching-1-session (en): descripción aplicada
+  ✓ producto #170 sesion-personalizada-de-natacion (es): descripción aplicada
+  ✓ producto #171 one-on-one-swimming-coaching-10-sessions (en): descripción aplicada
+  ✓ producto #172 sesion-personalizada-de-natacion-10-sesiones (es): descripción aplicada
+  = #187 metabolic-consultation (en) permanece vacío
+
+== OK: 6/6 descripciones aprobadas aplicadas de forma idempotente ==

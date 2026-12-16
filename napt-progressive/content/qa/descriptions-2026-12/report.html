@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Reporte local — Descripciones aprobadas 2026-12 (productos 167–172)</title>
+<meta name="description" content="Reporte local QA: aplicación idempotente de las descripciones aprobadas 2026-12 (6 productos EN/ES), verificación de precios y #187 vacío.">
+<style>
+  :root {
+    --bg: #2b3035;
+    --panel: #212529;
+    --surface: #2b3035;
+    --surface-2: #343a40;
+    --ink: #dee2e6;
+    --emphasis: #ffffff;
+    --muted: #adb5bd;
+    --line: #495057;
+    --accent: #6ea8fe;
+    --accent-ink: #9ec5fe;
+    --accent-soft: rgba(13,110,253,.16);
+    --ok-bg: rgba(25,135,84,.22); --ok-ink: #8ee0b8; --ok-line: rgba(25,135,84,.4);
+    --warn-bg: rgba(255,193,7,.20); --warn-ink: #ffd968; --warn-line: rgba(255,193,7,.4);
+    --bad-bg: rgba(220,53,69,.24); --bad-ink: #ff9aa4; --bad-line: rgba(220,53,69,.4);
+    --info-bg: rgba(13,202,240,.20); --info-ink: #8fe3f5; --info-line: rgba(13,202,240,.35);
+    --code-bg: #10161d; --code-ink: #e6edf3;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-ink); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  code { background: var(--code-bg); color: var(--code-ink); padding: .1em .35em; border-radius: 4px; font-size: .87em; word-break: break-word; }
+  pre {
+    background: var(--code-bg); color: var(--code-ink); padding: 1rem;
+    border: 1px solid #343a40; border-radius: var(--radius);
+    overflow-x: auto; font-size: .8rem; line-height: 1.45; margin: .75rem 0;
+  }
+  pre code { background: transparent; padding: 0; color: inherit; word-break: normal; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; color: var(--emphasis); }
+  h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); color: var(--emphasis); }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; color: var(--emphasis); }
+  h4 { font-size: .95rem; margin: .9rem 0 .4rem; color: var(--emphasis); }
+  p { margin: .5rem 0; }
+  ul, ol { margin: .4rem 0 .6rem; padding-left: 1.35rem; }
+  li { margin-bottom: .3rem; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem 3rem; }
+  header.top {
+    background: var(--panel);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 1.6rem 0 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+  header.top .wrap { padding-bottom: 0; }
+  header.top h1 { color: var(--emphasis); }
+  header.top .sub { color: var(--muted); margin: 0 0 .6rem; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85rem; color: #ced4da; margin-bottom: .9rem; overflow-wrap: anywhere; }
+  .meta strong { color: var(--emphasis); }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin: 0 0 1.1rem; }
+  nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 0; margin: 0 0 .4rem; padding: 0; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
+  nav.toc li { margin: 0; }
+  nav.toc a { display: inline-block; padding: .2rem .55rem; background: var(--accent-soft); color: var(--accent-ink); border-radius: 6px; font-size: .82rem; font-weight: 500; }
+  nav.toc a:hover { background: rgba(13,110,253,.28); color: var(--emphasis); text-decoration: none; }
+  section.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.2rem; margin-bottom: 1.1rem;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .6rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 620px; }
+  th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--surface-2); font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: #ced4da; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td code { word-break: break-word; }
+  table.photos { min-width: 1400px; }
+  table.photos td { font-size: .82rem; }
+  table.num td:first-child, table.num th:first-child { text-align: right; white-space: nowrap; }
+  table.num td:nth-child(3), table.num th:nth-child(3) { text-align: right; }
+  .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+  .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-bad { background: var(--bad-bg); color: var(--bad-ink); }
+  .b-info { background: var(--info-bg); color: var(--info-ink); }
+  .callout { border-left: 4px solid var(--accent); background: rgba(13,110,253,.12); color: var(--ink); padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; font-size: .9rem; }
+  .callout strong { color: var(--emphasis); }
+  .callout.warn { border-color: var(--warn-line); background: rgba(255,193,7,.12); color: var(--warn-ink); }
+  .callout.warn strong { color: var(--warn-ink); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; margin: .7rem 0 .2rem; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem .8rem; min-width: 0; }
+  .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .kpi .value { font-size: 1.15rem; font-weight: 700; color: var(--emphasis); line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+  details.gallery { border: 1px solid var(--line); border-radius: 8px; margin: .7rem 0; background: var(--panel); }
+  details.gallery > summary { cursor: pointer; padding: .65rem .85rem; font-weight: 600; background: var(--surface-2); color: var(--ink); border-radius: 8px; }
+  details.gallery > .body { padding: .75rem .85rem .9rem; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .65rem; }
+  .shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: .4rem; min-width: 0; }
+  .shots a { display: block; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+  .shots figcaption { margin-top: .35rem; font-size: .74rem; color: var(--muted); overflow-wrap: anywhere; }
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1rem 0 2rem; }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.3rem; }
+    section.card { padding: .9rem .85rem; }
+    th, td { padding: .45rem .45rem; }
+    .shots { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+  @media print {
+    :root { color-scheme: light; }
+    html, body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+    header.top { background: #fff !important; color: #000 !important; padding: .5rem 0 !important; border-bottom: 2px solid #000 !important; }
+    header.top h1, header.top .sub, .meta, .meta strong { color: #000 !important; }
+    section.card { border-color: #999; background: #fff; }
+    nav.toc, details.gallery { display: none !important; }
+    .table-wrap { overflow: visible; border-color: #999; background: #fff !important; }
+    table { min-width: 0; font-size: 9.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Reporte local — Descripciones aprobadas 2026-12</h1>
+  <p class="meta">Local C (<code>http://napt-progressive.localhost:8100</code>) · 2026-12-16 · ejecución local previa a la publicación en preview</p>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>Resumen</h2>
+    <ul>
+      <li>Script idempotente: <code>napt-progressive/scripts/apply-approved-descriptions-2026-12.php</code>.</li>
+      <li>Actualiza solo <code>post_content</code> por SQL directo (sin hooks que sincronicen precios/metadatos de Polylang-WooCommerce).</li>
+      <li>2 párrafos <code>&lt;p&gt;…&lt;/p&gt;</code>; verificado contra texto aprobado exacto y render en ficha.</li>
+      <li>Idempotente: segunda ejecución sin cambios.</li>
+      <li>Resultado: 6/6 descripciones aplicadas (#167–#172); #187 <code>metabolic-consultation</code> EN permanece vacío.</li>
+    </ul>
+    <div class="table-wrap">
+      <table class="num">
+        <thead><tr><th>ID</th><th>Slug / idioma</th><th>Precio verificado</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>167</td><td><code>monthly-online-strength-training</code> (en)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>168</td><td><code>entrenamiento-mensual-de-fuerza</code> (es)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>169</td><td><code>swimming-coaching-1-session</code> (en)</td><td>50</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>170</td><td><code>sesion-personalizada-de-natacion</code> (es)</td><td>55</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>171</td><td><code>one-on-one-swimming-coaching-10-sessions</code> (en)</td><td>420</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>172</td><td><code>sesion-personalizada-de-natacion-10-sesiones</code> (es)</td><td>450</td><td>OK texto exacto 2 párrafos + render</td></tr>
+          <tr><td>187</td><td><code>metabolic-consultation</code> (en)</td><td>—</td><td>OK vacío, sin descripción</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Nota:</strong> la primera ejecución con <code>wp_update_post</code> disparó el sync de Polylang-WooCommerce y alteró temporalmente <code>_price/_regular_price</code> en #170 y #172; se restauraron a $55/$450 (incluida <code>wp_wc_product_meta_lookup</code>) y el script se cambió a SQL directo.
+    </div>
+  </section>
+  <section class="card">
+    <h2>Evidencia</h2>
+    <ul>
+      <li><code>apply-local.txt</code> — primera aplicación (6/6 + #187 vacío).</li>
+      <li><code>apply-local-rerun.txt</code> — reejecución idempotente sin cambios.</li>
+      <li><code>state-local.json</code> — texto crudo/plano, precio y thumbnail por producto (incluye #187).</li>
+      <li><code>verify-local.txt</code> — verificación texto exacto + render + precios (6/6 + #187 vacío).</li>
+      <li><code>render-local.json</code> — HTTP 200 y texto/enquire visible en ficha.</li>
+    </ul>
+    <p>Reporte relacionado con fotos RV 2026-12: <code>../photos-2026-12/report.html</code>.</p>
+  </section>
+</main>
+</body>
+</html>

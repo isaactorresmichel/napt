@@ -1,0 +1,8 @@
+OK   #167 monthly-online-strength-training (en) price=50 html_exact=True plain_exact=True render=True
+OK   #168 entrenamiento-mensual-de-fuerza (es) price=50 html_exact=True plain_exact=True render=True
+OK   #169 swimming-coaching-1-session (en) price=50 html_exact=True plain_exact=True render=True
+OK   #170 sesion-personalizada-de-natacion (es) price=55 html_exact=True plain_exact=True render=True
+OK   #171 one-on-one-swimming-coaching-10-sessions (en) price=420 html_exact=True plain_exact=True render=True
+OK   #172 sesion-personalizada-de-natacion-10-sesiones (es) price=450 html_exact=True plain_exact=True render=True
+OK   #187 metabolic-consultation (en) vacío=True render_enquire=True
+== OK: descripciones aprobadas verificadas (6/6 + #187 vacío) ==

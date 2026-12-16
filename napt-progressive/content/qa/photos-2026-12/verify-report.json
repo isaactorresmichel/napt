@@ -1,0 +1,2051 @@
+{
+  "generated_at": "2026-12-16T21:38:53.165Z",
+  "base": "http://napt-progressive.localhost:8100",
+  "breakpoints": [
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "screenshots": [
+    "services-en-1440.png",
+    "services-es-1440.png",
+    "category-personal-training-en-1440.png",
+    "category-personal-training-es-1440.png",
+    "category-running-en-1440.png",
+    "category-running-es-1440.png",
+    "category-multisport-en-1440.png",
+    "category-multisport-es-1440.png",
+    "product-running-base-en-1440.png",
+    "product-running-base-es-1440.png",
+    "product-swimming-1-en-1440.png",
+    "product-swimming-1-es-1440.png",
+    "product-swimming-10-en-1440.png",
+    "product-swimming-10-es-1440.png",
+    "product-running-nutrition-en-1440.png",
+    "product-running-nutrition-es-1440.png",
+    "product-running-strength-en-1440.png",
+    "product-running-complete-en-1440.png",
+    "product-running-complete-es-1440.png",
+    "product-running-analysis-en-1440.png",
+    "product-running-analysis-es-1440.png",
+    "product-multisport-base-en-1440.png",
+    "product-multisport-base-es-1440.png",
+    "product-multisport-nutrition-en-1440.png",
+    "product-multisport-nutrition-es-1440.png",
+    "product-multisport-strength-en-1440.png",
+    "product-multisport-complete-en-1440.png",
+    "product-multisport-complete-es-1440.png",
+    "services-en-1024.png",
+    "services-es-1024.png",
+    "category-running-en-1024.png",
+    "category-running-es-1024.png",
+    "category-multisport-en-1024.png",
+    "category-multisport-es-1024.png",
+    "product-swimming-1-en-1024.png",
+    "product-swimming-10-en-1024.png",
+    "services-en-768.png",
+    "services-es-768.png",
+    "category-running-en-768.png",
+    "category-running-es-768.png",
+    "category-multisport-en-768.png",
+    "category-multisport-es-768.png",
+    "product-swimming-1-en-768.png",
+    "product-swimming-10-en-768.png",
+    "services-en-390.png",
+    "services-es-390.png",
+    "category-running-en-390.png",
+    "category-running-es-390.png",
+    "category-multisport-en-390.png",
+    "category-multisport-es-390.png",
+    "product-swimming-1-en-390.png",
+    "product-swimming-10-en-390.png"
+  ],
+  "results": [
+    {
+      "page": "services-en",
+      "path": "/services/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "services-es",
+      "path": "/es/servicios/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-en",
+      "path": "/product-category/personal-training/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-es",
+      "path": "/es/product-category/entrenamiento-personal/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-en",
+      "path": "/product-category/running/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-es",
+      "path": "/es/product-category/coaching-de-running/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-en",
+      "path": "/product-category/multisport-coaching/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-es",
+      "path": "/es/product-category/coaching-de-multisport/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "product-running-base-en",
+      "path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-base-es",
+      "path": "/es/product/programa-mensual-running/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-en",
+      "path": "/product/swimming-coaching-1-session/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-es",
+      "path": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-en",
+      "path": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-es",
+      "path": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "path": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-strength-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-en",
+      "path": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-en",
+      "path": "/product/running-analysis-55-minutes/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-es",
+      "path": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-en",
+      "path": "/product/monthly-fee-multisport-coaching/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-es",
+      "path": "/es/product/programa-mensual-multisport/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "path": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "path": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 1440,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "services-en",
+      "path": "/services/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "services-es",
+      "path": "/es/servicios/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-en",
+      "path": "/product-category/personal-training/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-es",
+      "path": "/es/product-category/entrenamiento-personal/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-en",
+      "path": "/product-category/running/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-es",
+      "path": "/es/product-category/coaching-de-running/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-en",
+      "path": "/product-category/multisport-coaching/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-es",
+      "path": "/es/product-category/coaching-de-multisport/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "product-running-base-en",
+      "path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-base-es",
+      "path": "/es/product/programa-mensual-running/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-en",
+      "path": "/product/swimming-coaching-1-session/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-es",
+      "path": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-en",
+      "path": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-es",
+      "path": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "path": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-strength-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-en",
+      "path": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-en",
+      "path": "/product/running-analysis-55-minutes/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-es",
+      "path": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-en",
+      "path": "/product/monthly-fee-multisport-coaching/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-es",
+      "path": "/es/product/programa-mensual-multisport/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "path": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "path": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 1024,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "services-en",
+      "path": "/services/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "services-es",
+      "path": "/es/servicios/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-en",
+      "path": "/product-category/personal-training/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-es",
+      "path": "/es/product-category/entrenamiento-personal/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-en",
+      "path": "/product-category/running/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-es",
+      "path": "/es/product-category/coaching-de-running/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-en",
+      "path": "/product-category/multisport-coaching/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-es",
+      "path": "/es/product-category/coaching-de-multisport/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "product-running-base-en",
+      "path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-base-es",
+      "path": "/es/product/programa-mensual-running/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-en",
+      "path": "/product/swimming-coaching-1-session/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-es",
+      "path": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-en",
+      "path": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-es",
+      "path": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "path": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-strength-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-en",
+      "path": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-en",
+      "path": "/product/running-analysis-55-minutes/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-es",
+      "path": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-en",
+      "path": "/product/monthly-fee-multisport-coaching/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-es",
+      "path": "/es/product/programa-mensual-multisport/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "path": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "path": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 768,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "services-en",
+      "path": "/services/",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "services-es",
+      "path": "/es/servicios/",
+      "width": 390,
+      "status": 200,
+      "overflow": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-en",
+      "path": "/product-category/personal-training/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-personal-training-es",
+      "path": "/es/product-category/entrenamiento-personal/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-en",
+      "path": "/product-category/running/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-running-es",
+      "path": "/es/product-category/coaching-de-running/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-en",
+      "path": "/product-category/multisport-coaching/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "category-multisport-es",
+      "path": "/es/product-category/coaching-de-multisport/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_responses": 0
+    },
+    {
+      "page": "product-running-base-en",
+      "path": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-base-es",
+      "path": "/es/product/programa-mensual-running/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-en",
+      "path": "/product/swimming-coaching-1-session/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-1-es",
+      "path": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-en",
+      "path": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-swimming-10-es",
+      "path": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "path": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-strength-en",
+      "path": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-en",
+      "path": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-en",
+      "path": "/product/running-analysis-55-minutes/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-running-analysis-es",
+      "path": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-en",
+      "path": "/product/monthly-fee-multisport-coaching/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-base-es",
+      "path": "/es/product/programa-mensual-multisport/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "path": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "path": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "path": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "path": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 390,
+      "status": 200,
+      "overflow": 2,
+      "console_errors": 3,
+      "page_errors": 0,
+      "failed_responses": 1
+    }
+  ],
+  "failures": [],
+  "preexisting": [
+    {
+      "page": "product-running-base-en",
+      "url": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-es",
+      "url": "/es/product/programa-mensual-running/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-en",
+      "url": "/product/swimming-coaching-1-session/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-es",
+      "url": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-en",
+      "url": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-es",
+      "url": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "url": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-strength-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-en",
+      "url": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-en",
+      "url": "/product/running-analysis-55-minutes/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-es",
+      "url": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-en",
+      "url": "/product/monthly-fee-multisport-coaching/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-es",
+      "url": "/es/product/programa-mensual-multisport/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "url": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "url": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 1440,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-en",
+      "url": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-es",
+      "url": "/es/product/programa-mensual-running/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-en",
+      "url": "/product/swimming-coaching-1-session/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-es",
+      "url": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-en",
+      "url": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-es",
+      "url": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "url": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-strength-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-en",
+      "url": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-en",
+      "url": "/product/running-analysis-55-minutes/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-es",
+      "url": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-en",
+      "url": "/product/monthly-fee-multisport-coaching/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-es",
+      "url": "/es/product/programa-mensual-multisport/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "url": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "url": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 1024,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-en",
+      "url": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-es",
+      "url": "/es/product/programa-mensual-running/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-en",
+      "url": "/product/swimming-coaching-1-session/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-es",
+      "url": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-en",
+      "url": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-es",
+      "url": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "url": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-strength-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-en",
+      "url": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-en",
+      "url": "/product/running-analysis-55-minutes/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-es",
+      "url": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-en",
+      "url": "/product/monthly-fee-multisport-coaching/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-es",
+      "url": "/es/product/programa-mensual-multisport/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "url": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "url": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 768,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "category-personal-training-en",
+      "url": "/product-category/personal-training/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "category-personal-training-es",
+      "url": "/es/product-category/entrenamiento-personal/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "category-running-en",
+      "url": "/product-category/running/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "category-running-es",
+      "url": "/es/product-category/coaching-de-running/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "category-multisport-en",
+      "url": "/product-category/multisport-coaching/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "category-multisport-es",
+      "url": "/es/product-category/coaching-de-multisport/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-base-en",
+      "url": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-base-en",
+      "url": "/product/monthly-fee-for-more-than-1-race-program-all-online/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-base-es",
+      "url": "/es/product/programa-mensual-running/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-base-es",
+      "url": "/es/product/programa-mensual-running/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-en",
+      "url": "/product/swimming-coaching-1-session/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-swimming-1-en",
+      "url": "/product/swimming-coaching-1-session/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-1-es",
+      "url": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-swimming-1-es",
+      "url": "/es/product/sesion-personalizada-de-natacion/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-en",
+      "url": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-swimming-10-en",
+      "url": "/product/one-on-one-swimming-coaching-10-sessions/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-swimming-10-es",
+      "url": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-swimming-10-es",
+      "url": "/es/product/sesion-personalizada-de-natacion-10-sesiones/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-nutrition-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-nutrition/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "url": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-nutrition-es",
+      "url": "/es/product/programa-mensual-running-acompanado-de-nutricion/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-strength-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-strength-en",
+      "url": "/product/monthly-fee-running-coaching-paired-with-strength-training/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-en",
+      "url": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-complete-en",
+      "url": "/product/monthly-fee-running-coaching-complete-bundle-running-strength-nutrition/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-running/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-en",
+      "url": "/product/running-analysis-55-minutes/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-analysis-en",
+      "url": "/product/running-analysis-55-minutes/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-running-analysis-es",
+      "url": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-running-analysis-es",
+      "url": "/es/product/analisis-de-tecnica-de-carrera-55-minutos/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-en",
+      "url": "/product/monthly-fee-multisport-coaching/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-base-en",
+      "url": "/product/monthly-fee-multisport-coaching/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-base-es",
+      "url": "/es/product/programa-mensual-multisport/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-base-es",
+      "url": "/es/product/programa-mensual-multisport/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-nutrition-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-nutrition/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "url": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-nutrition-es",
+      "url": "/es/product/programa-mensual-multisport-acompanado-de-nutricion/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-strength-en",
+      "url": "/product/monthly-fee-multisport-coaching-paired-with-strength-training/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "url": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-complete-en",
+      "url": "/product/monthly-fee-multisport-coaching-complete-bundle/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 390,
+      "message": "overflow horizontal 2px (preexistente en product/category a 390)"
+    },
+    {
+      "page": "product-multisport-complete-es",
+      "url": "/es/product/programa-mensual-paquete-completo-multisport/",
+      "width": 390,
+      "message": "PayPal sandbox: 503 http://napt-progressive.localhost:8100/es/?wc-ajax=ppc-sdk-v6-client-token (preexistente, también en ficha no tocada)"
+    }
+  ],
+  "summary": {
+    "pages": 28,
+    "viewports": 4,
+    "checks": 112,
+    "failures": 0,
+    "preexisting": 106,
+    "screenshots": 52,
+    "photos_total": 12,
+    "photos_verified": 12,
+    "all_photos": [
+      "carla-multisport-running-event",
+      "carla-running-road-blue-kit",
+      "carla-team-canada-bridge",
+      "carla-team-canada-bridge-portrait",
+      "carla-team-canada-waterfront",
+      "indoor-swimming-pool-lanes",
+      "open-water-swimmer-exiting-lake",
+      "runner-blue-track",
+      "runners-sunrise-grass-field",
+      "swimmer-wetsuit-open-water",
+      "trail-runner-snowy-forest",
+      "women-running-group-park"
+    ],
+    "photos_locations": {
+      "RV-01 carla-multisport-running-event": [
+        "category-multisport-en@1024",
+        "category-multisport-en@1440",
+        "category-multisport-en@390",
+        "category-multisport-en@768",
+        "product-multisport-strength-en@1024",
+        "product-multisport-strength-en@1440",
+        "product-multisport-strength-en@390",
+        "product-multisport-strength-en@768"
+      ],
+      "RV-02 carla-running-road-blue-kit": [
+        "category-running-en@1024",
+        "category-running-en@1440",
+        "category-running-en@390",
+        "category-running-en@768",
+        "category-running-es@1024",
+        "category-running-es@1440",
+        "category-running-es@390",
+        "category-running-es@768",
+        "product-running-base-en@1024",
+        "product-running-base-en@1440",
+        "product-running-base-en@390",
+        "product-running-base-en@768",
+        "product-running-base-es@1024",
+        "product-running-base-es@1440",
+        "product-running-base-es@390",
+        "product-running-base-es@768",
+        "services-en@1024",
+        "services-en@1440",
+        "services-en@390",
+        "services-en@768",
+        "services-es@1024",
+        "services-es@1440",
+        "services-es@390",
+        "services-es@768"
+      ],
+      "RV-03 open-water-swimmer-exiting-lake": [
+        "category-personal-training-en@1024",
+        "category-personal-training-en@1440",
+        "category-personal-training-en@390",
+        "category-personal-training-en@768",
+        "category-personal-training-es@1024",
+        "category-personal-training-es@1440",
+        "category-personal-training-es@390",
+        "category-personal-training-es@768",
+        "product-swimming-10-en@1024",
+        "product-swimming-10-en@1440",
+        "product-swimming-10-en@390",
+        "product-swimming-10-en@768",
+        "product-swimming-10-es@1024",
+        "product-swimming-10-es@1440",
+        "product-swimming-10-es@390",
+        "product-swimming-10-es@768"
+      ],
+      "RV-04 women-running-group-park": [
+        "category-running-en@1024",
+        "category-running-en@1440",
+        "category-running-en@390",
+        "category-running-en@768",
+        "category-running-es@1024",
+        "category-running-es@1440",
+        "category-running-es@390",
+        "category-running-es@768",
+        "product-running-complete-en@1024",
+        "product-running-complete-en@1440",
+        "product-running-complete-en@390",
+        "product-running-complete-en@768",
+        "product-running-complete-es@1024",
+        "product-running-complete-es@1440",
+        "product-running-complete-es@390",
+        "product-running-complete-es@768"
+      ],
+      "RV-05 trail-runner-snowy-forest": [
+        "category-running-en@1024",
+        "category-running-en@1440",
+        "category-running-en@390",
+        "category-running-en@768",
+        "category-running-es@1024",
+        "category-running-es@1440",
+        "category-running-es@390",
+        "category-running-es@768",
+        "product-running-analysis-en@1024",
+        "product-running-analysis-en@1440",
+        "product-running-analysis-en@390",
+        "product-running-analysis-en@768",
+        "product-running-analysis-es@1024",
+        "product-running-analysis-es@1440",
+        "product-running-analysis-es@390",
+        "product-running-analysis-es@768"
+      ],
+      "RV-06 runners-sunrise-grass-field": [
+        "category-running-en@1024",
+        "category-running-en@1440",
+        "category-running-en@390",
+        "category-running-en@768",
+        "product-running-strength-en@1024",
+        "product-running-strength-en@1440",
+        "product-running-strength-en@390",
+        "product-running-strength-en@768"
+      ],
+      "RV-07 runner-blue-track": [
+        "category-running-en@1024",
+        "category-running-en@1440",
+        "category-running-en@390",
+        "category-running-en@768",
+        "category-running-es@1024",
+        "category-running-es@1440",
+        "category-running-es@390",
+        "category-running-es@768",
+        "product-running-nutrition-en@1024",
+        "product-running-nutrition-en@1440",
+        "product-running-nutrition-en@390",
+        "product-running-nutrition-en@768",
+        "product-running-nutrition-es@1024",
+        "product-running-nutrition-es@1440",
+        "product-running-nutrition-es@390",
+        "product-running-nutrition-es@768"
+      ],
+      "RV-08 swimmer-wetsuit-open-water": [
+        "services-en@1024",
+        "services-en@1440",
+        "services-en@390",
+        "services-en@768",
+        "services-es@1024",
+        "services-es@1440",
+        "services-es@390",
+        "services-es@768"
+      ],
+      "RV-09 carla-team-canada-bridge": [
+        "category-multisport-en@1024",
+        "category-multisport-en@1440",
+        "category-multisport-en@390",
+        "category-multisport-en@768",
+        "category-multisport-es@1024",
+        "category-multisport-es@1440",
+        "category-multisport-es@390",
+        "category-multisport-es@768",
+        "product-multisport-base-en@1024",
+        "product-multisport-base-en@1440",
+        "product-multisport-base-en@390",
+        "product-multisport-base-en@768",
+        "product-multisport-base-es@1024",
+        "product-multisport-base-es@1440",
+        "product-multisport-base-es@390",
+        "product-multisport-base-es@768"
+      ],
+      "RV-10 carla-team-canada-bridge-portrait": [
+        "category-multisport-en@1024",
+        "category-multisport-en@1440",
+        "category-multisport-en@390",
+        "category-multisport-en@768",
+        "category-multisport-es@1024",
+        "category-multisport-es@1440",
+        "category-multisport-es@390",
+        "category-multisport-es@768",
+        "product-multisport-complete-en@1024",
+        "product-multisport-complete-en@1440",
+        "product-multisport-complete-en@390",
+        "product-multisport-complete-en@768",
+        "product-multisport-complete-es@1024",
+        "product-multisport-complete-es@1440",
+        "product-multisport-complete-es@390",
+        "product-multisport-complete-es@768"
+      ],
+      "RV-11 indoor-swimming-pool-lanes": [
+        "category-personal-training-en@1024",
+        "category-personal-training-en@1440",
+        "category-personal-training-en@390",
+        "category-personal-training-en@768",
+        "category-personal-training-es@1024",
+        "category-personal-training-es@1440",
+        "category-personal-training-es@390",
+        "category-personal-training-es@768",
+        "product-swimming-1-en@1024",
+        "product-swimming-1-en@1440",
+        "product-swimming-1-en@390",
+        "product-swimming-1-en@768",
+        "product-swimming-1-es@1024",
+        "product-swimming-1-es@1440",
+        "product-swimming-1-es@390",
+        "product-swimming-1-es@768"
+      ],
+      "RV-12 carla-team-canada-waterfront": [
+        "category-multisport-en@1024",
+        "category-multisport-en@1440",
+        "category-multisport-en@390",
+        "category-multisport-en@768",
+        "category-multisport-es@1024",
+        "category-multisport-es@1440",
+        "category-multisport-es@390",
+        "category-multisport-es@768",
+        "product-multisport-nutrition-en@1024",
+        "product-multisport-nutrition-en@1440",
+        "product-multisport-nutrition-en@390",
+        "product-multisport-nutrition-en@768",
+        "product-multisport-nutrition-es@1024",
+        "product-multisport-nutrition-es@1440",
+        "product-multisport-nutrition-es@390",
+        "product-multisport-nutrition-es@768"
+      ]
+    }
+  }
+}

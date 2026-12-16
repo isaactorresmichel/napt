@@ -1,0 +1,20 @@
+Smoke test: http://napt-progressive.localhost:8100  (modo: bedrock, min HTML: 5120B)
+
+· Páginas
+  ✓ Home EN                    HTTP 200 68369B
+  ✓ Home ES (alias)            HTTP 301 → /es/inicio/
+  ✓ Home ES                    HTTP 200 68516B
+
+· Admin
+  ✓ Admin redirect             HTTP 302 → http://napt-progressive.localhost:8100/wp/wp-login.php?redirect_to=http%3A%2F%2Fnapt-progressive.localhost%3A8100%2Fwp%2Fwp-admin%2F&reauth=1
+  ✓ Login                      HTTP 200 7760B
+
+· API y feeds
+  ✓ REST API                   HTTP 200 1333317B
+  ✓ Feed RSS                   HTTP 200 3933B
+
+· Opcionales
+  · Shop:    200
+  · ES shop: 404
+
+✓ Smoke test OK

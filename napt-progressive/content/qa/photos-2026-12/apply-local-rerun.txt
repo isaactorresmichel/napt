@@ -1,0 +1,53 @@
+== Fotos RV 2026-12 -> medios locales C ==
+· RV-01 carla-multisport-running-event.jpg
+  = attachment existente: #190 2026/12/carla-multisport-running-event.jpg
+    = producto #184 monthly-fee-multisport-coaching-paired-with-strength-training (en) ya usa #190
+· RV-02 carla-running-road-blue-kit.jpg
+  = attachment existente: #191 2026/12/carla-running-road-blue-kit.jpg
+    = producto #20 monthly-fee-for-more-than-1-race-program-all-online (en) ya usa #191
+    = producto #35 programa-mensual-running (es) ya usa #191
+    = término #17 running (en) ya usa #191
+    = término #69 coaching-de-running (es) ya usa #191
+· RV-03 open-water-swimmer-exiting-lake.jpg
+  = attachment existente: #192 2026/12/open-water-swimmer-exiting-lake.jpg
+    = producto #171 one-on-one-swimming-coaching-10-sessions (en) ya usa #192
+    = producto #172 sesion-personalizada-de-natacion-10-sesiones (es) ya usa #192
+· RV-04 women-running-group-park.jpg
+  = attachment existente: #193 2026/12/women-running-group-park.jpg
+    = producto #176 monthly-fee-running-coaching-complete-bundle-running-strength-nutrition (en) ya usa #193
+    = producto #177 programa-mensual-paquete-completo-running (es) ya usa #193
+· RV-05 trail-runner-snowy-forest.jpg
+  = attachment existente: #194 2026/12/trail-runner-snowy-forest.jpg
+    ✓ derivadas generadas (480x848)
+    = producto #178 running-analysis-55-minutes (en) ya usa #194
+    = producto #179 analisis-de-tecnica-de-carrera-55-minutos (es) ya usa #194
+· RV-06 runners-sunrise-grass-field.jpg
+  = attachment existente: #195 2026/12/runners-sunrise-grass-field.jpg
+    = producto #175 monthly-fee-running-coaching-paired-with-strength-training (en) ya usa #195
+· RV-07 runner-blue-track.jpg
+  = attachment existente: #196 2026/12/runner-blue-track.jpg
+    = producto #173 monthly-fee-running-coaching-paired-with-nutrition (en) ya usa #196
+    = producto #174 programa-mensual-running-acompanado-de-nutricion (es) ya usa #196
+· RV-08 swimmer-wetsuit-open-water.jpg
+  = attachment existente: #197 2026/12/swimmer-wetsuit-open-water.jpg
+    ✓ derivadas generadas (512x587)
+    = término #80 multisport-coaching (en) ya usa #197
+    = término #82 coaching-de-multisport (es) ya usa #197
+· RV-09 carla-team-canada-bridge.jpg
+  = attachment existente: #198 2026/12/carla-team-canada-bridge.jpg
+    = producto #180 monthly-fee-multisport-coaching (en) ya usa #198
+    = producto #181 programa-mensual-multisport (es) ya usa #198
+· RV-10 carla-team-canada-bridge-portrait.jpg
+  = attachment existente: #199 2026/12/carla-team-canada-bridge-portrait.jpg
+    = producto #185 monthly-fee-multisport-coaching-complete-bundle (en) ya usa #199
+    = producto #186 programa-mensual-paquete-completo-multisport (es) ya usa #199
+· RV-11 indoor-swimming-pool-lanes.jpg
+  = attachment existente: #200 2026/12/indoor-swimming-pool-lanes.jpg
+    = producto #169 swimming-coaching-1-session (en) ya usa #200
+    = producto #170 sesion-personalizada-de-natacion (es) ya usa #200
+· RV-12 carla-team-canada-waterfront.jpg
+  = attachment existente: #201 2026/12/carla-team-canada-waterfront.jpg
+    = producto #182 monthly-fee-multisport-coaching-paired-with-nutrition (en) ya usa #201
+    = producto #183 programa-mensual-multisport-acompanado-de-nutricion (es) ya usa #201
+
+== OK: 12/12 fotos integradas de forma idempotente ==
