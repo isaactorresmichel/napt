@@ -1,29 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
 <title>Plan de producción — C-12 (Plan C / napt-progressive)</title>
-<meta name="description" content="Plan comprensivo de producción C-12 del Plan C (napt-progressive): diagnóstico, arquitectura, fases F0–F9, gates, riesgos, decisiones, timeline y checklists. Documento autocontenido.">
+<meta name="description" content="Plan comprensivo de producción C-12 del Plan C (napt-progressive): diagnóstico, arquitectura, fases F0–F9, gates, riesgos, decisiones, timeline, checklists y rutas/comandos. Documento autocontenido con tema night y navegación por pestañas.">
 <style>
+
   :root {
-    --bg: #f5f7fa;
-    --surface: #ffffff;
-    --ink: #1f2933;
-    --muted: #52606d;
-    --line: #d9e2ec;
-    --accent: #1d4ed8;
-    --accent-soft: #e8efff;
-    --ok-bg: #e3f6ec; --ok-ink: #0f6b3a;
-    --warn-bg: #fff4d6; --warn-ink: #8a5a00;
-    --bad-bg: #fde8ea; --bad-ink: #a11b2b;
-    --info-bg: #e6f2fb; --info-ink: #0b5a86;
-    --code-bg: #eef2f7;
+    --bg: #2b3035;
+    --panel: #212529;
+    --surface: #2b3035;
+    --surface-2: #343a40;
+    --ink: #dee2e6;
+    --emphasis: #ffffff;
+    --muted: #adb5bd;
+    --line: #495057;
+    --accent: #6ea8fe;
+    --accent-ink: #9ec5fe;
+    --accent-soft: rgba(13,110,253,.16);
+    --ok-bg: rgba(25,135,84,.22); --ok-ink: #8ee0b8; --ok-line: rgba(25,135,84,.4);
+    --warn-bg: rgba(255,193,7,.20); --warn-ink: #ffd968; --warn-line: rgba(255,193,7,.4);
+    --bad-bg: rgba(220,53,69,.24); --bad-ink: #ff9aa4; --bad-line: rgba(220,53,69,.4);
+    --info-bg: rgba(13,202,240,.20); --info-ink: #8fe3f5; --info-line: rgba(13,202,240,.35);
+    --code-bg: #10161d; --code-ink: #e6edf3;
     --radius: 10px;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; color-scheme: dark; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -32,92 +37,132 @@
     line-height: 1.55;
     font-size: 15px;
   }
-  a { color: var(--accent); }
-  a:hover { text-decoration: none; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-ink); text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; font-size: .87em; word-break: break-word; }
+  code { background: var(--code-bg); color: var(--code-ink); padding: .1em .35em; border-radius: 4px; font-size: .87em; word-break: break-word; }
   pre {
-    background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: var(--radius);
+    background: var(--code-bg); color: var(--code-ink); padding: 1rem;
+    border: 1px solid #343a40; border-radius: var(--radius);
     overflow-x: auto; font-size: .8rem; line-height: 1.45; margin: .75rem 0;
   }
   pre code { background: transparent; padding: 0; color: inherit; word-break: normal; }
-  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; }
-  h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); }
-  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; }
-  h4 { font-size: .95rem; margin: .9rem 0 .4rem; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 .4rem; color: var(--emphasis); }
+  h2 { font-size: 1.25rem; margin: 0 0 .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--line); color: var(--emphasis); }
+  h3 { font-size: 1.05rem; margin: 1.2rem 0 .5rem; color: var(--emphasis); }
+  h4 { font-size: .95rem; margin: .9rem 0 .4rem; color: var(--emphasis); }
   p { margin: .5rem 0; }
   ul, ol { margin: .4rem 0 .6rem; padding-left: 1.35rem; }
   li { margin-bottom: .3rem; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem 3rem; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1rem 3rem; }
   header.top {
-    background: linear-gradient(135deg, #0f2747, #1d4ed8);
-    color: #fff; padding: 1.6rem 0 1.4rem; margin-bottom: 1.25rem;
+    background: var(--panel);
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 1.6rem 0 1.4rem;
+    margin-bottom: 1.25rem;
   }
   header.top .wrap { padding-bottom: 0; }
-  header.top h1 { color: #fff; }
-  header.top .sub { color: #d6e2ff; margin: 0 0 .6rem; font-size: .95rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85rem; color: #e4ecff; margin-bottom: .9rem; }
+  header.top h1 { color: var(--emphasis); }
+  header.top .sub { color: var(--muted); margin: 0 0 .6rem; font-size: .95rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85rem; color: #ced4da; margin-bottom: .9rem; overflow-wrap: anywhere; }
+  .meta strong { color: var(--emphasis); }
   .lights { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
   .light {
     display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .7rem;
     border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid transparent;
   }
   .light .dot { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; }
-  .light.bad { background: var(--bad-bg); color: var(--bad-ink); }
-  .light.bad .dot { background: #d92d3e; }
-  .light.warn { background: var(--warn-bg); color: var(--warn-ink); }
-  .light.warn .dot { background: #d99a00; }
-  .light.ok { background: var(--ok-bg); color: var(--ok-ink); }
-  .light.ok .dot { background: #17924f; }
-  .light.info { background: var(--info-bg); color: var(--info-ink); }
-  .light.info .dot { background: #0b78b2; }
+  .light.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: var(--bad-line); }
+  .light.bad .dot { background: #dc3545; }
+  .light.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .light.warn .dot { background: #ffc107; }
+  .light.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+  .light.ok .dot { background: #198754; }
+  .light.info { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-line); }
+  .light.info .dot { background: #0dcaf0; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .7rem; }
-  .kpi { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: var(--radius); padding: .65rem .8rem; }
-  .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: #c9d8ff; }
-  .kpi .value { font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.25; }
-  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin-bottom: 1.25rem; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem .8rem; min-width: 0; }
+  .kpi .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .kpi .value { font-size: 1.15rem; font-weight: 700; color: var(--emphasis); line-height: 1.25; overflow-wrap: anywhere; word-break: break-word; }
+
+  /* Navegación por pestañas */
+  .tabs-nav { margin: 0; }
+  .tablist {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: .2rem;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+    border-bottom: 1px solid var(--line);
+  }
+  .tablist li { margin: 0; flex: 0 0 auto; }
+  .tab-btn {
+    appearance: none; background: transparent; color: var(--muted);
+    border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0;
+    padding: .55rem .85rem; font: inherit; font-size: .84rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--emphasis); background: rgba(255,255,255,.04); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--emphasis); background: var(--panel); border-color: var(--line);
+    margin-bottom: -1px; position: relative; z-index: 1;
+  }
+  .tab-panel {
+    background: var(--panel); border: 1px solid var(--line); border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 1.1rem 1.2rem 1.25rem; margin-bottom: 1.25rem;
+  }
+  .tab-panel:focus-visible { outline-offset: 2px; }
+
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; margin: 0 0 1.1rem; }
   nav.toc h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); border: 0; margin: 0 0 .4rem; padding: 0; }
   nav.toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .5rem; }
   nav.toc li { margin: 0; }
-  nav.toc a { display: inline-block; padding: .2rem .55rem; background: var(--accent-soft); border-radius: 6px; font-size: .82rem; font-weight: 500; }
+  nav.toc a { display: inline-block; padding: .2rem .55rem; background: var(--accent-soft); color: var(--accent-ink); border-radius: 6px; font-size: .82rem; font-weight: 500; }
+  nav.toc a:hover { background: rgba(13,110,253,.28); color: var(--emphasis); text-decoration: none; }
+
   section.card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 1.1rem 1.2rem; margin-bottom: 1.25rem;
+    padding: 1.1rem 1.2rem; margin-bottom: 1.1rem;
   }
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .6rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; }
+  .tab-panel > section.card:last-child { margin-bottom: 0; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: .6rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
   table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 620px; }
   th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { background: #f0f4f8; font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); position: sticky; top: 0; }
-  tbody tr:nth-child(even) { background: #fafbfd; }
+  thead th { background: var(--surface-2); font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; color: #ced4da; position: sticky; top: 0; }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
   tbody tr:last-child td { border-bottom: 0; }
+  td code { word-break: break-word; }
   .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
   .b-ok { background: var(--ok-bg); color: var(--ok-ink); }
   .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
   .b-bad { background: var(--bad-bg); color: var(--bad-ink); }
   .b-info { background: var(--info-bg); color: var(--info-ink); }
-  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; font-size: .9rem; }
-  .callout.warn { border-color: #d99a00; background: var(--warn-bg); color: #5c3d00; }
-  .callout.bad { border-color: #d92d3e; background: var(--bad-bg); color: #6c101c; }
-  details.fase { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; background: #fff; }
-  details.fase[open] { box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .callout { border-left: 4px solid var(--accent); background: rgba(13,110,253,.12); color: var(--ink); padding: .6rem .85rem; border-radius: 0 8px 8px 0; margin: .7rem 0; font-size: .9rem; }
+  .callout strong { color: var(--emphasis); }
+  .callout.warn { border-color: var(--warn-line); background: rgba(255,193,7,.12); color: var(--warn-ink); }
+  .callout.warn strong { color: var(--warn-ink); }
+  .callout.bad { border-color: var(--bad-line); background: rgba(220,53,69,.14); color: var(--bad-ink); }
+  .callout.bad strong { color: var(--bad-ink); }
+  details.fase { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; background: var(--panel); }
+  details.fase[open] { box-shadow: 0 1px 6px rgba(0,0,0,.35); }
   details.fase > summary {
     cursor: pointer; padding: .65rem .85rem; font-weight: 600; display: flex; flex-wrap: wrap;
-    align-items: baseline; gap: .4rem .7rem; list-style: none; background: #f7f9fc; border-radius: 8px;
+    align-items: baseline; gap: .4rem .7rem; list-style: none; background: var(--surface-2); color: var(--ink); border-radius: 8px;
   }
   details.fase > summary::-webkit-details-marker { display: none; }
   details.fase > summary::before { content: "▸"; color: var(--accent); font-size: .85em; }
   details.fase[open] > summary::before { content: "▾"; }
   details.fase > .body { padding: .3rem .95rem .85rem; border-top: 1px solid var(--line); }
   .fase-tag { font-size: .75rem; color: var(--muted); font-weight: 500; }
-  .aceptacion { background: var(--ok-bg); color: #164e2c; border-radius: 8px; padding: .55rem .75rem; font-size: .87rem; margin-top: .6rem; }
-  .aceptacion strong { color: #0f6b3a; }
+  .aceptacion { background: rgba(25,135,84,.14); color: var(--ok-ink); border: 1px solid var(--ok-line); border-radius: 8px; padding: .55rem .75rem; font-size: .87rem; margin-top: .6rem; }
+  .aceptacion strong { color: #b7f0d3; }
   .check-list { list-style: none; padding: 0; margin: .4rem 0; }
   .check-list li { display: flex; gap: .55rem; align-items: flex-start; padding: .32rem .45rem; border-bottom: 1px dashed var(--line); font-size: .88rem; }
   .check-list li:last-child { border-bottom: 0; }
-  .check-list input[type="checkbox"] { margin-top: .28rem; width: 1rem; height: 1rem; accent-color: var(--accent); flex: 0 0 auto; }
-  .check-list label { cursor: pointer; }
-  details.checklist { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; }
-  details.checklist > summary { cursor: pointer; padding: .6rem .85rem; font-weight: 600; background: #f7f9fc; border-radius: 8px; }
+  .check-list input[type="checkbox"] { margin-top: .28rem; width: 1rem; height: 1rem; accent-color: #0d6efd; flex: 0 0 auto; }
+  .check-list label { cursor: pointer; color: var(--ink); }
+  details.checklist { border: 1px solid var(--line); border-radius: 8px; margin-bottom: .6rem; background: var(--panel); }
+  details.checklist > summary { cursor: pointer; padding: .6rem .85rem; font-weight: 600; background: var(--surface-2); color: var(--ink); border-radius: 8px; }
   details.checklist > .body { padding: .2rem .85rem .7rem; }
   .kv { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: .35rem .8rem; font-size: .88rem; }
   .kv dt { font-weight: 600; color: var(--muted); }
@@ -126,30 +171,40 @@
   @media (max-width: 640px) {
     body { font-size: 14px; }
     h1 { font-size: 1.3rem; }
+    .tab-panel { padding: .85rem .8rem 1rem; }
     section.card { padding: .9rem .85rem; }
     .kv { grid-template-columns: 1fr; gap: .1rem; }
     .kv dd { margin-bottom: .45rem; }
     th, td { padding: .45rem .45rem; }
+    .tab-btn { padding: .5rem .65rem; font-size: .8rem; }
   }
   @media print {
-    body { background: #fff; font-size: 11px; color: #000; }
-    header.top { background: #fff; color: #000; padding: .5rem 0; border-bottom: 2px solid #000; }
-    header.top h1, header.top .sub, .meta { color: #000; }
+    :root { color-scheme: light; }
+    html, body { background: #fff !important; color: #000 !important; font-size: 11px !important; }
+    header.top { background: #fff !important; color: #000 !important; padding: .5rem 0 !important; border-bottom: 2px solid #000 !important; }
+    header.top h1, header.top .sub, .meta, .meta strong { color: #000 !important; }
     .lights, .kpis { display: block; }
     .kpi { border: 1px solid #999; background: #fff; margin-bottom: .3rem; }
     .kpi .label, .kpi .value { color: #000; }
-    nav.toc { display: none; }
-    section.card, details.fase, details.checklist { break-inside: avoid; border-color: #999; box-shadow: none; }
-    details > summary { background: #fff !important; }
-    details > .body { display: block !important; }
-    details:not([open]) > .body { display: block; }
-    pre { background: #fff; color: #000; border: 1px solid #999; white-space: pre-wrap; }
-    .table-wrap { overflow: visible; border-color: #999; }
+    .tabs-nav, nav.toc { display: none !important; }
+    .tab-panel, .tab-panel[hidden] { display: block !important; background: #fff !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 0 1rem !important; }
+    section.card { background: #fff !important; border: 1px solid #999 !important; box-shadow: none !important; break-inside: avoid; padding: .5rem !important; }
+    details.fase, details.checklist { background: #fff !important; border-color: #999 !important; break-inside: avoid; box-shadow: none !important; }
+    details > summary, details.fase > summary, details.checklist > summary { background: #fff !important; color: #000 !important; }
+    details > .body, details.fase > .body, details.checklist > .body { display: block !important; }
+    details:not([open]) > .body, details:not([open]) > div { display: block !important; }
+    pre { background: #fff !important; color: #000 !important; border: 1px solid #999 !important; white-space: pre-wrap; }
+    code { background: #fff !important; color: #000 !important; border: 0 !important; }
+    .table-wrap { overflow: visible; border-color: #999; background: #fff !important; }
     table { min-width: 0; font-size: 9.5px; }
-    a { color: #000; text-decoration: none; }
-    a[href^="#"]::after { content: ""; }
+    thead th { background: #eee !important; color: #000 !important; }
+    tbody tr:nth-child(even) { background: #fff !important; }
+    a { color: #000 !important; text-decoration: none; }
     .badge, .light, .aceptacion, .callout { background: #fff !important; color: #000 !important; border: 1px solid #666 !important; }
+    .badge { white-space: normal; }
+    .callout strong, .aceptacion strong { color: #000 !important; }
   }
+
 </style>
 </head>
 <body>
@@ -159,14 +214,14 @@
     <h1>Plan de producción — C-12 (Plan C / napt-progressive)</h1>
     <p class="sub">NAPT · nutrición y entrenamiento personal · Plan comprensivo de producción, cutover y operación</p>
     <div class="meta">
-      <span><strong>Versión:</strong> v1.5</span>
+      <span><strong>Versión:</strong> v1.6</span>
       <span><strong>Fecha:</strong> 2026-12-16</span>
       <span><strong>Estado:</strong> F1–F7 ejecutadas/verificadas (2026-12-16) · preview live con TLS Let's Encrypt hasta 2027-03-16 y D-82 <code>PREVIEW_PROTECT=1</code> · G-03 cerrado · G-02/G-04 abiertos · F8/F9 pendientes</span>
       <span><strong>Alcance:</strong> C-12 (F0–F9) sobre Plan C</span>
     </div>
     <div class="lights" aria-label="Semáforo y resumen de estado">
       <span class="light bad"><span class="dot"></span>Preview operativo · NO LISTO para cutover</span>
-      <span class="light ok"><span class="dot"></span>Repo privado · main a474a16 · develop 95e56e1</span>
+      <span class="light ok"><span class="dot"></span>Repo privado · main a474a16 · develop (ver git log)</span>
       <span class="light ok"><span class="dot"></span>F1–F7 ejecutadas/verificadas · preview con D-82 (PREVIEW_PROTECT=1)</span>
       <span class="light info"><span class="dot"></span>G-05 correo real y G-01 PayPal live diferidos por decisión</span>
       <span class="light info"><span class="dot"></span>Backups solo DigitalOcean diarios · riesgo aceptado (sin dump offsite)</span>
@@ -177,7 +232,7 @@
       <div class="kpi"><div class="label">Gates</div><div class="value">G-03 cerrado (2026-12-16) · G-02/G-04 abiertos · S-01/S-02/S-08 verdes · S-03/04/05/07 parciales · S-06 F8 · S-09/S-10 post-cutover</div></div>
       <div class="kpi"><div class="label">Esfuerzo restante</div><div class="value">F8+F9 ≈1–1.5 d + 48 h</div></div>
       <div class="kpi"><div class="label">Tareas ejecutadas</div><div class="value">F1–F7 ejecutadas/verificadas (2026-12-16)</div></div>
-      <div class="kpi"><div class="label">Repo GitHub</div><div class="value">Privado · main a474a16 · develop 95e56e1</div></div>
+      <div class="kpi"><div class="label">Repo GitHub</div><div class="value">Privado · main a474a16 · develop (ver git log)</div></div>
       <div class="kpi"><div class="label">Preview</div><div class="value">preview.nutritionandpersonaltraining.com · TLS 2027-03-16 · PREVIEW_PROTECT=1</div></div>
     </div>
   </div>
@@ -185,37 +240,49 @@
 
 <div class="wrap">
 
-  <nav class="toc" aria-label="Índice del documento">
-    <h2>Índice</h2>
-    <ul>
-      <li><a href="#resumen-ejecutivo">Resumen ejecutivo</a></li>
-      <li><a href="#fases">Fases</a> · <a href="#pendiente">Pendiente</a> · <a href="#completado">Completado</a></li>
-      <li><a href="#f8">F8</a> · <a href="#f9">F9</a></li>
-      <li><a href="#f0">F0</a> · <a href="#f1">F1</a> · <a href="#f2">F2</a> · <a href="#f3">F3</a> · <a href="#f4">F4</a> · <a href="#f5">F5</a> · <a href="#f6">F6</a> · <a href="#f7">F7</a></li>
-      <li><a href="#gates">Gates</a></li>
-      <li><a href="#decisiones">Decisiones</a></li>
-      <li><a href="#bloqueos">Bloqueos</a></li>
-      <li><a href="#checklists">Checklists</a></li>
-      <li><a href="#cloudflare-cutover">Cutover Cloudflare</a></li>
-      <li><a href="#diagnostico">Diagnóstico</a></li>
-      <li><a href="#arquitectura">Arquitectura</a></li>
-      <li><a href="#riesgos">Riesgos</a></li>
-      <li><a href="#timeline">Timeline</a></li>
-      <li><a href="#evidencias">Evidencias</a></li>
-      <li><a href="#contexto-cambios">Contexto y cambios</a></li>
-      <li><a href="#revision-independiente">Revisión independiente</a></li>
+  <nav class="tabs-nav" aria-label="Navegación principal por pestañas">
+    <ul class="tablist" id="plan-tabs" role="tablist" aria-label="Secciones del plan de producción">
+      <li role="presentation"><button type="button" class="tab-btn active" id="tab-resumen" role="tab" aria-controls="pane-resumen" aria-selected="true" tabindex="0">Resumen</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-pendiente" role="tab" aria-controls="pane-pendiente" aria-selected="false" tabindex="-1">Pendiente</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-completado" role="tab" aria-controls="pane-completado" aria-selected="false" tabindex="-1">Completado</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-gates" role="tab" aria-controls="pane-gates" aria-selected="false" tabindex="-1">Gates</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-diag" role="tab" aria-controls="pane-diag" aria-selected="false" tabindex="-1">Diagnóstico y arquitectura</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-riesgos" role="tab" aria-controls="pane-riesgos" aria-selected="false" tabindex="-1">Riesgos y decisiones</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-timeline" role="tab" aria-controls="pane-timeline" aria-selected="false" tabindex="-1">Timeline y checklists</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-evidencias" role="tab" aria-controls="pane-evidencias" aria-selected="false" tabindex="-1">Evidencias</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-rutas" role="tab" aria-controls="pane-rutas" aria-selected="false" tabindex="-1">Rutas y comandos</button></li>
+      <li role="presentation"><button type="button" class="tab-btn" id="tab-revision" role="tab" aria-controls="pane-revision" aria-selected="false" tabindex="-1">Revisión independiente</button></li>
     </ul>
   </nav>
 
+  <section class="tab-panel is-active" id="pane-resumen" role="tabpanel" aria-labelledby="tab-resumen" tabindex="0">
+    <nav class="toc" id="indice" aria-label="Índice de secciones del documento">
+      <h2>Índice de secciones</h2>
+      <ul>
+        <li><a href="#resumen-ejecutivo">Resumen ejecutivo</a></li>
+        <li><a href="#fases">Fases</a> · <a href="#pendiente">Pendiente</a> · <a href="#completado">Completado</a></li>
+        <li><a href="#f8">F8</a> · <a href="#f9">F9</a> · <a href="#cloudflare-cutover">Cutover Cloudflare</a></li>
+        <li><a href="#f0">F0</a> · <a href="#f1">F1</a> · <a href="#f2">F2</a> · <a href="#f3">F3</a> · <a href="#f4">F4</a> · <a href="#f5">F5</a> · <a href="#f6">F6</a> · <a href="#f7">F7</a></li>
+        <li><a href="#gates">Gates</a></li>
+        <li><a href="#diagnostico">Diagnóstico</a> · <a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#riesgos">Riesgos</a> · <a href="#decisiones">Decisiones</a> · <a href="#bloqueos">Bloqueos</a></li>
+        <li><a href="#timeline">Timeline</a> · <a href="#checklists">Checklists</a></li>
+        <li><a href="#evidencias">Evidencias</a></li>
+        <li><a href="#rutas-comandos">Rutas y comandos</a> · <a href="#rutas-disco">Rutas en disco</a> · <a href="#comandos-utiles">Comandos útiles</a> · <a href="#pase-produccion">Pase a producción</a></li>
+        <li><a href="#revision-independiente">Revisión independiente</a> · <a href="#contexto-cambios">Contexto y cambios</a></li>
+      </ul>
+    </nav>
   <section class="card" id="resumen-ejecutivo">
     <h2>Resumen ejecutivo</h2>
-    <div class="callout"><strong>Estado actual (2026-12-16).</strong> Preview live en <code>https://preview.nutritionandpersonaltraining.com</code> con TLS Let's Encrypt hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code> (basic auth usuario <code>preview</code> + noindex + robots Disallow; flip a <code>0</code> en F9). Repo privado GitHub: <code>main</code> <code>a474a16</code> · <code>develop</code> <code>95e56e1</code>. Contadores: C-12 2 Hecho, 3 En curso, 2 Pendiente; global 110 tareas (75 Hecho, 4 En curso, 1 Parcial, 1 Bloqueado, 20 Pendiente, 9 Diferido; 68%); deferred 84 (67 abiertos).</div>
+    <div class="callout"><strong>Estado actual (2026-12-16).</strong> Preview live en <code>https://preview.nutritionandpersonaltraining.com</code> con TLS Let's Encrypt hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code> (basic auth usuario <code>preview</code> + noindex + robots Disallow; flip a <code>0</code> en F9). Repo privado GitHub: <code>main</code> <code>a474a16</code> · <code>develop</code> <code>8c19cef</code> (base v1.6; ver <code>git log -1 develop</code>). Contadores: C-12 2 Hecho, 3 En curso, 2 Pendiente; global 110 tareas (75 Hecho, 4 En curso, 1 Parcial, 1 Bloqueado, 20 Pendiente, 9 Diferido; 68%); deferred 84 (67 abiertos).</div>
     <div class="callout"><strong>Últimas fases (F1–F7).</strong> F1 repo privado (<code>main</code>+<code>develop</code>, push <code>develop</code>); F2 droplet aprovisionado (Ubuntu 24.04, <code>isaac</code> solo llave, UFW 22/80/443, swap, fail2ban, Docker); F3 config prod (compose <code>crayon-napt-prod</code>, nginx D-79/D-09-04, WP Mail SMTP Lite 4.10.5, DFI→featured nativa, <code>deploy-prod.sh</code>); F4 build amd64 <code>prod-33044f2f4614</code>; F5 <code>.env.production</code> + D-82 preview; F6 datos (33 productos, 0 pedidos, uploads 203/201), deploy y TLS; F7 verificación completa, G-03 cerrado y <code>deploy-prod.sh</code> persistido.</div>
     <div class="callout"><strong>Siguiente paso (F8 → F9).</strong> F8: <code>previous_tag</code>, ensayo de rollback/restauración en staging local, backups DigitalOcean y alertas de monitoreo. F9: cutover final manual del usuario en Cloudflare, certificado apex+www, <code>PREVIEW_PROTECT=0</code> y smoke sin auth, verificación post y aislamiento legacy. Esfuerzo restante F8+F9 ≈1–1.5 d + 48 h.</div>
     <div class="callout warn"><strong>Bloqueos y decisiones abiertas.</strong> G-02 (D-47/AUD-01), G-04 (E2E sandbox bloqueado en preview por auth/IPN), autorización de DNS/cutover y revocación legacy; diferidos Resend/G-05, PayPal live/G-01, legal D-05/D-14/D-09 (G-14), tenant 2/C-12-07 y D-85; abiertos C-07-07/D-44 y V-06/D-14.</div>
     <p><strong>Resueltos en F3–F7:</strong> env único y MariaDB, TLS HTTP-01 con bootstrap, nginx D-79/D-09-04, correo con WP Mail SMTP Lite 4.10.5, permisos read-only/<code>WP_CACHE=false</code>, deploy por imagen y DFI a featured image nativa; credenciales nuevas de C separadas de legacy. Lo pendiente está arriba en <a href="#pendiente">Pendiente</a> y lo completado, en <a href="#completado">Completado</a>.</p>
   </section>
+  </section>
 
+  <section class="tab-panel" id="pane-pendiente" role="tabpanel" aria-labelledby="tab-pendiente" tabindex="0">
   <section class="card" id="fases">
     <h2>Fases de ejecución</h2>
     <p>Cada fase incluye objetivo, pasos y criterio de aceptación. Ninguna fase autoriza por sí misma push, DNS, cutover ni borrado de respaldos: eso requiere autorización explícita del usuario. La vista se organiza con lo <strong>pendiente arriba</strong> (F8–F9) y las fases completadas F0–F7 agrupadas en <a href="#completado">Completado</a> con colapsables.</p>
@@ -295,6 +362,95 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </div>
     </details>
 
+  </section>
+  <section class="card" id="bloqueos">
+    <h2>Bloqueos</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloqueo</th><th>Qué falta</th><th>Desbloquea</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>B-01 Dominio preview / DNS Cloudflare / TLS (D-58)</strong></td>
+            <td><strong>Preview cerrado (F6/F7):</strong> <code>preview.nutritionandpersonaltraining.com</code> apunta al droplet (Cloudflare DNS only) y su certificado Let's Encrypt por HTTP-01 es válido hasta 2027-03-16; 80→443 301 y HSTS inactivo. Pendiente solo para cutover F9: acceso/panel DNS <strong>Cloudflare</strong> (cambios <strong>manuales por el usuario</strong>, sin API tokens), dominio final, re-emisión TLS para apex+www, <code>PREVIEW_PROTECT=0</code>, TTL y ventana. Mantener DNS only durante HTTP-01 (el proxy naranja rompe el challenge); rollback = restaurar registros previos documentados.</td>
+            <td>F9, S-05 <span class="badge b-info">Preview cerrado · cutover manual futuro</span></td>
+            <td>Parcial (cutover)</td>
+          </tr>
+          <tr>
+            <td><strong>B-02 Datos operativos del droplet</strong></td>
+            <td><strong>Cerrado y verificado F7:</strong> DigitalOcean, Ubuntu 24.04 LTS, <code>uname -m</code> x86_64/amd64, SSH 22 con usuario <code>isaac</code> solo llave y root sin login, UFW 22/80/443, fail2ban sshd, swap 2 GB, Docker 29.10.2/compose v5.8.1, backups diarios DO activos.</td>
+            <td>F2, S-05 <span class="badge b-ok">Cerrado</span></td>
+            <td>Confirmado</td>
+          </tr>
+          <tr>
+            <td><strong>B-03 DFI D-70</strong></td>
+            <td><strong>Cerrado y ejecutado F3:</strong> las 4 imágenes de About EN/ES migradas a featured image nativa/core, 1:1 validado y DFI 3.7.0 retirado de la imagen; no aparece entre los 12 plugins activos de preview.</td>
+            <td>S-01, F3/F7 <span class="badge b-ok">Ejecutado F3</span></td>
+            <td>Cerrado</td>
+          </tr>
+          <tr>
+            <td><strong>B-04 Credenciales live PayPal</strong></td>
+            <td><strong>Diferido por decisión:</strong> solo se valida sandbox hasta cutover; credenciales live NUEVAS, merchant y pago real (G-01) quedan diferidos hasta cutover/disponibilidad de cuenta merchant. No bloquea el resto del plan.</td>
+            <td>G-01 live <span class="badge b-warn">Diferido</span></td>
+            <td>Sandbox verde; live diferido</td>
+          </tr>
+          <tr>
+            <td><strong>B-05 Correo real SMTP/Resend</strong></td>
+            <td><strong>Diferido por decisión:</strong> no existe cuenta Resend; provisión de cuenta/credenciales SMTP y prueba de entrega real (G-05/B-05) diferidas hasta que exista cuenta de correo. Mecanismo ya elegido: WP Mail SMTP Lite 4.10.5 con <code>WPMS_*</code> desde env. No bloquea F1–F8 ni el resto del plan.</td>
+            <td>G-05 (diferido) <span class="badge b-warn">Diferido</span></td>
+            <td>Cuenta pendiente (diferido)</td>
+          </tr>
+          <tr>
+            <td><strong>B-06 Legal/contacto/GA</strong></td>
+            <td><strong>Diferido v1.2</strong> (D-05, D-14, D-09): Terms, contacto/firma footer, decisión GA; no bloquea F1–F8; G-14 al publicar.</td>
+            <td>S-09 / G-14 <span class="badge b-warn">Diferido</span></td>
+            <td>Pendiente cliente (diferido)</td>
+          </tr>
+          <tr>
+            <td><strong>B-07 Sitemap/robots y shop mapping</strong></td>
+            <td><strong>G-03 cerrado (2026-12-16):</strong> <code>shop_page_id=75</code> (Services), <code>terms_page_id=82</code>; <code>/services/</code> y <code>/es/servicios/</code> archivo de producto; checkout EN/ES enlaza terms (D-23 Hecho). <strong>G-02 pendiente:</strong> decidir <code>/sitemap.xml</code> (D-47/AUD-01) y verificar producción sin preview protect; preview con <code>/sitemap_index.xml</code> 200 y <code>/robots.txt</code> Disallow por D-82.</td>
+            <td>G-02 <span class="badge b-warn">Parcial</span> · G-03 <span class="badge b-ok">Cerrado</span></td>
+            <td>G-03 cerrado · G-02 pendiente</td>
+          </tr>
+          <tr>
+            <td><strong>B-08 Autorizaciones</strong></td>
+            <td>Push a <code>develop</code> ejecutado (<code>develop</code> <code>95e56e1</code>; <code>main</code> <code>a474a16</code> intacta). Sigue pendiente autorización escrita para cambio DNS/cutover manual en Cloudflare y revocación/retiro de legacy post-cutover (con responsable explícito).</td>
+            <td>F9 <span class="badge b-warn">Parcial</span></td>
+            <td>DNS/cutover y legacy pendientes</td>
+          </tr>
+          <tr>
+            <td><strong>B-09 Cierre C-07</strong></td>
+            <td>Cierre de <strong>C-07</strong> pendiente: C-07-07 En curso (D-44), V-04 Parcial y D-85 diferido a C-16. <strong>S-02 (cierre C-10) ya está verde</strong> y no se reabre; B-09 es el cierre de C-07, no S-02.</td>
+            <td>Cierre C-07 <span class="badge b-warn">Parcial</span></td>
+            <td>En curso</td>
+          </tr>
+          <tr>
+            <td><strong>B-10 Decisiones v1.1</strong></td>
+            <td><strong>Cerradas en v1.2:</strong> TLS (HTTP-01 en ventana), SMTP Lite 4.10.5, staging local, backups solo DigitalOcean, ZIPs en estación autorizada, cron del host/<code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente, dominio preview y PayPal sandbox. Multitenant confirmado; monitoreo solo DigitalOcean.</td>
+            <td>F0/F1/F3/F4/F6/F8 <span class="badge b-ok">Cerrado</span></td>
+            <td>Cerrado</td>
+          </tr>
+          <tr>
+            <td><strong>B-11 Hosting legacy vivo y revocación post-cutover</strong></td>
+            <td>El hosting legacy de producción <strong>sigue público</strong>; autorización escrita y decommission/cutover completado para revocar/rotar credenciales legacy y retirar scripts heredados. A (backup local inmutable) no se edita. No bloquea F1–F8.</td>
+            <td>F9 / S-10 <span class="badge b-warn">Abierto</span></td>
+            <td>Pendiente post-cutover</td>
+          </tr>
+          <tr>
+            <td><strong>B-12 E2E PayPal sandbox en preview</strong></td>
+            <td>Con <code>PREVIEW_PROTECT=1</code> la basic auth bloquea IPN/webhooks de PayPal sandbox; no se ejecuta compra E2E en preview. Alternativa: staging local (mismo tag prod) o excepción de auth autorizada por el arquitecto.</td>
+            <td>G-04, F7 <span class="badge b-warn">Abierto</span></td>
+            <td>No bloquea preview; sí el cierre de G-04 antes de publicar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </section>
+
+  <section class="tab-panel" id="pane-completado" role="tabpanel" aria-labelledby="tab-completado" tabindex="0">
+  <section class="card">
     <h3 id="completado">Completado · F0–F7</h3>
     <p>Fases cerradas y verificadas (evidencia, pasos, criterios de aceptación y referencias a checklists). Colapsadas por defecto; evidencia registrada al 2026-12-16.</p>
     <details class="fase" id="f0">
@@ -425,7 +581,134 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </div>
     </details>
   </section>
+  </section>
 
+  <section class="tab-panel" id="pane-gates" role="tabpanel" aria-labelledby="tab-gates" tabindex="0">
+  <section class="card" id="gates">
+    <h2>Gates</h2>
+    <p><strong>Fuente canónica de gates de publicación:</strong> <code>content/qa/deploy-checklist.json</code> con <strong>G-01..G-05</strong> (G-01..G-04 bloquean publish; G-05 no bloqueante). Los gates propios de producción de este plan se renombran <strong>S-01..S-10</strong> para no colisionar con la checklist.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Gate</th><th>Referencia</th><th>Bloqueante</th><th>Verificación</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>G-01</strong> PayPal: pasarela configurada en C y credenciales live fuera de git</td>
+            <td>D-46, D-06</td>
+            <td>Sí (bloquea publish)</td>
+            <td>Compra sandbox completa EN/ES en staging local (pedidos 159/160); credenciales live y pago real <strong>diferidos por decisión</strong> hasta cutover/disponibilidad de cuenta merchant (nunca en git). En preview protegido (D-82) <strong>IPN/webhooks PayPal sandbox quedan bloqueados por basic auth</strong>: no se ejecuta E2E en preview.</td>
+            <td><span class="badge b-warn">Sandbox local verde; live y E2E preview diferidos/bloqueados</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-02</strong> Sitemap: decidir <code>/sitemap.xml</code> y verificar <code>/wp-sitemap.xml</code> 200 en producción</td>
+            <td>D-47, AUD-01</td>
+            <td>Sí (bloquea publish)</td>
+            <td><code>/wp-sitemap.xml</code> 200 en prod e incluido en robots; <code>/sitemap.xml</code> con el comportamiento decidido. <strong>Preview (2026-12-16):</strong> <code>/sitemap_index.xml</code> 200, <code>/sitemap.xml</code> y <code>/wp-sitemap.xml</code> 301→<code>/sitemap_index.xml</code>; <code>/robots.txt</code> 200 con <code>Disallow: /</code> por D-82 (noindex de preview). Falta decisión D-47/AUD-01 y verificación en producción final sin preview protect.</td>
+            <td><span class="badge b-bad">Pendiente (D-47/AUD-01)</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-03</strong> Shop mapping: <code>woocommerce_shop_page_id</code> y terms page</td>
+            <td>D-23, PM-01/PM-02</td>
+            <td>Sí (bloquea publish)</td>
+            <td><code>/services/</code> renderiza el archivo de producto como A; terms enlazada en checkout. <strong>Preview (2026-12-16):</strong> <code>woocommerce_shop_page_id=75</code> (Services) y <code>woocommerce_terms_page_id=82</code>; <code>/services/</code> y <code>/es/servicios/</code> son archivo de producto; checkout con carrito enlaza terms EN (<code>/terms-and-conditions/</code>) y ES (<code>/es/terminos-y-condiciones/</code>); <code>/es/tienda/</code> 404 (<code>/es/servicios/</code> es el shop ES; AUD-03/D-21 diferido). Cerrado formalmente el 2026-12-16 (D-23 Hecho, G-03 en verde).</td>
+            <td><span class="badge b-ok">Cerrado (verde, 2026-12-16)</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-04</strong> Checkout E2E con gateway de prueba</td>
+            <td>D-48</td>
+            <td>Sí (bloquea publish)</td>
+            <td>Compra sandbox completa EN/ES (pedidos 159/160, 200 <code>order-received</code>); correo real se evidencia en G-05; pedidos 159/160 y submissions 161/162 purgados antes del dump (F6: 0 pedidos/0 clientes). <strong>Preview protegido (D-82):</strong> IPN/webhooks PayPal sandbox bloqueados por basic auth → E2E no ejecutado en preview; ejecutar en staging local o tras decisión de excepción.</td>
+            <td><span class="badge b-warn">Sandbox local verde; E2E preview no ejecutado</span></td>
+          </tr>
+          <tr>
+            <td><strong>G-05</strong> Formularios: envío y correo recibidos</td>
+            <td>C-10-05 + C-12</td>
+            <td>No (checklist); recomendado cerrar antes de publish</td>
+            <td>Envío Ninja Forms en staging y correo recibido por SMTP real a buzón aprobado; <strong>diferido por decisión</strong> hasta que exista cuenta Resend/SMTP (submissions 161/162 con <code>email.sent=false</code> son referencia). WP Mail SMTP Lite 4.10.5 ya elegido en F3.</td>
+            <td><span class="badge b-warn">Diferido · cuenta SMTP/Resend</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-01</strong> DFI D-70</td>
+            <td>D-70, V-11</td>
+            <td>Sí</td>
+            <td>Migrar las 4 imágenes de About EN/ES a <strong>featured image nativa/core</strong>, prueba 1:1 y retirar DFI 3.7.0 de la imagen. <strong>Ejecutado en F3:</strong> DFI retirado de la imagen y no aparece entre los 12 plugins activos de preview; About EN/ES 1:1 (diffPixels 0 en F3).</td>
+            <td><span class="badge b-ok">Verde (F3)</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-02</strong> Cierre C-10</td>
+            <td>C-10-02/03/07/08</td>
+            <td>Sí</td>
+            <td>Acta final: diff textual, visual 92/92 (96 vistas, 92 pares, 4 no comparables), headers, deferred; D-83/D-84 Hecho, D-85 diferido, V-04 parcial.</td>
+            <td><span class="badge b-ok">Verde</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-03</strong> Imágenes/config prod reproducibles</td>
+            <td>C-12-01, C1204-03</td>
+            <td>Sí</td>
+            <td>Compose sin <code>build:</code>/bind code/config; nginx prod con D-79/D-09-04, redirects, bloqueos y rate-limit de login; env canónico <code>/srv/crayon/napt/.env.production</code> (600) cargado con <code>--env-file</code> y <code>WPMS_*</code>; DB env/init; permisos/caché (<code>WP_CACHE=false</code>)/opcache/packs/SMTP Lite/DFI nativa resueltos; sin WP Rocket/Wordfence/UpdraftPlus/Complianz. <strong>F3/F4/F6:</strong> imágenes amd64 reproducibles <code>prod-33044f2f4614</code> transferidas y healthy. <strong>Pendiente:</strong> nota de release/digests (C1204-08, F8/F9) y registro privado opcional.</td>
+            <td><span class="badge b-warn">Parcial · preview OK (F3–F7)</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-04</strong> Secretos nuevos, datos y legacy</td>
+            <td>docs/04, anexos</td>
+            <td>Sí</td>
+            <td>Credenciales NUEVAS de C (PayPal/DB/salts/SMTP) nunca reutilizadas de legacy; BD C sin pedidos/clientes/PII (sandbox purgado); scripts heredados ausentes/404 en C; hosting legacy aislado; revocación legacy planificada con responsable y autorización post-cutover. <strong>Verificado preview F6/F7:</strong> <code>.env.production</code> real 600 fuera de git; 33 productos, 0 pedidos, 0 clientes; <code>/info.php</code>, <code>/dev/</code> y <code>/xmlrpc.php</code> 404. <strong>Pendiente:</strong> autorización/ejecución de revocación legacy post-cutover (hosting legacy aún público).</td>
+            <td><span class="badge b-warn">Parcial · legacy post-cutover</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-05</strong> Infra/TLS</td>
+            <td>C-12-02/03</td>
+            <td>Sí</td>
+            <td>SSH root off, usuario <code>isaac</code> solo llave, UFW 22/80/443, fail2ban, swap 2 GB, Docker; TLS HTTP-01 del dominio preview (Cloudflare DNS only) y apex+www en cutover; bootstrap HTTP sin 301/HSTS hasta cert; HSTS en rampa tras validación; headers/CSP evaluada; solo 80/443. <strong>Verificado F7:</strong> TLS preview Let's Encrypt (2026-12-16 → 2027-03-16, TLS 1.2/1.3), 80→443 301, HSTS ausente, headers presentes, SSH/UFW/fail2ban/swap/Docker y <code>ss -lntp</code> solo 22/80/443. <strong>Pendiente F9:</strong> certificado apex+www, HSTS con rampa y <code>PREVIEW_PROTECT=0</code>.</td>
+            <td><span class="badge b-warn">Parcial · preview OK; apex+www/HSTS en F9</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-06</strong> Backup + restauración</td>
+            <td>docs/10</td>
+            <td>Sí</td>
+            <td><strong>Backups diarios de DigitalOcean activos como único mecanismo</strong> (sin dump offsite cifrado; riesgo aceptado por decisión v1.2), snapshots del proveedor; restauración ensayada en staging local y registrada en <code>docs/10-staging-y-despliegue.md</code> con SHA-256 y tiempos. No existe dump offsite heredado.</td>
+            <td><span class="badge b-warn">Pendiente F8 · DO-only · riesgo aceptado</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-07</strong> Monitoreo/logs</td>
+            <td>C-12-03</td>
+            <td>Sí</td>
+            <td>Monitoreo <strong>solo DigitalOcean</strong> (sin UptimeRobot ni plugins de WordPress): alertas probadas (entrega verificada), destinatario/responsable definido, rotación de logs; rate-limit de login en nginx. <strong>Verificado F7:</strong> rate-limit login 5r/m burst=5 (200×6 → 429), logging json-file 10m×3, logs php sin errores de aplicación. <strong>Pendiente F8:</strong> prueba de entrega de alertas DO.</td>
+            <td><span class="badge b-warn">Parcial · alertas DO en F8</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-08</strong> D-82 preview</td>
+            <td>D-82</td>
+            <td>No para prod; sí para preview/staging</td>
+            <td><strong>Preview en droplet con <code>PREVIEW_PROTECT=1</code>:</strong> basic auth + <code>X-Robots-Tag: noindex, nofollow</code> + <code>/robots.txt</code> <code>Disallow: /</code> (exentos <code>/nginx-health</code> y ACME); secretos de preview solo en droplet (<code>secrets/htpasswd</code>, <code>secrets/smoke.netrc</code>; fuera de git); staging local se mantiene para ensayos sin dos stacks en el droplet. <code>PREVIEW_PROTECT=0</code> en producción final y rotación/retiro de secretos en F9; tras el flip a 0, smoke sin auth verde obligatorio.</td>
+            <td><span class="badge b-ok">Activo y verificado en preview (F6/F7) · flip a 0 en F9</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-09</strong> Legal/contacto</td>
+            <td>D-05, D-14</td>
+            <td>Sí (cliente)</td>
+            <td>Terms aprobado; contacto/firma footer; GA opcional con consentimiento. <strong>Diferido por decisión v1.2</strong> (D-05/D-14/D-09): no bloquea F1–F8; G-14 al publicar.</td>
+            <td><span class="badge b-warn">Diferido</span></td>
+          </tr>
+          <tr>
+            <td><strong>S-10</strong> Aislamiento legacy</td>
+            <td>docs/04, docs/10</td>
+            <td>Sí</td>
+            <td>A (backup local inmutable) sin DNS ni subdominio; hosting legacy de producción <strong>sigue público</strong> y aislado de C; revocación/rotación legacy y retiro de scripts heredados solo tras cutover/decommission con autorización escrita y responsable explícito; logs revisados.</td>
+            <td><span class="badge b-bad">Pendiente</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>Equivalencia v1.0 → v1.1:</strong> los antiguos G-06..G-15 pasan a S-01..S-10 en el mismo orden; G-01..G-05 se mantienen alineados a la checklist canónica.</p>
+    <p class="callout"><strong>Nota v1.2:</strong> G-05 (correo real) y la parte live de G-01 (PayPal) son <strong>diferidos explícitos</strong>; backups solo DigitalOcean (sin dump offsite; riesgo aceptado); S-09 legal/contacto/GA diferido (G-14 al publicar); monitoreo solo DigitalOcean; DNS Cloudflare manual por el usuario.</p>
+    <p class="callout"><strong>Nota v1.4 (2026-12-16):</strong> S-01 resuelto en F3; S-08/D-82 activo en preview con <code>PREVIEW_PROTECT=1</code> (401 + <code>WWW-Authenticate: Basic</code> sin credenciales y 200 con auth; noindex + robots Disallow; secretos solo en droplet); G-03 cerrado formalmente (<code>shop_page_id=75</code>, <code>terms_page_id=82</code>; D-23 Hecho, 2026-12-16); G-04 no ejecutado en preview por auth/IPN; G-02 pendiente D-47/AUD-01; S-03/S-04/S-05/S-07 parciales con verificación F7; F8/F9 pendientes. No se marca ningún gate no verificado como Hecho.</p>
+    <p class="callout"><strong>Nota v1.5 (2026-12-16):</strong> F7 verificada: S-01/S-02/S-08 verdes; S-03/S-04/S-05/S-07 parciales; S-06 en F8; S-09/S-10 post-cutover. G-03 cerrado (D-23 Hecho); G-02 (D-47/AUD-01) y G-04 abiertos; G-05 y G-01 live diferidos. Preview live con TLS hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code>; <code>deploy-prod.sh</code> persistido en el droplet.</p>
+  </section>
+  </section>
+
+  <section class="tab-panel" id="pane-diag" role="tabpanel" aria-labelledby="tab-diag" tabindex="0">
   <section class="card" id="diagnostico">
     <h2>Diagnóstico</h2>
     <p>Estado verificado de los artefactos actuales del Plan C y acciones derivadas.</p>
@@ -504,7 +787,6 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </table>
     </div>
   </section>
-
   <section class="card" id="arquitectura">
     <h2>Arquitectura objetivo</h2>
     <p>Flujo de publicación y topología del droplet. Sin bind mounts de código, sin <code>build:</code> en producción, sin Adminer/Mailpit en prod.</p>
@@ -629,132 +911,9 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       <li><strong>Proveedor y backups:</strong> DigitalOcean confirmado; backups diarios del proveedor activos como único mecanismo (sin dump offsite cifrado; riesgo aceptado por el usuario, opción futura sujeta a aprobación). Monitoreo solo DigitalOcean (sin UptimeRobot ni plugins de WordPress); sin WP Rocket/Wordfence/UpdraftPlus/Complianz.</li>
     </ul>
   </section>
-
-
-
-  <section class="card" id="gates">
-    <h2>Gates</h2>
-    <p><strong>Fuente canónica de gates de publicación:</strong> <code>content/qa/deploy-checklist.json</code> con <strong>G-01..G-05</strong> (G-01..G-04 bloquean publish; G-05 no bloqueante). Los gates propios de producción de este plan se renombran <strong>S-01..S-10</strong> para no colisionar con la checklist.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Gate</th><th>Referencia</th><th>Bloqueante</th><th>Verificación</th><th>Estado</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>G-01</strong> PayPal: pasarela configurada en C y credenciales live fuera de git</td>
-            <td>D-46, D-06</td>
-            <td>Sí (bloquea publish)</td>
-            <td>Compra sandbox completa EN/ES en staging local (pedidos 159/160); credenciales live y pago real <strong>diferidos por decisión</strong> hasta cutover/disponibilidad de cuenta merchant (nunca en git). En preview protegido (D-82) <strong>IPN/webhooks PayPal sandbox quedan bloqueados por basic auth</strong>: no se ejecuta E2E en preview.</td>
-            <td><span class="badge b-warn">Sandbox local verde; live y E2E preview diferidos/bloqueados</span></td>
-          </tr>
-          <tr>
-            <td><strong>G-02</strong> Sitemap: decidir <code>/sitemap.xml</code> y verificar <code>/wp-sitemap.xml</code> 200 en producción</td>
-            <td>D-47, AUD-01</td>
-            <td>Sí (bloquea publish)</td>
-            <td><code>/wp-sitemap.xml</code> 200 en prod e incluido en robots; <code>/sitemap.xml</code> con el comportamiento decidido. <strong>Preview (2026-12-16):</strong> <code>/sitemap_index.xml</code> 200, <code>/sitemap.xml</code> y <code>/wp-sitemap.xml</code> 301→<code>/sitemap_index.xml</code>; <code>/robots.txt</code> 200 con <code>Disallow: /</code> por D-82 (noindex de preview). Falta decisión D-47/AUD-01 y verificación en producción final sin preview protect.</td>
-            <td><span class="badge b-bad">Pendiente (D-47/AUD-01)</span></td>
-          </tr>
-          <tr>
-            <td><strong>G-03</strong> Shop mapping: <code>woocommerce_shop_page_id</code> y terms page</td>
-            <td>D-23, PM-01/PM-02</td>
-            <td>Sí (bloquea publish)</td>
-            <td><code>/services/</code> renderiza el archivo de producto como A; terms enlazada en checkout. <strong>Preview (2026-12-16):</strong> <code>woocommerce_shop_page_id=75</code> (Services) y <code>woocommerce_terms_page_id=82</code>; <code>/services/</code> y <code>/es/servicios/</code> son archivo de producto; checkout con carrito enlaza terms EN (<code>/terms-and-conditions/</code>) y ES (<code>/es/terminos-y-condiciones/</code>); <code>/es/tienda/</code> 404 (<code>/es/servicios/</code> es el shop ES; AUD-03/D-21 diferido). Cerrado formalmente el 2026-12-16 (D-23 Hecho, G-03 en verde).</td>
-            <td><span class="badge b-ok">Cerrado (verde, 2026-12-16)</span></td>
-          </tr>
-          <tr>
-            <td><strong>G-04</strong> Checkout E2E con gateway de prueba</td>
-            <td>D-48</td>
-            <td>Sí (bloquea publish)</td>
-            <td>Compra sandbox completa EN/ES (pedidos 159/160, 200 <code>order-received</code>); correo real se evidencia en G-05; pedidos 159/160 y submissions 161/162 purgados antes del dump (F6: 0 pedidos/0 clientes). <strong>Preview protegido (D-82):</strong> IPN/webhooks PayPal sandbox bloqueados por basic auth → E2E no ejecutado en preview; ejecutar en staging local o tras decisión de excepción.</td>
-            <td><span class="badge b-warn">Sandbox local verde; E2E preview no ejecutado</span></td>
-          </tr>
-          <tr>
-            <td><strong>G-05</strong> Formularios: envío y correo recibidos</td>
-            <td>C-10-05 + C-12</td>
-            <td>No (checklist); recomendado cerrar antes de publish</td>
-            <td>Envío Ninja Forms en staging y correo recibido por SMTP real a buzón aprobado; <strong>diferido por decisión</strong> hasta que exista cuenta Resend/SMTP (submissions 161/162 con <code>email.sent=false</code> son referencia). WP Mail SMTP Lite 4.10.5 ya elegido en F3.</td>
-            <td><span class="badge b-warn">Diferido · cuenta SMTP/Resend</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-01</strong> DFI D-70</td>
-            <td>D-70, V-11</td>
-            <td>Sí</td>
-            <td>Migrar las 4 imágenes de About EN/ES a <strong>featured image nativa/core</strong>, prueba 1:1 y retirar DFI 3.7.0 de la imagen. <strong>Ejecutado en F3:</strong> DFI retirado de la imagen y no aparece entre los 12 plugins activos de preview; About EN/ES 1:1 (diffPixels 0 en F3).</td>
-            <td><span class="badge b-ok">Verde (F3)</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-02</strong> Cierre C-10</td>
-            <td>C-10-02/03/07/08</td>
-            <td>Sí</td>
-            <td>Acta final: diff textual, visual 92/92 (96 vistas, 92 pares, 4 no comparables), headers, deferred; D-83/D-84 Hecho, D-85 diferido, V-04 parcial.</td>
-            <td><span class="badge b-ok">Verde</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-03</strong> Imágenes/config prod reproducibles</td>
-            <td>C-12-01, C1204-03</td>
-            <td>Sí</td>
-            <td>Compose sin <code>build:</code>/bind code/config; nginx prod con D-79/D-09-04, redirects, bloqueos y rate-limit de login; env canónico <code>/srv/crayon/napt/.env.production</code> (600) cargado con <code>--env-file</code> y <code>WPMS_*</code>; DB env/init; permisos/caché (<code>WP_CACHE=false</code>)/opcache/packs/SMTP Lite/DFI nativa resueltos; sin WP Rocket/Wordfence/UpdraftPlus/Complianz. <strong>F3/F4/F6:</strong> imágenes amd64 reproducibles <code>prod-33044f2f4614</code> transferidas y healthy. <strong>Pendiente:</strong> nota de release/digests (C1204-08, F8/F9) y registro privado opcional.</td>
-            <td><span class="badge b-warn">Parcial · preview OK (F3–F7)</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-04</strong> Secretos nuevos, datos y legacy</td>
-            <td>docs/04, anexos</td>
-            <td>Sí</td>
-            <td>Credenciales NUEVAS de C (PayPal/DB/salts/SMTP) nunca reutilizadas de legacy; BD C sin pedidos/clientes/PII (sandbox purgado); scripts heredados ausentes/404 en C; hosting legacy aislado; revocación legacy planificada con responsable y autorización post-cutover. <strong>Verificado preview F6/F7:</strong> <code>.env.production</code> real 600 fuera de git; 33 productos, 0 pedidos, 0 clientes; <code>/info.php</code>, <code>/dev/</code> y <code>/xmlrpc.php</code> 404. <strong>Pendiente:</strong> autorización/ejecución de revocación legacy post-cutover (hosting legacy aún público).</td>
-            <td><span class="badge b-warn">Parcial · legacy post-cutover</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-05</strong> Infra/TLS</td>
-            <td>C-12-02/03</td>
-            <td>Sí</td>
-            <td>SSH root off, usuario <code>isaac</code> solo llave, UFW 22/80/443, fail2ban, swap 2 GB, Docker; TLS HTTP-01 del dominio preview (Cloudflare DNS only) y apex+www en cutover; bootstrap HTTP sin 301/HSTS hasta cert; HSTS en rampa tras validación; headers/CSP evaluada; solo 80/443. <strong>Verificado F7:</strong> TLS preview Let's Encrypt (2026-12-16 → 2027-03-16, TLS 1.2/1.3), 80→443 301, HSTS ausente, headers presentes, SSH/UFW/fail2ban/swap/Docker y <code>ss -lntp</code> solo 22/80/443. <strong>Pendiente F9:</strong> certificado apex+www, HSTS con rampa y <code>PREVIEW_PROTECT=0</code>.</td>
-            <td><span class="badge b-warn">Parcial · preview OK; apex+www/HSTS en F9</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-06</strong> Backup + restauración</td>
-            <td>docs/10</td>
-            <td>Sí</td>
-            <td><strong>Backups diarios de DigitalOcean activos como único mecanismo</strong> (sin dump offsite cifrado; riesgo aceptado por decisión v1.2), snapshots del proveedor; restauración ensayada en staging local y registrada en <code>docs/10-staging-y-despliegue.md</code> con SHA-256 y tiempos. No existe dump offsite heredado.</td>
-            <td><span class="badge b-warn">Pendiente F8 · DO-only · riesgo aceptado</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-07</strong> Monitoreo/logs</td>
-            <td>C-12-03</td>
-            <td>Sí</td>
-            <td>Monitoreo <strong>solo DigitalOcean</strong> (sin UptimeRobot ni plugins de WordPress): alertas probadas (entrega verificada), destinatario/responsable definido, rotación de logs; rate-limit de login en nginx. <strong>Verificado F7:</strong> rate-limit login 5r/m burst=5 (200×6 → 429), logging json-file 10m×3, logs php sin errores de aplicación. <strong>Pendiente F8:</strong> prueba de entrega de alertas DO.</td>
-            <td><span class="badge b-warn">Parcial · alertas DO en F8</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-08</strong> D-82 preview</td>
-            <td>D-82</td>
-            <td>No para prod; sí para preview/staging</td>
-            <td><strong>Preview en droplet con <code>PREVIEW_PROTECT=1</code>:</strong> basic auth + <code>X-Robots-Tag: noindex, nofollow</code> + <code>/robots.txt</code> <code>Disallow: /</code> (exentos <code>/nginx-health</code> y ACME); secretos de preview solo en droplet (<code>secrets/htpasswd</code>, <code>secrets/smoke.netrc</code>; fuera de git); staging local se mantiene para ensayos sin dos stacks en el droplet. <code>PREVIEW_PROTECT=0</code> en producción final y rotación/retiro de secretos en F9; tras el flip a 0, smoke sin auth verde obligatorio.</td>
-            <td><span class="badge b-ok">Activo y verificado en preview (F6/F7) · flip a 0 en F9</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-09</strong> Legal/contacto</td>
-            <td>D-05, D-14</td>
-            <td>Sí (cliente)</td>
-            <td>Terms aprobado; contacto/firma footer; GA opcional con consentimiento. <strong>Diferido por decisión v1.2</strong> (D-05/D-14/D-09): no bloquea F1–F8; G-14 al publicar.</td>
-            <td><span class="badge b-warn">Diferido</span></td>
-          </tr>
-          <tr>
-            <td><strong>S-10</strong> Aislamiento legacy</td>
-            <td>docs/04, docs/10</td>
-            <td>Sí</td>
-            <td>A (backup local inmutable) sin DNS ni subdominio; hosting legacy de producción <strong>sigue público</strong> y aislado de C; revocación/rotación legacy y retiro de scripts heredados solo tras cutover/decommission con autorización escrita y responsable explícito; logs revisados.</td>
-            <td><span class="badge b-bad">Pendiente</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="callout"><strong>Equivalencia v1.0 → v1.1:</strong> los antiguos G-06..G-15 pasan a S-01..S-10 en el mismo orden; G-01..G-05 se mantienen alineados a la checklist canónica.</p>
-    <p class="callout"><strong>Nota v1.2:</strong> G-05 (correo real) y la parte live de G-01 (PayPal) son <strong>diferidos explícitos</strong>; backups solo DigitalOcean (sin dump offsite; riesgo aceptado); S-09 legal/contacto/GA diferido (G-14 al publicar); monitoreo solo DigitalOcean; DNS Cloudflare manual por el usuario.</p>
-    <p class="callout"><strong>Nota v1.4 (2026-12-16):</strong> S-01 resuelto en F3; S-08/D-82 activo en preview con <code>PREVIEW_PROTECT=1</code> (401 + <code>WWW-Authenticate: Basic</code> sin credenciales y 200 con auth; noindex + robots Disallow; secretos solo en droplet); G-03 cerrado formalmente (<code>shop_page_id=75</code>, <code>terms_page_id=82</code>; D-23 Hecho, 2026-12-16); G-04 no ejecutado en preview por auth/IPN; G-02 pendiente D-47/AUD-01; S-03/S-04/S-05/S-07 parciales con verificación F7; F8/F9 pendientes. No se marca ningún gate no verificado como Hecho.</p>
-    <p class="callout"><strong>Nota v1.5 (2026-12-16):</strong> F7 verificada: S-01/S-02/S-08 verdes; S-03/S-04/S-05/S-07 parciales; S-06 en F8; S-09/S-10 post-cutover. G-03 cerrado (D-23 Hecho); G-02 (D-47/AUD-01) y G-04 abiertos; G-05 y G-01 live diferidos. Preview live con TLS hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code>; <code>deploy-prod.sh</code> persistido en el droplet.</p>
   </section>
 
+  <section class="tab-panel" id="pane-riesgos" role="tabpanel" aria-labelledby="tab-riesgos" tabindex="0">
   <section class="card" id="riesgos">
     <h2>Riesgos y mitigaciones</h2>
     <div class="table-wrap">
@@ -887,7 +1046,6 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </table>
     </div>
   </section>
-
   <section class="card" id="decisiones">
     <h2>Decisiones</h2>
     <div class="table-wrap">
@@ -1015,92 +1173,9 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </table>
     </div>
   </section>
-
-  <section class="card" id="bloqueos">
-    <h2>Bloqueos</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Bloqueo</th><th>Qué falta</th><th>Desbloquea</th><th>Estado</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>B-01 Dominio preview / DNS Cloudflare / TLS (D-58)</strong></td>
-            <td><strong>Preview cerrado (F6/F7):</strong> <code>preview.nutritionandpersonaltraining.com</code> apunta al droplet (Cloudflare DNS only) y su certificado Let's Encrypt por HTTP-01 es válido hasta 2027-03-16; 80→443 301 y HSTS inactivo. Pendiente solo para cutover F9: acceso/panel DNS <strong>Cloudflare</strong> (cambios <strong>manuales por el usuario</strong>, sin API tokens), dominio final, re-emisión TLS para apex+www, <code>PREVIEW_PROTECT=0</code>, TTL y ventana. Mantener DNS only durante HTTP-01 (el proxy naranja rompe el challenge); rollback = restaurar registros previos documentados.</td>
-            <td>F9, S-05 <span class="badge b-info">Preview cerrado · cutover manual futuro</span></td>
-            <td>Parcial (cutover)</td>
-          </tr>
-          <tr>
-            <td><strong>B-02 Datos operativos del droplet</strong></td>
-            <td><strong>Cerrado y verificado F7:</strong> DigitalOcean, Ubuntu 24.04 LTS, <code>uname -m</code> x86_64/amd64, SSH 22 con usuario <code>isaac</code> solo llave y root sin login, UFW 22/80/443, fail2ban sshd, swap 2 GB, Docker 29.10.2/compose v5.8.1, backups diarios DO activos.</td>
-            <td>F2, S-05 <span class="badge b-ok">Cerrado</span></td>
-            <td>Confirmado</td>
-          </tr>
-          <tr>
-            <td><strong>B-03 DFI D-70</strong></td>
-            <td><strong>Cerrado y ejecutado F3:</strong> las 4 imágenes de About EN/ES migradas a featured image nativa/core, 1:1 validado y DFI 3.7.0 retirado de la imagen; no aparece entre los 12 plugins activos de preview.</td>
-            <td>S-01, F3/F7 <span class="badge b-ok">Ejecutado F3</span></td>
-            <td>Cerrado</td>
-          </tr>
-          <tr>
-            <td><strong>B-04 Credenciales live PayPal</strong></td>
-            <td><strong>Diferido por decisión:</strong> solo se valida sandbox hasta cutover; credenciales live NUEVAS, merchant y pago real (G-01) quedan diferidos hasta cutover/disponibilidad de cuenta merchant. No bloquea el resto del plan.</td>
-            <td>G-01 live <span class="badge b-warn">Diferido</span></td>
-            <td>Sandbox verde; live diferido</td>
-          </tr>
-          <tr>
-            <td><strong>B-05 Correo real SMTP/Resend</strong></td>
-            <td><strong>Diferido por decisión:</strong> no existe cuenta Resend; provisión de cuenta/credenciales SMTP y prueba de entrega real (G-05/B-05) diferidas hasta que exista cuenta de correo. Mecanismo ya elegido: WP Mail SMTP Lite 4.10.5 con <code>WPMS_*</code> desde env. No bloquea F1–F8 ni el resto del plan.</td>
-            <td>G-05 (diferido) <span class="badge b-warn">Diferido</span></td>
-            <td>Cuenta pendiente (diferido)</td>
-          </tr>
-          <tr>
-            <td><strong>B-06 Legal/contacto/GA</strong></td>
-            <td><strong>Diferido v1.2</strong> (D-05, D-14, D-09): Terms, contacto/firma footer, decisión GA; no bloquea F1–F8; G-14 al publicar.</td>
-            <td>S-09 / G-14 <span class="badge b-warn">Diferido</span></td>
-            <td>Pendiente cliente (diferido)</td>
-          </tr>
-          <tr>
-            <td><strong>B-07 Sitemap/robots y shop mapping</strong></td>
-            <td><strong>G-03 cerrado (2026-12-16):</strong> <code>shop_page_id=75</code> (Services), <code>terms_page_id=82</code>; <code>/services/</code> y <code>/es/servicios/</code> archivo de producto; checkout EN/ES enlaza terms (D-23 Hecho). <strong>G-02 pendiente:</strong> decidir <code>/sitemap.xml</code> (D-47/AUD-01) y verificar producción sin preview protect; preview con <code>/sitemap_index.xml</code> 200 y <code>/robots.txt</code> Disallow por D-82.</td>
-            <td>G-02 <span class="badge b-warn">Parcial</span> · G-03 <span class="badge b-ok">Cerrado</span></td>
-            <td>G-03 cerrado · G-02 pendiente</td>
-          </tr>
-          <tr>
-            <td><strong>B-08 Autorizaciones</strong></td>
-            <td>Push a <code>develop</code> ejecutado (<code>develop</code> <code>95e56e1</code>; <code>main</code> <code>a474a16</code> intacta). Sigue pendiente autorización escrita para cambio DNS/cutover manual en Cloudflare y revocación/retiro de legacy post-cutover (con responsable explícito).</td>
-            <td>F9 <span class="badge b-warn">Parcial</span></td>
-            <td>DNS/cutover y legacy pendientes</td>
-          </tr>
-          <tr>
-            <td><strong>B-09 Cierre C-07</strong></td>
-            <td>Cierre de <strong>C-07</strong> pendiente: C-07-07 En curso (D-44), V-04 Parcial y D-85 diferido a C-16. <strong>S-02 (cierre C-10) ya está verde</strong> y no se reabre; B-09 es el cierre de C-07, no S-02.</td>
-            <td>Cierre C-07 <span class="badge b-warn">Parcial</span></td>
-            <td>En curso</td>
-          </tr>
-          <tr>
-            <td><strong>B-10 Decisiones v1.1</strong></td>
-            <td><strong>Cerradas en v1.2:</strong> TLS (HTTP-01 en ventana), SMTP Lite 4.10.5, staging local, backups solo DigitalOcean, ZIPs en estación autorizada, cron del host/<code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente, dominio preview y PayPal sandbox. Multitenant confirmado; monitoreo solo DigitalOcean.</td>
-            <td>F0/F1/F3/F4/F6/F8 <span class="badge b-ok">Cerrado</span></td>
-            <td>Cerrado</td>
-          </tr>
-          <tr>
-            <td><strong>B-11 Hosting legacy vivo y revocación post-cutover</strong></td>
-            <td>El hosting legacy de producción <strong>sigue público</strong>; autorización escrita y decommission/cutover completado para revocar/rotar credenciales legacy y retirar scripts heredados. A (backup local inmutable) no se edita. No bloquea F1–F8.</td>
-            <td>F9 / S-10 <span class="badge b-warn">Abierto</span></td>
-            <td>Pendiente post-cutover</td>
-          </tr>
-          <tr>
-            <td><strong>B-12 E2E PayPal sandbox en preview</strong></td>
-            <td>Con <code>PREVIEW_PROTECT=1</code> la basic auth bloquea IPN/webhooks de PayPal sandbox; no se ejecuta compra E2E en preview. Alternativa: staging local (mismo tag prod) o excepción de auth autorizada por el arquitecto.</td>
-            <td>G-04, F7 <span class="badge b-warn">Abierto</span></td>
-            <td>No bloquea preview; sí el cierre de G-04 antes de publicar</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
   </section>
 
+  <section class="tab-panel" id="pane-timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0">
   <section class="card" id="timeline">
     <h2>Timeline</h2>
     <div class="table-wrap">
@@ -1126,7 +1201,6 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
     </div>
     <p class="aceptacion"><strong>Esfuerzo restante:</strong> F8+F9 ≈1–1.5 d + 48 h de monitoreo post-cutover (F0–F7 completadas/verificadas el 2026-12-16).</p>
   </section>
-
   <section class="card" id="checklists">
     <h2>Checklists</h2>
     <p>Listas marcables para ejecución y verificación. Las casillas son locales al navegador y no guardan estado.</p>
@@ -1197,7 +1271,9 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       </div>
     </details>
   </section>
+  </section>
 
+  <section class="tab-panel" id="pane-evidencias" role="tabpanel" aria-labelledby="tab-evidencias" tabindex="0">
   <section class="card" id="evidencias">
     <h2>Evidencias</h2>
     <p>Evidencia mínima por fase. Lo marcado como «No versionar» vive fuera de git (capturas, reportes, actas y secretos redactados).</p>
@@ -1240,9 +1316,542 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
     </div>
     <div class="callout warn"><strong>Nunca versionar:</strong> dumps <code>.sql</code>, <code>.env</code>, ZIPs, licencias, credenciales <code>WPMS_*</code>, tokens/API de Cloudflare, contraseñas, PII ni capturas sensibles. Las instrucciones DNS de Cloudflare son manuales y sin credenciales.</div>
   </section>
+  </section>
 
+  <section class="tab-panel" id="pane-rutas" role="tabpanel" aria-labelledby="tab-rutas" tabindex="0">
+  <section class="card" id="rutas-comandos">
+    <h2>Rutas y comandos</h2>
+    <div class="callout warn"><strong>Referencia operativa (solo consulta).</strong> Este tab documenta rutas y comandos; no ejecuta nada ni modifica el droplet, contenedores, volúmenes, BD, DNS ni archivos. No imprimas, pegues ni guardes en el repo secretos (contenido de <code>.env.production</code>, <code>htpasswd</code>, <code>preview-basic-auth.txt</code>, <code>smoke.netrc</code>, contraseñas, salts ni tokens). <strong>Antes de cualquier cambio en el droplet se requiere confirmación explícita del usuario.</strong></div>
+    <div class="callout"><strong>Droplet preview:</strong> host <code>192.241.226.130</code>, usuario <code>isaac</code>, proyecto compose <code>crayon-napt-prod</code>, imágenes <code>crayon-napt-{php,nginx}:prod-&lt;sha&gt;</code> y <code>PREVIEW_PROTECT=1</code> hasta el cutover. Los nombres de servicio/contenedor, rutas de imagen y comandos se contrastaron con <code>napt-progressive/docker-compose.prod.yml</code>, <code>napt-progressive/docker/app/Dockerfile</code>, <code>napt-progressive/docker/nginx/docker-entrypoint-prod.sh</code> y <code>napt-progressive/scripts/deploy-prod.sh</code>; lo no confirmado en el repo se marca como «verificar».</div>
+
+    <h3 id="rutas-disco">Rutas en disco (droplet preview, host 192.241.226.130 usuario isaac)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ámbito</th><th>Ruta / recurso</th><th>Permisos / estado</th><th>Uso / notas</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Env canónico de producción</strong></td>
+            <td><code>/srv/crayon/napt/.env.production</code></td>
+            <td><code>600</code> · dueño <code>isaac</code></td>
+            <td>Única fuente de variables de prod: <code>DOMAIN</code>, <code>WWW_DOMAIN</code>, <code>HSTS_MAX_AGE</code>, <code>PREVIEW_PROTECT</code>, <code>ADMIN_EMAIL</code>, <code>MARIADB_*</code>, <code>DB_*</code>, <code>WP_*</code>, salts, <code>WPMS_*</code> y PayPal (sandbox). Secretos: no imprimir ni versionar; se pasa con <code>--env-file</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose y script prod</strong></td>
+            <td><code>/srv/crayon/napt/compose/docker-compose.prod.yml</code><br><code>/srv/crayon/napt/compose/deploy-prod.sh</code></td>
+            <td><code>750</code> (script; permisos del compose: verificar)</td>
+            <td>Proyecto <code>crayon-napt-prod</code>. <code>deploy-prod.sh</code> persistido en F7 (dueño <code>isaac</code>) con subcomandos <code>deploy prod-&lt;sha&gt;</code>, <code>smoke</code> y <code>rollback prod-&lt;sha-anterior&gt;</code>. El script define <code>COMPOSE_FILE=$SCRIPT_DIR/../docker-compose.prod.yml</code> por defecto: verifica su resolución en el droplet y sobrescribe con la variable <code>COMPOSE_FILE</code> si difiere.</td>
+          </tr>
+          <tr>
+            <td><strong>Secretos de preview (D-82)</strong></td>
+            <td><code>/srv/crayon/napt/secrets/</code> — <code>htpasswd</code>, <code>preview-basic-auth.txt</code>, <code>smoke.netrc</code></td>
+            <td><code>600/640</code> (verificar por archivo) · <code>isaac</code></td>
+            <td>Solo en el droplet, nunca en git ni en imagen. <code>htpasswd</code> se monta en solo lectura en <code>/etc/nginx/auth/htpasswd</code>; <code>smoke.netrc</code> (<code>chmod 600</code>) lo usa el smoke con <code>--netrc-file</code>. Se rotan/retiran en cutover al pasar <code>PREVIEW_PROTECT=0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Backups y TLS (directorios)</strong></td>
+            <td><code>/srv/crayon/napt/backups</code><br><code>/srv/crayon/napt/tls</code></td>
+            <td>Dueño <code>isaac</code> · permisos restringidos (verificar)</td>
+            <td><code>backups</code>: <code>previous_tag</code> (<code>STATE_FILE</code> default del script, <code>chmod 600</code>) y dumps puntuales si se autorizan; los backups diarios son solo de DigitalOcean (sin dump offsite). <code>tls</code>: directorio creado en F2; los certificados activos viven en volúmenes nombrados, no en bind mount (verificar uso).</td>
+          </tr>
+          <tr>
+            <td><strong>Volumen nombrado</strong></td>
+            <td><code>crayon-napt-db</code> → <code>/var/lib/mysql</code></td>
+            <td>Montado en <code>crayon-napt-mariadb</code> (rw)</td>
+            <td>Datos de MariaDB 11.4. Nunca borrar ni usar <code>down -v</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Volumen nombrado</strong></td>
+            <td><code>crayon-napt-uploads</code> → <code>/var/www/html/web/app/uploads</code></td>
+            <td><code>crayon-napt-php</code> (rw) · <code>crayon-napt-nginx</code> (ro)</td>
+            <td>Medios (203 archivos / 201 medios en preview). Único dato mutable de la aplicación junto con la BD.</td>
+          </tr>
+          <tr>
+            <td><strong>Volumen nombrado</strong></td>
+            <td><code>crayon-napt-certs</code> → <code>/etc/letsencrypt</code></td>
+            <td><code>crayon-napt-certbot</code> (rw) · <code>crayon-napt-nginx</code> (ro)</td>
+            <td>Certificados Let's Encrypt; nginx espera <code>live/${DOMAIN}/fullchain.pem</code> y <code>privkey.pem</code> y recarga al detectar cambios.</td>
+          </tr>
+          <tr>
+            <td><strong>Volumen nombrado</strong></td>
+            <td><code>crayon-napt-acme</code> → <code>/var/www/certbot</code></td>
+            <td><code>crayon-napt-certbot</code> (rw) · <code>crayon-napt-nginx</code> (ro)</td>
+            <td>Webroot HTTP-01 para emisión/renovación con <code>certbot --webroot</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Contenedor / servicio</strong></td>
+            <td><code>crayon-napt-mariadb</code> (<code>mariadb:11.4</code>)</td>
+            <td>Red <code>crayon-napt-backend</code> (interna) · sin puerto público</td>
+            <td>Healthcheck <code>healthcheck.sh --connect --innodb_initialized</code>; <code>env</code>: <code>MARIADB_*</code>. <code>mem_limit 450M</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Contenedor / servicio</strong></td>
+            <td><code>crayon-napt-php</code> (<code>crayon-napt-php:${IMAGE_TAG}</code>)</td>
+            <td>Redes <code>crayon-napt-backend</code> + <code>crayon-napt-edge</code> · expone 9000</td>
+            <td>Healthcheck FastCGI real (<code>/ping</code>); PHP-FPM 8.4; <code>mem_limit 900M</code>; corre como <code>www-data</code> para WP-CLI.</td>
+          </tr>
+          <tr>
+            <td><strong>Contenedor / servicio</strong></td>
+            <td><code>crayon-napt-nginx</code> (<code>crayon-napt-nginx:${IMAGE_TAG}</code>)</td>
+            <td>Publica <code>80/443</code> · redes backend + edge</td>
+            <td>Healthcheck <code>wget http://127.0.0.1/nginx-health | grep -q ok</code>; <code>mem_limit 64M</code>; entrypoint <code>docker-entrypoint-prod.sh</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Contenedor / servicio</strong></td>
+            <td><code>crayon-napt-certbot</code> (perfil <code>tls</code>, <code>certbot/certbot:v2.11.0</code>)</td>
+            <td>One-shot (<code>restart: "no"</code>) · red <code>crayon-napt-edge</code></td>
+            <td>No arranca con <code>up</code> normal; se ejecuta con <code>--profile tls run --rm ...</code> para emisión/renovación HTTP-01. Escribe <code>crayon-napt-certs</code>/<code>crayon-napt-acme</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Configs horneadas nginx</strong></td>
+            <td><code>/etc/nginx/napt/locations.conf</code><br><code>/etc/nginx/napt-templates/{prod-http.conf,prod-https.conf,robots-index.conf,robots-preview.conf}</code><br><code>/usr/local/bin/napt-nginx-entrypoint.sh</code></td>
+            <td>Horneado en imagen (<code>nginx-prod</code>, fuente <code>docker/nginx/</code>) · solo lectura</td>
+            <td>El entrypoint (fuente <code>docker/nginx/docker-entrypoint-prod.sh</code>) renderiza <code>/etc/nginx/conf.d/default.conf</code> y los snippets <code>/etc/nginx/napt/{preview-auth.conf,preview-headers.conf,robots.conf}</code>. Con <code>PREVIEW_PROTECT=1</code> activa basic auth + <code>X-Robots-Tag: noindex, nofollow</code> + robots Disallow; certificados en <code>/etc/letsencrypt</code>, webroot ACME <code>/var/www/certbot</code>, código <code>/var/www/html/web</code>, uploads ro en <code>/var/www/html/web/app/uploads</code> y htpasswd ro en <code>/etc/nginx/auth/htpasswd</code>. <code>default.conf</code> de dev se elimina en la imagen prod.</td>
+          </tr>
+          <tr>
+            <td><strong>Configs horneadas PHP</strong></td>
+            <td><code>/usr/local/etc/php/conf.d/napt.ini</code> (fuente <code>docker/php/php.ini</code>)<br><code>/usr/local/etc/php/conf.d/zz-napt-prod.ini</code> (fuente <code>docker/php/php-prod.ini</code>)<br><code>/usr/local/etc/php-fpm.d/zz-napt.conf</code><br><code>/usr/local/bin/wp</code></td>
+            <td>Horneado en imagen (<code>php-prod</code>) · código en <code>/var/www/html</code> read-only</td>
+            <td>WP core en <code>/var/www/html/web/wp</code> (docroot <code>/var/www/html/web</code>); pool <code>[www]</code> <code>ondemand</code> <code>max_children=3</code> y ping <code>/ping</code>; prod con <code>opcache.validate_timestamps=0</code>. Solo escribibles: <code>/var/www/html/web/app/uploads</code> (volumen) y <code>/var/www/html/web/app/debug.log</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Logs y rotación</strong></td>
+            <td><code>docker logs</code> / <code>docker compose logs</code> · <code>journalctl -u docker</code></td>
+            <td>Driver <code>json-file</code>, <code>max-size=10m</code>, <code>max-file=3</code> por servicio</td>
+            <td>Nginx/PHP/MariaDB escriben a stdout/stderr capturado por Docker; la rotación vive en <code>x-logging</code> del compose (y en <code>/etc/docker/daemon.json</code> del host, verificar). No hay logs de aplicación persistidos fuera de contenedores salvo <code>web/app/debug.log</code> (log local de depuración).</td>
+          </tr>
+          <tr>
+            <td><strong>Repo local (workspace)</strong></td>
+            <td><code>napt-progressive/</code> — <code>docker-compose.prod.yml</code>, <code>docker-compose.yml</code>, <code>docker/app/Dockerfile</code>, <code>docker/nginx/</code>, <code>napt-progressive/scripts/deploy-prod.sh</code>, <code>content/qa/deploy-checklist.json</code>, <code>.env.production.example</code></td>
+            <td>Git rama <code>develop</code> · <code>.env</code> local no versionado (no imprimir)</td>
+            <td>Fuente del compose prod, Dockerfile (targets <code>php-prod</code>/<code>nginx-prod</code>), configs nginx/entrypoint, deploy script, checklist y plantilla de env. En la raíz del workspace no existe <code>scripts/deploy-prod.sh</code>: el script está en <code>napt-progressive/scripts/deploy-prod.sh</code> (relativo a <code>napt-progressive/</code>: <code>scripts/deploy-prod.sh</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Docs y skills</strong></td>
+            <td><code>docs/19-plan-c.html</code> · <code>docs/20-plan-produccion-c12.html</code> · <code>docs/21-plan-cambios-cliente.html</code> (si existe; verificar si está versionado) · <code>.opencode/skills/napt-env-progressive/</code> · <code>.opencode/skills/napt-plan-c/</code> · <code>scripts/env-progressive.sh</code> · <code>scripts/smoke-test.sh</code></td>
+            <td>Versionado en git (sin secretos)</td>
+            <td>Seguimiento Plan C, este plan v1.6, documento cliente (si existe/versionado; fuera de este cambio), skills de entorno/Plan C y utilidades locales de arranque/smoke.</td>
+          </tr>
+          <tr>
+            <td><strong>Host droplet (F2)</strong></td>
+            <td><code>/etc/ssh/sshd_config.d/99-crayon-napt.conf</code><br><code>/etc/docker/daemon.json</code><br><code>/etc/ufw</code><br><code>/swapfile</code><br><code>/etc/fail2ban/</code></td>
+            <td>Root sin login; SSH solo llave <code>isaac</code>; UFW 22/80/443; swap 2 GB; fail2ban sshd</td>
+            <td>Rutas estándar del host con la configuración aplicada en F2; verificar contenido con <code>sudo</code> antes de modificarlo. <code>daemon.json</code> con rotación de logs 10m×3; <code>/swapfile</code> persistente (<code>swappiness=10</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Git</strong></td>
+            <td>Repo privado <code>git@github.com:isaactorresmichel/napt.git</code><br><code>main</code> <code>a474a16</code> · <code>develop</code> (ver <code>git log</code>)</td>
+            <td><code>main</code> estable/intacta · <code>develop</code> integración</td>
+            <td><code>main</code> (<code>a474a16</code>) no se toca en este flujo; push solo a <code>develop</code> sin <code>--force</code>. Base de este documento al redactar v1.6: <code>8c19cef</code>; consulta el SHA real con <code>git log -1 develop</code> (el commit de esta actualización y otros commits de <code>docs/</code> son posteriores). Tag de imagen: <code>prod-&lt;sha&gt;</code> de 12 caracteres (<code>git rev-parse --short=12 HEAD</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="comandos-utiles">Comandos útiles</h3>
+    <div class="callout"><strong>Base de comandos (droplet).</strong> Define estas variables en la sesión SSH antes de usar las filas con <code>$COMPOSE</code> o <code>$WP</code>:
+      <pre><code>cd /srv/crayon/napt/compose
+export IMAGE_TAG=prod-&lt;sha&gt;   # tag activo; deploy-prod.sh lo prefija por su cuenta
+COMPOSE="docker compose -p crayon-napt-prod -f docker-compose.prod.yml --env-file /srv/crayon/napt/.env.production"
+WP="$COMPOSE exec -T --user www-data crayon-napt-php wp --path=/var/www/html/web/wp"</code></pre>
+      <code>IMAGE_TAG</code> es obligatorio para interpolar el compose (<code>${IMAGE_TAG:?...}</code>); <code>deploy-prod.sh</code> lo inyecta al desplegar. Si el compose del droplet está en otra ruta, ajusta <code>-f</code> o exporta <code>COMPOSE_FILE</code>. <strong>Nunca</strong> uses <code>down -v</code>.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bloque</th><th>Comando</th><th>Descripción</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Acceso</strong></td>
+            <td><code>ssh -i ~/.ssh/crayon isaac@192.241.226.130</code></td>
+            <td>Acceso al droplet preview como <code>isaac</code> (solo llave; nunca copiar la privada ni pegar secretos en la sesión).</td>
+          </tr>
+          <tr>
+            <td><strong>Acceso</strong></td>
+            <td><code>ssh -o BatchMode=yes -o ConnectTimeout=5 root@192.241.226.130 true; echo "rc=$?"</code></td>
+            <td>Comprobación de root bloqueado: debe fallar (publickey/permission denied) y devolver <code>rc</code> distinto de 0; no habilitar root.</td>
+          </tr>
+          <tr>
+            <td><strong>Acceso</strong></td>
+            <td><code>ssh -i ~/.ssh/crayon isaac@192.241.226.130 "sudo sshd -T | grep -Ei '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowusers)'"</code></td>
+            <td>Verifica el hardening SSH efectivo (<code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code>, <code>AllowUsers isaac</code>). Requiere <code>sudo</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE ps</code></td>
+            <td>Estado y health de <code>crayon-napt-{mariadb,php,nginx}</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE config -q</code></td>
+            <td>Valida compose + env sin imprimir contenido; no ejecutar <code>config</code> sin <code>-q</code> en logs.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE up -d --no-build</code></td>
+            <td>Aplica el <code>IMAGE_TAG</code> exportado sin construir ni tocar volúmenes; para un release usa <code>./deploy-prod.sh deploy prod-&lt;sha&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE logs -f --tail=200 crayon-napt-nginx</code></td>
+            <td>Logs en vivo (sustituye por <code>crayon-napt-php</code> o <code>crayon-napt-mariadb</code>); <code>docker logs</code> equivale porque los nombres de contenedor coinciden. Rotación json-file 10m×3.</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE restart crayon-napt-php</code></td>
+            <td>Reinicia un servicio sin recrear imagen (reinicio operativo; cambios de código/config requieren rebuild + redeploy).</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-php sh -lc 'id; ls /var/www/html/web'</code></td>
+            <td>Ejecuta shell en el contenedor (solo lectura; no editar archivos dentro de contenedores).</td>
+          </tr>
+          <tr>
+            <td><strong>Compose prod</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-nginx sh -lc 'nginx -v'</code></td>
+            <td>Inspección del contenedor nginx (solo lectura). <strong>Nunca</strong> <code>down -v</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP option get home</code></td>
+            <td>URL home configurada (en preview, <code>https://preview.nutritionandpersonaltraining.com</code>). WP-CLI corre como <code>www-data</code> con <code>--path=/var/www/html/web/wp</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP option get siteurl</code></td>
+            <td>URL del core (<code>https://preview.nutritionandpersonaltraining.com/wp</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP post list --post_type=product --format=count</code></td>
+            <td>Conteo de productos (esperado 33 en preview).</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP plugin list --status=active</code></td>
+            <td>Plugins activos (12 en preview; sin Polylang free ni DFI).</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP cache flush</code></td>
+            <td>Limpia caché de objetos/transitorios; no toca BD ni uploads.</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP rewrite flush --hard</code></td>
+            <td>Regenera reglas de rewrite (útil si cambian permalinks/redirects).</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP pll language list</code></td>
+            <td>Idiomas Polylang (EN/ES).</td>
+          </tr>
+          <tr>
+            <td><strong>WP-CLI</strong></td>
+            <td><code>$WP db query "SELECT COUNT(*) FROM wp_wc_orders"</code></td>
+            <td>Conteo de pedidos HPOS (0 en preview limpio; verifica prefijo <code>wp_</code> si aplica).</td>
+          </tr>
+          <tr>
+            <td><strong>MariaDB</strong></td>
+            <td><code>$COMPOSE exec crayon-napt-mariadb mariadb -u root -p</code></td>
+            <td>Cliente interactivo (sin <code>-T</code> para que <code>-p</code> pida contraseña por TTY). La contraseña es <code>MARIADB_ROOT_PASSWORD</code>; nunca en argv ni en logs.</td>
+          </tr>
+          <tr>
+            <td><strong>MariaDB</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-mariadb sh -lc 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -u root -e "SELECT 1;"'</code></td>
+            <td>Patrón no interactivo sin imprimir contraseña (usa el env del contenedor; <code>MYSQL_PWD</code> no aparece en argv). Sustituye el SQL por las consultas de salud.</td>
+          </tr>
+          <tr>
+            <td><strong>MariaDB</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-mariadb sh -lc 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -u root -D "$MARIADB_DATABASE" -e "SELECT COUNT(*) AS tablas, ROUND(SUM(data_length+index_length)/1024/1024,1) AS mb FROM information_schema.tables WHERE table_schema=DATABASE();"'</code></td>
+            <td>Salud BD: número de tablas y tamaño (MB) de la base definida en el env.</td>
+          </tr>
+          <tr>
+            <td><strong>MariaDB</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-mariadb sh -lc 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -u root -e "SHOW GLOBAL STATUS LIKE \"Uptime\";"'</code></td>
+            <td>Uptime del servidor MariaDB. Alternativa interactiva: <code>SHOW GLOBAL STATUS LIKE 'Uptime';</code> dentro del cliente con <code>-p</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Nginx</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-nginx nginx -t</code></td>
+            <td>Valida la configuración renderizada de nginx.</td>
+          </tr>
+          <tr>
+            <td><strong>Nginx</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-nginx nginx -s reload</code></td>
+            <td>Recarga nginx sin reiniciar el contenedor; el entrypoint ya recarga al detectar certificado nuevo (cada 15 s). Cambios de config horneada requieren rebuild.</td>
+          </tr>
+          <tr>
+            <td><strong>Nginx</strong></td>
+            <td><code>$COMPOSE exec -T crayon-napt-nginx wget -qO- http://127.0.0.1/nginx-health</code></td>
+            <td>Health loopback interno; esperado <code>ok</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>TLS</strong></td>
+            <td><code>openssl s_client -servername preview.nutritionandpersonaltraining.com -connect 192.241.226.130:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates</code></td>
+            <td>Verifica emisor, sujeto y fechas del certificado (preview Let's Encrypt hasta 2027-03-16 al cierre de F7).</td>
+          </tr>
+          <tr>
+            <td><strong>TLS</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; docker compose -p crayon-napt-prod -f docker-compose.prod.yml --env-file /srv/crayon/napt/.env.production --profile tls run --rm --entrypoint certbot crayon-napt-certbot renew --webroot -w /var/www/certbot --quiet</code></td>
+            <td>Renovación de certificados del perfil <code>tls</code> (misma línea que documenta el compose para cron del host; verificar si está instalada en crontab). La emisión inicial sólo se hace en ventana autorizada con <code>certonly --webroot ... -d &lt;DOMAIN&gt; --email &lt;ADMIN_EMAIL&gt;</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Smoke</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; ./deploy-prod.sh smoke</code></td>
+            <td>Smoke exacto con <code>--resolve</code> (default <code>127.0.0.1</code> en <code>SMOKE_IP</code>). Con <code>PREVIEW_PROTECT=1</code> exige <code>SMOKE_AUTH_NETRC</code> (default <code>/srv/crayon/napt/secrets/smoke.netrc</code>, vía <code>--netrc-file</code>, nunca <code>-u</code>), comprueba 401 + <code>WWW-Authenticate: Basic</code>, noindex y robots. Debe terminar con <code>→ Smoke OK</code> y <code>rc=0</code>. No imprimir secretos.</td>
+          </tr>
+          <tr>
+            <td><strong>Smoke</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; SMOKE_NO_AUTH=1 ./deploy-prod.sh smoke</code></td>
+            <td>Variante de diagnóstico: omite credenciales; en preview protegido fallará con 401 (no usarla como criterio de aceptación).</td>
+          </tr>
+          <tr>
+            <td><strong>Smoke</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; ./deploy-prod.sh deploy prod-&lt;sha&gt;</code></td>
+            <td>Flujo completo del script: valida imágenes/tag <code>prod-&lt;sha&gt;</code>, guarda <code>previous_tag</code>, ejecuta <code>up -d --no-build --remove-orphans</code>, espera <code>DRAIN_TIMEOUT</code> (30 s), <code>ps</code> y smoke. Si no encuentra el compose, exporta <code>COMPOSE_FILE</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Smoke</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; ./deploy-prod.sh rollback prod-&lt;sha-anterior&gt;</code></td>
+            <td>Rollback por tag inmutable sin <code>down -v</code>; sin argumento usa <code>previous_tag</code> (<code>/srv/crayon/napt/backups/previous_tag</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Smoke</strong></td>
+            <td><code>cd /srv/crayon/napt/compose &amp;&amp; ./deploy-prod.sh help</code></td>
+            <td>Ayuda/uso del script (<code>deploy</code>, <code>smoke</code>, <code>rollback</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>sudo ufw status verbose</code></td>
+            <td>Reglas activas (22/80/443; sin puertos internos expuestos).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>sudo ss -lntp</code></td>
+            <td>Puertos a la escucha (solo 22/80/443).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>sudo fail2ban-client status sshd</code></td>
+            <td>Estado del jail <code>sshd</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>free -h</code></td>
+            <td>RAM y swap disponibles.</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>swapon --show</code></td>
+            <td>Swap activo (<code>/swapfile</code> 2 GB).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>df -h</code></td>
+            <td>Uso de disco (50 GB del droplet).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>docker system df</code></td>
+            <td>Uso de imágenes/contenedores/volúmenes/build cache (solo lectura; no hacer prune de volúmenes).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>systemctl status docker</code></td>
+            <td>Estado del daemon Docker (puede requerir <code>sudo</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Host</strong></td>
+            <td><code>journalctl -u docker --no-pager -n 100</code></td>
+            <td>Últimos eventos de Docker (puede requerir <code>sudo</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Mantenimiento programado (referencia)</strong></td>
+            <td><code>0 3 * * * cd /srv/crayon/napt/compose &amp;&amp; docker compose -p crayon-napt-prod -f docker-compose.prod.yml --env-file /srv/crayon/napt/.env.production --profile tls run --rm --entrypoint certbot crayon-napt-certbot renew --webroot -w /var/www/certbot --quiet</code></td>
+            <td>Renovación TLS programada (cron del host; nginx recarga al detectar el certificado nuevo). Verificar si ya está instalada en crontab; no es un cambio automático desde este documento.</td>
+          </tr>
+          <tr>
+            <td><strong>Mantenimiento programado (referencia)</strong></td>
+            <td>Panel de DigitalOcean — backups diarios + snapshot</td>
+            <td>Único mecanismo de backup (sin dump offsite; riesgo aceptado). Confirmar backups activos y snapshot antes de cambios de datos; no hay comando en el repo.</td>
+          </tr>
+          <tr>
+            <td><strong>Mantenimiento programado (referencia)</strong></td>
+            <td><code>docker stats --no-stream</code></td>
+            <td>Consumo puntual de contenedores; disparador RAM&gt;80% → D-10 (4 GB).</td>
+          </tr>
+          <tr>
+            <td><strong>Mantenimiento programado (referencia)</strong></td>
+            <td>Rotación de logs: <code>json-file</code> 10m×3 por servicio en compose · revisar <code>docker system df</code></td>
+            <td>La rotación ya está definida en el compose; no usar <code>down -v</code> ni prune de volúmenes.</td>
+          </tr>
+          <tr>
+            <td><strong>Local (dev)</strong></td>
+            <td><code>./scripts/env-progressive.sh up --build</code></td>
+            <td>Desde el workspace: rebuild + up local del Plan C (dev, puerto 8100, sin bind mounts). <code>up</code> sin <code>--build</code> solo reutiliza imágenes.</td>
+          </tr>
+          <tr>
+            <td><strong>Local (dev)</strong></td>
+            <td><code>./scripts/env-progressive.sh status</code></td>
+            <td>Estado/HTTP/binds local (solo lectura; exit 3 si drift).</td>
+          </tr>
+          <tr>
+            <td><strong>Local (dev)</strong></td>
+            <td><code>./scripts/env-progressive.sh smoke</code></td>
+            <td>Delega en <code>scripts/smoke-test.sh</code> contra <code>http://napt-progressive.localhost:8100</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Local (dev)</strong></td>
+            <td><code>./scripts/smoke-test.sh http://napt-progressive.localhost:8100</code></td>
+            <td>Smoke local directo (HTML, título, avisos PHP, redirect EN/ES, admin).</td>
+          </tr>
+          <tr>
+            <td><strong>Local (dev)</strong></td>
+            <td><code>./scripts/env-progressive.sh down</code></td>
+            <td>Detiene el entorno local sin <code>-v</code>; conserva volúmenes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="pase-produccion">Pasos para un pase a producción (temporalmente preview)</h3>
+    <div class="callout"><strong>Alcance y guardas del procedimiento.</strong> Procedimiento reutilizable para publicar una imagen nueva en el <strong>preview del droplet</strong> mientras <code>PREVIEW_PROTECT=1</code>. El cutover final a producción (DNS en Cloudflare, apex+www, HSTS, <code>PREVIEW_PROTECT=0</code>) es F9 y se ejecuta aparte, manual y autorizado. Requiere <strong>confirmación explícita antes de cualquier cambio en el droplet</strong> y antes de tocar datos. Nunca construir en el droplet (2 GB), nunca <code>down -v</code>, nunca editar dentro de contenedores, nunca imprimir/guardar secretos; no tocar <code>main</code> ni hacer <code>push --force</code>.</div>
+    <ol>
+      <li><strong>Preparación local (rama <code>develop</code>).</strong> Trabaja en <code>develop</code> con el árbol limpio; no toques <code>main</code>. Verifica local con rebuild y smoke antes de commitear:
+        <pre><code>git switch develop
+git status --short
+# cambios en napt-progressive/ (sin .env, ZIPs, dumps ni capturas con PII)
+./scripts/env-progressive.sh up --build
+./scripts/env-progressive.sh smoke
+git add &lt;rutas&gt; &amp;&amp; git commit -m "tipo(scope): descripción"
+git push origin develop
+SHA="$(git rev-parse --short=12 HEAD)"
+TAG="prod-${SHA}"
+echo "$TAG"</code></pre>
+        Los ZIPs de plugins viven en <code>plugins/</code> (fuera de git). No tocar <code>main</code>; push solo a <code>develop</code> sin <code>--force</code>.
+      </li>
+      <li><strong>Build amd64 fuera del droplet (estación autorizada).</strong> Con los ZIPs de plugins en <code>plugins/</code> y el árbol de <code>napt-progressive/</code> preparado; nunca en el droplet:
+        <pre><code>cd napt-progressive
+./scripts/prepare-plugins.sh
+./scripts/fetch-languages.sh   # solo si faltan packs es_ES en web/app/languages
+docker buildx build --platform linux/amd64 --load \
+  -f docker/app/Dockerfile --target php-prod \
+  -t "crayon-napt-php:${TAG}" .
+docker buildx build --platform linux/amd64 --load \
+  -f docker/app/Dockerfile --target nginx-prod \
+  -t "crayon-napt-nginx:${TAG}" .
+docker image ls | grep 'crayon-napt-'</code></pre>
+        Verifica que las imágenes no contienen <code>.env</code>, ZIPs, scripts heredados ni DFI, y registra digests/IDs para la nota de release. Mantén en el droplet el tag anterior para rollback.
+      </li>
+      <li><strong>Transferencia al droplet.</strong> Envía ambas imágenes con el mismo tag inmutable y cárgalas sin construir en el droplet:
+        <pre><code>docker save "crayon-napt-php:${TAG}" "crayon-napt-nginx:${TAG}" | gzip | \
+  ssh -i ~/.ssh/crayon isaac@192.241.226.130 'gunzip | docker load'
+ssh -i ~/.ssh/crayon isaac@192.241.226.130 \
+  "docker image ls | grep 'crayon-napt-'"</code></pre>
+        Verifica que el tag anterior sigue presente en el droplet (rollback). Sin bind mounts ni copiar código al host.
+      </li>
+      <li><strong>Pre-deploy en el droplet (con confirmación explícita).</strong> Entra por SSH, define las variables base y revisa salud, backup y ruta de compose/scripts:
+        <pre><code>ssh -i ~/.ssh/crayon isaac@192.241.226.130
+cd /srv/crayon/napt/compose
+export IMAGE_TAG=prod-&lt;sha&gt;   # tag que vas a desplegar, solo para interpolar compose
+COMPOSE="docker compose -p crayon-napt-prod -f docker-compose.prod.yml --env-file /srv/crayon/napt/.env.production"
+$COMPOSE ps
+cat /srv/crayon/napt/backups/previous_tag 2&gt;/dev/null || true
+$COMPOSE config -q</code></pre>
+        <strong>Backup/snapshot antes de cambios de datos (si aplica):</strong> confirma en el panel de DigitalOcean que los backups diarios están activos y toma un snapshot si va a haber cambios de datos/volúmenes. Para un dump manual autorizado de la BD (sin imprimir contraseña, fuera del repo):
+        <pre><code>umask 077
+$COMPOSE exec -T crayon-napt-mariadb sh -lc 'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -u root --single-transaction --routines --triggers "$MARIADB_DATABASE"' | gzip &gt; /srv/crayon/napt/backups/&lt;nombre&gt;.sql.gz
+sha256sum /srv/crayon/napt/backups/&lt;nombre&gt;.sql.gz</code></pre>
+        El <code>previous_tag</code> lo guarda automáticamente <code>deploy-prod.sh</code> antes de levantar el nuevo tag (o revísalo con <code>docker inspect --format '{{.Config.Image}}' crayon-napt-php</code>). Si cambiaron <code>docker-compose.prod.yml</code> o <code>deploy-prod.sh</code>, actualiza la copia en <code>/srv/crayon/napt/compose/</code> con <code>scp</code>/<code>rsync</code> y checksum verificado (nunca bind mount ni editar dentro de contenedores). Comprueba que <code>.env.production</code> mantiene <code>PREVIEW_PROTECT=1</code> sin imprimirlo entero.
+      </li>
+      <li><strong>Despliegue del nuevo tag.</strong> Recomendado usar el script (valida tag, guarda <code>previous_tag</code>, levanta sin build, espera <code>DRAIN_TIMEOUT=30</code> y ejecuta smoke):
+        <pre><code>cd /srv/crayon/napt/compose
+./deploy-prod.sh deploy prod-&lt;sha&gt;</code></pre>
+        Equivalente manual, fijando <code>IMAGE_TAG=prod-&lt;sha&gt;</code> en el comando o en el entorno/archivo env — nunca <code>latest</code> ni <code>build</code>:
+        <pre><code>cd /srv/crayon/napt/compose
+export IMAGE_TAG=prod-&lt;sha&gt;
+docker compose -p crayon-napt-prod -f docker-compose.prod.yml \
+  --env-file /srv/crayon/napt/.env.production \
+  up -d --no-build --remove-orphans
+$COMPOSE ps</code></pre>
+        Espera a que <code>crayon-napt-mariadb</code>, <code>crayon-napt-php</code> y <code>crayon-napt-nginx</code> estén <code>healthy</code>; revisa <code>$COMPOSE logs --tail=100 crayon-napt-php crayon-napt-nginx</code>. <strong>Nunca</strong> <code>down -v</code>. Si el script no encuentra el compose, exporta <code>COMPOSE_FILE=/srv/crayon/napt/compose/docker-compose.prod.yml</code> antes de ejecutarlo.
+      </li>
+      <li><strong>Post-deploy: migraciones/limpiezas y comprobaciones.</strong> Define <code>WP</code> como en la base de comandos y ejecuta solo lo que aplique al cambio; si cambia la URL, revisa primero con <code>--dry-run</code>:
+        <pre><code>WP="$COMPOSE exec -T --user www-data crayon-napt-php wp --path=/var/www/html/web/wp"
+$WP rewrite flush --hard
+$WP cache flush
+# $WP search-replace 'https://anterior' 'https://nueva' --all-tables --precise --dry-run
+$WP option get home
+$WP option get siteurl
+$WP plugin list --status=active
+$WP post list --post_type=product --format=count
+$WP pll language list
+$WP db query "SELECT COUNT(*) FROM wp_wc_orders"</code></pre>
+        Verifica TLS/certificado (bloque TLS) y <code>PREVIEW_PROTECT=1</code>: las rutas de contenido sin credenciales deben responder <code>401</code> + <code>WWW-Authenticate: Basic</code>, con <code>X-Robots-Tag: noindex, nofollow</code> y <code>/robots.txt</code> con <code>Disallow: /</code>. No cambies <code>PREVIEW_PROTECT</code> a <code>0</code> durante preview.
+      </li>
+      <li><strong>Verificación (smoke y estado).</strong>
+        <pre><code>cd /srv/crayon/napt/compose
+./deploy-prod.sh smoke; echo "rc=$?"
+$COMPOSE ps
+$COMPOSE logs --tail=100 crayon-napt-php crayon-napt-nginx
+sudo ss -lntp
+# curl autenticado solo con netrc (nunca -u en argv ni imprimir secretos):
+curl -sS --netrc-file /srv/crayon/napt/secrets/smoke.netrc -o /dev/null -w '%{http_code}\n' https://preview.nutritionandpersonaltraining.com/
+openssl s_client -servername preview.nutritionandpersonaltraining.com -connect 192.241.226.130:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates</code></pre>
+        Requisito: smoke con <code>rc=0</code> (usa netrc y valida 401/noindex/robots en <code>PREVIEW_PROTECT=1</code>). Anota el tag/SHA desplegado y el resultado en la nota de release/evidencia. No pegues la salida de credenciales ni el contenido de <code>smoke.netrc</code>/<code>.env.production</code>.
+      </li>
+      <li><strong>Rollback si falla.</strong> Usa el script con el tag anterior (sin <code>down -v</code>) o el equivalente manual; luego ejecuta smoke:
+        <pre><code>cd /srv/crayon/napt/compose
+./deploy-prod.sh rollback prod-&lt;sha-anterior&gt;   # o ./deploy-prod.sh rollback (usa previous_tag)
+# Manual equivalente:
+IMAGE_TAG=prod-&lt;sha-anterior&gt; docker compose -p crayon-napt-prod \
+  -f docker-compose.prod.yml --env-file /srv/crayon/napt/.env.production \
+  up -d --no-build --remove-orphans
+./deploy-prod.sh smoke</code></pre>
+        Restaura datos <strong>solo</strong> desde backup/snapshot de DigitalOcean o dump con SHA-256 verificado. Documenta hora, causa, ventana, tag aplicado y evidencia. A (<code>napt-legacy</code>) nunca se usa como rollback.
+      </li>
+      <li><strong>Notas del entorno preview (temporal).</strong>
+        <ul>
+          <li><code>PREVIEW_PROTECT=1</code> es provisional hasta el cutover; <code>0</code> en producción final, con rotación/retiro de secretos de preview (<code>htpasswd</code>, <code>preview-basic-auth.txt</code>, <code>smoke.netrc</code>) y smoke sin auth verde obligatorio.</li>
+          <li>DNS de <code>preview.nutritionandpersonaltraining.com</code> en Cloudflare <strong>DNS only</strong> (nube gris); el proxy naranja rompe HTTP-01/renovación. No cambiar DNS ni cutover en este procedimiento.</li>
+          <li>No probar E2E PayPal sandbox con IPN/webhooks en preview: la basic auth los bloquea (G-04 sigue abierto; usar staging local). El rate-limit de login 5r/m puede devolver 429 en smokes repetidos.</li>
+          <li><code>main</code> (<code>a474a16</code>) permanece estable e intacta; <code>develop</code> es la rama de integración. Base de este documento al redactar v1.6: <code>develop</code> <code>8c19cef</code>; consulta el SHA real con <code>git log -1 develop</code>.</li>
+        </ul>
+      </li>
+    </ol>
+    <div class="callout bad"><strong>Guardas no negociables:</strong> nunca construir en el droplet (2 GB; build solo en estación autorizada); nunca <code>down -v</code> ni borrar volúmenes; no editar archivos dentro de contenedores (cambios = rebuild de imagen); no imprimir ni guardar secretos (<code>.env.production</code>, <code>htpasswd</code>, <code>smoke.netrc</code>, contraseñas, salts, tokens); confirmación explícita antes de cambios en el droplet; no tocar <code>main</code>, no <code>push --force</code>, no DNS/cutover sin autorización.</div>
+  </section>
+  </section>
+
+  <section class="tab-panel" id="pane-revision" role="tabpanel" aria-labelledby="tab-revision" tabindex="0">
+  <section class="card" id="revision-independiente">
+    <h2>Revisión independiente</h2>
+    <p><strong>Revisión independiente de un pase</strong> realizada por el arquitecto (<code>plan-reviewer</code>) sobre v1.0. <strong>Veredicto: NO-GO para F2–F9 / GO condicionado para F0–F1.</strong> Calidad: <strong>7/10</strong>.</p>
+    <div class="callout"><strong>Nota v1.2:</strong> v1.2 incorpora las decisiones del usuario sobre droplet, dominio preview y DNS Cloudflare manual, TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron/caché, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente (<code>main</code>+<code>develop</code>), multitenant confirmado y monitoreo solo DigitalOcean. Los diferidos son explícitos: G-05 y cuenta SMTP/Resend, G-01 live PayPal hasta cutover, legal/contacto/GA (D-05/D-14/D-09; G-14 al publicar), y revocación legacy solo post-cutover con autorización escrita (hosting legacy aún público). No hay hallazgos nuevos de revisión en v1.2.</div>
+    <div class="callout"><strong>Nota v1.3:</strong> actualización documental de la convención de nombres compartida de crayon (<code>crayon-napt-*</code> y <code>/srv/crayon/napt/</code>) en todo el plan; sin cambios de alcance ni hallazgos nuevos de revisión.</div>
+    <div class="callout"><strong>Nota v1.4:</strong> dictamen D-82/smoke incorporado (preview en droplet con <code>PREVIEW_PROTECT=1</code> + staging local para ensayos; <code>SMOKE_AUTH_NETRC</code>/<code>SMOKE_NO_AUTH</code>; matriz 401 en 6 rutas; <code>return</code> no pasa por auth; <code>X-Robots-Tag</code>/robots; error claro sin TLS/netrc; <code>PREVIEW_PROTECT=0</code> y retiro de secretos en F9 con smoke sin auth verde). Estado F4–F6 reflejado y gates no verificados siguen abiertos; G-03 cerrado formalmente (D-23 Hecho, 2026-12-16); G-04 no ejecutado en preview por auth/IPN; G-02 pendiente (D-47/AUD-01); G-05 y G-01 live diferidos; S-06/S-07 en F8; S-09/S-10 diferidos/post-cutover.</div>
+    <div class="callout"><strong>Nota v1.5:</strong> reorganización de la presentación con lo pendiente arriba (F8/F9, gates abiertos, decisiones/diferidos) y F0–F7 colapsadas en Completado; estado actualizado a F1–F7 ejecutadas/verificadas (preview live con TLS hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code>; repo privado <code>main</code> <code>a474a16</code> / <code>develop</code> <code>95e56e1</code>); G-03 cerrado, G-02/G-04 abiertos; F8/F9 pendientes. Sin cambios de alcance ni nuevos hallazgos de revisión.</div>
+    <div class="callout"><strong>Nota v1.6:</strong> actualización de presentación (navegación por pestañas accesibles, tema night autocontenido coherente con <code>docs/19-plan-c.html</code>, impresión legible) y adición del tab «Rutas y comandos» con el procedimiento reutilizable de pase a producción temporal a preview. No cambia el estado de fases, gates, riesgos ni decisiones y no añade hallazgos nuevos de revisión.</div>
+    <ul>
+      <li><strong>Críticos corregidos en v1.1:</strong> orden TLS/DNS imposible para smoke pre-cutover (DOMAIN como dependencia F3/F4, estrategia DNS-01/HTTP-01, bootstrap HTTP sin 301/HSTS, certificado apex+www, alcance de <code>--resolve</code>); ausencia de implementación SMTP (tarea F3 plugin vs mu-plugin + prueba real F7); mezcla de credenciales nuevas de C con revocación legacy (separadas, revocación solo post-cutover con autorización escrita; A no se edita).</li>
+      <li><strong>Altos corregidos en v1.1:</strong> gates reconciliados con la checklist canónica (G-01..G-05 + S-01..S-10) y KPI de cabecera; tabla Fase↔C-12 y pasos C1201–C1204 (C1204-07/C1204-08) + sincronización con <code>docs/19-plan-c.html</code>; ubicación de staging y política de backups antes de F6, ensayo de restauración/rollback en F8 sin dos stacks en 2 GB; backup diario obligatorio y monitoreo con alertas probadas (S-06/S-07); reproducibilidad de build con ZIPs fuera del repo (manifiesto/hashes o almacén privado, digests base, <code>composer.lock</code>); corrección de nginx (<code>wp-login.php</code> 301, bloqueos <code>/info.php</code>, <code>/dev/</code>, <code>xmlrpc.php</code>); DFI D-70 dimensionado como tarea de F3 con prueba About EN/ES 1:1.</li>
+      <li><strong>Medios corregidos en v1.1:</strong> matriz/env único en ruta canónica, sin bind de <code>my.cnf</code>; SPF/DKIM/DMARC sin tocar MX y purga de datos sandbox antes del dump; cron del host concreto, <code>WP_CACHE=false</code> recomendado, consola acotada a errores propios con D-49/D-50/D-51 diferidos; higiene operativa (entrega de compose/scripts, nginx root, healthchecks, env por servicio, <code>docker</code>≈root, rate-limit login, auditoría de capturas QA con PII en historial git); precisión de repo/cuenta-org, 29 medios (adjuntos + derivados), HSTS con rampa, CSP y proveedor genérico vs DigitalOcean de la checklist.</li>
+    </ul>
+    <p><strong>Decisiones cerradas en v1.2:</strong> TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron del host y <code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente con SSH (<code>main</code>+<code>develop</code>), dominio preview <code>preview.nutritionandpersonaltraining.com</code>, Cloudflare manual, PayPal sandbox, multitenant confirmado y monitoreo solo DigitalOcean.</p>
+    <p><strong>Abiertos acotados tras v1.2:</strong> acceso/panel DNS Cloudflare para el cutover (manual por el usuario, sin API), dominio final al cutover, hosting legacy aún público y autorización escrita de revocación post-cutover, legales/contacto/GA diferidos (D-05/D-14/D-09; G-14 al publicar), y cuentas diferidas (Resend/SMTP para G-05, PayPal live para G-01). No bloquean F1–F8. Ver <a href="#decisiones">Decisiones</a> y <a href="#bloqueos">Bloqueos</a>.</p>
+    <p class="aceptacion"><strong>Estado:</strong> hallazgos de la revisión independiente incorporados en v1.1; decisiones del usuario incorporadas en v1.2 y convención en v1.3; v1.4 incorpora D-82 preview/smoke y el estado F3–F6; v1.5 refleja F1–F7 ejecutadas/verificadas (G-03 cerrado, G-02/G-04 abiertos) y reorganiza Pendiente/Completado; F8/F9 pendientes; v1.6 añade navegación por pestañas, tema night autocontenido y el tab Rutas y comandos con el procedimiento de pase a producción temporal a preview (sin cambios de alcance).</p>
+  </section>
   <section class="card" id="contexto-cambios">
     <h2>Contexto y cambios recientes</h2>
+    <h3>v1.6 (2026-12-16) — navegación por tabs, tema night y tab Rutas y comandos</h3>
+    <ul>
+      <li><strong>Presentación:</strong> documento reorganizado en 10 pestañas accesibles (Resumen, Pendiente, Completado, Gates, Diagnóstico y arquitectura, Riesgos y decisiones, Timeline y checklists, Evidencias, Rutas y comandos, Revisión independiente) con tema night autocontenido (sin recursos externos) coherente con <code>docs/19-plan-c.html</code>; anchors existentes conservados, apertura del tab por hash y botones de tab con teclado (<code>role=tablist/tab/tabpanel</code>, <code>aria-selected</code>); impresión en claro con todas las secciones visibles.</li>
+      <li><strong>Rutas y comandos:</strong> nuevo tab de referencia operativa con rutas en disco del droplet preview (host <code>192.241.226.130</code>, usuario <code>isaac</code>), volúmenes/contenedores, configs horneadas de nginx/PHP, comandos de mantenimiento/revisión, base de comandos compose/WP-CLI y subsección «Pasos para un pase a producción (temporalmente preview)» adaptada a <code>deploy-prod.sh</code>, compose <code>crayon-napt-prod</code> e imágenes <code>crayon-napt-{php,nginx}:prod-&lt;sha&gt;</code>; sin secretos ni valores reales.</li>
+      <li><strong>Alcance:</strong> solo actualización documental de <code>docs/20-plan-produccion-c12.html</code>; sin cambios en código, compose, nginx, A, BD ni droplet. Repo base: <code>main</code> <code>a474a16</code> · <code>develop</code> <code>8c19cef</code> (el commit de esta actualización v1.6 es posterior: <code>git log -1 develop</code>).</li>
+    </ul>
     <h3>v1.5 (2026-12-16) — F1–F7 verificadas y reorganización Pendiente/Completado</h3>
     <ul>
       <li><strong>Cierre F1–F7:</strong> repo privado GitHub con <code>main</code> <code>a474a16</code> / <code>develop</code> <code>95e56e1</code> (push a <code>develop</code>, <code>main</code> intacta); droplet aprovisionado (Ubuntu 24.04, <code>isaac</code> solo llave, UFW 22/80/443, swap, fail2ban, Docker 29.10.2/compose 5.8.1); config prod, build amd64 <code>prod-33044f2f4614</code>, <code>.env.production</code>, datos, deploy y TLS; F7 verificación completa con G-03 cerrado y <code>deploy-prod.sh</code> persistido. Preview live en <code>https://preview.nutritionandpersonaltraining.com</code> con TLS Let's Encrypt hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code> (sin credenciales en el repo).</li>
@@ -1296,28 +1905,132 @@ openssl s_client -servername preview.nutritionandpersonaltraining.com -connect $
       <dt>D-49 / D-50 / D-51</dt><dd>Diferidos: errores de consola/externos bloqueados (Google Fonts, s.w.org) no cuentan como errores propios del sitio en los gates.</dd>
     </dl>
   </section>
-
-  <section class="card" id="revision-independiente">
-    <h2>Revisión independiente</h2>
-    <p><strong>Revisión independiente de un pase</strong> realizada por el arquitecto (<code>plan-reviewer</code>) sobre v1.0. <strong>Veredicto: NO-GO para F2–F9 / GO condicionado para F0–F1.</strong> Calidad: <strong>7/10</strong>.</p>
-    <div class="callout"><strong>Nota v1.2:</strong> v1.2 incorpora las decisiones del usuario sobre droplet, dominio preview y DNS Cloudflare manual, TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron/caché, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente (<code>main</code>+<code>develop</code>), multitenant confirmado y monitoreo solo DigitalOcean. Los diferidos son explícitos: G-05 y cuenta SMTP/Resend, G-01 live PayPal hasta cutover, legal/contacto/GA (D-05/D-14/D-09; G-14 al publicar), y revocación legacy solo post-cutover con autorización escrita (hosting legacy aún público). No hay hallazgos nuevos de revisión en v1.2.</div>
-    <div class="callout"><strong>Nota v1.3:</strong> actualización documental de la convención de nombres compartida de crayon (<code>crayon-napt-*</code> y <code>/srv/crayon/napt/</code>) en todo el plan; sin cambios de alcance ni hallazgos nuevos de revisión.</div>
-    <div class="callout"><strong>Nota v1.4:</strong> dictamen D-82/smoke incorporado (preview en droplet con <code>PREVIEW_PROTECT=1</code> + staging local para ensayos; <code>SMOKE_AUTH_NETRC</code>/<code>SMOKE_NO_AUTH</code>; matriz 401 en 6 rutas; <code>return</code> no pasa por auth; <code>X-Robots-Tag</code>/robots; error claro sin TLS/netrc; <code>PREVIEW_PROTECT=0</code> y retiro de secretos en F9 con smoke sin auth verde). Estado F4–F6 reflejado y gates no verificados siguen abiertos; G-03 cerrado formalmente (D-23 Hecho, 2026-12-16); G-04 no ejecutado en preview por auth/IPN; G-02 pendiente (D-47/AUD-01); G-05 y G-01 live diferidos; S-06/S-07 en F8; S-09/S-10 diferidos/post-cutover.</div>
-    <div class="callout"><strong>Nota v1.5:</strong> reorganización de la presentación con lo pendiente arriba (F8/F9, gates abiertos, decisiones/diferidos) y F0–F7 colapsadas en Completado; estado actualizado a F1–F7 ejecutadas/verificadas (preview live con TLS hasta 2027-03-16 y <code>PREVIEW_PROTECT=1</code>; repo privado <code>main</code> <code>a474a16</code> / <code>develop</code> <code>95e56e1</code>); G-03 cerrado, G-02/G-04 abiertos; F8/F9 pendientes. Sin cambios de alcance ni nuevos hallazgos de revisión.</div>
-    <ul>
-      <li><strong>Críticos corregidos en v1.1:</strong> orden TLS/DNS imposible para smoke pre-cutover (DOMAIN como dependencia F3/F4, estrategia DNS-01/HTTP-01, bootstrap HTTP sin 301/HSTS, certificado apex+www, alcance de <code>--resolve</code>); ausencia de implementación SMTP (tarea F3 plugin vs mu-plugin + prueba real F7); mezcla de credenciales nuevas de C con revocación legacy (separadas, revocación solo post-cutover con autorización escrita; A no se edita).</li>
-      <li><strong>Altos corregidos en v1.1:</strong> gates reconciliados con la checklist canónica (G-01..G-05 + S-01..S-10) y KPI de cabecera; tabla Fase↔C-12 y pasos C1201–C1204 (C1204-07/C1204-08) + sincronización con <code>docs/19-plan-c.html</code>; ubicación de staging y política de backups antes de F6, ensayo de restauración/rollback en F8 sin dos stacks en 2 GB; backup diario obligatorio y monitoreo con alertas probadas (S-06/S-07); reproducibilidad de build con ZIPs fuera del repo (manifiesto/hashes o almacén privado, digests base, <code>composer.lock</code>); corrección de nginx (<code>wp-login.php</code> 301, bloqueos <code>/info.php</code>, <code>/dev/</code>, <code>xmlrpc.php</code>); DFI D-70 dimensionado como tarea de F3 con prueba About EN/ES 1:1.</li>
-      <li><strong>Medios corregidos en v1.1:</strong> matriz/env único en ruta canónica, sin bind de <code>my.cnf</code>; SPF/DKIM/DMARC sin tocar MX y purga de datos sandbox antes del dump; cron del host concreto, <code>WP_CACHE=false</code> recomendado, consola acotada a errores propios con D-49/D-50/D-51 diferidos; higiene operativa (entrega de compose/scripts, nginx root, healthchecks, env por servicio, <code>docker</code>≈root, rate-limit login, auditoría de capturas QA con PII en historial git); precisión de repo/cuenta-org, 29 medios (adjuntos + derivados), HSTS con rampa, CSP y proveedor genérico vs DigitalOcean de la checklist.</li>
-    </ul>
-    <p><strong>Decisiones cerradas en v1.2:</strong> TLS HTTP-01 en ventana, WP Mail SMTP Lite 4.10.5, staging local, backups solo DigitalOcean (riesgo aceptado), ZIPs en estación autorizada, cron del host y <code>WP_CACHE=false</code>, plugins delegados a infraestructura, DFI a featured nativa, repo GitHub existente con SSH (<code>main</code>+<code>develop</code>), dominio preview <code>preview.nutritionandpersonaltraining.com</code>, Cloudflare manual, PayPal sandbox, multitenant confirmado y monitoreo solo DigitalOcean.</p>
-    <p><strong>Abiertos acotados tras v1.2:</strong> acceso/panel DNS Cloudflare para el cutover (manual por el usuario, sin API), dominio final al cutover, hosting legacy aún público y autorización escrita de revocación post-cutover, legales/contacto/GA diferidos (D-05/D-14/D-09; G-14 al publicar), y cuentas diferidas (Resend/SMTP para G-05, PayPal live para G-01). No bloquean F1–F8. Ver <a href="#decisiones">Decisiones</a> y <a href="#bloqueos">Bloqueos</a>.</p>
-    <p class="aceptacion"><strong>Estado:</strong> hallazgos de la revisión independiente incorporados en v1.1; decisiones del usuario incorporadas en v1.2 y convención en v1.3; v1.4 incorpora D-82 preview/smoke y el estado F3–F6; v1.5 refleja F1–F7 ejecutadas/verificadas (G-03 cerrado, G-02/G-04 abiertos) y reorganiza Pendiente/Completado; F8/F9 pendientes.</p>
   </section>
 
   <footer>
-    Plan de producción C-12 · v1.5 · 2026-12-16 · Documento autocontenido sin dependencias externas · Placeholders: <code>${DOMAIN}</code>, <code>${IP}</code>, <code>${SSH_PORT}</code>, <code>${ADMIN_EMAIL}</code>, <code>${SHA}</code>, <code>${IMAGE_TAG}</code> · Preview: <code>https://preview.nutritionandpersonaltraining.com</code> (TLS 2027-03-16 · <code>PREVIEW_PROTECT=1</code>)
+    Plan de producción C-12 · v1.6 · 2026-12-16 · Documento autocontenido sin dependencias externas · Placeholders: <code>${DOMAIN}</code>, <code>${IP}</code>, <code>${SSH_PORT}</code>, <code>${ADMIN_EMAIL}</code>, <code>${SHA}</code>, <code>${IMAGE_TAG}</code> · Preview: <code>https://preview.nutritionandpersonaltraining.com</code> (TLS 2027-03-16 · <code>PREVIEW_PROTECT=1</code>)
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var doc = document;
+  var tablist = doc.getElementById('plan-tabs');
+  if (!tablist) { return; }
+  var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return doc.getElementById(t.getAttribute('aria-controls')); });
+  if (!tabs.length) { return; }
+
+  function panelOf(el) {
+    while (el && el !== doc.body) {
+      if (el.classList && el.classList.contains('tab-panel')) { return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function tabForPanel(panel) {
+    for (var i = 0; i < tabs.length; i++) { if (panels[i] === panel) { return tabs[i]; } }
+    return null;
+  }
+  function activate(tab, updateHash) {
+    var idx = tabs.indexOf(tab);
+    if (idx === -1) { return; }
+    tabs.forEach(function (t, i) {
+      var selected = t === tab;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.setAttribute('tabindex', selected ? '0' : '-1');
+      t.classList.toggle('active', selected);
+      var p = panels[i];
+      if (p) {
+        p.classList.toggle('is-active', selected);
+        if (selected) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
+      }
+    });
+    if (updateHash && panels[idx] && window.history && history.replaceState) {
+      try { history.replaceState(null, '', '#' + panels[idx].id); } catch (e) {}
+    }
+  }
+  function openDetailsFor(el) {
+    var node = el;
+    while (node && node !== doc.body) {
+      if (node.tagName === 'DETAILS') { node.open = true; }
+      node = node.parentNode;
+    }
+  }
+  function showHash(hash, scroll) {
+    if (!hash || hash.length < 2) { return false; }
+    var id;
+    try { id = decodeURIComponent(hash.slice(1)); } catch (e) { id = hash.slice(1); }
+    var el = doc.getElementById(id);
+    if (!el) { return false; }
+    var panel = panelOf(el);
+    if (panel) {
+      var tab = tabForPanel(panel);
+      if (tab) { activate(tab, false); }
+    }
+    openDetailsFor(el);
+    if (scroll) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); }
+    }
+    return true;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () { activate(tab, true); });
+  });
+  tablist.addEventListener('keydown', function (e) {
+    var idx = tabs.indexOf(e.target);
+    if (idx === -1) { return; }
+    var next = null;
+    if (e.key === 'ArrowRight') { next = tabs[(idx + 1) % tabs.length]; }
+    else if (e.key === 'ArrowLeft') { next = tabs[(idx - 1 + tabs.length) % tabs.length]; }
+    else if (e.key === 'Home') { next = tabs[0]; }
+    else if (e.key === 'End') { next = tabs[tabs.length - 1]; }
+    if (next) { e.preventDefault(); activate(next, true); next.focus(); }
+  });
+
+  doc.addEventListener('click', function (e) {
+    var a = e.target;
+    while (a && a !== doc && a.tagName !== 'A') { a = a.parentNode; }
+    if (!a || a === doc) { return; }
+    var href = a.getAttribute('href');
+    if (!href || href.charAt(0) !== '#' || href.length < 2) { return; }
+    var id;
+    try { id = decodeURIComponent(href.slice(1)); } catch (err) { id = href.slice(1); }
+    if (!doc.getElementById(id)) { return; }
+    e.preventDefault();
+    if (window.history && history.pushState) {
+      try { history.pushState(null, '', '#' + id); } catch (err2) { window.location.hash = id; }
+    } else { window.location.hash = id; }
+    showHash('#' + id, true);
+  });
+  window.addEventListener('hashchange', function () { showHash(window.location.hash, true); });
+
+  var initialHash = window.location.hash;
+  var shown = initialHash ? showHash(initialHash, true) : false;
+  if (!shown || !doc.querySelector('.tab-panel.is-active')) {
+    var initialTab = doc.querySelector('#plan-tabs [role="tab"][aria-selected="true"]') || tabs[0];
+    activate(initialTab, false);
+  }
+
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = [];
+    var all = doc.querySelectorAll('details:not([open])');
+    for (var i = 0; i < all.length; i++) {
+      all[i].open = true;
+      openedForPrint.push(all[i]);
+    }
+  });
+  window.addEventListener('afterprint', function () {
+    for (var i = 0; i < openedForPrint.length; i++) {
+      try { openedForPrint[i].open = false; } catch (e) {}
+    }
+    openedForPrint = [];
+  });
+})();
+</script>
+
 </body>
 </html>
