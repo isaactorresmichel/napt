@@ -2,7 +2,9 @@
 .gitignore
 .env
 .env.*
-!.env.example
+.local-admin
+auth.json
+*.zip
 
 # Dependencias y core generados por Composer
 /vendor
@@ -22,5 +24,9 @@
 node_modules
 *.log
 
-# Artefactos locales con credenciales
-.local-admin
+# Host-only: no forman parte de la imagen
+/content/
+/scripts/
+/Makefile
+/wp-cli.yml
+/docker-compose*.yml

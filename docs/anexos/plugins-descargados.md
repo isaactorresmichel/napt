@@ -29,6 +29,7 @@
 | `query-monitor.zip` | Query Monitor | 4.1.2 | PHP 7.4 / WP 6.3 | `012ffdf607618a90ae7b344e5cd20c54d48e8d200790763c948af50d094c9440` |
 | `seo-by-rank-math.zip` | Rank Math SEO | 1.0.284 | PHP — / WP — | `dc007614914c91bd929328fb654e6d4590174dceb6be25324fa599ddb88d44c1` |
 | `webp-converter-for-media.zip` | Converter for Media | 6.7.5 | PHP — / WP — | `5d2c51acbdf9d5f9e1baaf5d9dec5ec71f6b4e9e72540905cfaf0c0275f96a3e` |
+| `wp-mail-smtp.4.10.5.zip` | WP Mail SMTP (Lite) | 4.10.5 | PHP 7.4 / WP 5.5 | `5c8b2b07a7eda08b55ffaa1f1b685105d6a17a86f47cb597017896e828d4ce46` |
 | `woocommerce-paypal-payments.zip` | WooCommerce PayPal Payments | 4.2.3 | PHP 7.4 / WP 6.5 | `980c90cca48817696e2c45b7f55dccc10db9fd37e256a88a48097c5e15120e8e` |
 | `woocommerce-pdf-invoices-packing-slips.zip` | PDF Invoices & Packing Slips for WooCommerce | 6.0.1 | PHP 8.1 / WP — | `2cc5bb4c3027c449c5c7cbdedd0d3e3df57d201e04811eb515cd1eab6a32031b` |
 | `woocommerce.zip` | WooCommerce | 11.3.1 | PHP 7.4 / WP 7.0 | `1502600c738840f7f9ebfa2f11e1aaff087221a5fc5a2006c51be2d874ae2a09` |
@@ -44,7 +45,8 @@
 - **WP Mail SMTP Pro**: standalone; soporta **Resend** (también en la versión free).
 - **Complianz**: instalar la versión free actual (7.5.9). El paquete del club está archivado en 6.1.3.1 y no se usa.
 - **Hello Elementor**: tema base; el tema hijo propio se versiona en `napt-next/web/app/themes/hello-elementor-napt`.
-- **Dynamic Featured Image 3.7.0**: usado solo en C (`napt-progressive`) para paridad de About. WordPress.org lo cerró el 2024-09-02 por **security issue**; la última versión libre es 3.7.0 (probada hasta WP 5.6). No llevar a producción sin revisión de seguridad o fork mantenido (Deferred V-11).
+- **WP Mail SMTP Lite 4.10.5**: standalone; elegido en F3 (C-12) para C (`napt-progressive`), configurado por constantes `WPMS_*` desde entorno (credenciales solo en `.env.production`). Clave `wp-mail-smtp`; no convive con Pro.
+- **Dynamic Featured Image 3.7.0**: retirado en F3 (D-70/S-01). WordPress.org lo cerró el 2024-09-02 por **security issue**; C migró las 4 imágenes de About EN/ES a featured image nativa (`_thumbnail_id` + `_napt_featured_images` de `napt-core`). El ZIP permanece en `plugins/free/` solo como referencia histórica y **no** se instala en C.
 
 ## Licencias y actualizaciones
 

@@ -11,6 +11,12 @@ use WP_Post;
  * @method string full Full URL de imagen
  * @method string thumb URL de thumb de imagen
  * @method int attachmentId Attachment id de imagen
+ *
+ * Desde F3 (D-70/S-01) no depende de Dynamic Featured Image: las imágenes
+ * adicionales se guardan en la meta nativa `_napt_featured_images` como
+ * arreglo de IDs de adjuntos de WordPress (`_thumbnail_id` sigue siendo la
+ * primera imagen). El orden devuelto se conserva: miniatura destacada primero
+ * y luego las de `_napt_featured_images`.
  */
 class DynamicFeaturedImages {
     private $featured_image = [];
@@ -37,27 +43,33 @@ class DynamicFeaturedImages {
         /** @var WP_Post $post */
         $post_id = get_the_ID();
 
-        $image    = [];
-        $thumb_id = get_post_thumbnail_id($post_id);
+        $attachment_ids = [];
 
-        if (!empty($thumb_id)) {
-            $_image                 = wp_get_attachment_image_src($thumb_id, 'thumbnail', true);
-            $image['thumb']         = (isset($_image[0])) ? $_image[0] : '';
-            $_image                 = wp_get_attachment_image_src($thumb_id, 'full', true);
-            $image['full']          = (isset($_image[0])) ? $_image[0] : '';
-            $image['attachment_id'] = $thumb_id;
-
-            $featured_images[] = new DynamicFeaturedImages($image);
+        $thumb_id = (int) get_post_thumbnail_id($post_id);
+        if ($thumb_id > 0) {
+            $attachment_ids[] = $thumb_id;
         }
 
-        if (class_exists('Dynamic_Featured_Image')) {
-            global $dynamic_featured_image;
-            /** @var \Dynamic_Featured_Image $dynamic_featured_image */
-            $_featured_images = $dynamic_featured_image->get_featured_images();
-
-            foreach ($_featured_images as $featured_image) {
-                $featured_images[] = new DynamicFeaturedImages($featured_image);
+        $extra_ids = get_post_meta($post_id, '_napt_featured_images', true);
+        if (is_array($extra_ids)) {
+            foreach ($extra_ids as $extra_id) {
+                $extra_id = (int) $extra_id;
+                if ($extra_id > 0 && !in_array($extra_id, $attachment_ids, true)) {
+                    $attachment_ids[] = $extra_id;
+                }
             }
+        }
+
+        foreach ($attachment_ids as $attachment_id) {
+            $image = [];
+
+            $_image                 = wp_get_attachment_image_src($attachment_id, 'thumbnail', true);
+            $image['thumb']         = (isset($_image[0])) ? $_image[0] : '';
+            $_image                 = wp_get_attachment_image_src($attachment_id, 'full', true);
+            $image['full']          = (isset($_image[0])) ? $_image[0] : '';
+            $image['attachment_id'] = $attachment_id;
+
+            $featured_images[] = new DynamicFeaturedImages($image);
         }
 
         return $featured_images;

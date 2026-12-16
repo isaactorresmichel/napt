@@ -5,7 +5,7 @@
 #   - Polylang Pro 3.9.2           ../plugins/polylang-pro.zip
 #   - Polylang for WooCommerce 2.3 ../plugins/polylang-wc.zip
 #   - Ninja Forms 3.16.2 (free)    ../plugins/free/ninja-forms-3.16.2.zip
-#   - Dynamic Featured Image 3.7.0 ../plugins/free/dynamic-featured-image-3.7.0.zip
+#   - WP Mail SMTP 4.10.5 (free)   ../plugins/free/wp-mail-smtp.4.10.5.zip
 #   - Rank Math SEO 1.0.284 (free) ../plugins/seo-by-rank-math-1.0.284.zip
 #   - Rank Math SEO PRO 3.0.126   ../plugins/seo-by-rank-math-pro.zip
 #   - PDF Invoices & Packing Slips 6.0.1 (free)
@@ -34,7 +34,7 @@ SPECS=(
   "polylang-pro.zip|polylang-pro/polylang.php|polylang-pro|Polylang Pro|3.9.2"
   "polylang-wc.zip|polylang-wc/polylang-wc.php|polylang-wc|Polylang for WooCommerce|2.3"
   "free/ninja-forms-3.16.2.zip|ninja-forms/ninja-forms.php|ninja-forms|Ninja Forms|3.16.2"
-  "free/dynamic-featured-image-3.7.0.zip|dynamic-featured-image/dynamic-featured-image.php|dynamic-featured-image|Dynamic Featured Image|3.7.0"
+  "free/wp-mail-smtp.4.10.5.zip|wp-mail-smtp/wp_mail_smtp.php|wp-mail-smtp|WP Mail SMTP|4.10.5"
   "seo-by-rank-math-1.0.284.zip|seo-by-rank-math/rank-math.php|seo-by-rank-math|Rank Math SEO|1.0.284"
   "seo-by-rank-math-pro.zip|seo-by-rank-math-pro/rank-math-pro.php|seo-by-rank-math-pro|Rank Math SEO PRO|3.0.126"
   # D-80: PDF Invoices (free) + Professional. El entrypoint del free no lleva
@@ -89,6 +89,11 @@ for spec in "${SPECS[@]}"; do
   printf '%s|%s|%s|%s\n' "$name" "$version" "$hash" "$zip_rel" >> "$MANIFEST"
   echo "  ✓ $name $version  sha256=${hash:0:12}…"
 done
+
+# D-70/S-01: Dynamic Featured Image fue retirado (About usa featured image
+# nativa de napt-core). Nunca debe quedar en la imagen aunque exista de un
+# build anterior.
+rm -rf "$PLUGINS_DIR/dynamic-featured-image"
 
 # Seguridad: Polylang Pro incluye el core; nunca debe convivir con el free.
 if [[ -d "$PLUGINS_DIR/polylang" ]]; then

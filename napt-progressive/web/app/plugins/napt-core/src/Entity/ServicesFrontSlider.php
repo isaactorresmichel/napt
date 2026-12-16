@@ -120,21 +120,6 @@ class ServicesFrontSlider implements DataType {
 
         register_post_type(static::getDataTypeId(), $args);
 
-        add_filter('dfi_post_types', [static::class, 'dynamicFeatureImageFilter'], 0);
-    }
-
-    /**
-     * Quita el CPT de la lista de tipos con Dynamic Featured Images.
-     * @param array $post_types
-     *
-     * @return mixed
-     */
-    public static function dynamicFeatureImageFilter($post_types) {
-        if (isset($post_types[static::getDataTypeId()])) {
-            unset($post_types[static::getDataTypeId()]);
-        }
-
-        return $post_types;
     }
 
     /**

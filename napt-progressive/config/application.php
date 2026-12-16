@@ -153,6 +153,36 @@ Config::define('WP_POST_REVISIONS', env('WP_POST_REVISIONS') ?? true);
 Config::define('CONCATENATE_SCRIPTS', false);
 
 /**
+ * WP Mail SMTP Lite: configuración por constantes desde el entorno.
+ * Las credenciales viven solo en .env.production (nunca en la imagen ni en la BD).
+ * Solo se definen las constantes con valor no vacío; `WPMS_ON=true` activa el
+ * modo de constantes del plugin (ver wp_mail_smtp.php / docs de WP Mail SMTP).
+ */
+foreach ([
+    'WPMS_ON',
+    'WPMS_DO_NOT_SEND',
+    'WPMS_MAILER',
+    'WPMS_MAIL_FROM',
+    'WPMS_MAIL_FROM_FORCE',
+    'WPMS_MAIL_FROM_NAME',
+    'WPMS_MAIL_FROM_NAME_FORCE',
+    'WPMS_SET_RETURN_PATH',
+    'WPMS_SMTP_HOST',
+    'WPMS_SMTP_PORT',
+    'WPMS_SSL',
+    'WPMS_SMTP_AUTH',
+    'WPMS_SMTP_USER',
+    'WPMS_SMTP_PASS',
+    'WPMS_SMTP_AUTOTLS',
+] as $napt_wpms_constant) {
+    $napt_wpms_value = env($napt_wpms_constant);
+
+    if ($napt_wpms_value !== null && $napt_wpms_value !== '') {
+        Config::define($napt_wpms_constant, $napt_wpms_value);
+    }
+}
+
+/**
  * Debugging Settings
  */
 Config::define('WP_DEBUG_DISPLAY', false);

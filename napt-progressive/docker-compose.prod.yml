@@ -1,97 +1,193 @@
-name: napt-progressive-prod
+name: crayon-napt-prod
 
-# Producción en VPS 2 GB. Sin Adminer/Mailpit, sin bind mounts de código,
-# uploads y BD en volúmenes nombrados. Certificados en volumen propio.
+# Producción (C-12/F3) en VPS 2 GB — convención de nombres crayon-napt-*.
+# - Sin `build:`: las imágenes se construyen fuera del droplet (F4) con tag
+#   inmutable `prod-<sha>` (IMAGE_TAG obligatorio).
+# - Sin bind mounts de código/config: todo va horneado en las imágenes.
+# - Un solo archivo de entorno canónico (.env.production, fuera de git) pasado
+#   con `--env-file`; cada servicio recibe SOLO sus variables mediante
+#   interpolación explícita en `environment:` (sin `env_file`, que filtraba
+#   todas las variables a todos los contenedores).
+# - Matriz variable → servicio:
+#   · crayon-napt-mariadb: MARIADB_ROOT_PASSWORD, MARIADB_DATABASE,
+#     MARIADB_USER, MARIADB_PASSWORD (solo inicialización de MariaDB; no
+#     recibe salts, WPMS_* ni DOMAIN).
+#   · crayon-napt-php: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST (fijo mariadb),
+#     WP_ENV, WP_HOME, WP_SITEURL, WP_ENVIRONMENT_TYPE, DISABLE_WP_CRON, las 8
+#     salts (AUTH_KEY..NONCE_SALT), WPMS_* opcionales y PAYPAL_* opcionales.
+#   · crayon-napt-nginx: DOMAIN, WWW_DOMAIN, HSTS_MAX_AGE.
+#   · crayon-napt-certbot: DOMAIN, ADMIN_EMAIL.
+# - Solo nginx publica 80/443; php/mariadb viven en red interna (`backend`).
+#   php también se conecta a `edge` solo para salida a Internet (SMTP/APIs),
+#   sin publicar puertos. MariaDB solo en `backend` (sin 3306 público).
+# - Sin Adminer ni Mailpit.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
 
 services:
-  mariadb:
+  crayon-napt-mariadb:
     image: mariadb:11.4
+    container_name: crayon-napt-mariadb
     restart: unless-stopped
-    env_file:
-      - path: .env.production
-        required: false
+    # Solo variables de inicialización de MariaDB (nunca salts/WPMS_*).
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Define MARIADB_ROOT_PASSWORD en .env.production}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:?Define MARIADB_DATABASE en .env.production}
+      MARIADB_USER: ${MARIADB_USER:?Define MARIADB_USER en .env.production}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?Define MARIADB_PASSWORD en .env.production}
+    # Límites antes en docker/mariadb/my.cnf (bind mount eliminado): flags en command.
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --performance-schema=OFF
+      - --max-connections=30
+      - --innodb-flush-method=O_DIRECT
     volumes:
-      - db:/var/lib/mysql
-      - ./docker/mariadb/my.cnf:/etc/mysql/conf.d/napt.cnf:ro
+      - crayon-napt-db:/var/lib/mysql
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 30
+      start_period: 30s
     mem_limit: 450m
-    networks: [edge]
+    logging: *default-logging
+    networks: [backend]
 
-  php-fpm:
-    build:
-      context: .
-      dockerfile: docker/app/Dockerfile
-      target: php
+  crayon-napt-php:
+    image: crayon-napt-php:${IMAGE_TAG:?Define IMAGE_TAG=prod-<sha> al desplegar}
+    container_name: crayon-napt-php
     restart: unless-stopped
-    env_file:
-      - path: .env.production
-        required: false
+    # Solo variables de WordPress/Bedrock, salts, SMTP y PayPal opcionales.
     environment:
+      DB_NAME: ${DB_NAME:?Define DB_NAME en .env.production}
+      DB_USER: ${DB_USER:?Define DB_USER en .env.production}
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env.production}
       DB_HOST: mariadb
+      WP_ENV: ${WP_ENV:?Define WP_ENV en .env.production}
+      WP_HOME: ${WP_HOME:?Define WP_HOME en .env.production}
+      WP_SITEURL: ${WP_SITEURL:?Define WP_SITEURL en .env.production}
+      WP_ENVIRONMENT_TYPE: ${WP_ENVIRONMENT_TYPE:?Define WP_ENVIRONMENT_TYPE en .env.production}
+      DISABLE_WP_CRON: ${DISABLE_WP_CRON:?Define DISABLE_WP_CRON en .env.production}
+      AUTH_KEY: ${AUTH_KEY:?Define AUTH_KEY en .env.production}
+      SECURE_AUTH_KEY: ${SECURE_AUTH_KEY:?Define SECURE_AUTH_KEY en .env.production}
+      LOGGED_IN_KEY: ${LOGGED_IN_KEY:?Define LOGGED_IN_KEY en .env.production}
+      NONCE_KEY: ${NONCE_KEY:?Define NONCE_KEY en .env.production}
+      AUTH_SALT: ${AUTH_SALT:?Define AUTH_SALT en .env.production}
+      SECURE_AUTH_SALT: ${SECURE_AUTH_SALT:?Define SECURE_AUTH_SALT en .env.production}
+      LOGGED_IN_SALT: ${LOGGED_IN_SALT:?Define LOGGED_IN_SALT en .env.production}
+      NONCE_SALT: ${NONCE_SALT:?Define NONCE_SALT en .env.production}
+      # WP Mail SMTP Lite (opcionales: no rompen si faltan).
+      WPMS_ON: ${WPMS_ON:-}
+      WPMS_DO_NOT_SEND: ${WPMS_DO_NOT_SEND:-}
+      WPMS_MAILER: ${WPMS_MAILER:-}
+      WPMS_MAIL_FROM: ${WPMS_MAIL_FROM:-}
+      WPMS_MAIL_FROM_FORCE: ${WPMS_MAIL_FROM_FORCE:-}
+      WPMS_MAIL_FROM_NAME: ${WPMS_MAIL_FROM_NAME:-}
+      WPMS_MAIL_FROM_NAME_FORCE: ${WPMS_MAIL_FROM_NAME_FORCE:-}
+      WPMS_SET_RETURN_PATH: ${WPMS_SET_RETURN_PATH:-}
+      WPMS_SMTP_HOST: ${WPMS_SMTP_HOST:-}
+      WPMS_SMTP_PORT: ${WPMS_SMTP_PORT:-}
+      WPMS_SSL: ${WPMS_SSL:-}
+      WPMS_SMTP_AUTH: ${WPMS_SMTP_AUTH:-}
+      WPMS_SMTP_USER: ${WPMS_SMTP_USER:-}
+      WPMS_SMTP_PASS: ${WPMS_SMTP_PASS:-}
+      WPMS_SMTP_AUTOTLS: ${WPMS_SMTP_AUTOTLS:-}
+      # PayPal (opcionales; hoy no declaradas en .env.production.example).
+      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
+      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
+      PAYPAL_SANDBOX_CLIENT_ID: ${PAYPAL_SANDBOX_CLIENT_ID:-}
+      PAYPAL_SANDBOX_SECRET: ${PAYPAL_SANDBOX_SECRET:-}
+      PAYPAL_SANDBOX_MODE: ${PAYPAL_SANDBOX_MODE:-}
     volumes:
-      - uploads:/var/www/html/web/app/uploads
+      - crayon-napt-uploads:/var/www/html/web/app/uploads
     depends_on:
-      mariadb:
+      crayon-napt-mariadb:
         condition: service_healthy
+    expose:
+      - "9000"
     healthcheck:
-      test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1"]
+      # Ping FastCGI real al pool (ping.path=/ping responde "pong").
+      test: ["CMD-SHELL", "SCRIPT_NAME=/ping SCRIPT_FILENAME=/ping REQUEST_METHOD=GET cgi-fcgi -bind -connect 127.0.0.1:9000 | grep -q pong"]
       interval: 30s
       timeout: 5s
       retries: 3
+      start_period: 20s
     mem_limit: 900m
-    networks: [edge]
+    logging: *default-logging
+    networks: [backend, edge]
 
-  nginx:
-    build:
-      context: .
-      dockerfile: docker/app/Dockerfile
-      target: nginx
+  crayon-napt-nginx:
+    image: crayon-napt-nginx:${IMAGE_TAG:?Define IMAGE_TAG=prod-<sha> al desplegar}
+    container_name: crayon-napt-nginx
     restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Define DOMAIN en .env.production y usa --env-file}
+      WWW_DOMAIN: ${WWW_DOMAIN:-}
+      HSTS_MAX_AGE: ${HSTS_MAX_AGE:-}
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - uploads:/var/www/html/web/app/uploads:ro
-      - certs:/etc/letsencrypt:ro
-      - acme:/var/www/certbot
+      - crayon-napt-uploads:/var/www/html/web/app/uploads:ro
+      - crayon-napt-certs:/etc/letsencrypt:ro
+      - crayon-napt-acme:/var/www/certbot:ro
     depends_on:
-      php-fpm:
-        condition: service_started
+      crayon-napt-php:
+        condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "nginx -t >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/nginx-health | grep -q ok"]
       interval: 30s
       timeout: 5s
       retries: 3
+      start_period: 10s
     mem_limit: 64m
-    networks: [edge]
+    logging: *default-logging
+    networks: [backend, edge]
 
-  # Perfil opcional: solo para emitir/renovar certificados (C-12-02).
-  # No se ejecuta por defecto ni emite certificados en este esqueleto.
-  certbot:
+  # Perfil opcional `tls`: emisión/renovación HTTP-01 en la ventana de
+  # mantenimiento. No arranca con `up` normal. Escribe certs/acme en los
+  # volúmenes nombrados; nginx recarga al detectar el certificado.
+  crayon-napt-certbot:
     image: certbot/certbot:v2.11.0
+    container_name: crayon-napt-certbot
     profiles: ["tls"]
+    restart: "no"
+    environment:
+      DOMAIN: ${DOMAIN:?Define DOMAIN en .env.production y usa --env-file}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
     volumes:
-      - certs:/etc/letsencrypt
-      - acme:/var/www/certbot
+      - crayon-napt-certs:/etc/letsencrypt
+      - crayon-napt-acme:/var/www/certbot
     entrypoint: ["/bin/sh", "-c"]
-    command: ["echo 'Certbot listo: usar docker/certbot/init-letsencrypt.sh.example con el dominio real'"]
+    command:
+      - |
+        cat <<'USAGE'
+        Certbot listo (perfil tls). Emisión HTTP-01 con arranque HTTP-only de nginx:
+          docker compose -p crayon-napt-prod --env-file /srv/crayon/napt/.env.production --profile tls run --rm --entrypoint certbot crayon-napt-certbot certonly --webroot -w /var/www/certbot -d "$DOMAIN" --email "$ADMIN_EMAIL" --agree-tos --no-eff-email --non-interactive
+        Renovación (cron del host; nginx recarga al cambiar el certificado):
+          0 3 * * * cd /srv/crayon/napt/compose && docker compose -p crayon-napt-prod --env-file /srv/crayon/napt/.env.production --profile tls run --rm --entrypoint certbot crayon-napt-certbot renew --webroot -w /var/www/certbot --quiet
+        USAGE
     mem_limit: 64m
+    logging: *default-logging
     networks: [edge]
 
 volumes:
-  db:
-    name: napt_progressive_prod_db
-  uploads:
-    name: napt_progressive_prod_uploads
-  certs:
-    name: napt_progressive_prod_certs
-  acme:
-    name: napt_progressive_prod_acme
+  crayon-napt-db:
+    name: crayon-napt-db
+  crayon-napt-uploads:
+    name: crayon-napt-uploads
+  crayon-napt-certs:
+    name: crayon-napt-certs
+  crayon-napt-acme:
+    name: crayon-napt-acme
 
 networks:
+  backend:
+    name: crayon-napt-backend
+    internal: true
   edge:
-    name: napt-progressive-prod-edge
+    name: crayon-napt-edge
